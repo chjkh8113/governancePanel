@@ -21,11 +21,37 @@ jobs:
     - name: Validate Docker Compose syntax
       run: docker compose config
 
-    - name: Make validation script executable
-      run: chmod +x scripts/validate-docker-compose.sh
-
-    - name: Run comprehensive Docker Compose validation
-      run: ./scripts/validate-docker-compose.sh
+    - name: Validate Docker Compose configuration
+      run: |
+        echo "🔍 Validating Docker Compose configuration..."
+        
+        # Basic syntax validation
+        docker compose config > /dev/null
+        echo "✅ YAML syntax is valid"
+        
+        # Check services exist
+        services=$(docker compose config --services)
+        echo "✅ Found services: $services"
+        
+        # Verify required services
+        for service in frontend backend postgres; do
+          if echo "$services" | grep -q "^${service}$"; then
+            echo "✅ Required service '$service' found"
+          else
+            echo "❌ Required service '$service' missing"
+            exit 1
+          fi
+        done
+        
+        # Check that frontend environment is properly configured
+        frontend_config=$(docker compose config | grep -A 10 "frontend:" | grep -A 5 "environment:")
+        if echo "$frontend_config" | grep -q "NODE_ENV"; then
+          echo "✅ Frontend environment properly configured"
+        else
+          echo "⚠️  Frontend environment using defaults (this is okay)"
+        fi
+        
+        echo "🎉 Docker Compose validation passed!"
 
     - name: Check Docker Compose services
       run: docker compose config --services
