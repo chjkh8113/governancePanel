@@ -18,7 +18,10 @@
       "Bash(go get:*)",
       "Bash(go:*)",
       "Bash(gh issue view:*)",
-      "Bash(git checkout:*)"
+      "Bash(git checkout:*)",
+      "Bash(gh run list:*)",
+      "Bash(gh run view:*)",
+      "Bash(git mv:*)"
     ],
     "deny": []
   }
