@@ -41,9 +41,10 @@ services:
       dockerfile: Dockerfile.dev
     container_name: app-frontend
     environment:
-      # VITE_API_URL is now optional - dynamic host detection will be used if not set
-      # Uncomment below to override the automatic detection:
-      # VITE_API_URL: http://localhost:8080
+      # Dynamic host detection is used by default
+      # Set VITE_API_URL to override automatic detection
+      NODE_ENV: production
+      # VITE_API_URL: http://localhost:8080  # Uncomment to override dynamic detection
     ports:
       - "3000:3000"
     depends_on:

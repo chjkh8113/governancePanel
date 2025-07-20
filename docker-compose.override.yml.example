@@ -1,0 +1,46 @@
+# Docker Compose Override Examples
+# Copy this file to docker-compose.override.yml to customize your deployment
+
+version: '3.8'
+
+services:
+  frontend:
+    environment:
+      # Example: Override API URL for custom backend
+      # VITE_API_URL: https://api.yourdomain.com
+      
+      # Example: Set development mode
+      # NODE_ENV: development
+      
+      # Example: Enable debug logging
+      # VITE_DEBUG: true
+      
+      # Example: Custom port configuration
+      # VITE_PORT: 3000
+
+  backend:
+    environment:
+      # Example: Custom database configuration
+      # DATABASE_URL: postgres://user:password@postgres:5432/appdb?sslmode=disable
+      
+      # Example: Custom port
+      # PORT: 8080
+      
+      # Example: Enable debug mode
+      # DEBUG: true
+
+  postgres:
+    environment:
+      # Example: Custom database configuration
+      # POSTGRES_DB: myapp
+      # POSTGRES_USER: admin
+      # POSTGRES_PASSWORD: securepassword
+
+# Example: Add additional services
+# services:
+#   nginx:
+#     image: nginx:alpine
+#     ports:
+#       - "80:80"
+#     volumes:
+#       - ./nginx.conf:/etc/nginx/nginx.conf
