@@ -22,45 +22,89 @@ function HomePage() {
   }, [])
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8">
-      <div className="text-center mb-8">
+    <div className="space-y-6">
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">
           Business Dashboard
         </h1>
-        <p className="text-gray-600">
+        <p className="text-gray-600 mb-6">
           Welcome to your business management platform
         </p>
-      </div>
-
-      <div className="mb-8">
-        <h2 className="text-xl font-semibold text-gray-800 mb-4">
-          Key Performance Metrics
-        </h2>
-        <MetricsOverview />
-      </div>
-
-      <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-lg font-semibold text-gray-800 mb-4">
-          System Status
-        </h3>
-        <div className="flex items-center gap-3">
-          {loading ? (
-            <>
-              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500"></div>
-              <span className="text-gray-600">Checking system health...</span>
-            </>
-          ) : (
-            <>
-              <div className={`w-3 h-3 rounded-full ${
-                message === 'API is healthy' ? 'bg-green-500' : 'bg-red-500'
-              }`}></div>
-              <span className={`font-medium ${
-                message === 'API is healthy' ? 'text-green-700' : 'text-red-700'
-              }`}>
-                {message === 'API is healthy' ? 'All systems operational' : 'System issues detected'}
+        
+        <div className="mb-8">
+          <h2 className="text-xl font-semibold text-gray-800 mb-4">
+            Key Performance Metrics
+          </h2>
+          <MetricsOverview />
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <h3 className="text-sm font-medium text-blue-800 mb-1">System Status</h3>
+            <div className="flex items-center gap-2">
+              {loading ? (
+                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-500"></div>
+              ) : (
+                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+              )}
+              <span className="text-sm text-blue-700">
+                {loading ? 'Checking...' : message === 'API is healthy' ? 'Online' : 'Offline'}
               </span>
-            </>
-          )}
+            </div>
+          </div>
+          
+          <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+            <h3 className="text-sm font-medium text-green-800 mb-1">Active Users</h3>
+            <p className="text-2xl font-bold text-green-900">24</p>
+          </div>
+          
+          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+            <h3 className="text-sm font-medium text-yellow-800 mb-1">Pending Tasks</h3>
+            <p className="text-2xl font-bold text-yellow-900">7</p>
+          </div>
+          
+          <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
+            <h3 className="text-sm font-medium text-purple-800 mb-1">Revenue</h3>
+            <p className="text-2xl font-bold text-purple-900">$12.5k</p>
+          </div>
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-gray-50 rounded-lg p-4">
+            <h3 className="text-lg font-semibold text-gray-900 mb-3">Recent Activity</h3>
+            <div className="space-y-2">
+              <div className="flex justify-between items-center py-2 border-b border-gray-200">
+                <span className="text-sm text-gray-600">New customer registered</span>
+                <span className="text-xs text-gray-500">2m ago</span>
+              </div>
+              <div className="flex justify-between items-center py-2 border-b border-gray-200">
+                <span className="text-sm text-gray-600">Payment received</span>
+                <span className="text-xs text-gray-500">15m ago</span>
+              </div>
+              <div className="flex justify-between items-center py-2">
+                <span className="text-sm text-gray-600">Support ticket resolved</span>
+                <span className="text-xs text-gray-500">1h ago</span>
+              </div>
+            </div>
+          </div>
+          
+          <div className="bg-gray-50 rounded-lg p-4">
+            <h3 className="text-lg font-semibold text-gray-900 mb-3">Quick Actions</h3>
+            <div className="grid grid-cols-2 gap-2">
+              <button className="bg-white border border-gray-200 rounded-lg p-3 text-left hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-900">Add Customer</span>
+              </button>
+              <button className="bg-white border border-gray-200 rounded-lg p-3 text-left hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-900">Create Invoice</span>
+              </button>
+              <button className="bg-white border border-gray-200 rounded-lg p-3 text-left hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-900">View Reports</span>
+              </button>
+              <button className="bg-white border border-gray-200 rounded-lg p-3 text-left hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-900">System Settings</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>

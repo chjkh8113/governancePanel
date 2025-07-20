@@ -1,14 +1,15 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import MainLayout from './components/MainLayout'
 import HomePage from './pages/HomePage'
 
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-gray-100">
+      <MainLayout>
         <Routes>
           <Route path="/" element={<HomePage />} />
         </Routes>
-      </div>
+      </MainLayout>
     </Router>
   )
 }
