@@ -33,7 +33,7 @@ describe('App', () => {
     render(<App />)
     expect(screen.getByText('$45,230')).toBeInTheDocument()
     expect(screen.getByText('127')).toBeInTheDocument()
-    expect(screen.getByText('24')).toBeInTheDocument()
+    expect(screen.getAllByText('24')).toHaveLength(2) // One from MetricsOverview, one from Active Users
     expect(screen.getByText('18.7%')).toBeInTheDocument()
   })
 
