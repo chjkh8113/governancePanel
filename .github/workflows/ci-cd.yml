@@ -21,6 +21,9 @@ jobs:
     - name: Validate Docker Compose syntax
       run: docker compose config
 
+    - name: Make validation script executable
+      run: chmod +x scripts/validate-docker-compose.sh
+
     - name: Run comprehensive Docker Compose validation
       run: ./scripts/validate-docker-compose.sh
 
