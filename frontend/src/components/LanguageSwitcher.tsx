@@ -18,14 +18,14 @@ const LanguageSwitcher = () => {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`p-2 rounded-md hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-600 flex items-center gap-1`}
+        className={`compact-btn-sm rounded-md hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-600 flex items-center gap-1`}
         title={t('common.language.switch-language')}
       >
-        <Languages size={20} />
+        <Languages className="icon-sm" />
         <span className="hidden sm:block text-xs font-medium">
           {languages[currentLanguage].nativeName}
         </span>
-        <ChevronDown size={14} className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`icon-xs transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {isOpen && (
@@ -41,7 +41,7 @@ const LanguageSwitcher = () => {
               <button
                 key={code}
                 onClick={() => handleLanguageChange(code as 'en' | 'fa')}
-                className={`w-full text-left px-3 py-2 hover:bg-gray-50 first:rounded-t-md last:rounded-b-md flex items-center justify-between ${
+                className={`w-full text-left compact-btn-sm hover:bg-gray-50 first:rounded-t-md last:rounded-b-md flex items-center justify-between ${
                   currentLanguage === code ? 'bg-blue-50 text-blue-700' : 'text-gray-700'
                 }`}
               >

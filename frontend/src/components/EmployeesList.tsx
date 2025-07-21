@@ -60,13 +60,13 @@ const EmployeesList = ({ className = "" }: EmployeesListProps) => {
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'online':
-        return <UserCheck size={14} className="text-green-600" />
+        return <UserCheck className="icon-xs text-green-600" />
       case 'away':
-        return <Clock size={14} className="text-yellow-600" />
+        return <Clock className="icon-xs text-yellow-600" />
       case 'offline':
-        return <UserX size={14} className="text-gray-400" />
+        return <UserX className="icon-xs text-gray-400" />
       default:
-        return <User size={14} className="text-gray-400" />
+        return <User className="icon-xs text-gray-400" />
     }
   }
 
@@ -83,10 +83,10 @@ const EmployeesList = ({ className = "" }: EmployeesListProps) => {
   const totalCount = employees.length
 
   return (
-    <div className={`bg-white rounded-lg shadow-sm border border-gray-200 p-4 ${className}`}>
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-800 flex items-center gap-2">
-          <User size={20} className="text-blue-600" />
+    <div className={`bg-white rounded-lg shadow-sm border border-gray-200 compact-card ${className}`}>
+      <div className="flex items-center justify-between mb-3">
+        <h3 className="text-sm font-semibold text-gray-800 flex items-center gap-2">
+          <User className="icon-sm text-blue-600" />
           Employees List
         </h3>
         <div className="text-xs text-gray-500">
@@ -94,19 +94,19 @@ const EmployeesList = ({ className = "" }: EmployeesListProps) => {
         </div>
       </div>
       
-      <div className="space-y-2 max-h-[200px] overflow-y-auto">
+      <div className="space-y-1 max-h-[180px] overflow-y-auto">
         {employees.map(employee => (
-          <div key={employee.id} className="flex items-center gap-3 p-2 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
+          <div key={employee.id} className="flex items-center gap-2 compact-list-item border border-gray-100 rounded hover:bg-gray-50 transition-colors">
             <div className="flex-shrink-0 relative">
-              <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
-                <User size={16} className="text-gray-600" />
+              <div className="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center">
+                <User className="icon-xs text-gray-600" />
               </div>
-              <div className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 ${getStatusColor(employee.status)} rounded-full border-2 border-white`}></div>
+              <div className={`absolute -bottom-0.5 -right-0.5 w-2 h-2 ${getStatusColor(employee.status)} rounded-full border border-white`}></div>
             </div>
             
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-0.5">
-                <p className="text-sm font-medium text-gray-900 truncate">
+                <p className="text-xs font-medium text-gray-900 truncate">
                   {employee.name}
                 </p>
                 {getStatusIcon(employee.status)}
@@ -122,7 +122,7 @@ const EmployeesList = ({ className = "" }: EmployeesListProps) => {
         ))}
       </div>
       
-      <button className="w-full mt-3 text-sm text-blue-600 hover:text-blue-700 font-medium">
+      <button className="w-full mt-2 text-xs text-blue-600 hover:text-blue-700 font-medium compact-btn-sm">
         View all employees →
       </button>
     </div>

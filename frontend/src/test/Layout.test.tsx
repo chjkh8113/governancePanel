@@ -29,8 +29,8 @@ describe('Layout Stability', () => {
     const sidebar = container.querySelector('aside')
     expect(sidebar).toBeTruthy()
     
-    // Check that the layout container uses flexbox
-    const layoutContainer = container.querySelector('.flex.pt-16')
+    // Check that the layout container uses flexbox with compact styling
+    const layoutContainer = container.querySelector('.flex.min-h-screen')
     expect(layoutContainer).toBeTruthy()
     
     // Ensure main content doesn't have problematic margins on desktop
@@ -51,7 +51,7 @@ describe('Layout Stability', () => {
     // Check that sidebar has proper classes for layout stability
     expect(sidebar).toHaveClass('lg:relative')
     expect(sidebar).toHaveClass('lg:flex-shrink-0')
-    expect(sidebar).toHaveClass('w-64')
+    expect(sidebar).toHaveClass('compact-sidebar')
   })
 
   it('should render content without layout shifts', () => {
@@ -76,7 +76,7 @@ describe('Layout Stability', () => {
     )
 
     // Check that layout structure remains consistent for RTL
-    const layoutContainer = container.querySelector('.flex.pt-16')
+    const layoutContainer = container.querySelector('.flex.min-h-screen')
     expect(layoutContainer).toBeTruthy()
     
     const mainContent = container.querySelector('main')
@@ -95,15 +95,15 @@ describe('Layout Stability', () => {
     )
 
     // Check parent container has flex class
-    const flexContainer = container.querySelector('.flex.pt-16.min-h-screen')
+    const flexContainer = container.querySelector('.flex.min-h-screen')
     expect(flexContainer).toBeTruthy()
     
     // Check main content has flex-1 class
     const mainContent = container.querySelector('main')
     expect(mainContent).toHaveClass('flex-1')
     
-    // Check sidebar has proper width
+    // Check sidebar has proper compact styling
     const sidebar = container.querySelector('aside')
-    expect(sidebar).toHaveClass('w-64')
+    expect(sidebar).toHaveClass('compact-sidebar')
   })
 })

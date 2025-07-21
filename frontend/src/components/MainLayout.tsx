@@ -18,20 +18,20 @@ const MainLayout = ({ children }: MainLayoutProps) => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 compact-ui">
       <Header 
         isSidebarOpen={isSidebarOpen} 
         onToggleSidebar={toggleSidebar}
       />
       
-      <div className="flex pt-16 min-h-screen">
+      <div className="flex min-h-screen" style={{ paddingTop: 'var(--header-height)' }}>
         <Sidebar 
           isOpen={isSidebarOpen} 
           onClose={closeSidebar}
         />
         
         <main className="flex-1 transition-all duration-300 ease-in-out lg:ml-0 lg:mr-0">
-          <div className="p-3 lg:p-6 h-full">
+          <div className="p-2 lg:p-4 h-full">
             <div className="max-w-full mx-auto">
               {children}
             </div>

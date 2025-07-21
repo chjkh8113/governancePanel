@@ -47,6 +47,11 @@ services:
     container_name: app-frontend-prod
     ports:
       - "80:80"
+      - "443:443"
+    volumes:
+      # SSL certificates - mount from host or use certbot volumes
+      - ./ssl/certs:/etc/ssl/certs:ro
+      - ./ssl/private:/etc/ssl/private:ro
     depends_on:
       backend:
         condition: service_healthy
