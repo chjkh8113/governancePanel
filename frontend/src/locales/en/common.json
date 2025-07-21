@@ -1,0 +1,59 @@
+{
+  "common": {
+    "buttons": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "submit": "Submit",
+      "close": "Close",
+      "edit": "Edit",
+      "delete": "Delete",
+      "add": "Add",
+      "view": "View",
+      "back": "Back",
+      "next": "Next",
+      "previous": "Previous",
+      "refresh": "Refresh"
+    },
+    "navigation": {
+      "home": "Home",
+      "dashboard": "Dashboard",
+      "customers": "Customers",
+      "server-management": "Server Management",
+      "billing-payments": "Billing & Payments",
+      "support-tickets": "Support Tickets",
+      "security-compliance": "Security & Compliance",
+      "reports-analytics": "Reports & Analytics",
+      "settings": "Settings",
+      "profile": "Profile"
+    },
+    "header": {
+      "app-name": "B2B SaaS Management",
+      "toggle-sidebar": "Toggle sidebar",
+      "switch-direction": "Switch to {{direction}} layout",
+      "notifications": "Notifications",
+      "user-settings": "User Settings",
+      "admin": "Admin"
+    },
+    "status": {
+      "online": "Online",
+      "offline": "Offline",
+      "checking": "Checking...",
+      "healthy": "API is healthy",
+      "failed": "Failed to connect to backend"
+    },
+    "dashboard": {
+      "title": "B2B SaaS Management Dashboard",
+      "subtitle": "Comprehensive hosting and cloud service provider management",
+      "online-status": "Online Status"
+    },
+    "language": {
+      "english": "English",
+      "persian": "Persian",
+      "switch-language": "Switch Language"
+    },
+    "direction": {
+      "ltr": "LTR",
+      "rtl": "RTL"
+    }
+  }
+}

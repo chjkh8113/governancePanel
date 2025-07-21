@@ -5,49 +5,48 @@ import App from '../App'
 describe('App', () => {
   it('renders without crashing', () => {
     render(<App />)
-    expect(screen.getByText('Business Manager')).toBeInTheDocument()
+    expect(screen.getByText('B2B SaaS Management')).toBeInTheDocument()
   })
 
   it('renders header with navigation elements', () => {
     render(<App />)
-    expect(screen.getByText('Business Manager')).toBeInTheDocument()
+    expect(screen.getByText('B2B SaaS Management')).toBeInTheDocument()
     expect(screen.getByLabelText('Toggle sidebar')).toBeInTheDocument()
   })
 
   it('renders dashboard content', () => {
     render(<App />)
-    expect(screen.getByText('Business Dashboard')).toBeInTheDocument()
-    expect(screen.getByText('Welcome to your business management platform')).toBeInTheDocument()
+    expect(screen.getByText('B2B SaaS Management Dashboard')).toBeInTheDocument()
+    expect(screen.getByText('Comprehensive hosting and cloud service provider management')).toBeInTheDocument()
   })
 
-  it('renders metrics overview component', () => {
+  it('renders top section components', () => {
     render(<App />)
-    expect(screen.getByText('Key Performance Metrics')).toBeInTheDocument()
-    expect(screen.getByText('Monthly Revenue')).toBeInTheDocument()
-    expect(screen.getByText('Active Services')).toBeInTheDocument()
-    expect(screen.getByText('Top Paying Clients')).toBeInTheDocument()
-    expect(screen.getByText('Growth Percentage')).toBeInTheDocument()
+    expect(screen.getByText('Task Locations Map')).toBeInTheDocument()
+    expect(screen.getByText('Needs Action List')).toBeInTheDocument()
+    expect(screen.getByText('Tasks Overview')).toBeInTheDocument()
   })
 
-  it('renders business performance cards with values', () => {
+  it('renders main content components', () => {
     render(<App />)
-    expect(screen.getByText('$45,230')).toBeInTheDocument()
-    expect(screen.getByText('127')).toBeInTheDocument()
-    expect(screen.getAllByText('24')).toHaveLength(2) // One from MetricsOverview, one from Active Users
-    expect(screen.getByText('18.7%')).toBeInTheDocument()
+    expect(screen.getByText('Employee Entry Chart')).toBeInTheDocument()
+    expect(screen.getByText('Extended Content Area')).toBeInTheDocument()
+    expect(screen.getByText('Employees List')).toBeInTheDocument()
   })
 
-  it('renders business metrics widgets', () => {
+  it('renders B2B SaaS sidebar menu items', () => {
     render(<App />)
-    expect(screen.getAllByText('Active Users')).toHaveLength(1)
-    expect(screen.getAllByText('Pending Tasks')).toHaveLength(2)
-    expect(screen.getByText('Revenue')).toBeInTheDocument()
-    expect(screen.getByText('Conversion')).toBeInTheDocument()
+    expect(screen.getByText('Server Management')).toBeInTheDocument()
+    expect(screen.getByText('Billing & Payments')).toBeInTheDocument()
+    expect(screen.getByText('Support Tickets')).toBeInTheDocument()
+    expect(screen.getByText('Security & Compliance')).toBeInTheDocument()
+    expect(screen.getByText('Reports & Analytics')).toBeInTheDocument()
   })
 
-  it('renders revenue chart component', () => {
+  it('renders task location components with mock data', () => {
     render(<App />)
-    expect(screen.getAllByText('Revenue Analytics')).toHaveLength(2)
-    expect(screen.getByText('Track revenue trends with comparative analysis')).toBeInTheDocument()
+    expect(screen.getByText('Server Farm A')).toBeInTheDocument()
+    expect(screen.getByText('New York')).toBeInTheDocument()
+    expect(screen.getByText('12 tasks')).toBeInTheDocument()
   })
 })

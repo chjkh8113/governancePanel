@@ -1,5 +1,6 @@
-import { Menu, X, User, Bell, Settings, Languages } from 'lucide-react'
-import { useDirection } from '../hooks/useDirection'
+import { Menu, X, User, Bell, Settings } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import LanguageSwitcher from './LanguageSwitcher'
 
 interface HeaderProps {
   isSidebarOpen: boolean
@@ -7,11 +8,7 @@ interface HeaderProps {
 }
 
 const Header = ({ isSidebarOpen, onToggleSidebar }: HeaderProps) => {
-  const { setDirection, isRTL } = useDirection()
-
-  const toggleDirection = () => {
-    setDirection(isRTL ? 'ltr' : 'rtl')
-  }
+  const { t } = useTranslation()
 
   return (
     <header className="bg-white shadow-sm border-b border-gray-200 fixed top-0 left-0 right-0 z-50">
@@ -20,7 +17,7 @@ const Header = ({ isSidebarOpen, onToggleSidebar }: HeaderProps) => {
           <button
             onClick={onToggleSidebar}
             className="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 lg:hidden"
-            aria-label="Toggle sidebar"
+            aria-label={t('common.header.toggle-sidebar')}
           >
             {isSidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -30,31 +27,29 @@ const Header = ({ isSidebarOpen, onToggleSidebar }: HeaderProps) => {
               <span className="text-white font-bold text-sm">BM</span>
             </div>
             <h1 className="text-xl font-semibold text-gray-900 hidden sm:block">
-              Business Manager
+              {t('common.header.app-name')}
             </h1>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           <button 
-            onClick={toggleDirection}
-            className={`p-2 rounded-md hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-              isRTL ? 'text-blue-600 bg-blue-50' : 'text-gray-600'
-            }`}
-            title={`Switch to ${isRTL ? 'LTR' : 'RTL'} layout`}
+            className="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            title={t('common.header.notifications')}
           >
-            <Languages size={20} />
-          </button>
-          <button className="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
             <Bell size={20} />
           </button>
-          <button className="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <button 
+            className="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            title={t('common.header.user-settings')}
+          >
             <Settings size={20} />
           </button>
           <div className="flex items-center gap-2 ml-2 pl-2 border-l border-gray-200">
             <button className="flex items-center gap-2 p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
               <User size={20} />
-              <span className="hidden sm:block text-sm font-medium">Admin</span>
+              <span className="hidden sm:block text-sm font-medium">{t('common.header.admin')}</span>
             </button>
           </div>
         </div>

@@ -1,0 +1,59 @@
+{
+  "common": {
+    "buttons": {
+      "save": "ذخیره",
+      "cancel": "لغو",
+      "submit": "ارسال",
+      "close": "بستن",
+      "edit": "ویرایش",
+      "delete": "حذف",
+      "add": "افزودن",
+      "view": "مشاهده",
+      "back": "بازگشت",
+      "next": "بعدی",
+      "previous": "قبلی",
+      "refresh": "تازه‌سازی"
+    },
+    "navigation": {
+      "home": "خانه",
+      "dashboard": "داشبورد",
+      "customers": "مشتریان",
+      "server-management": "مدیریت سرور",
+      "billing-payments": "صورتحساب و پرداخت",
+      "support-tickets": "تیکت‌های پشتیبانی",
+      "security-compliance": "امنیت و انطباق",
+      "reports-analytics": "گزارش‌ها و تجزیه‌وتحلیل",
+      "settings": "تنظیمات",
+      "profile": "پروفایل"
+    },
+    "header": {
+      "app-name": "مدیریت B2B SaaS",
+      "toggle-sidebar": "تغییر حالت نوار کناری",
+      "switch-direction": "تغییر به چیدمان {{direction}}",
+      "notifications": "اعلان‌ها",
+      "user-settings": "تنظیمات کاربری",
+      "admin": "مدیر"
+    },
+    "status": {
+      "online": "آنلاین",
+      "offline": "آفلاین",
+      "checking": "در حال بررسی...",
+      "healthy": "API سالم است",
+      "failed": "اتصال به بک‌اند ناموفق"
+    },
+    "dashboard": {
+      "title": "داشبورد مدیریت B2B SaaS",
+      "subtitle": "مدیریت جامع ارائه‌دهندگان میزبانی و خدمات ابری",
+      "online-status": "وضعیت آنلاین"
+    },
+    "language": {
+      "english": "انگلیسی",
+      "persian": "فارسی",
+      "switch-language": "تغییر زبان"
+    },
+    "direction": {
+      "ltr": "چپ به راست",
+      "rtl": "راست به چپ"
+    }
+  }
+}
