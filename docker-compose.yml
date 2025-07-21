@@ -43,7 +43,8 @@ services:
     environment:
       # Dynamic host detection is used by default
       # Set VITE_API_URL to override automatic detection
-      NODE_ENV: production
+      NODE_ENV: development
+      DOCKER_ENV: true
       # VITE_API_URL: http://localhost:8080  # Uncomment to override dynamic detection
     ports:
       - "3000:3000"
@@ -51,8 +52,9 @@ services:
       - backend
     volumes:
       - ./frontend:/app
-      - /app/node_modules
+      - frontend_node_modules:/app/node_modules
     restart: unless-stopped
 
 volumes:
   postgres_data:
+  frontend_node_modules:
