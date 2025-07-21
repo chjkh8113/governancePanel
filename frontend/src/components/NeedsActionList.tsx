@@ -59,18 +59,18 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
   }
 
   return (
-    <div className={`bg-white rounded-lg shadow-sm border border-gray-200 p-4 ${className}`}>
-      <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-        <AlertTriangle size={20} className="text-red-600" />
+    <div className={`bg-white rounded-lg shadow-sm border border-gray-200 compact-card ${className}`}>
+      <h3 className="text-sm font-semibold text-gray-800 mb-3 flex items-center gap-2">
+        <AlertTriangle className="icon-sm text-red-600" />
         Needs Action List
       </h3>
       
-      <div className="space-y-3 max-h-[250px] overflow-y-auto">
+      <div className="space-y-2 max-h-[200px] overflow-y-auto">
         {actionItems.map(item => (
-          <div key={item.id} className={`border rounded-lg p-3 ${getPriorityColor(item.priority)}`}>
+          <div key={item.id} className={`border rounded compact-list-item ${getPriorityColor(item.priority)}`}>
             <div className="flex items-start justify-between mb-2">
-              <h4 className="text-sm font-medium text-gray-900 flex-1">{item.title}</h4>
-              <span className={`text-xs px-2 py-1 rounded uppercase font-semibold ${
+              <h4 className="text-xs font-medium text-gray-900 flex-1">{item.title}</h4>
+              <span className={`text-xs px-1 py-0.5 rounded uppercase font-semibold ${
                 item.priority === 'high' ? 'bg-red-100 text-red-700' :
                 item.priority === 'medium' ? 'bg-yellow-100 text-yellow-700' :
                 'bg-green-100 text-green-700'
@@ -79,13 +79,13 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
               </span>
             </div>
             
-            <div className="flex items-center gap-4 text-xs text-gray-600">
+            <div className="flex items-center gap-3 text-xs text-gray-600">
               <div className="flex items-center gap-1">
-                <User size={12} />
+                <User className="icon-xs" />
                 <span>{item.assignee}</span>
               </div>
               <div className="flex items-center gap-1">
-                <Clock size={12} />
+                <Clock className="icon-xs" />
                 <span>{item.dueDate}</span>
               </div>
               <span className="text-gray-500">• {item.type}</span>
@@ -94,7 +94,7 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
         ))}
       </div>
       
-      <button className="w-full mt-3 text-sm text-blue-600 hover:text-blue-700 font-medium">
+      <button className="w-full mt-2 text-xs text-blue-600 hover:text-blue-700 font-medium compact-btn-sm">
         View all action items →
       </button>
     </div>

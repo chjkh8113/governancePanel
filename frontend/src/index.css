@@ -74,12 +74,14 @@
   padding: var(--space-sm) var(--space-lg);
   font-size: var(--font-sm);
   height: var(--button-height-md);
+  min-height: 32px; /* Maintain accessibility touch target */
 }
 
 .compact-btn-sm {
   padding: var(--space-xs) var(--space-md);
   font-size: var(--font-xs);
   height: var(--button-height-sm);
+  min-height: 28px; /* Small but still accessible touch target */
 }
 
 /* Card Compact Styles */
