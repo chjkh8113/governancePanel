@@ -16,15 +16,89 @@
     },
     "navigation": {
       "home": "خانه",
-      "dashboard": "داشبورد",
-      "customers": "مشتریان",
-      "server-management": "مدیریت سرور",
-      "billing-payments": "صورتحساب و پرداخت",
-      "support-tickets": "تیکت‌های پشتیبانی",
-      "security-compliance": "امنیت و انطباق",
-      "reports-analytics": "گزارش‌ها و تجزیه‌وتحلیل",
-      "settings": "تنظیمات",
-      "profile": "پروفایل"
+      "dashboard": "صفحه اصلی",
+      "infrastructure": "زیرساخت و منابع سخت‌افزاری",
+      "security": "امنیت و دسترسی‌ها",
+      "customer-management": "مدیریت تعامل با مشتری",
+      "finance": "مالی و هزینه‌ها",
+      "reports": "گزارش‌ها",
+      "support": "پشتیبانی و تیکت‌ها",
+      "monitoring": "مانیتورینگ و شاخص‌های عملکردی",
+      "platform": "مدیریت پلتفرم",
+      "profile": "پروفایل",
+      "dashboard-submenu": {
+        "current-status": "نمایش وضعیت فعلی و گزارشگیری در بازه تاریخی",
+        "total-customers": "نمایش تعداد کل مشتریان فعال + درصد تغییر ماه قبل",
+        "monthly-revenue": "نمایش درآمد از ابتدای ماه + درصد تغییر ماه قبل",
+        "active-services": "نمایش تعداد سرویس‌های فعال + درصد تغییر ماه قبل",
+        "service-sales": "درآمد فروش سرویس‌ها + درصد تغییر هر سرویس نسبت به ماه قبل",
+        "top-customers": "نمایش ۳ مشتری کلیدی (بالاترین درآمدزایی)",
+        "total-revenue": "کل درآمد از ابتدای ماه",
+        "total-payments": "کل پرداخت‌ها از ابتدای ماه",
+        "excel-export": "دریافت خروجی اکسل از تمامی لیست‌ها"
+      },
+      "infrastructure-submenu": {
+        "datacenter-management": "مدیریت دیتاسنترها",
+        "server-hardware": "مدیریت سرورها و سخت‌افزارها",
+        "storage-management": "مدیریت فضای ذخیره‌سازی (Ceph)",
+        "traffic-management": "مدیریت ترافیک",
+        "quota-management": "مدیریت کوتا",
+        "ip-management": "مدیریت IP ها",
+        "ip-monitoring": "مانیتورینگ مصرف IP",
+        "datacenter-resources": "مدیریت منابع کل دیتاسنتر"
+      },
+      "security-submenu": {
+        "panel-security": "امنیت پنل",
+        "customer-services-security": "امنیت سرویس‌های مشتریان",
+        "api-access": "مدیریت دسترسی API ها",
+        "app-access": "مدیریت دسترسی برنامه‌های کاربردی",
+        "event-management": "مدیریت رخدادها"
+      },
+      "customer-management-submenu": {
+        "new-customer": "تعریف مشتری جدید",
+        "customer-status": "نمایش تعداد مشتریان فعال / معلق / بدهکار",
+        "customer-list": "نمایش لیست مشتریان (نام، وضعیت، گروه، پلن، مانده حساب، سرویس‌ها)",
+        "highest-debt": "نمایش مشتریان با بیشترین بدهی",
+        "revenue-plans": "تعریف پلن درآمدی و مدیریت پلن‌ها",
+        "contract-management": "مدیریت قراردادها",
+        "project-management": "مدیریت پروژه‌ها",
+        "signup-monitoring": "مانیتورینگ ثبت‌نام کاربر جدید"
+      },
+      "finance-submenu": {
+        "customer-wallet": "مدیریت کیف پول مشتری",
+        "tax-management": "مدیریت مالیات",
+        "tax-reports": "گزارش مالیات",
+        "payments-invoices": "مدیریت پرداخت‌ها و فاکتورها",
+        "official-invoice": "گزارش فاکتور رسمی",
+        "plan-revenue": "درآمد به تفکیک پلن فروش",
+        "service-sales-timeline": "فروش سرویس‌ها به تفکیک هفته / ماه / فصل / سال",
+        "channel-sales": "فروش به تفکیک کانال‌های فروش در بازه‌های مختلف",
+        "provincial-sales": "فروش از ابتدای سال به تفکیک استان"
+      },
+      "reports-submenu": {
+        "organization-reports": "گزارش به سازمان‌ها",
+        "tax-reports": "گزارش مالیات",
+        "official-invoices": "گزارش فاکتور رسمی",
+        "excel-export": "دریافت خروجی اکسل از تمامی لیست‌ها"
+      },
+      "support-submenu": {
+        "ticketing-management": "مدیریت تیکتینگ",
+        "ticket-monitoring": "مانیتورینگ تیکت‌ها",
+        "website-notifications": "مدیریت نوتیفیکیشن وب‌سایت",
+        "email-management": "مدیریت ارسال ایمیل",
+        "sms-management": "مدیریت ارسال پیامک",
+        "noc-shifts": "مدیریت شیفت کاری NOC"
+      },
+      "monitoring-submenu": {
+        "monitoring": "مانیتورینگ",
+        "sla-monitoring": "مانیتورینگ سطح تفاهق با مشتری",
+        "signup-monitoring": "مانیتورینگ ثبت‌نام کاربر جدید",
+        "machine-creation": "مانیتورینگ ساخت ماشین جدید"
+      },
+      "platform-submenu": {
+        "user-profile": "مدیریت پروفایل کاربری",
+        "sales-promotions": "برنامه فروش و پروموشن"
+      }
     },
     "header": {
       "app-name": "مدیریت B2B SaaS",

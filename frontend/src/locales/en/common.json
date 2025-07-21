@@ -17,14 +17,88 @@
     "navigation": {
       "home": "Home",
       "dashboard": "Dashboard",
-      "customers": "Customers",
-      "server-management": "Server Management",
-      "billing-payments": "Billing & Payments",
-      "support-tickets": "Support Tickets",
-      "security-compliance": "Security & Compliance",
-      "reports-analytics": "Reports & Analytics",
-      "settings": "Settings",
-      "profile": "Profile"
+      "infrastructure": "Infrastructure & Hardware",
+      "security": "Security & Access",
+      "customer-management": "Customer Management",
+      "finance": "Finance & Costs",
+      "reports": "Reports",
+      "support": "Support & Tickets", 
+      "monitoring": "Monitoring & KPIs",
+      "platform": "Platform Management",
+      "profile": "Profile",
+      "dashboard-submenu": {
+        "current-status": "Current Status & Historical Reports",
+        "total-customers": "Total Active Customers + % Change",
+        "monthly-revenue": "Monthly Revenue + % Change",
+        "active-services": "Active Services Count + % Change", 
+        "service-sales": "Service Sales Revenue + % Change",
+        "top-customers": "Top 3 Key Customers (Highest Revenue)",
+        "total-revenue": "Total Monthly Revenue",
+        "total-payments": "Total Monthly Payments",
+        "excel-export": "Excel Export from All Lists"
+      },
+      "infrastructure-submenu": {
+        "datacenter-management": "Datacenter Management",
+        "server-hardware": "Server & Hardware Management", 
+        "storage-management": "Storage Management (Ceph)",
+        "traffic-management": "Traffic Management",
+        "quota-management": "Quota Management",
+        "ip-management": "IP Management",
+        "ip-monitoring": "IP Usage Monitoring",
+        "datacenter-resources": "Total Datacenter Resource Management"
+      },
+      "security-submenu": {
+        "panel-security": "Panel Security",
+        "customer-services-security": "Customer Services Security",
+        "api-access": "API Access Management",
+        "app-access": "Application Access Management",
+        "event-management": "Event Management"
+      },
+      "customer-management-submenu": {
+        "new-customer": "Define New Customer",
+        "customer-status": "Customer Status (Active/Suspended/Debtor)",
+        "customer-list": "Customer List (Name, Status, Group, Plan, Balance, Services)",
+        "highest-debt": "Customers with Highest Debt",
+        "revenue-plans": "Revenue Plan Management",
+        "contract-management": "Contract Management", 
+        "project-management": "Project Management",
+        "signup-monitoring": "New User Registration Monitoring"
+      },
+      "finance-submenu": {
+        "customer-wallet": "Customer Wallet Management",
+        "tax-management": "Tax Management",
+        "tax-reports": "Tax Reports",
+        "payments-invoices": "Payment & Invoice Management",
+        "official-invoice": "Official Invoice Reports",
+        "plan-revenue": "Revenue by Sales Plan",
+        "service-sales-timeline": "Service Sales by Week/Month/Quarter/Year",
+        "channel-sales": "Sales by Channel in Different Periods",
+        "provincial-sales": "Provincial Sales Since Beginning of Year"
+      },
+      "reports-submenu": {
+        "organization-reports": "Organization Reports",
+        "tax-reports": "Tax Reports", 
+        "official-invoices": "Official Invoice Reports",
+        "excel-export": "Excel Export from All Lists"
+      },
+      "support-submenu": {
+        "ticketing-management": "Ticketing Management",
+        "ticket-monitoring": "Ticket Monitoring",
+        "website-notifications": "Website Notification Management",
+        "email-management": "Email Management",
+        "sms-management": "SMS Management",
+        "noc-shifts": "NOC Shift Management"
+      },
+      "monitoring-submenu": {
+        "monitoring": "Monitoring",
+        "sla-monitoring": "SLA Monitoring",
+        "signup-monitoring": "New User Registration Monitoring", 
+        "machine-creation": "New Machine Creation Monitoring"
+      },
+      "platform-submenu": {
+        "user-profile": "User Profile Management",
+        "sales-promotions": "Sales & Promotion Programs"
+      }
     },
     "header": {
       "app-name": "B2B SaaS Management",
