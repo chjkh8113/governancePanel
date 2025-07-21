@@ -7,7 +7,6 @@ interface HealthScoreDashboardProps {
 }
 
 const HealthScoreDashboard: React.FC<HealthScoreDashboardProps> = ({
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   data: _data
 }) => {
   const { t } = useTranslation()
