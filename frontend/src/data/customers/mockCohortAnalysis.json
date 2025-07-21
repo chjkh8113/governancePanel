@@ -1,0 +1,119 @@
+{
+  "cohortAnalysis": {
+    "dateRange": "last-12-jalali-months",
+    "cohorts": [
+      {
+        "cohortMonth": "1402/06",
+        "jalaliMonth": "شهریور ۱۴۰۲",
+        "initialSize": 245,
+        "retentionByMonth": [100, 89, 76, 68, 62, 58, 55, 52, 49, 47, 45, 43],
+        "lifetimeValue": 2840,
+        "averageRevenue": 156
+      },
+      {
+        "cohortMonth": "1402/07",
+        "jalaliMonth": "مهر ۱۴۰۲",
+        "initialSize": 198,
+        "retentionByMonth": [100, 91, 78, 71, 65, 61, 57, 54, 51, 48, 46],
+        "lifetimeValue": 2920,
+        "averageRevenue": 168
+      },
+      {
+        "cohortMonth": "1402/08",
+        "jalaliMonth": "آبان ۱۴۰۲",
+        "initialSize": 167,
+        "retentionByMonth": [100, 88, 75, 67, 63, 59, 56, 53, 50, 48],
+        "lifetimeValue": 2756,
+        "averageRevenue": 159
+      },
+      {
+        "cohortMonth": "1402/09",
+        "jalaliMonth": "آذر ۱۴۰۲",
+        "initialSize": 142,
+        "retentionByMonth": [100, 86, 73, 66, 61, 57, 54, 51, 49],
+        "lifetimeValue": 2634,
+        "averageRevenue": 152
+      },
+      {
+        "cohortMonth": "1402/10",
+        "jalaliMonth": "دی ۱۴۰۲",
+        "initialSize": 89,
+        "retentionByMonth": [100, 83, 69, 62, 57, 53, 50, 47],
+        "lifetimeValue": 2456,
+        "averageRevenue": 142
+      },
+      {
+        "cohortMonth": "1402/11",
+        "jalaliMonth": "بهمن ۱۴۰۲",
+        "initialSize": 67,
+        "retentionByMonth": [100, 79, 65, 58, 54, 50, 47],
+        "lifetimeValue": 2289,
+        "averageRevenue": 138
+      },
+      {
+        "cohortMonth": "1402/12",
+        "jalaliMonth": "اسفند ۱۴۰۲",
+        "initialSize": 134,
+        "retentionByMonth": [100, 92, 81, 74, 69, 65],
+        "lifetimeValue": 3120,
+        "averageRevenue": 187
+      },
+      {
+        "cohortMonth": "1403/01",
+        "jalaliMonth": "فروردین ۱۴۰۳",
+        "initialSize": 298,
+        "retentionByMonth": [100, 95, 84, 78, 73],
+        "lifetimeValue": 3450,
+        "averageRevenue": 198
+      },
+      {
+        "cohortMonth": "1403/02",
+        "jalaliMonth": "اردیبهشت ۱۴۰۳",
+        "initialSize": 367,
+        "retentionByMonth": [100, 93, 82, 76],
+        "lifetimeValue": 3280,
+        "averageRevenue": 192
+      },
+      {
+        "cohortMonth": "1403/03",
+        "jalaliMonth": "خرداد ۱۴۰۳",
+        "initialSize": 412,
+        "retentionByMonth": [100, 89, 79],
+        "lifetimeValue": 3156,
+        "averageRevenue": 185
+      },
+      {
+        "cohortMonth": "1403/04",
+        "jalaliMonth": "تیر ۱۴۰۳",
+        "initialSize": 456,
+        "retentionByMonth": [100, 91],
+        "lifetimeValue": 2998,
+        "averageRevenue": 178
+      },
+      {
+        "cohortMonth": "1403/05",
+        "jalaliMonth": "مرداد ۱۴۰۳",
+        "initialSize": 487,
+        "retentionByMonth": [100],
+        "lifetimeValue": 0,
+        "averageRevenue": 172
+      }
+    ],
+    "summary": {
+      "averageRetention": {
+        "month1": 89.2,
+        "month3": 76.8,
+        "month6": 58.4,
+        "month12": 44.7
+      },
+      "bestCohort": {
+        "month": "1403/01",
+        "jalaliMonth": "فروردین ۱۴۰۳",
+        "retentionMonth1": 95,
+        "lifetimeValue": 3450
+      },
+      "overallTrend": "improving",
+      "totalCustomersAnalyzed": 2862
+    }
+  }
+}

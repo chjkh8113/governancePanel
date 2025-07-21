@@ -168,7 +168,118 @@
         },
         "period-comparison": "Period Comparison",
         "kpi-grid-title": "Key Performance Indicators",
-        "kpi-grid-subtitle": "Real-time business metrics overview"
+        "kpi-grid-subtitle": "Real-time business metrics overview",
+        "target-progress": "Target Progress",
+        "current": "Current",
+        "target": "Target",
+        "last-updated": "Last updated",
+        "performance-trends": "Performance Trends",
+        "trending-up": "Trending Up",
+        "trending-down": "Trending Down",
+        "on-target": "On Target",
+        "avg-progress": "Avg Progress",
+        "growth-analysis": "Growth Analysis",
+        "revenue-progression": "Revenue progression breakdown",
+        "starting": "Starting",
+        "ending": "Ending",
+        "starting-value": "Starting Value",
+        "net-change": "Net Change",
+        "ending-value": "Ending Value",
+        "recent-alerts": "Recent Alerts",
+        "view-all-alerts": "View All Alerts →",
+        "executive-summary": "Executive Summary",
+        "ai-generated-insights": "AI-Generated Insights",
+        "this-month": "This Month",
+        "key-achievements": "Key Achievements",
+        "areas-of-concern": "Areas of Concern",
+        "recommended-actions": "Recommended Actions",
+        "key-insights": "Key Insights",
+        "activity-heatmap": "Activity Heatmap",
+        "daily-activity": "Daily activity intensity over the last month",
+        "revenue-intensity": "Revenue Intensity",
+        "less": "Less",
+        "more": "More",
+        "addition": "Addition",
+        "reduction": "Reduction",
+        "value": "Value",
+        "alerts": {
+          "just-now": "Just now",
+          "hours-ago": "{{count}}h ago",
+          "resolved": "Resolved"
+        },
+        "sentiment": {
+          "positive": "Positive",
+          "neutral": "Neutral",
+          "negative": "Negative"
+        },
+        "impact": {
+          "high": "High Impact",
+          "medium": "Medium Impact",
+          "low": "Low Impact"
+        },
+        "severity": {
+          "high": "High Severity",
+          "medium": "Medium Severity",
+          "low": "Low Severity"
+        },
+        "priority": {
+          "high": "High Priority",
+          "medium": "Medium Priority",
+          "low": "Low Priority"
+        },
+        "impact-label": "Impact",
+        "timeline-label": "Timeline",
+        "services": "services",
+        "tickets": "tickets",
+        "normal-period": "Normal Period",
+        "peak-season": "Peak Season", 
+        "nowruz-period": "Nowruz Holiday"
+      }
+    },
+    "customers": {
+      "analytics-dashboard": "Customer Analytics Dashboard",
+      "comprehensive-insights": "Comprehensive customer insights with real-time monitoring",
+      "active-customers": "Active Customers",
+      "real-time-count": "Real-time customer count",
+      "live": "Live",
+      "paused": "Paused",
+      "last-updated": "Last updated",
+      "pause-updates": "Pause Updates",
+      "start-updates": "Start Updates",
+      "refresh": "Refresh",
+      "refreshing": "Refreshing...",
+      "since-last-month": "Since last month",
+      "growth-trend": "Growth Trend",
+      "last-days": "Last {{count}} days",
+      "last-month": "Last Month",
+      "growth-rate": "Growth Rate",
+      "confidence": "Confidence",
+      "status-breakdown": "Customer Status Breakdown",
+      "customer-segments": "Customer segments overview",
+      "total-customers": "Total Customers",
+      "of-total": "of total",
+      "healthy-customers": "Healthy Customers",
+      "at-risk-customers": "At Risk Customers",
+      "lost-this-month": "Lost This Month",
+      "filtered-by": "Filtered by",
+      "clear-filter": "Clear Filter",
+      "status": {
+        "active": "Active",
+        "trial": "Trial",
+        "suspended": "Suspended",
+        "atRisk": "At Risk",
+        "churned": "Churned"
+      }
+    },
+    "days": {
+      "short": {
+        "sun": "Sun",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat"
       }
     }
   }

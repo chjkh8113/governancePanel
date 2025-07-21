@@ -1,0 +1,51 @@
+{
+  "growthVelocity": {
+    "current": 3.2,
+    "target": 4.0,
+    "historical": 2.8,
+    "unit": "percentage",
+    "period": "monthly",
+    "status": "approaching-target",
+    "zones": {
+      "green": { "min": 4.0, "max": 8.0, "label": { "en": "Above Target", "fa": "بالاتر از هدف" } },
+      "yellow": { "min": 3.2, "max": 4.0, "label": { "en": "Near Target", "fa": "نزدیک به هدف" } },
+      "red": { "min": 0, "max": 3.2, "label": { "en": "Below Target", "fa": "زیر هدف" } }
+    },
+    "needlePosition": 65,
+    "lastUpdated": "1403/05/06 14:30:00",
+    "monthlyHistory": [
+      { "jalaliMonth": "1403/01", "value": 2.1 },
+      { "jalaliMonth": "1403/02", "value": 2.5 },
+      { "jalaliMonth": "1403/03", "value": 2.8 },
+      { "jalaliMonth": "1403/04", "value": 3.0 },
+      { "jalaliMonth": "1403/05", "value": 3.2 }
+    ],
+    "projectedNextMonth": {
+      "value": 3.6,
+      "confidence": 0.78,
+      "jalaliMonth": "1403/06"
+    },
+    "factors": [
+      {
+        "name": { "en": "Marketing Campaign", "fa": "کمپین بازاریابی" },
+        "impact": 0.8,
+        "trend": "positive"
+      },
+      {
+        "name": { "en": "Seasonal Pattern", "fa": "الگوی فصلی" },
+        "impact": -0.3,
+        "trend": "negative"
+      },
+      {
+        "name": { "en": "Product Updates", "fa": "بروزرسانی محصول" },
+        "impact": 0.5,
+        "trend": "positive"
+      }
+    ],
+    "benchmarks": {
+      "industry": 3.8,
+      "competitors": 3.4,
+      "bestInClass": 6.2
+    }
+  }
+}

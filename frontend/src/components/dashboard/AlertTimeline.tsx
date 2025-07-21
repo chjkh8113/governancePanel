@@ -1,5 +1,7 @@
 import React from 'react'
 import { AlertTriangle, AlertCircle, Info, Clock } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { useLanguage } from '../../hooks/useLanguage'
 
 interface Alert {
   id: string
@@ -24,6 +26,8 @@ interface AlertTimelineProps {
 }
 
 const AlertTimeline: React.FC<AlertTimelineProps> = ({ alerts, severityLevels }) => {
+  const { i18n, t } = useTranslation()
+  const { isRTL } = useLanguage()
   const getIcon = (severity: string) => {
     switch (severity) {
       case 'critical':
@@ -42,9 +46,9 @@ const AlertTimeline: React.FC<AlertTimelineProps> = ({ alerts, severityLevels })
     const now = new Date()
     const diffInHours = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60))
     
-    if (diffInHours < 1) return 'Just now'
-    if (diffInHours < 24) return `${diffInHours}h ago`
-    return date.toLocaleDateString()
+    if (diffInHours < 1) return t('common.dashboard-page.components.alerts.just-now')
+    if (diffInHours < 24) return t('common.dashboard-page.components.alerts.hours-ago', { count: diffInHours })
+    return date.toLocaleDateString(isRTL ? 'fa-IR' : 'en-US')
   }
 
   const sortedAlerts = [...alerts]
@@ -55,11 +59,11 @@ const AlertTimeline: React.FC<AlertTimelineProps> = ({ alerts, severityLevels })
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold text-gray-900">
-          Recent Alerts
+          {t('common.dashboard-page.components.recent-alerts')}
         </h3>
         <div className="flex items-center gap-1">
           <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
-          <span className="text-xs text-gray-500">Live</span>
+          <span className="text-xs text-gray-500">{t('common.dashboard-page.components.live-indicator')}</span>
         </div>
       </div>
 
@@ -96,7 +100,7 @@ const AlertTimeline: React.FC<AlertTimelineProps> = ({ alerts, severityLevels })
                         color: severity.color
                       }}
                     >
-                      {severity.name.en}
+                      {severity.name[i18n.language as 'en' | 'fa']}
                     </span>
                     <div className="flex items-center gap-1 text-xs text-gray-500">
                       <Clock className="icon-xs" />
@@ -106,10 +110,10 @@ const AlertTimeline: React.FC<AlertTimelineProps> = ({ alerts, severityLevels })
                   
                   <div className="mt-1">
                     <p className="text-sm font-medium text-gray-900">
-                      {alert.message.en}
+                      {alert.message[i18n.language as 'en' | 'fa']}
                     </p>
                     <p className="text-xs text-gray-500 mt-1 line-clamp-2">
-                      {alert.details.en}
+                      {alert.details[i18n.language as 'en' | 'fa']}
                     </p>
                   </div>
 
@@ -119,7 +123,7 @@ const AlertTimeline: React.FC<AlertTimelineProps> = ({ alerts, severityLevels })
                     </span>
                     {alert.resolved && (
                       <span className="text-xs text-green-600 font-medium">
-                        Resolved
+                        {t('common.dashboard-page.components.alerts.resolved')}
                       </span>
                     )}
                   </div>
@@ -132,7 +136,7 @@ const AlertTimeline: React.FC<AlertTimelineProps> = ({ alerts, severityLevels })
 
       <div className="mt-4 pt-3 border-t border-gray-100">
         <button className="w-full text-sm text-blue-600 hover:text-blue-700 font-medium">
-          View All Alerts →
+          {t('common.dashboard-page.components.view-all-alerts')}
         </button>
       </div>
     </div>

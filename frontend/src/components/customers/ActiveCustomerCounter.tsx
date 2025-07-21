@@ -1,0 +1,252 @@
+import React, { useState, useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useLanguage } from '../../hooks/useLanguage'
+import { TrendingUp, TrendingDown, Users, Activity } from 'lucide-react'
+import { LineChart, Line, ResponsiveContainer, Tooltip } from 'recharts'
+
+interface CustomerMetrics {
+  total: number
+  netChange: number
+  percentChange: number
+  comparisonPeriod: string
+  sparklineData: Array<{
+    jalaliDate: string
+    value: number
+  }>
+  lastUpdated: string
+  previousPeriodTotal: number
+  growthRate: number
+  trendDirection: 'up' | 'down'
+  confidenceLevel: number
+}
+
+interface ActiveCustomerCounterProps {
+  data: CustomerMetrics
+  isRealTime: boolean
+}
+
+const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isRealTime }) => {
+  const { t } = useTranslation()
+  const { isRTL } = useLanguage()
+  
+  const [displayCount, setDisplayCount] = useState(data.total)
+  const [isAnimating, setIsAnimating] = useState(false)
+  const prevCountRef = useRef(data.total)
+
+  // Animate counter changes
+  useEffect(() => {
+    if (prevCountRef.current !== data.total) {
+      setIsAnimating(true)
+      const startValue = prevCountRef.current
+      const endValue = data.total
+      const duration = 2000 // 2 seconds
+      const startTime = Date.now()
+
+      const animate = () => {
+        const now = Date.now()
+        const progress = Math.min((now - startTime) / duration, 1)
+        
+        // Easing function for smooth animation
+        const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3)
+        const easedProgress = easeOutCubic(progress)
+        
+        const currentValue = Math.round(startValue + (endValue - startValue) * easedProgress)
+        setDisplayCount(currentValue)
+        
+        if (progress < 1) {
+          requestAnimationFrame(animate)
+        } else {
+          setIsAnimating(false)
+          prevCountRef.current = data.total
+        }
+      }
+      
+      requestAnimationFrame(animate)
+    }
+  }, [data.total])
+
+  const formatNumber = (num: number): string => {
+    return isRTL 
+      ? num.toLocaleString('fa-IR')
+      : num.toLocaleString('en-US')
+  }
+
+  const formatCompactNumber = (num: number): string => {
+    if (Math.abs(num) >= 1000000) {
+      return isRTL 
+        ? `${(num / 1000000).toFixed(1)}م`
+        : `${(num / 1000000).toFixed(1)}M`
+    }
+    if (Math.abs(num) >= 1000) {
+      return isRTL
+        ? `${(num / 1000).toFixed(1)}ه`
+        : `${(num / 1000).toFixed(1)}K`
+    }
+    return formatNumber(num)
+  }
+
+  const isPositiveChange = data.percentChange > 0
+  const TrendIcon = isPositiveChange ? TrendingUp : TrendingDown
+  const trendColor = isPositiveChange ? 'text-green-600' : 'text-red-600'
+  const trendBgColor = isPositiveChange ? 'bg-green-50' : 'bg-red-50'
+
+  // Format Jalali date for display
+  const formatJalaliDate = (jalaliDateStr: string): string => {
+    // Convert "1403/05/06 14:30:00" to readable format
+    const [datePart] = jalaliDateStr.split(' ')
+    const [year, month, day] = datePart.split('/')
+    
+    const monthNames = isRTL ? [
+      'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
+      'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
+    ] : [
+      'Farvardin', 'Ordibehesht', 'Khordad', 'Tir', 'Mordad', 'Shahrivar',
+      'Mehr', 'Aban', 'Azar', 'Dey', 'Bahman', 'Esfand'
+    ]
+    
+    const monthName = monthNames[parseInt(month) - 1]
+    return isRTL 
+      ? `${day} ${monthName} ${year}`
+      : `${monthName} ${day}, ${year}`
+  }
+
+  return (
+    <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-2">
+          <div className="p-2 bg-blue-50 rounded-lg">
+            <Users className="icon-lg text-blue-600" />
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900">
+              {t('common.customers.active-customers')}
+            </h3>
+            <p className="text-xs text-gray-500">
+              {t('common.customers.real-time-count')}
+            </p>
+          </div>
+        </div>
+        
+        {/* Live indicator */}
+        {isRealTime && (
+          <div className="flex items-center gap-1">
+            <Activity className="icon-xs text-green-500" />
+            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+            <span className="text-xs text-green-600 font-medium">
+              {t('common.customers.live')}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Main Counter */}
+      <div className="mb-6">
+        <div className={`text-5xl font-bold text-gray-900 mb-2 ${isAnimating ? 'text-blue-600' : ''} transition-colors duration-300`}>
+          {formatCompactNumber(displayCount)}
+        </div>
+        
+        {/* Change indicator */}
+        <div className="flex items-center gap-2">
+          <div className={`flex items-center gap-1 px-2 py-1 rounded-full ${trendBgColor}`}>
+            <TrendIcon className={`icon-xs ${trendColor}`} />
+            <span className={`text-sm font-medium ${trendColor}`}>
+              {isPositiveChange ? '+' : ''}{formatNumber(data.netChange)}
+            </span>
+            <span className={`text-sm font-medium ${trendColor}`}>
+              ({isPositiveChange ? '+' : ''}{data.percentChange.toFixed(1)}%)
+            </span>
+          </div>
+          
+          <span className="text-sm text-gray-500">
+            {t('common.customers.since-last-month')}
+          </span>
+        </div>
+      </div>
+
+      {/* Sparkline Chart */}
+      <div className="mb-4">
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-sm font-medium text-gray-700">
+            {t('common.customers.growth-trend')}
+          </span>
+          <span className="text-xs text-gray-500">
+            {t('common.customers.last-days', { count: data.sparklineData.length })}
+          </span>
+        </div>
+        
+        <div className="h-16">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={data.sparklineData}>
+              <Line
+                type="monotone"
+                dataKey="value"
+                stroke="#3b82f6"
+                strokeWidth={2}
+                dot={false}
+                activeDot={{ r: 4, fill: '#3b82f6' }}
+              />
+              <Tooltip
+                content={({ active, payload, label }) => {
+                  if (active && payload && payload.length) {
+                    return (
+                      <div className="bg-white p-2 border border-gray-200 rounded-lg shadow-sm">
+                        <p className="text-sm font-medium">
+                          {formatCompactNumber(payload[0].value as number)}
+                        </p>
+                        <p className="text-xs text-gray-500">
+                          {formatJalaliDate(label as string)}
+                        </p>
+                      </div>
+                    )
+                  }
+                  return null
+                }}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      {/* Footer Stats */}
+      <div className="pt-4 border-t border-gray-100">
+        <div className="grid grid-cols-3 gap-4 text-center">
+          <div>
+            <div className="text-lg font-semibold text-gray-900">
+              {formatCompactNumber(data.previousPeriodTotal)}
+            </div>
+            <div className="text-xs text-gray-500">
+              {t('common.customers.last-month')}
+            </div>
+          </div>
+          
+          <div>
+            <div className="text-lg font-semibold text-blue-600">
+              {data.growthRate.toFixed(1)}%
+            </div>
+            <div className="text-xs text-gray-500">
+              {t('common.customers.growth-rate')}
+            </div>
+          </div>
+          
+          <div>
+            <div className="text-lg font-semibold text-gray-900">
+              {Math.round(data.confidenceLevel * 100)}%
+            </div>
+            <div className="text-xs text-gray-500">
+              {t('common.customers.confidence')}
+            </div>
+          </div>
+        </div>
+        
+        <div className="mt-3 text-center">
+          <p className="text-xs text-gray-400">
+            {t('common.customers.last-updated')}: {formatJalaliDate(data.lastUpdated)}
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default ActiveCustomerCounter

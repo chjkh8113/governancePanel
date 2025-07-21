@@ -1,0 +1,101 @@
+{
+  "customerFlow": {
+    "period": "1403/05",
+    "jalaliMonth": "مرداد ۱۴۰۳",
+    "flows": [
+      {
+        "source": "New Signups",
+        "target": "Active",
+        "value": 487,
+        "color": "#10b981",
+        "percentage": 78.2
+      },
+      {
+        "source": "Trial",
+        "target": "Active",
+        "value": 312,
+        "color": "#3b82f6",
+        "percentage": 17.1
+      },
+      {
+        "source": "Trial",
+        "target": "Churned",
+        "value": 89,
+        "color": "#ef4444",
+        "percentage": 4.9
+      },
+      {
+        "source": "Active",
+        "target": "Upgraded",
+        "value": 145,
+        "color": "#8b5cf6",
+        "percentage": 1.2
+      },
+      {
+        "source": "Active",
+        "target": "Downgraded",
+        "value": 67,
+        "color": "#f59e0b",
+        "percentage": 0.5
+      },
+      {
+        "source": "Active",
+        "target": "Churned",
+        "value": 234,
+        "color": "#ef4444",
+        "percentage": 1.9
+      },
+      {
+        "source": "Suspended",
+        "target": "Active",
+        "value": 78,
+        "color": "#10b981",
+        "percentage": 17.3
+      },
+      {
+        "source": "At Risk",
+        "target": "Active",
+        "value": 56,
+        "color": "#10b981",
+        "percentage": 14.7
+      },
+      {
+        "source": "At Risk",
+        "target": "Churned",
+        "value": 123,
+        "color": "#ef4444",
+        "percentage": 32.4
+      },
+      {
+        "source": "Churned",
+        "target": "Reactivated",
+        "value": 34,
+        "color": "#06b6d4",
+        "percentage": 12.6
+      }
+    ],
+    "summary": {
+      "totalNewCustomers": 487,
+      "totalConversions": 312,
+      "totalChurned": 446,
+      "netGrowth": 353,
+      "conversionRate": 78.2,
+      "churnRate": 2.9,
+      "reactivationRate": 12.6
+    },
+    "monthlyComparison": {
+      "previousMonth": "1403/04",
+      "netGrowthChange": 23,
+      "conversionRateChange": 1.4,
+      "churnRateChange": -0.3
+    },
+    "quarterlyView": {
+      "q2Total": {
+        "newCustomers": 1456,
+        "conversions": 934,
+        "churned": 1123,
+        "netGrowth": 1267
+      }
+    }
+  }
+}

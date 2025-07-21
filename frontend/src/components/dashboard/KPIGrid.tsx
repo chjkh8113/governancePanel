@@ -1,5 +1,6 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLanguage } from '../../hooks/useLanguage'
 import { TrendingUp, TrendingDown, DollarSign, Users, Server, Cpu, HelpCircle, Target } from 'lucide-react'
 import { LineChart, Line, ResponsiveContainer } from 'recharts'
 
@@ -30,6 +31,7 @@ interface KPIGridProps {
 
 const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
   const { i18n, t } = useTranslation()
+  const { isRTL } = useLanguage()
 
   const formatValue = (value: number, unit: string, format: string): string => {
     switch (unit) {
@@ -157,7 +159,7 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
               {/* Target Progress */}
               <div className="mb-3">
                 <div className="flex items-center justify-between text-xs text-gray-500 mb-1">
-                  <span>Target Progress</span>
+                  <span>{t('common.dashboard-page.components.target-progress')}</span>
                   <span>{Math.round(targetProgress)}%</span>
                 </div>
                 <div className="bg-gray-200 rounded-full h-1.5">
@@ -170,8 +172,8 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
                   />
                 </div>
                 <div className="flex justify-between text-xs text-gray-400 mt-1">
-                  <span>Current</span>
-                  <span>Target: {formatValue(metric.target, metric.unit, metric.format)}</span>
+                  <span>{t('common.dashboard-page.components.current')}</span>
+                  <span>{t('common.dashboard-page.components.target')}: {formatValue(metric.target, metric.unit, metric.format)}</span>
                 </div>
               </div>
 
@@ -198,7 +200,7 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
               {/* Hover Details */}
               <div className="opacity-0 group-hover:opacity-100 transition-opacity mt-2 pt-2 border-t border-gray-100">
                 <div className="text-xs text-gray-500">
-                  Last updated: {new Date(metric.lastUpdated).toLocaleTimeString()}
+                  {t('common.dashboard-page.components.last-updated')}: {new Date(metric.lastUpdated).toLocaleTimeString(isRTL ? 'fa-IR' : 'en-US')}
                 </div>
               </div>
             </div>
@@ -213,25 +215,25 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
             <div className="text-lg font-bold text-green-600">
               {metrics.filter(m => m.change > 0).length}
             </div>
-            <div className="text-xs text-gray-500">Trending Up</div>
+            <div className="text-xs text-gray-500">{t('common.dashboard-page.components.trending-up')}</div>
           </div>
           <div className="text-center py-4">
             <div className="text-lg font-bold text-red-600">
               {metrics.filter(m => m.change < 0).length}
             </div>
-            <div className="text-xs text-gray-500">Trending Down</div>
+            <div className="text-xs text-gray-500">{t('common.dashboard-page.components.trending-down')}</div>
           </div>
           <div className="text-center py-4">
             <div className="text-lg font-bold text-blue-600">
               {metrics.filter(m => getTargetProgress(m.value, m.target) >= 90).length}
             </div>
-            <div className="text-xs text-gray-500">On Target</div>
+            <div className="text-xs text-gray-500">{t('common.dashboard-page.components.on-target')}</div>
           </div>
           <div className="text-center py-4">
             <div className="text-lg font-bold text-gray-600">
               {Math.round(metrics.reduce((acc, m) => acc + getTargetProgress(m.value, m.target), 0) / metrics.length)}%
             </div>
-            <div className="text-xs text-gray-500">Avg Progress</div>
+            <div className="text-xs text-gray-500">{t('common.dashboard-page.components.avg-progress')}</div>
           </div>
         </div>
       </div>

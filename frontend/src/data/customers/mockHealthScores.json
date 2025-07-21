@@ -1,0 +1,16 @@
+{
+  "healthScores": {
+    "overall": 78,
+    "components": {
+      "payment": 85,
+      "usage": 72,
+      "engagement": 76,
+      "support": 81
+    },
+    "distribution": {
+      "healthy": 65,
+      "neutral": 25,
+      "atRisk": 10
+    }
+  }
+}

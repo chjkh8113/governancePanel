@@ -1,0 +1,39 @@
+{
+  "geographic": {
+    "totalCustomers": 15420,
+    "provinces": [
+      {
+        "id": "tehran",
+        "nameEn": "Tehran",
+        "nameFa": "تهران",
+        "customers": 4580,
+        "percentage": 29.7,
+        "growth": 5.2,
+        "density": "high"
+      },
+      {
+        "id": "isfahan",
+        "nameEn": "Isfahan",
+        "nameFa": "اصفهان", 
+        "customers": 1820,
+        "percentage": 11.8,
+        "growth": 3.8,
+        "density": "high"
+      },
+      {
+        "id": "mashhad",
+        "nameEn": "Khorasan Razavi",
+        "nameFa": "خراسان رضوی",
+        "customers": 1456,
+        "percentage": 9.4,
+        "growth": 4.2,
+        "density": "high"
+      }
+    ],
+    "topCities": [
+      { "name": "تهران", "customers": 4580, "growth": 5.2 },
+      { "name": "اصفهان", "customers": 1820, "growth": 3.8 },
+      { "name": "مشهد", "customers": 1456, "growth": 4.2 }
+    ]
+  }
+}
