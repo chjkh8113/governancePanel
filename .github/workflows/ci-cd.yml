@@ -12,7 +12,7 @@ env:
 
 jobs:
   validate-docker-compose:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     
     steps:
     - name: Checkout code
@@ -57,7 +57,7 @@ jobs:
       run: docker compose config --services
 
   test-frontend:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: ./frontend
@@ -89,7 +89,7 @@ jobs:
         flags: frontend
 
   test-backend:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: ./backend
@@ -135,7 +135,7 @@ jobs:
 
   build-and-push:
     needs: [validate-docker-compose, test-frontend, test-backend]
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     
     permissions:
@@ -200,47 +200,43 @@ jobs:
 
   deploy:
     needs: build-and-push
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Deploy to self-hosted runner
-      run: |
-        # Since we're running on self-hosted runner, deploy directly
-        echo "🚀 Deploying to self-hosted Linux machine..."
-        
-        # Create app directory if it doesn't exist
-        sudo mkdir -p /opt/app
-        cd /opt/app
-        
-        # Initialize git repository if it doesn't exist
-        if [ ! -d ".git" ]; then
-          git init
-          git remote add origin https://github.com/${{ github.repository }}.git
-        fi
-        
-        # Pull latest changes
-        git fetch origin main
-        git reset --hard origin/main
-        
-        # Check if production docker-compose file exists, fallback to regular compose
-        if [ -f "docker-compose.prod.yml" ]; then
-          COMPOSE_FILE="docker-compose.prod.yml"
-        else
-          COMPOSE_FILE="docker-compose.yml"
-        fi
-        
-        echo "📦 Using compose file: $COMPOSE_FILE"
-        
-        # Deploy with docker compose
-        docker compose -f $COMPOSE_FILE down || true
-        docker compose -f $COMPOSE_FILE pull
-        docker compose -f $COMPOSE_FILE up -d
-        
-        # Clean up unused Docker resources
-        docker system prune -f
-        
-        echo "✅ Deployment completed successfully!"
+    - name: Deploy to production
+      uses: appleboy/ssh-action@v1.0.0
+      with:
+        host: ${{ secrets.DEPLOY_HOST }}
+        username: ${{ secrets.DEPLOY_USER }}
+        key: ${{ secrets.DEPLOY_KEY }}
+        script: |
+          # Create app directory if it doesn't exist
+          sudo mkdir -p /opt/app
+          cd /opt/app
+          
+          # Initialize git repository if it doesn't exist
+          if [ ! -d ".git" ]; then
+            git init
+            git remote add origin https://github.com/${{ github.repository }}.git
+          fi
+          
+          git pull origin main
+          
+          # Check if production docker-compose file exists, fallback to regular compose
+          if [ -f "docker-compose.prod.yml" ]; then
+            COMPOSE_FILE="docker-compose.prod.yml"
+          else
+            COMPOSE_FILE="docker-compose.yml"
+          fi
+          
+          echo "📦 Using compose file: $COMPOSE_FILE"
+          
+          # Use docker compose (new command) instead of docker-compose
+          docker compose -f $COMPOSE_FILE down || true
+          docker compose -f $COMPOSE_FILE pull
+          docker compose -f $COMPOSE_FILE up -d
+          docker system prune -f
