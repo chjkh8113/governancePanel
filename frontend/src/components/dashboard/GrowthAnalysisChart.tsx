@@ -74,12 +74,12 @@ const GrowthAnalysisChart: React.FC<GrowthAnalysisChartProps> = ({ data }) => {
                 borderRadius: '8px',
                 boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
               }}
-              formatter={(value: number, _name: string, props: any) => {
-                const originalValue = props.payload.originalValue
+              formatter={(value: number, _name: string, props: { payload?: { originalValue?: number; type: string } }) => {
+                const originalValue = props.payload?.originalValue
                 return [
                   formatCurrency(originalValue || value), 
-                  props.payload.type === 'addition' ? 'Addition' : 
-                  props.payload.type === 'reduction' ? 'Reduction' : 'Value'
+                  props.payload?.type === 'addition' ? 'Addition' : 
+                  props.payload?.type === 'reduction' ? 'Reduction' : 'Value'
                 ]
               }}
             />

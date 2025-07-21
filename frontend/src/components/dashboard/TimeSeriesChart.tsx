@@ -19,7 +19,7 @@ interface TimeSeriesChartProps {
 const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, selectedMetrics, onMetricToggle }) => {
   // Transform data for Recharts
   const chartData = data.revenue?.map((item, index) => {
-    const result: any = { timestamp: item.timestamp, date: new Date(item.timestamp).toLocaleDateString() }
+    const result: Record<string, string | number> = { timestamp: item.timestamp, date: new Date(item.timestamp).toLocaleDateString() }
     
     selectedMetrics.forEach(metric => {
       if (data[metric] && data[metric][index]) {
