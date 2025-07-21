@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Wireframe - Correct Layout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 10px;
+        }
+        
+        .container {
+            display: flex;
+            height: calc(100vh - 20px);
+            gap: 10px;
+        }
+        
+        /* Main Content Area */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        /* Header Bars */
+        .header-bar {
+            height: 50px;
+            background-color: #fff;
+            border: 2px solid #333;
+            border-radius: 10px;
+        }
+        
+        .sub-header-bar {
+            height: 80px;
+            background-color: #fff;
+            border: 2px solid #333;
+            border-radius: 10px;
+        }
+        
+        /* Content Grid */
+        .content-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 10px;
+        }
+        
+        /* Left Column */
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .left-box {
+            flex: 1;
+            background-color: #fff;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        /* Center Column */
+        .center-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .center-top-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            height: 45%;
+        }
+        
+        .center-box {
+            background-color: #fff;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        .center-middle-bar {
+            height: 60px;
+            background-color: #fff;
+            border: 2px solid #333;
+            border-radius: 10px;
+        }
+        
+        .center-bottom-box {
+            flex: 1;
+            background-color: #fff;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        /* Right Sidebar */
+        .right-sidebar {
+            width: 250px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .right-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .right-box {
+            height: 120px;
+            background-color: #fff;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        .right-tall-box {
+            flex: 1;
+            background-color: #fff;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        /* Far Right Strip */
+        .far-right-strip {
+            width: 30px;
+            background-color: #fff;
+            border: 2px solid #333;
+            border-radius: 10px;
+        }
+        
+        /* Annotations for clarity */
+        .annotation {
+            font-size: 14px;
+            color: #999;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Top Header Bar -->
+            <div class="header-bar">
+                <span class="annotation" style="padding: 15px;">Header/Navigation Bar</span>
+            </div>
+            
+            <!-- Sub Header Bar -->
+            <div class="sub-header-bar">
+                <span class="annotation" style="padding: 30px;">Dashboard Title/Subtitle Bar</span>
+            </div>
+            
+            <!-- Main Content Grid -->
+            <div class="content-grid">
+                <!-- Left Column -->
+                <div class="left-column">
+                    <div class="left-box">
+                        <span class="annotation">Task Locations Map</span>
+                    </div>
+                    <div class="left-box">
+                        <span class="annotation">Needs Action List</span>
+                    </div>
+                </div>
+                
+                <!-- Center Column -->
+                <div class="center-column">
+                    <div class="center-top-row">
+                        <div class="center-box">
+                            <span class="annotation">Tasks Overview</span>
+                        </div>
+                        <div class="center-box">
+                            <span class="annotation">Employee Entry Chart</span>
+                        </div>
+                    </div>
+                    <div class="center-middle-bar">
+                        <span class="annotation" style="padding: 20px;">Section Header/Controls</span>
+                    </div>
+                    <div class="center-bottom-box">
+                        <span class="annotation">Extended Content Area</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Sidebar Area -->
+        <div class="right-sidebar">
+            <div class="right-column">
+                <div class="right-box">
+                    <span class="annotation">Online Status</span>
+                </div>
+                <div class="right-tall-box">
+                    <span class="annotation">Employees List</span>
+                </div>
+            </div>
+            <div class="far-right-strip">
+                <span class="annotation" style="writing-mode: vertical-lr; padding: 20px;">Menu</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
