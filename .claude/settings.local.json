@@ -22,7 +22,8 @@
       "Bash(gh run list:*)",
       "Bash(gh run view:*)",
       "Bash(git mv:*)",
-      "Bash(docker compose:*)"
+      "Bash(docker compose:*)",
+      "Bash(gh pr create:*)"
     ],
     "deny": []
   }
