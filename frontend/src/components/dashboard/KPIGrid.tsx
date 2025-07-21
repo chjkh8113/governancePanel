@@ -29,7 +29,7 @@ interface KPIGridProps {
 }
 
 const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
-  const { i18n } = useTranslation()
+  const { i18n, t } = useTranslation()
 
   const formatValue = (value: number, unit: string, format: string): string => {
     switch (unit) {
@@ -93,10 +93,10 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-gray-900">
-          Key Performance Indicators
+          {t('common.dashboard-page.components.kpi-grid-title')}
         </h2>
         <div className="text-xs text-gray-500">
-          Real-time metrics
+          {t('common.dashboard-page.components.kpi-grid-subtitle')}
         </div>
       </div>
 

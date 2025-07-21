@@ -165,7 +165,10 @@
           "good": "Good performance with some areas for improvement.",
           "needs-attention": "Multiple areas need attention. Review recommendations.",
           "critical": "Critical issues detected. Immediate action required."
-        }
+        },
+        "period-comparison": "Period Comparison",
+        "kpi-grid-title": "Key Performance Indicators",
+        "kpi-grid-subtitle": "Real-time business metrics overview"
       }
     }
   }
