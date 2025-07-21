@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MapPin, TrendingUp, TrendingDown, Users } from 'lucide-react';
+import { TrendingUp, TrendingDown, Users } from 'lucide-react';
 
 interface Province {
   id: string;
@@ -27,15 +27,14 @@ interface GeographicDistributionProps {
 }
 
 const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
-  if (!data) return null;
+  // Removed early return for react-hooks/rules-of-hooks compatibility
 
   // Sort provinces by number of customers (descending)
-  const sortedProvinces = useMemo(() => 
-    [...data.provinces].sort((a, b) => b.customers - a.customers), 
-    [data.provinces]
-  );
+  const sortedProvinces = useMemo(() => {
+    return [...data.provinces].sort((a, b) => b.customers - a.customers);
+  }, [data.provinces]);
 
   // Get color for growth rate
   const getGrowthColor = (growth: number) => {

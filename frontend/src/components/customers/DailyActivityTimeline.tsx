@@ -7,8 +7,8 @@ interface DailyActivityTimelineProps {
   dateRange: string
 }
 
-const DailyActivityTimeline: React.FC<DailyActivityTimelineProps> = ({ data, dateRange }) => {
-  const { t } = useTranslation()
+const DailyActivityTimeline: React.FC<DailyActivityTimelineProps> = ({ _data, _dateRange }) => {
+  const _ = useTranslation()
 
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">

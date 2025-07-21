@@ -6,8 +6,8 @@ interface HealthScoreDashboardProps {
   data: unknown
 }
 
-const HealthScoreDashboard: React.FC<HealthScoreDashboardProps> = ({ data }) => {
-  const { t } = useTranslation()
+const HealthScoreDashboard: React.FC<HealthScoreDashboardProps> = ({ _data }) => {
+  const _ = useTranslation()
 
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
