@@ -136,7 +136,7 @@ jobs:
   build-and-push:
     needs: [validate-docker-compose, test-frontend, test-backend]
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && contains(github.head_ref, 'self-hosted-runner'))
     
     permissions:
       contents: read
@@ -201,7 +201,7 @@ jobs:
   deploy:
     needs: build-and-push
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && contains(github.head_ref, 'self-hosted-runner'))
     
     steps:
     - name: Checkout code
@@ -224,7 +224,7 @@ jobs:
             git remote add origin https://github.com/${{ github.repository }}.git
           fi
           
-          git pull origin main
+          git pull origin ${{ github.head_ref || github.ref_name }}
           
           # Check if production docker-compose file exists, fallback to regular compose
           if [ -f "docker-compose.prod.yml" ]; then
