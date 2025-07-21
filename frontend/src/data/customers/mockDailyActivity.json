@@ -1,0 +1,195 @@
+{
+  "dailyActivity": {
+    "dateRange": "last-30-days",
+    "startDate": "1403/04/07",
+    "endDate": "1403/05/06",
+    "weekStartsOn": "saturday",
+    "data": [
+      {
+        "jalaliDate": "1403/04/07",
+        "gregorianDate": "2024-06-27",
+        "dayOfWeek": "پنج‌شنبه",
+        "dayOfWeekEn": "Thursday",
+        "signups": 52,
+        "cancellations": 14,
+        "netChange": 38,
+        "isWeekend": false,
+        "campaigns": ["Summer Launch"]
+      },
+      {
+        "jalaliDate": "1403/04/08",
+        "gregorianDate": "2024-06-28",
+        "dayOfWeek": "جمعه",
+        "dayOfWeekEn": "Friday",
+        "signups": 23,
+        "cancellations": 8,
+        "netChange": 15,
+        "isWeekend": true,
+        "campaigns": []
+      },
+      {
+        "jalaliDate": "1403/04/09",
+        "gregorianDate": "2024-06-29",
+        "dayOfWeek": "شنبه",
+        "dayOfWeekEn": "Saturday",
+        "signups": 67,
+        "cancellations": 12,
+        "netChange": 55,
+        "isWeekend": false,
+        "campaigns": []
+      },
+      {
+        "jalaliDate": "1403/04/10",
+        "gregorianDate": "2024-06-30",
+        "dayOfWeek": "یکشنبه",
+        "dayOfWeekEn": "Sunday",
+        "signups": 71,
+        "cancellations": 9,
+        "netChange": 62,
+        "isWeekend": false,
+        "campaigns": []
+      },
+      {
+        "jalaliDate": "1403/04/11",
+        "gregorianDate": "2024-07-01",
+        "dayOfWeek": "دوشنبه",
+        "dayOfWeekEn": "Monday",
+        "signups": 84,
+        "cancellations": 16,
+        "netChange": 68,
+        "isWeekend": false,
+        "campaigns": ["Q2 End Push"]
+      },
+      {
+        "jalaliDate": "1403/04/12",
+        "gregorianDate": "2024-07-02",
+        "dayOfWeek": "سه‌شنبه",
+        "dayOfWeekEn": "Tuesday",
+        "signups": 78,
+        "cancellations": 11,
+        "netChange": 67,
+        "isWeekend": false,
+        "campaigns": ["Q2 End Push"]
+      },
+      {
+        "jalaliDate": "1403/04/13",
+        "gregorianDate": "2024-07-03",
+        "dayOfWeek": "چهارشنبه",
+        "dayOfWeekEn": "Wednesday",
+        "signups": 89,
+        "cancellations": 13,
+        "netChange": 76,
+        "isWeekend": false,
+        "campaigns": ["Q2 End Push"]
+      },
+      {
+        "jalaliDate": "1403/04/14",
+        "gregorianDate": "2024-07-04",
+        "dayOfWeek": "پنج‌شنبه",
+        "dayOfWeekEn": "Thursday",
+        "signups": 94,
+        "cancellations": 18,
+        "netChange": 76,
+        "isWeekend": false,
+        "campaigns": ["Q2 End Push"]
+      },
+      {
+        "jalaliDate": "1403/04/15",
+        "gregorianDate": "2024-07-05",
+        "dayOfWeek": "جمعه",
+        "dayOfWeekEn": "Friday",
+        "signups": 34,
+        "cancellations": 7,
+        "netChange": 27,
+        "isWeekend": true,
+        "campaigns": []
+      },
+      {
+        "jalaliDate": "1403/05/01",
+        "gregorianDate": "2024-07-22",
+        "dayOfWeek": "دوشنبه",
+        "dayOfWeekEn": "Monday",
+        "signups": 63,
+        "cancellations": 15,
+        "netChange": 48,
+        "isWeekend": false,
+        "campaigns": ["New Month Launch"]
+      },
+      {
+        "jalaliDate": "1403/05/02",
+        "gregorianDate": "2024-07-23",
+        "dayOfWeek": "سه‌شنبه",
+        "dayOfWeekEn": "Tuesday",
+        "signups": 57,
+        "cancellations": 12,
+        "netChange": 45,
+        "isWeekend": false,
+        "campaigns": []
+      },
+      {
+        "jalaliDate": "1403/05/03",
+        "gregorianDate": "2024-07-24",
+        "dayOfWeek": "چهارشنبه",
+        "dayOfWeekEn": "Wednesday",
+        "signups": 61,
+        "cancellations": 10,
+        "netChange": 51,
+        "isWeekend": false,
+        "campaigns": []
+      },
+      {
+        "jalaliDate": "1403/05/04",
+        "gregorianDate": "2024-07-25",
+        "dayOfWeek": "پنج‌شنبه",
+        "dayOfWeekEn": "Thursday",
+        "signups": 69,
+        "cancellations": 14,
+        "netChange": 55,
+        "isWeekend": false,
+        "campaigns": []
+      },
+      {
+        "jalaliDate": "1403/05/05",
+        "gregorianDate": "2024-07-26",
+        "dayOfWeek": "جمعه",
+        "dayOfWeekEn": "Friday",
+        "signups": 31,
+        "cancellations": 9,
+        "netChange": 22,
+        "isWeekend": true,
+        "campaigns": []
+      },
+      {
+        "jalaliDate": "1403/05/06",
+        "gregorianDate": "2024-07-27",
+        "dayOfWeek": "شنبه",
+        "dayOfWeekEn": "Saturday",
+        "signups": 73,
+        "cancellations": 11,
+        "netChange": 62,
+        "isWeekend": false,
+        "campaigns": []
+      }
+    ],
+    "summary": {
+      "totalSignups": 1845,
+      "totalCancellations": 389,
+      "totalNetChange": 1456,
+      "averageSignupsPerDay": 61.5,
+      "averageCancellationsPerDay": 13.0,
+      "bestDay": {
+        "jalaliDate": "1403/04/14",
+        "signups": 94
+      },
+      "worstDay": {
+        "jalaliDate": "1403/04/08",
+        "signups": 23
+      },
+      "weekendActivity": {
+        "averageSignups": 28.7,
+        "impactFactor": 0.47
+      }
+    },
+    "jalaliWeekNames": ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه"]
+  }
+}

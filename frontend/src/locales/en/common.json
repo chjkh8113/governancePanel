@@ -236,6 +236,42 @@
         "nowruz-period": "Nowruz Holiday"
       }
     },
+    "customers": {
+      "analytics-dashboard": "Customer Analytics Dashboard",
+      "comprehensive-insights": "Comprehensive customer insights with real-time monitoring",
+      "active-customers": "Active Customers",
+      "real-time-count": "Real-time customer count",
+      "live": "Live",
+      "paused": "Paused",
+      "last-updated": "Last updated",
+      "pause-updates": "Pause Updates",
+      "start-updates": "Start Updates",
+      "refresh": "Refresh",
+      "refreshing": "Refreshing...",
+      "since-last-month": "Since last month",
+      "growth-trend": "Growth Trend",
+      "last-days": "Last {{count}} days",
+      "last-month": "Last Month",
+      "growth-rate": "Growth Rate",
+      "confidence": "Confidence",
+      "status-breakdown": "Customer Status Breakdown",
+      "customer-segments": "Customer segments overview",
+      "total-customers": "Total Customers",
+      "of-total": "of total",
+      "healthy-customers": "Healthy Customers",
+      "at-risk-customers": "At Risk Customers",
+      "lost-this-month": "Lost This Month",
+      "filtered-by": "Filtered by",
+      "clear-filter": "Clear Filter",
+      "status": {
+        "active": "Active",
+        "trial": "Trial",
+        "suspended": "Suspended",
+        "atRisk": "At Risk",
+        "churned": "Churned"
+      }
+      }
+    },
     "days": {
       "short": {
         "sun": "Sun",
@@ -245,6 +281,7 @@
         "thu": "Thu",
         "fri": "Fri",
         "sat": "Sat"
+      }
       }
     }
   }

@@ -289,6 +289,41 @@
         "peak_seasons": "پایان شهریور و پایان اسفند",
         "peak_description": "اوج فروش در پایان فصل دوم و چهارم"
       }
+    },
+    "customers": {
+      "analytics-dashboard": "داشبورد تحلیل مشتریان",
+      "comprehensive-insights": "بینش‌های جامع مشتریان با نظارت لحظه‌ای",
+      "active-customers": "مشتریان فعال",
+      "real-time-count": "شمارش لحظه‌ای مشتریان",
+      "live": "زنده",
+      "paused": "متوقف",
+      "last-updated": "آخرین بروزرسانی",
+      "pause-updates": "توقف بروزرسانی",
+      "start-updates": "شروع بروزرسانی",
+      "refresh": "تازه‌سازی",
+      "refreshing": "در حال تازه‌سازی...",
+      "since-last-month": "از ماه گذشته",
+      "growth-trend": "روند رشد",
+      "last-days": "{{count}} روز اخیر",
+      "last-month": "ماه گذشته",
+      "growth-rate": "نرخ رشد",
+      "confidence": "اعتماد",
+      "status-breakdown": "تفکیک وضعیت مشتریان",
+      "customer-segments": "نمای کلی بخش‌های مشتریان",
+      "total-customers": "کل مشتریان",
+      "of-total": "از کل",
+      "healthy-customers": "مشتریان سالم",
+      "at-risk-customers": "مشتریان در معرض خطر",
+      "lost-this-month": "از دست رفته این ماه",
+      "filtered-by": "فیلتر بر اساس",
+      "clear-filter": "حذف فیلتر",
+      "status": {
+        "active": "فعال",
+        "trial": "آزمایشی",
+        "suspended": "معلق",
+        "atRisk": "در معرض خطر",
+        "churned": "ترک کرده"
+      }
     }
   }
 }
