@@ -16,7 +16,7 @@
     },
     "navigation": {
       "home": "خانه",
-      "dashboard": "صفحه اصلی",
+      "main-menu": "منوی اصلی",
       "infrastructure": "زیرساخت و منابع سخت‌افزاری",
       "security": "امنیت و دسترسی‌ها",
       "customer-management": "مدیریت تعامل با مشتری",
@@ -26,7 +26,7 @@
       "monitoring": "مانیتورینگ و شاخص‌های عملکردی",
       "platform": "مدیریت پلتفرم",
       "profile": "پروفایل",
-      "dashboard-submenu": {
+      "main-menu-submenu": {
         "current-status": "نمایش وضعیت فعلی و گزارشگیری در بازه تاریخی",
         "total-customers": "نمایش تعداد کل مشتریان فعال + درصد تغییر ماه قبل",
         "monthly-revenue": "نمایش درآمد از ابتدای ماه + درصد تغییر ماه قبل",

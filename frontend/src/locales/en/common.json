@@ -16,7 +16,7 @@
     },
     "navigation": {
       "home": "Home",
-      "dashboard": "Dashboard",
+      "main-menu": "Main Menu",
       "infrastructure": "Infrastructure & Hardware",
       "security": "Security & Access",
       "customer-management": "Customer Management",
@@ -26,7 +26,7 @@
       "monitoring": "Monitoring & KPIs",
       "platform": "Platform Management",
       "profile": "Profile",
-      "dashboard-submenu": {
+      "main-menu-submenu": {
         "current-status": "Current Status & Historical Reports",
         "total-customers": "Total Active Customers + % Change",
         "monthly-revenue": "Monthly Revenue + % Change",

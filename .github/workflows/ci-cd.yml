@@ -85,24 +85,24 @@ jobs:
     - name: Run tests
       run: npm run test:coverage
 
-    - name: Test dashboard functionality
+    - name: Test main menu functionality
       run: |
-        echo "Testing dashboard navigation and components..."
-        # Check if dashboard components exist
+        echo "Testing main menu navigation and components..."
+        # Check if main menu components exist
         if [ -d "src/components/dashboard" ]; then
-          echo "✅ Dashboard components directory exists"
+          echo "✅ Main menu components directory exists"
           component_count=$(find src/components/dashboard -name "*.tsx" | wc -l)
-          echo "✅ Found $component_count dashboard components"
+          echo "✅ Found $component_count main menu components"
         else
-          echo "❌ Dashboard components directory missing"
+          echo "❌ Main menu components directory missing"
           exit 1
         fi
         
-        # Check if main dashboard page exists
+        # Check if main menu page exists
         if [ -f "src/pages/CurrentStatusHistoricalReports.tsx" ]; then
-          echo "✅ Main dashboard page exists"
+          echo "✅ Main menu page exists"
         else
-          echo "❌ Main dashboard page missing"
+          echo "❌ Main menu page missing"
           exit 1
         fi
         
@@ -117,20 +117,20 @@ jobs:
           fi
         done
         
-        # Check if dashboard test exists and has reasonable coverage (optional)
+        # Check if main menu test exists and has reasonable coverage (optional)
         if [ -f "src/test/CurrentStatusHistoricalReports.test.tsx" ]; then
-          echo "✅ Dashboard test file exists"
+          echo "✅ Main menu test file exists"
           test_count=$(grep -c "test\|it" src/test/CurrentStatusHistoricalReports.test.tsx || echo "0")
-          echo "✅ Dashboard test has $test_count test cases"
+          echo "✅ Main menu test has $test_count test cases"
           if [ "$test_count" -lt "5" ]; then
-            echo "⚠️  Dashboard test coverage might be low (less than 5 tests)"
+            echo "⚠️  Main menu test coverage might be low (less than 5 tests)"
           fi
         else
-          echo "⚠️  Dashboard test file not found (this is okay for now)"
-          echo "ℹ️  Consider adding comprehensive tests for dashboard functionality"
+          echo "⚠️  Main menu test file not found (this is okay for now)"
+          echo "ℹ️  Consider adding comprehensive tests for main menu functionality"
         fi
         
-        echo "🎉 Dashboard functionality validation passed!"
+        echo "🎉 Main menu functionality validation passed!"
 
     - name: Upload coverage reports
       uses: codecov/codecov-action@v3

@@ -24,7 +24,7 @@ vi.mock('react-i18next', () => ({
         'common.header.notifications': 'Notifications',
         'common.header.user-settings': 'User Settings',
         'common.header.admin': 'Admin',
-        'common.navigation.dashboard': 'Dashboard',
+        'common.navigation.main-menu': 'Main Menu',
         'common.navigation.customers': 'Customers',
         'common.navigation.server-management': 'Server Management',
         'common.navigation.billing-payments': 'Billing & Payments',
