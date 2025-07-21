@@ -1,0 +1,183 @@
+# Claude AI Development Rules
+
+This file contains specific rules and configurations that Claude AI must follow when working with this codebase.
+
+## Critical Pre-Commit Rules
+
+### RULE 1: File Existence Verification (HIGH PRIORITY)
+**ALWAYS verify that imported files exist in the git repository before committing.**
+
+- Run `git status` to check for untracked files
+- Add ALL component files that are imported by other files
+- NEVER leave untracked files that are referenced in imports
+- Test imports by running `npm test -- --run` locally before pushing
+
+### RULE 2: Context Hook Consistency (HIGH PRIORITY) 
+**When refactoring contexts or hooks, update ALL usage sites consistently.**
+
+- Use `grep -r "useOldHook" src/` to find all usage before refactoring
+- Update components, tests, and mocks simultaneously  
+- Never leave partially migrated hook usage (e.g., mixing `useDirection` and `useLanguage`)
+- Verify test mocks match the new hook patterns
+
+### RULE 3: i18n Test Environment Isolation (HIGH PRIORITY)
+**Always ensure tests run with consistent English language, regardless of production defaults.**
+
+- Mock all i18n configurations in `src/test/setup.ts`
+- Force English language (`lng: 'en'`) in test environment
+- Mock `useTranslation`, `i18n.config`, and language context providers
+- Never allow production language settings to affect test results
+
+### RULE 4: Comprehensive Testing Before Commits (CRITICAL)
+**MANDATORY: Run full test suite before every commit to catch CI failures early.**
+
+Required commands before every commit:
+1. `git status` - Check untracked files
+2. `npm test -- --run` - Run all tests
+3. `npm run lint` - Check linting  
+4. `npm run build` - Verify build
+5. `git add .` - Stage all files
+6. `git push` - Only after all checks pass
+
+## Development Workflow Enforcement
+
+### File Creation Rules
+- When creating new components, immediately add them to git
+- When importing components, verify the files exist in the repository
+- Use `git add <component-files>` before testing imports
+
+### Context/Hook Refactoring Rules  
+- Search codebase for old hook usage: `grep -r "oldHook" src/`
+- Update test mocks to match new hook signatures
+- Verify no "Provider not found" errors in tests
+
+### i18n Development Rules
+- Default to English in test environment regardless of production config
+- Mock translation functions to return predictable English text
+- Isolate language switching logic from test execution
+
+### Error Recovery Rules
+When GitHub Actions fail:
+1. Check logs for specific error patterns (see `.claude/common-error-patterns.md`)
+2. Identify root cause using documented patterns
+3. Apply targeted fix based on error type
+4. Test fix locally with exact same commands as CI
+5. Update documentation if new pattern discovered
+
+## Configuration Settings
+
+### Test Environment Settings
+```typescript
+// Force English in tests (in src/test/setup.ts)
+vi.mock('../config/i18n.config', () => ({
+  default: { language: 'en' }
+}))
+
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (key) => englishTranslations[key] || key })
+}))
+```
+
+### Git Status Monitoring
+```bash
+# Always run before commits
+git status --porcelain | grep '^??'  # Check untracked files
+npm test -- --run                   # Verify tests pass
+```
+
+### ESLint/TypeScript Rules
+- No `any` types allowed
+- No redundant type annotations on primitives
+- React imports required when using React types
+- Switch cases must use proper block scoping
+
+## Automation Scripts
+
+### Validation Script (scripts/validate-code.sh)
+```bash
+#!/bin/bash
+set -e
+
+echo "🔍 Checking for untracked files..."
+UNTRACKED=$(git status --porcelain | grep '^??' || true)
+if [[ -n "$UNTRACKED" ]]; then
+  echo "⚠️ Untracked files found:"
+  echo "$UNTRACKED"
+  echo "Run 'git add .' to stage them"
+fi
+
+echo "🧪 Running tests..."
+cd frontend && npm test -- --run
+
+echo "🔧 Running linter..."  
+npm run lint
+
+echo "📦 Testing build..."
+npm run build
+
+echo "✅ All checks passed!"
+```
+
+## Quality Gates
+
+Before marking any task complete:
+- [ ] All tests pass in both local and CI
+- [ ] No untracked files with import dependencies
+- [ ] Linting passes with 0 warnings
+- [ ] Build succeeds without errors
+- [ ] Git repository is in clean state
+- [ ] GitHub Actions CI pipeline passes
+
+## Documentation Updates
+
+When encountering new error patterns:
+1. Add pattern to `.claude/common-error-patterns.md`
+2. Update this `.claudeai` file with new rules if needed
+3. Update workflow documentation in `.claude/workflow-checklist.md`
+4. Create/update prevention scripts if applicable
+
+## Layout Stability Rules (Added from Issue #20 Resolution)
+
+### RULE 5: Layout Consistency Prevention (HIGH PRIORITY)
+**Avoid layout shifts by using proper flexbox structure instead of fixed positioning with margins.**
+
+- Use `flex` containers with `flex-1` for main content areas
+- Avoid combining `fixed` positioning with compensating margins (e.g., `lg:ml-64`)
+- Use `lg:relative` for sidebar on desktop to participate in flex layout
+- Add `min-h-screen` to prevent height jumping
+- Test layout stability with dedicated Layout.test.tsx
+
+### Layout Structure Best Practices
+```tsx
+// ✅ Good: Proper flex layout
+<div className="flex pt-16 min-h-screen">
+  <aside className="w-64 lg:relative lg:flex-shrink-0">Sidebar</aside>
+  <main className="flex-1">Main Content</main>
+</div>
+
+// ❌ Bad: Fixed positioning with margin compensation
+<div className="flex pt-16">
+  <aside className="fixed w-64 lg:static">Sidebar</aside>
+  <main className="flex-1 lg:ml-64">Main Content</main>
+</div>
+```
+
+### Layout Testing Requirements
+- Create dedicated Layout.test.tsx for layout stability
+- Test flexbox structure and proper class usage  
+- Verify no problematic margin classes (lg:ml-64, lg:mr-64)
+- Test both LTR and RTL layout consistency
+- Validate semantic HTML structure (main, aside roles)
+
+## Success Metrics
+
+- Zero CI failures due to missing files
+- Zero context/hook provider mismatches
+- Zero layout shifts causing visual gaps between components
+- Consistent test results across local and CI environments
+- Fast error resolution using documented patterns
+- Proactive error prevention through validation scripts
+
+---
+
+**CRITICAL REMINDER: Always run `npm test -- --run` before committing. This single command would have prevented the most recent CI failure.**

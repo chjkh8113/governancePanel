@@ -155,7 +155,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
             ? 'translate-x-full' 
             : '-translate-x-full'
         }
-        lg:translate-x-0 lg:static lg:z-auto
+        lg:translate-x-0 lg:relative lg:z-auto lg:top-0 lg:h-full lg:flex-shrink-0
       `}>
         <nav className="py-4">
           <div className="space-y-1">
