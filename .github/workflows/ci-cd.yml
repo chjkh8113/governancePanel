@@ -132,6 +132,54 @@ jobs:
         
         echo "🎉 Main menu functionality validation passed!"
 
+    - name: Test bilingual support
+      run: |
+        echo "Testing bilingual support for Persian dashboard page..."
+        
+        # Check if both language files exist
+        if [ -f "src/locales/en/common.json" ] && [ -f "src/locales/fa/common.json" ]; then
+          echo "✅ Both English and Persian language files exist"
+        else
+          echo "❌ Missing language files"
+          exit 1
+        fi
+        
+        # Check if dashboard-specific translation keys exist in both files
+        dashboard_keys=("dashboard-page" "time-ranges" "export" "components")
+        for key in "${dashboard_keys[@]}"; do
+          if grep -q "\"$key\"" src/locales/en/common.json && grep -q "\"$key\"" src/locales/fa/common.json; then
+            echo "✅ Translation key '$key' found in both languages"
+          else
+            echo "❌ Translation key '$key' missing in one or both language files"
+            exit 1
+          fi
+        done
+        
+        # Check if critical dashboard component translations exist
+        component_keys=("health-score" "period-comparison" "kpi-grid-title")
+        for key in "${component_keys[@]}"; do
+          if grep -q "\"$key\"" src/locales/en/common.json && grep -q "\"$key\"" src/locales/fa/common.json; then
+            echo "✅ Component translation '$key' found in both languages"
+          else
+            echo "❌ Component translation '$key' missing in one or both language files"
+            exit 1
+          fi
+        done
+        
+        # Check if useLanguage hook is imported in dashboard components
+        dashboard_components=("QuickFilters.tsx" "HealthScoreWidget.tsx")
+        for component in "${dashboard_components[@]}"; do
+          if [ -f "src/components/dashboard/$component" ]; then
+            if grep -q "useLanguage" src/components/dashboard/$component; then
+              echo "✅ Component $component has RTL support via useLanguage hook"
+            else
+              echo "⚠️  Component $component might be missing RTL layout support"
+            fi
+          fi
+        done
+        
+        echo "🎉 Bilingual support validation passed!"
+
     - name: Upload coverage reports
       uses: codecov/codecov-action@v3
       with:

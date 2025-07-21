@@ -843,4 +843,127 @@ Required VS Code extensions:
     5. **Language Toggle**: Test menu display in both English and Persian
     6. **RTL Layout**: Verify menu still works correctly in RTL mode
 
+## Bilingual Dashboard Development Patterns (Issue #32)
+
+### Comprehensive Persian Translation Implementation
+
+71. **Complete Translation Key Structure**
+    - **Pattern**: Create hierarchical translation keys for dashboard features
+    - **Structure**: `common.dashboard-page.[category].[item]`
+    - **Categories**: time-ranges, export, components, health-status
+    - **Example**: `common.dashboard-page.components.health-score` → "Business Health Score" / "امتیاز سلامت کسب‌وکار"
+    - **Critical**: Both English and Persian files must have identical key structures
+
+72. **Persian Translation Quality Standards**
+    - **Terminology**: Use professional business terminology in Persian
+    - **Context**: Translate meaning, not just words (e.g., "Live" → "زنده" not "لایو")
+    - **Numbers**: Use Persian numerals in Persian context (۲۴ ساعت اخیر)
+    - **Currency**: Adapt currency formatting for Persian (consider Rial vs Dollar display)
+    - **Dates**: Use Persian calendar formatting with fa-IR locale
+
+73. **RTL Layout Implementation Best Practices**
+    - **Flexbox Patterns**: Use `flex-row-reverse` for RTL layouts
+    - **Conditional Classes**: `${isRTL ? 'flex-row-reverse' : ''}` pattern
+    - **Spacing**: Use conditional margins `${isRTL ? 'mr-2' : 'ml-2'}`
+    - **Text Alignment**: Add `text-right` for RTL content blocks
+    - **Icon Positioning**: Icons may need repositioning in RTL layouts
+
+74. **Component Translation Integration**
+    - **Hook Usage**: Import both `useTranslation` and `useLanguage` hooks
+    - **Pattern**: `const { t, i18n } = useTranslation()` and `const { isRTL } = useLanguage()`
+    - **Hardcoded Text**: Never leave hardcoded English text in components
+    - **Mock Data**: Use bilingual data structure: `{ en: "English", fa: "Persian" }`
+    - **Dynamic Content**: Use `i18n.language as 'en' | 'fa'` for dynamic content selection
+
+### Quality Assurance for Bilingual Features
+
+75. **Translation Completeness Validation**
+    - **Automated Checks**: Use GitHub Actions to verify translation key consistency
+    - **Manual Testing**: Test every component in both English and Persian
+    - **Visual Verification**: Check RTL layouts don't break component design
+    - **Date/Number Format**: Verify locale-specific formatting works correctly
+    - **Modal/Dialog**: Test all popup content for proper RTL alignment
+
+76. **Bilingual Development Workflow**
+    1. **Design Phase**: Plan component layout to support both LTR and RTL
+    2. **Translation Keys**: Add translation keys to both language files simultaneously
+    3. **Component Development**: Use translation hooks from the start
+    4. **RTL Testing**: Test RTL layout during development, not after
+    5. **Mock Data**: Ensure test data includes bilingual content
+    6. **Validation**: Run automated bilingual checks before committing
+
+77. **Common Pitfalls in Bilingual Development**
+    - **Missing Translations**: Adding keys to English file but forgetting Persian
+    - **RTL Afterthought**: Adding RTL support after component completion
+    - **Hardcoded Strings**: Leaving temporary English strings in components
+    - **Layout Assumptions**: Designing only for LTR, breaking in RTL
+    - **Date/Number Formats**: Using English-only formatting for all languages
+
+### Dashboard-Specific Patterns
+
+78. **Dashboard Component Translation Architecture**
+    - **Widget Titles**: All dashboard widgets must have translated titles
+    - **Status Messages**: Health indicators need bilingual status messages
+    - **Export Features**: Export options and descriptions in both languages
+    - **Time Ranges**: Date range selectors with Persian time periods
+    - **Interactive Elements**: All buttons, filters, toggles translated
+
+79. **Persian Business Intelligence Terminology**
+    - **Health Score**: "امتیاز سلامت کسب‌وکار" (Business Health Score)
+    - **KPIs**: "شاخص‌های کلیدی عملکرد" (Key Performance Indicators)
+    - **Period Comparison**: "مقایسه دوره‌ای" (Period Comparison)
+    - **Real-time**: "لحظه‌ای" or "به‌صورت زنده" (Real-time or Live)
+    - **Dashboard**: "داشبورد" or "صفحه مدیریت" (Dashboard or Management Page)
+
+80. **Advanced RTL Layout Techniques**
+    - **Grid Reordering**: Use CSS Grid `order` property for complex RTL layouts
+    - **Chart Components**: Charts may need RTL-specific configurations
+    - **Table Layouts**: Table headers and data alignment in RTL
+    - **Navigation**: Breadcrumbs and navigation paths in RTL order
+    - **Forms**: Form labels and inputs properly aligned for RTL
+
+### Automated Testing for Bilingual Support
+
+81. **CI/CD Validation Patterns**
+    - **Translation Key Checks**: Verify both language files have matching keys
+    - **Component Hook Usage**: Ensure RTL-critical components use useLanguage
+    - **Build Validation**: Confirm app builds successfully with both languages
+    - **File Structure**: Validate all translation files exist and are accessible
+    - **Mock Data Validation**: Check bilingual mock data structure consistency
+
+82. **Manual Testing Checklist for Bilingual Features**
+    - [ ] All text displays correctly in both English and Persian
+    - [ ] RTL layout maintains proper component alignment
+    - [ ] Date formats use appropriate locale (fa-IR vs en-US)
+    - [ ] Export functionality works in both languages
+    - [ ] Navigation menus function properly in both directions
+    - [ ] Interactive elements (buttons, filters) work in RTL mode
+    - [ ] Modal dialogs and popups align correctly in RTL
+    - [ ] Charts and visualizations display properly in both languages
+
+### Error Prevention and Debugging
+
+83. **Translation Debug Strategies**
+    - **Missing Keys**: Check browser console for missing translation warnings
+    - **RTL Layout Issues**: Use browser dev tools to inspect RTL-specific classes
+    - **Language Switching**: Test language toggle functionality thoroughly
+    - **Conditional Logic**: Verify `isRTL` conditional rendering logic
+    - **Build Errors**: Translation key typos often cause build failures
+
+84. **Common Bilingual Bug Patterns**
+    - **Key Mismatch**: English key exists but Persian equivalent missing
+    - **Layout Breaking**: RTL classes break component styling
+    - **Date Format Errors**: Incorrect locale usage causing display issues
+    - **Mock Data Problems**: Bilingual mock data structure inconsistencies
+    - **Navigation Issues**: RTL navigation direction problems
+
+### Future Scalability Patterns
+
+85. **Expanding Bilingual Support**
+    - **New Components**: Always design with bilingual support from start
+    - **Additional Languages**: Structure supports easy addition of more languages
+    - **Regional Variations**: Plan for regional Persian/Arabic differences
+    - **Business Terminology**: Maintain glossary of business terms in both languages
+    - **User Preferences**: Consider user language preference persistence
+
 This file should be updated whenever new patterns are discovered or rules change.
