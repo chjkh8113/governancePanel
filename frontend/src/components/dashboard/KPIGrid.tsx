@@ -1,0 +1,242 @@
+import React from 'react'
+import { useTranslation } from 'react-i18next'
+import { TrendingUp, TrendingDown, DollarSign, Users, Server, Cpu, HelpCircle, Target } from 'lucide-react'
+import { LineChart, Line, ResponsiveContainer } from 'recharts'
+
+interface KPIMetric {
+  id: string
+  name: { en: string; fa: string }
+  value: number
+  change: number
+  trend: 'up' | 'down' | 'stable'
+  unit: 'currency' | 'number' | 'percentage'
+  format: 'compact' | 'standard' | 'decimal'
+  sparklineData: number[]
+  target: number
+  category: string
+  lastUpdated: string
+}
+
+interface KPICategory {
+  name: { en: string; fa: string }
+  color: string
+  icon: string
+}
+
+interface KPIGridProps {
+  metrics: KPIMetric[]
+  categories: Record<string, KPICategory>
+}
+
+const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
+  const { i18n } = useTranslation()
+
+  const formatValue = (value: number, unit: string, format: string): string => {
+    switch (unit) {
+      case 'currency':
+        if (format === 'compact') {
+          if (value >= 1000000) return `$${(value / 1000000).toFixed(1)}M`
+          if (value >= 1000) return `$${(value / 1000).toFixed(1)}K`
+          return `$${value.toLocaleString()}`
+        }
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
+      
+      case 'percentage':
+        return format === 'decimal' ? `${value.toFixed(1)}%` : `${Math.round(value)}%`
+      
+      case 'number':
+      default:
+        return format === 'compact' && value >= 1000 
+          ? `${(value / 1000).toFixed(1)}K`
+          : value.toLocaleString()
+    }
+  }
+
+  const getIcon = (category: string) => {
+    const iconMap: Record<string, React.ReactNode> = {
+      financial: <DollarSign className="icon-lg" />,
+      customer: <Users className="icon-lg" />,
+      service: <Server className="icon-lg" />,
+      infrastructure: <Cpu className="icon-lg" />,
+      support: <HelpCircle className="icon-lg" />,
+      sales: <Target className="icon-lg" />
+    }
+    return iconMap[category] || <Server className="icon-lg" />
+  }
+
+  const getTargetProgress = (value: number, target: number): number => {
+    return Math.min((value / target) * 100, 100)
+  }
+
+  const SparklineChart: React.FC<{ data: number[]; color: string }> = ({ data, color }) => {
+    const chartData = data.map((value, index) => ({ value, index }))
+    
+    return (
+      <div className="h-8 w-16">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={chartData}>
+            <Line
+              type="monotone"
+              dataKey="value"
+              stroke={color}
+              strokeWidth={1.5}
+              dot={false}
+              activeDot={{ r: 2, fill: color }}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    )
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h2 className="text-lg font-semibold text-gray-900">
+          Key Performance Indicators
+        </h2>
+        <div className="text-xs text-gray-500">
+          Real-time metrics
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        {metrics.map((metric) => {
+          const category = categories[metric.category]
+          const targetProgress = getTargetProgress(metric.value, metric.target)
+          
+          return (
+            <div
+              key={metric.id}
+              className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card hover:shadow-md transition-shadow group"
+            >
+              {/* Header with Icon and Category */}
+              <div className="flex items-center justify-between mb-3">
+                <div 
+                  className="p-2 rounded-lg"
+                  style={{ 
+                    backgroundColor: `${category.color}20`,
+                    color: category.color
+                  }}
+                >
+                  {getIcon(metric.category)}
+                </div>
+                <div className="flex items-center gap-2">
+                  {/* Trend Indicator */}
+                  <div className={`flex items-center gap-1 text-xs font-medium ${
+                    metric.change > 0 ? 'text-green-600' : 
+                    metric.change < 0 ? 'text-red-600' : 'text-gray-500'
+                  }`}>
+                    {metric.trend === 'up' && <TrendingUp className="icon-xs" />}
+                    {metric.trend === 'down' && <TrendingDown className="icon-xs" />}
+                    {Math.abs(metric.change)}%
+                  </div>
+                  
+                  {/* Sparkline */}
+                  <SparklineChart 
+                    data={metric.sparklineData} 
+                    color={category.color} 
+                  />
+                </div>
+              </div>
+
+              {/* Metric Name */}
+              <div className="mb-2">
+                <h3 className="text-xs text-gray-500 uppercase tracking-wider">
+                  {metric.name[i18n.language as 'en' | 'fa']}
+                </h3>
+              </div>
+
+              {/* Main Value */}
+              <div className="mb-3">
+                <div className="text-2xl font-bold text-gray-900">
+                  {formatValue(metric.value, metric.unit, metric.format)}
+                </div>
+              </div>
+
+              {/* Target Progress */}
+              <div className="mb-3">
+                <div className="flex items-center justify-between text-xs text-gray-500 mb-1">
+                  <span>Target Progress</span>
+                  <span>{Math.round(targetProgress)}%</span>
+                </div>
+                <div className="bg-gray-200 rounded-full h-1.5">
+                  <div
+                    className="h-1.5 rounded-full transition-all duration-1000 ease-out"
+                    style={{
+                      width: `${targetProgress}%`,
+                      backgroundColor: category.color
+                    }}
+                  />
+                </div>
+                <div className="flex justify-between text-xs text-gray-400 mt-1">
+                  <span>Current</span>
+                  <span>Target: {formatValue(metric.target, metric.unit, metric.format)}</span>
+                </div>
+              </div>
+
+              {/* Category Badge */}
+              <div className="flex items-center justify-between">
+                <div 
+                  className="text-xs px-2 py-1 rounded-full font-medium"
+                  style={{
+                    backgroundColor: `${category.color}15`,
+                    color: category.color
+                  }}
+                >
+                  {category.name[i18n.language as 'en' | 'fa']}
+                </div>
+                
+                {/* Status Indicator */}
+                <div className={`w-2 h-2 rounded-full ${
+                  targetProgress >= 90 ? 'bg-green-500' :
+                  targetProgress >= 70 ? 'bg-yellow-500' :
+                  'bg-red-500'
+                }`} />
+              </div>
+
+              {/* Hover Details */}
+              <div className="opacity-0 group-hover:opacity-100 transition-opacity mt-2 pt-2 border-t border-gray-100">
+                <div className="text-xs text-gray-500">
+                  Last updated: {new Date(metric.lastUpdated).toLocaleTimeString()}
+                </div>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Summary Stats */}
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
+        <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-gray-200">
+          <div className="text-center py-4">
+            <div className="text-lg font-bold text-green-600">
+              {metrics.filter(m => m.change > 0).length}
+            </div>
+            <div className="text-xs text-gray-500">Trending Up</div>
+          </div>
+          <div className="text-center py-4">
+            <div className="text-lg font-bold text-red-600">
+              {metrics.filter(m => m.change < 0).length}
+            </div>
+            <div className="text-xs text-gray-500">Trending Down</div>
+          </div>
+          <div className="text-center py-4">
+            <div className="text-lg font-bold text-blue-600">
+              {metrics.filter(m => getTargetProgress(m.value, m.target) >= 90).length}
+            </div>
+            <div className="text-xs text-gray-500">On Target</div>
+          </div>
+          <div className="text-center py-4">
+            <div className="text-lg font-bold text-gray-600">
+              {Math.round(metrics.reduce((acc, m) => acc + getTargetProgress(m.value, m.target), 0) / metrics.length)}%
+            </div>
+            <div className="text-xs text-gray-500">Avg Progress</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default KPIGrid

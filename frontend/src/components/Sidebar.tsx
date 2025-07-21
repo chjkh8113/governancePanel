@@ -68,7 +68,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
           id: 'current-status',
           label: t('common.navigation.dashboard-submenu.current-status'),
           icon: <TrendingUp className="icon-xs" />,
-          href: '/dashboard/status'
+          href: '/dashboard/current-status'
         },
         {
           id: 'total-customers',
