@@ -1,0 +1,13 @@
+{
+  "predictions": {
+    "forecastPeriod": "next-3-months",
+    "confidence": 0.82,
+    "predictedGrowth": 4.2,
+    "seasonalFactors": ["nowruz", "summer"],
+    "data": [
+      { "jalaliDate": "1403/06/01", "predicted": 15800, "confidence": 0.85 },
+      { "jalaliDate": "1403/07/01", "predicted": 16200, "confidence": 0.80 },
+      { "jalaliDate": "1403/08/01", "predicted": 16650, "confidence": 0.78 }
+    ]
+  }
+}

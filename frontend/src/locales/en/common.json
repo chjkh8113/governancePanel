@@ -270,7 +270,6 @@
         "atRisk": "At Risk",
         "churned": "Churned"
       }
-      }
     },
     "days": {
       "short": {
@@ -281,7 +280,6 @@
         "thu": "Thu",
         "fri": "Fri",
         "sat": "Sat"
-      }
       }
     }
   }

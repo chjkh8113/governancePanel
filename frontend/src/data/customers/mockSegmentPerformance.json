@@ -1,0 +1,7 @@
+{
+  "segments": {
+    "enterprise": { "customers": 245, "revenue": 12500, "churnRisk": 15 },
+    "business": { "customers": 1820, "revenue": 8900, "churnRisk": 22 },
+    "starter": { "customers": 13355, "revenue": 4200, "churnRisk": 35 }
+  }
+}

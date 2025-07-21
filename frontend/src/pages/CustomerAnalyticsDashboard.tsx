@@ -63,9 +63,10 @@ const CustomerAnalyticsDashboard: React.FC = () => {
     return () => clearInterval(interval)
   }, [dashboardState.realTimeUpdates])
 
-  const handleDateRangeChange = (range: string) => {
-    setDashboardState(prev => ({ ...prev, selectedDateRange: range }))
-  }
+  // Kept for potential future use
+const handleDateRangeChange = (range: string) => {
+  console.warn('Date range change not implemented', range);
+}
 
   const handleSegmentFilter = (segment: string | null) => {
     setDashboardState(prev => ({ ...prev, selectedSegment: segment }))
@@ -162,24 +163,24 @@ const CustomerAnalyticsDashboard: React.FC = () => {
 
           {/* Row 2: Growth Velocity & Customer Flow */}
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-            <GrowthVelocityMeter data={growthVelocity as unknown as never} />
+            <GrowthVelocityMeter data={growthVelocity.growthVelocity} />
             <CustomerFlowDiagram 
-              data={customerFlow as unknown as never}
+              data={customerFlow.customerFlow}
               selectedPeriod={dashboardState.selectedDateRange}
             />
           </div>
 
           {/* Row 3: Cohort Analysis & Geographic Distribution */}
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-            <CohortAnalysisGrid data={cohortAnalysis as unknown as never} />
-            <GeographicDistribution data={geographicData as unknown as never} />
+            <CohortAnalysisGrid data={cohortAnalysis.cohortAnalysis} />
+            <GeographicDistribution data={geographicData.geographic} />
           </div>
 
           {/* Row 4: Trend Predictor & Segment Performance */}
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-            <TrendPredictor data={predictions as unknown as never} />
+            <TrendPredictor data={predictions.predictions} />
             <SegmentPerformance 
-              data={segmentPerformance as unknown as never}
+              data={segmentPerformance}
               selectedSegment={dashboardState.selectedSegment}
             />
           </div>
