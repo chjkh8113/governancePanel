@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import Header from './Header'
 import Sidebar from './Sidebar'
-import { useLanguage } from '../hooks/useLanguage'
 
 interface MainLayoutProps {
   children: React.ReactNode
@@ -9,7 +8,6 @@ interface MainLayoutProps {
 
 const MainLayout = ({ children }: MainLayoutProps) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
-  const { isRTL } = useLanguage()
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen)
@@ -26,16 +24,14 @@ const MainLayout = ({ children }: MainLayoutProps) => {
         onToggleSidebar={toggleSidebar}
       />
       
-      <div className="flex pt-16">
+      <div className="flex pt-16 min-h-screen">
         <Sidebar 
           isOpen={isSidebarOpen} 
           onClose={closeSidebar}
         />
         
-        <main className={`flex-1 transition-all duration-300 ease-in-out ${
-          isRTL ? 'lg:mr-64' : 'lg:ml-64'
-        }`}>
-          <div className="p-3 lg:p-6">
+        <main className="flex-1 transition-all duration-300 ease-in-out lg:ml-0 lg:mr-0">
+          <div className="p-3 lg:p-6 h-full">
             <div className="max-w-full mx-auto">
               {children}
             </div>
