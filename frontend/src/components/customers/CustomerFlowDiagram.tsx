@@ -69,10 +69,11 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
   };
 
   // Calculate total inflow and outflow for each node
-  // Reserved for future node stats calculations: const getNodeStats = (node: string) => {
+  // Reserved for future node stats calculations
+  const getNodeStats = (_node: string) => {
     // Placeholder implementation
     return { totalIn: 0, totalOut: 0, inflows: [], outflows: [] };
-  };
+  }
 
   return (
     <div className="bg-white p-6 rounded-lg shadow-sm">
