@@ -26,7 +26,7 @@ interface ActiveCustomerCounterProps {
 }
 
 const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isRealTime }) => {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { isRTL } = useLanguage()
   
   const [displayCount, setDisplayCount] = useState(data.total)

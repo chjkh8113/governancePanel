@@ -14,7 +14,7 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/main-menu/current-status-historical-reports" element={<CurrentStatusHistoricalReports />} />
-            <Route path="/dashboard/customers" element={<CustomerAnalyticsDashboard />} />
+            <Route path="/main-menu/customers" element={<CustomerAnalyticsDashboard />} />
           </Routes>
         </MainLayout>
       </Router>

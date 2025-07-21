@@ -8,6 +8,7 @@ interface DailyActivityTimelineProps {
 }
 
 const DailyActivityTimeline: React.FC<DailyActivityTimelineProps> = ({ _data, _dateRange }) => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const _ = useTranslation()
 
   return (

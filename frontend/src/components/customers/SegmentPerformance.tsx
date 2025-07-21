@@ -1,10 +1,7 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { 
-  PieChart, 
   Users, 
-  TrendingUp, 
-  AlertTriangle, 
   ShieldAlert,
   UserPlus
 } from 'lucide-react';
@@ -44,10 +41,10 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
   data, 
   selectedSegment 
 }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
   if (!data) return null;
-
+  
   const { segments } = data;
 
   // Calculate total metrics
@@ -67,7 +64,7 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
       color: SEGMENT_COLORS[segmentKey as keyof typeof SEGMENT_COLORS],
       Icon: SEGMENT_ICONS[segmentKey as keyof typeof SEGMENT_ICONS],
     })).sort((a, b) => b.revenue - a.revenue);
-  }, [segments, i18n.language]);
+  }, [segments, t, totalCustomers, totalRevenue]);
 
   // Churn risk color classification
   const getChurnRiskColor = (risk: number) => {

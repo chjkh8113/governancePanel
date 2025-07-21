@@ -37,7 +37,7 @@ interface CohortAnalysisGridProps {
 }
 
 const CohortAnalysisGrid: React.FC<CohortAnalysisGridProps> = ({ data }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
   if (!data) return null;
 

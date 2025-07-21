@@ -4,7 +4,6 @@ import {
   TrendingUp, 
   TrendingDown, 
   BarChart, 
-  Calendar, 
   CloudSun, 
   AlertCircle 
 } from 'lucide-react';
@@ -28,7 +27,7 @@ interface TrendPredictorProps {
 }
 
 const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
   if (!data) return null;
 
@@ -44,7 +43,7 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
     data.seasonalFactors.map(factor => 
       t(`customer.analytics.seasonalFactors.${factor}`)
     ).join(', '),
-    [data.seasonalFactors, i18n.language]
+    [data.seasonalFactors, t]
   );
 
   // Determine overall trend direction

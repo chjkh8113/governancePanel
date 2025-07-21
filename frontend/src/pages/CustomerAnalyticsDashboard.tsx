@@ -63,10 +63,10 @@ const CustomerAnalyticsDashboard: React.FC = () => {
     return () => clearInterval(interval)
   }, [dashboardState.realTimeUpdates])
 
-  // Kept for potential future use
-const handleDateRangeChange = (range: string) => {
-  console.warn('Date range change not implemented', range);
-}
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const handleDateRangeChange = (range: string) => {
+    console.warn('Date range change not implemented', range);
+  }
 
   const handleSegmentFilter = (segment: string | null) => {
     setDashboardState(prev => ({ ...prev, selectedSegment: segment }))
