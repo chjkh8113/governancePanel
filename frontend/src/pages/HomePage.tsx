@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react'
 import { apiService } from '../services/api'
 import MetricsOverview from '../components/MetricsOverview'
+import RevenueChart from '../components/RevenueChart'
+import { getMockRevenueData } from '../data/mockRevenueData'
 
 function HomePage() {
   const [message, setMessage] = useState<string>('')
   const [loading, setLoading] = useState(true)
+  const [timeFilter, setTimeFilter] = useState<'daily' | 'weekly' | 'monthly' | 'quarterly' | 'yearly'>('monthly')
 
   useEffect(() => {
     const fetchMessage = async () => {
@@ -20,6 +23,12 @@ function HomePage() {
 
     fetchMessage()
   }, [])
+
+  const handleTimeFilterChange = (filter: string) => {
+    setTimeFilter(filter as 'daily' | 'weekly' | 'monthly' | 'quarterly' | 'yearly')
+  }
+
+  const revenueData = getMockRevenueData(timeFilter)
 
   return (
     <div className="space-y-6">
@@ -67,6 +76,22 @@ function HomePage() {
             <h3 className="text-sm font-medium text-purple-800 mb-1">Revenue</h3>
             <p className="text-2xl font-bold text-purple-900">$12.5k</p>
           </div>
+        </div>
+        
+        {/* Revenue Chart Section */}
+        <div className="mb-8">
+          <h2 className="text-xl font-semibold text-gray-800 mb-4">
+            Revenue Analytics
+          </h2>
+          <RevenueChart
+            data={revenueData}
+            timeFilter={timeFilter}
+            showComparison={true}
+            height={400}
+            onTimeFilterChange={handleTimeFilterChange}
+            loading={false}
+            error={null}
+          />
         </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
