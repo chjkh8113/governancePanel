@@ -30,7 +30,8 @@
    - Use `getByRole()` or more specific selectors when possible
    - Example: `expect(screen.getAllByText('24')).toHaveLength(2)`
    - **Critical**: Check for duplicate text content across components before writing tests
-   - Common duplicates: titles in both page and component headers (e.g., "Revenue Analytics")
+   - Common duplicates: titles in both page and component headers (e.g., "Revenue Analytics", "Active Users", "Pending Tasks")
+   - **Always verify count**: After layout changes, verify expected element counts are correct
 
 6. **Mock external dependencies properly**
    - Always mock chart libraries (recharts, d3, etc.) to avoid canvas/SVG issues
@@ -61,6 +62,11 @@ Before committing any code, ALWAYS run these checks:
    - Check for redundant type annotations on primitives
    - Verify switch statements with lexical declarations have proper scoping
    - Ensure test element selectors are specific enough
+   - **ESLint Fast Refresh check**: Verify context files don't export hooks (separate into hooks/ directory)
+5. **RTL Layout validation**:
+   - Test both LTR and RTL layouts if RTL support is implemented
+   - Verify directional utilities work correctly (`rtl:` prefixed classes)
+   - Check spacing and alignment in both directions
 
 ## ESLint Configuration Requirements
 
@@ -145,9 +151,14 @@ Required VS Code extensions:
    - Prevention: Always import React when using React.ReactNode
 
 5. **Multiple element text conflicts (test failures)**
-   - Error: "Found multiple elements" for duplicate text like "Revenue Analytics", "24"
+   - Error: "Found multiple elements" for duplicate text like "Revenue Analytics", "24", "Active Users", "Pending Tasks"
    - Fix: Use `getAllByText().toHaveLength(n)` instead of `getByText()`  
    - Prevention: Check for duplicate text across components before testing
+
+6. **React Fast Refresh ESLint violations**
+   - Error: "Fast refresh only works when a file only export components"
+   - Fix: Separate hooks and utilities from component files  
+   - Prevention: Use dedicated hooks/ directory for custom hooks, keep context files component-only
 
 ## Dashboard Layout Refactoring Patterns (Issue #15)
 
@@ -277,5 +288,61 @@ Required VS Code extensions:
     - Charts need explicit height props when container sizing changes
     - Use `height={350}` instead of relying on container auto-sizing
     - Test chart responsiveness in grid contexts
+
+## RTL Implementation Patterns (GitHub Actions Fix)
+
+### ESLint Fast Refresh Violations
+
+15. **Context and Hook Separation**
+    - **Problem**: React Fast Refresh requires files to export only components OR only utilities, not both
+    - **Pattern**: Create separate files for hooks and context providers
+    - **Solution**:
+      ```
+      src/contexts/DirectionContext.tsx  // Only export DirectionProvider component
+      src/hooks/useDirection.ts          // Only export useDirection hook  
+      ```
+    - **Prevention**: Use dedicated hooks/ directory, never export hooks from context files
+
+16. **RTL Toggle Implementation** 
+    - **UI Pattern**: Add toggle button in header/settings area
+    - **Icon**: Use `Languages` icon from lucide-react for RTL toggle
+    - **State Management**: Use React Context for global RTL state
+    - **Integration**: Wrap App with DirectionProvider at root level
+
+17. **Tailwind RTL Configuration**
+    - **Plugin Setup**: Add custom RTL utilities via Tailwind plugins
+    - **Direction Classes**: Use `dir="ltr"/"rtl"` attribute on container divs
+    - **Responsive RTL**: Use `rtl:` prefix for RTL-specific styles
+    - **Example**: `rtl:lg:mr-64` for RTL margin adjustments
+
+### Testing Multiple Text Elements After Layout Changes
+
+18. **Text Duplication Validation Pattern**
+    - **Issue**: Layout changes often create duplicate text across sections
+    - **Solution**: Always use `getAllByText().toHaveLength(n)` for potentially duplicate text
+    - **Validation Steps**:
+      1. Run test after layout changes
+      2. Count expected occurrences manually in UI
+      3. Update test with correct count: `.toHaveLength(actualCount)`
+    - **Common Duplicates**: Component titles, metric labels, action button text
+
+19. **Test Maintenance Strategy** 
+    - **Pattern**: After major layout refactors, expect test failures
+    - **Process**: 
+      1. Fix ESLint issues first (Fast Refresh violations)
+      2. Update text element counts in tests
+      3. Verify test logic still makes sense
+      4. Run full test suite before committing
+    - **Prevention**: Use more specific selectors (`getByRole`, `data-testid`) when possible
+
+### Error Recovery Workflow
+
+20. **GitHub Actions Failure Recovery Steps**
+    1. Check ESLint output first (most common failure)
+    2. Fix Fast Refresh violations by separating hooks
+    3. Update test element counts after layout changes
+    4. Verify build still succeeds locally
+    5. Push fixes and monitor new CI run
+    6. Update documentation with new patterns discovered
 
 This file should be updated whenever new patterns are discovered or rules change.
