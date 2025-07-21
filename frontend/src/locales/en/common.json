@@ -158,7 +158,14 @@
       "components": {
         "health-score": "Business Health Score",
         "live-indicator": "Live",
-        "real-time-overview": "Real-time business performance overview"
+        "real-time-overview": "Real-time business performance overview",
+        "score-label": "Score",
+        "health-status": {
+          "excellent": "All systems performing well. Continue monitoring key metrics.",
+          "good": "Good performance with some areas for improvement.",
+          "needs-attention": "Multiple areas need attention. Review recommendations.",
+          "critical": "Critical issues detected. Immediate action required."
+        }
       }
     }
   }

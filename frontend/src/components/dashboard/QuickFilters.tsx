@@ -1,6 +1,7 @@
 import React from 'react'
 import { Calendar, Filter } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useLanguage } from '../../hooks/useLanguage'
 
 interface QuickFiltersProps {
   selectedTimeRange: string
@@ -9,6 +10,7 @@ interface QuickFiltersProps {
 
 const QuickFilters: React.FC<QuickFiltersProps> = ({ selectedTimeRange, onTimeRangeChange }) => {
   const { t } = useTranslation()
+  const { isRTL } = useLanguage()
   
   const timeRanges = [
     { key: 'last24hours', label: t('common.dashboard-page.time-ranges.last-24-hours') },
@@ -19,8 +21,8 @@ const QuickFilters: React.FC<QuickFiltersProps> = ({ selectedTimeRange, onTimeRa
   ]
 
   return (
-    <div className="flex flex-wrap items-center gap-4">
-      <div className="flex items-center gap-2">
+    <div className={`flex flex-wrap items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+      <div className={`flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
         <Calendar className="icon-sm text-gray-500" />
         <span className="text-sm font-medium text-gray-700">{t('common.dashboard-page.time-ranges.time-range')}:</span>
       </div>
