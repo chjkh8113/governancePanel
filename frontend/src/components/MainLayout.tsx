@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Header from './Header'
 import Sidebar from './Sidebar'
-import { useDirection } from '../hooks/useDirection'
+import { useLanguage } from '../hooks/useLanguage'
 
 interface MainLayoutProps {
   children: React.ReactNode
@@ -9,7 +9,7 @@ interface MainLayoutProps {
 
 const MainLayout = ({ children }: MainLayoutProps) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
-  const { isRTL } = useDirection()
+  const { isRTL } = useLanguage()
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen)
