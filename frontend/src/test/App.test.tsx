@@ -47,7 +47,7 @@ describe('App', () => {
 
   it('renders revenue chart component', () => {
     render(<App />)
-    expect(screen.getByText('Revenue Analytics')).toBeInTheDocument()
+    expect(screen.getAllByText('Revenue Analytics')).toHaveLength(2)
     expect(screen.getByText('Track revenue trends with comparative analysis')).toBeInTheDocument()
   })
 })
