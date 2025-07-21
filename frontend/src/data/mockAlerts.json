@@ -1,0 +1,214 @@
+{
+  "alerts": [
+    {
+      "id": "alert-001",
+      "severity": "critical",
+      "message": {
+        "en": "Server CPU usage above 90% on web-server-01",
+        "fa": "استفاده از CPU سرور بالای 90% در وب-سرور-01"
+      },
+      "timestamp": "2024-01-20T09:15:00Z",
+      "source": "infrastructure",
+      "resolved": false,
+      "assignedTo": "DevOps Team",
+      "details": {
+        "en": "High CPU usage detected on web-server-01. Current usage: 94.2%. Immediate attention required.",
+        "fa": "استفاده بالای CPU در وب-سرور-01 تشخیص داده شد. استفاده فعلی: 94.2%. توجه فوری مورد نیاز است."
+      },
+      "actions": [
+        {
+          "en": "Scale up server resources",
+          "fa": "افزایش منابع سرور"
+        },
+        {
+          "en": "Check for memory leaks",
+          "fa": "بررسی نشت حافظه"
+        }
+      ]
+    },
+    {
+      "id": "alert-002",
+      "severity": "warning",
+      "message": {
+        "en": "Database connection pool reaching maximum capacity",
+        "fa": "استخر اتصال پایگاه داده به حداکثر ظرفیت می‌رسد"
+      },
+      "timestamp": "2024-01-20T08:45:00Z",
+      "source": "database",
+      "resolved": false,
+      "assignedTo": "Database Admin",
+      "details": {
+        "en": "Database connection pool at 85% capacity. Consider increasing pool size or optimizing queries.",
+        "fa": "استخر اتصال پایگاه داده در 85% ظرفیت. افزایش اندازه استخر یا بهینه‌سازی کوئری‌ها را در نظر بگیرید."
+      },
+      "actions": [
+        {
+          "en": "Increase connection pool size",
+          "fa": "افزایش اندازه استخر اتصال"
+        },
+        {
+          "en": "Optimize slow queries",
+          "fa": "بهینه‌سازی کوئری‌های کند"
+        }
+      ]
+    },
+    {
+      "id": "alert-003",
+      "severity": "info",
+      "message": {
+        "en": "Scheduled maintenance completed successfully",
+        "fa": "تعمیرات برنامه‌ریزی شده با موفقیت تکمیل شد"
+      },
+      "timestamp": "2024-01-20T07:30:00Z",
+      "source": "maintenance",
+      "resolved": true,
+      "assignedTo": "System Admin",
+      "details": {
+        "en": "Weekly server maintenance completed. All systems operating normally.",
+        "fa": "تعمیرات هفتگی سرور تکمیل شد. همه سیستم‌ها به طور عادی کار می‌کنند."
+      },
+      "actions": []
+    },
+    {
+      "id": "alert-004",
+      "severity": "critical",
+      "message": {
+        "en": "Payment gateway timeout errors increasing",
+        "fa": "افزایش خطاهای timeout درگاه پرداخت"
+      },
+      "timestamp": "2024-01-20T06:20:00Z",
+      "source": "payment",
+      "resolved": false,
+      "assignedTo": "Payment Team",
+      "details": {
+        "en": "Payment gateway response time exceeded 10 seconds for 15% of transactions in the last hour.",
+        "fa": "زمان پاسخ درگاه پرداخت برای 15% تراکنش‌ها در ساعت گذشته از 10 ثانیه تجاوز کرده است."
+      },
+      "actions": [
+        {
+          "en": "Contact payment provider",
+          "fa": "تماس با ارائه‌دهنده پرداخت"
+        },
+        {
+          "en": "Implement fallback gateway",
+          "fa": "پیاده‌سازی درگاه پشتیبان"
+        }
+      ]
+    },
+    {
+      "id": "alert-005",
+      "severity": "warning",
+      "message": {
+        "en": "Disk space usage above 80% on backup server",
+        "fa": "استفاده از فضای دیسک بالای 80% در سرور پشتیبان"
+      },
+      "timestamp": "2024-01-19T23:45:00Z",
+      "source": "storage",
+      "resolved": true,
+      "assignedTo": "Storage Admin",
+      "details": {
+        "en": "Backup server disk usage at 82%. Old backup files have been cleaned up.",
+        "fa": "استفاده از دیسک سرور پشتیبان در 82%. فایل‌های پشتیبان قدیمی پاک شده‌اند."
+      },
+      "actions": [
+        {
+          "en": "Archive old backups",
+          "fa": "آرشیو کردن پشتیبان‌های قدیمی"
+        }
+      ]
+    },
+    {
+      "id": "alert-006",
+      "severity": "info",
+      "message": {
+        "en": "New customer registration milestone reached",
+        "fa": "نقطه عطف ثبت نام مشتری جدید به دست آمد"
+      },
+      "timestamp": "2024-01-19T18:20:00Z",
+      "source": "business",
+      "resolved": true,
+      "assignedTo": "Business Team",
+      "details": {
+        "en": "Congratulations! We've reached 1,800+ active customers this month.",
+        "fa": "تبریک! ما در این ماه به بیش از 1800 مشتری فعال رسیده‌ایم."
+      },
+      "actions": []
+    },
+    {
+      "id": "alert-007",
+      "severity": "warning",
+      "message": {
+        "en": "API rate limit approaching for key client",
+        "fa": "محدودیت نرخ API برای کلاینت کلیدی نزدیک می‌شود"
+      },
+      "timestamp": "2024-01-19T15:10:00Z",
+      "source": "api",
+      "resolved": false,
+      "assignedTo": "API Team",
+      "details": {
+        "en": "Client 'enterprise-client-01' has used 85% of their API quota for this month.",
+        "fa": "کلاینت 'enterprise-client-01' 85% سهمیه API خود را برای این ماه استفاده کرده است."
+      },
+      "actions": [
+        {
+          "en": "Contact client about usage",
+          "fa": "تماس با کلاینت در مورد استفاده"
+        },
+        {
+          "en": "Offer plan upgrade",
+          "fa": "پیشنهاد ارتقاء طرح"
+        }
+      ]
+    }
+  ],
+  "severityLevels": {
+    "critical": {
+      "name": { "en": "Critical", "fa": "بحرانی" },
+      "color": "#dc2626",
+      "icon": "alert-triangle",
+      "priority": 1
+    },
+    "warning": {
+      "name": { "en": "Warning", "fa": "هشدار" },
+      "color": "#f59e0b",
+      "icon": "alert-circle",
+      "priority": 2
+    },
+    "info": {
+      "name": { "en": "Information", "fa": "اطلاعات" },
+      "color": "#3b82f6",
+      "icon": "info",
+      "priority": 3
+    }
+  },
+  "sources": {
+    "infrastructure": {
+      "name": { "en": "Infrastructure", "fa": "زیرساخت" },
+      "color": "#8b5cf6"
+    },
+    "database": {
+      "name": { "en": "Database", "fa": "پایگاه داده" },
+      "color": "#06b6d4"
+    },
+    "payment": {
+      "name": { "en": "Payment", "fa": "پرداخت" },
+      "color": "#22c55e"
+    },
+    "storage": {
+      "name": { "en": "Storage", "fa": "ذخیره‌سازی" },
+      "color": "#f59e0b"
+    },
+    "api": {
+      "name": { "en": "API", "fa": "رابط برنامه‌نویسی" },
+      "color": "#ef4444"
+    },
+    "business": {
+      "name": { "en": "Business", "fa": "تجاری" },
+      "color": "#10b981"
+    },
+    "maintenance": {
+      "name": { "en": "Maintenance", "fa": "تعمیر و نگهداری" },
+      "color": "#6b7280"
+    }
+  }
+}

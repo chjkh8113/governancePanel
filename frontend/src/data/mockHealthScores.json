@@ -1,0 +1,140 @@
+{
+  "healthScores": {
+    "overall": 85,
+    "financial": 92,
+    "customer": 78,
+    "infrastructure": 88,
+    "service": 82,
+    "lastUpdated": "2024-01-20T10:30:00Z"
+  },
+  "subScores": [
+    {
+      "id": "financial",
+      "name": {
+        "en": "Financial Health",
+        "fa": "وضعیت مالی"
+      },
+      "value": 92,
+      "trend": "up",
+      "change": 5.2,
+      "color": "green",
+      "description": {
+        "en": "Revenue growth and cash flow positive",
+        "fa": "رشد درآمد و جریان نقدی مثبت"
+      },
+      "subMetrics": [
+        {
+          "name": { "en": "Revenue Growth", "fa": "رشد درآمد" },
+          "value": 95,
+          "unit": "%"
+        },
+        {
+          "name": { "en": "Cash Flow", "fa": "جریان نقدی" },
+          "value": 88,
+          "unit": "%"
+        },
+        {
+          "name": { "en": "Profit Margin", "fa": "حاشیه سود" },
+          "value": 93,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "customer",
+      "name": {
+        "en": "Customer Health",
+        "fa": "وضعیت مشتریان"
+      },
+      "value": 78,
+      "trend": "down",
+      "change": -2.3,
+      "color": "yellow",
+      "description": {
+        "en": "Moderate churn rate, needs attention",
+        "fa": "نرخ ترک متوسط، نیاز به توجه"
+      },
+      "subMetrics": [
+        {
+          "name": { "en": "Customer Satisfaction", "fa": "رضایت مشتری" },
+          "value": 82,
+          "unit": "%"
+        },
+        {
+          "name": { "en": "Churn Rate", "fa": "نرخ ترک" },
+          "value": 74,
+          "unit": "%"
+        },
+        {
+          "name": { "en": "Support Response", "fa": "پاسخ پشتیبانی" },
+          "value": 79,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "name": {
+        "en": "Infrastructure Health",
+        "fa": "وضعیت زیرساخت"
+      },
+      "value": 88,
+      "trend": "up",
+      "change": 3.1,
+      "color": "green",
+      "description": {
+        "en": "Server performance optimal",
+        "fa": "عملکرد سرور بهینه"
+      },
+      "subMetrics": [
+        {
+          "name": { "en": "Server Uptime", "fa": "زمان فعالیت سرور" },
+          "value": 99.2,
+          "unit": "%"
+        },
+        {
+          "name": { "en": "CPU Usage", "fa": "استفاده پردازنده" },
+          "value": 75,
+          "unit": "%"
+        },
+        {
+          "name": { "en": "Memory Usage", "fa": "استفاده حافظه" },
+          "value": 82,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": {
+        "en": "Service Performance",
+        "fa": "عملکرد سرویس"
+      },
+      "value": 82,
+      "trend": "up",
+      "change": 1.8,
+      "color": "green",
+      "description": {
+        "en": "Service delivery on track",
+        "fa": "ارائه سرویس در مسیر صحیح"
+      },
+      "subMetrics": [
+        {
+          "name": { "en": "Response Time", "fa": "زمان پاسخ" },
+          "value": 85,
+          "unit": "%"
+        },
+        {
+          "name": { "en": "Error Rate", "fa": "نرخ خطا" },
+          "value": 78,
+          "unit": "%"
+        },
+        {
+          "name": { "en": "Throughput", "fa": "توان عملیاتی" },
+          "value": 84,
+          "unit": "%"
+        }
+      ]
+    }
+  ]
+}

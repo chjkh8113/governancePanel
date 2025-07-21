@@ -1,0 +1,184 @@
+{
+  "comparisons": {
+    "todayVsYesterday": {
+      "period": {
+        "current": { "en": "Today", "fa": "امروز" },
+        "previous": { "en": "Yesterday", "fa": "دیروز" }
+      },
+      "metrics": [
+        {
+          "name": { "en": "Revenue", "fa": "درآمد" },
+          "current": 142000,
+          "previous": 135000,
+          "change": 5.2,
+          "trend": "up",
+          "unit": "currency"
+        },
+        {
+          "name": { "en": "New Customers", "fa": "مشتریان جدید" },
+          "current": 23,
+          "previous": 18,
+          "change": 27.8,
+          "trend": "up",
+          "unit": "number"
+        },
+        {
+          "name": { "en": "Support Tickets", "fa": "تیکت‌های پشتیبانی" },
+          "current": 12,
+          "previous": 15,
+          "change": -20.0,
+          "trend": "down",
+          "unit": "number"
+        },
+        {
+          "name": { "en": "Server Uptime", "fa": "زمان فعالیت سرور" },
+          "current": 99.8,
+          "previous": 99.5,
+          "change": 0.3,
+          "trend": "up",
+          "unit": "percentage"
+        }
+      ]
+    },
+    "thisWeekVsLastWeek": {
+      "period": {
+        "current": { "en": "This Week", "fa": "این هفته" },
+        "previous": { "en": "Last Week", "fa": "هفته گذشته" }
+      },
+      "metrics": [
+        {
+          "name": { "en": "Revenue", "fa": "درآمد" },
+          "current": 985000,
+          "previous": 890000,
+          "change": 10.7,
+          "trend": "up",
+          "unit": "currency"
+        },
+        {
+          "name": { "en": "New Customers", "fa": "مشتریان جدید" },
+          "current": 156,
+          "previous": 142,
+          "change": 9.9,
+          "trend": "up",
+          "unit": "number"
+        },
+        {
+          "name": { "en": "Churn Rate", "fa": "نرخ ترک" },
+          "current": 2.3,
+          "previous": 3.1,
+          "change": -25.8,
+          "trend": "down",
+          "unit": "percentage"
+        },
+        {
+          "name": { "en": "Average Response Time", "fa": "میانگین زمان پاسخ" },
+          "current": 245,
+          "previous": 289,
+          "change": -15.2,
+          "trend": "down",
+          "unit": "milliseconds"
+        }
+      ]
+    },
+    "thisMonthVsLastMonth": {
+      "period": {
+        "current": { "en": "This Month", "fa": "این ماه" },
+        "previous": { "en": "Last Month", "fa": "ماه گذشته" }
+      },
+      "metrics": [
+        {
+          "name": { "en": "Revenue", "fa": "درآمد" },
+          "current": 4200000,
+          "previous": 3850000,
+          "change": 9.1,
+          "trend": "up",
+          "unit": "currency"
+        },
+        {
+          "name": { "en": "Active Customers", "fa": "مشتریان فعال" },
+          "current": 1847,
+          "previous": 1698,
+          "change": 8.8,
+          "trend": "up",
+          "unit": "number"
+        },
+        {
+          "name": { "en": "Customer Satisfaction", "fa": "رضایت مشتری" },
+          "current": 87.5,
+          "previous": 84.2,
+          "change": 3.9,
+          "trend": "up",
+          "unit": "percentage"
+        },
+        {
+          "name": { "en": "Infrastructure Costs", "fa": "هزینه‌های زیرساخت" },
+          "current": 350000,
+          "previous": 380000,
+          "change": -7.9,
+          "trend": "down",
+          "unit": "currency"
+        }
+      ]
+    }
+  },
+  "periodOptions": [
+    {
+      "key": "todayVsYesterday",
+      "name": { "en": "Today vs Yesterday", "fa": "امروز در برابر دیروز" }
+    },
+    {
+      "key": "thisWeekVsLastWeek", 
+      "name": { "en": "This Week vs Last Week", "fa": "این هفته در برابر هفته گذشته" }
+    },
+    {
+      "key": "thisMonthVsLastMonth",
+      "name": { "en": "This Month vs Last Month", "fa": "این ماه در برابر ماه گذشته" }
+    },
+    {
+      "key": "custom",
+      "name": { "en": "Custom Range", "fa": "بازه دلخواه" }
+    }
+  ],
+  "growthAnalysis": {
+    "startingValue": 3850000,
+    "endingValue": 4200000,
+    "components": [
+      {
+        "name": { "en": "New Customer Revenue", "fa": "درآمد مشتریان جدید" },
+        "value": 425000,
+        "type": "addition",
+        "color": "#22c55e"
+      },
+      {
+        "name": { "en": "Existing Customer Growth", "fa": "رشد مشتریان موجود" },
+        "value": 180000,
+        "type": "addition", 
+        "color": "#16a34a"
+      },
+      {
+        "name": { "en": "Upsell Revenue", "fa": "درآمد فروش ارتقایی" },
+        "value": 95000,
+        "type": "addition",
+        "color": "#15803d"
+      },
+      {
+        "name": { "en": "Customer Churn", "fa": "ترک مشتری" },
+        "value": -150000,
+        "type": "reduction",
+        "color": "#dc2626"
+      },
+      {
+        "name": { "en": "Service Downgrades", "fa": "تنزل سرویس" },
+        "value": -85000,
+        "type": "reduction",
+        "color": "#b91c1c"
+      },
+      {
+        "name": { "en": "Refunds", "fa": "بازپرداخت" },
+        "value": -115000,
+        "type": "reduction",
+        "color": "#991b1b"
+      }
+    ]
+  }
+}
