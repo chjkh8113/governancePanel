@@ -30,9 +30,9 @@ const MainLayout = ({ children }: MainLayoutProps) => {
           onClose={closeSidebar}
         />
         
-        <main className="flex-1 lg:ml-64 transition-all duration-300 ease-in-out">
-          <div className="p-6">
-            <div className="max-w-7xl mx-auto">
+        <main className="flex-1 lg:ml-64 rtl:lg:ml-0 rtl:lg:mr-64 transition-all duration-300 ease-in-out">
+          <div className="p-3 lg:p-6">
+            <div className="max-w-full mx-auto">
               {children}
             </div>
           </div>

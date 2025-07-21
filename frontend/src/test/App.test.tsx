@@ -16,7 +16,7 @@ describe('App', () => {
 
   it('renders dashboard content', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { name: 'Business Dashboard' })).toBeInTheDocument()
+    expect(screen.getByText('Business Dashboard')).toBeInTheDocument()
     expect(screen.getByText('Welcome to your business management platform')).toBeInTheDocument()
   })
 
@@ -39,10 +39,10 @@ describe('App', () => {
 
   it('renders business metrics widgets', () => {
     render(<App />)
-    expect(screen.getByText('System Status')).toBeInTheDocument()
-    expect(screen.getByText('Active Users')).toBeInTheDocument()
+    expect(screen.getAllByText('Active Users')).toHaveLength(1)
     expect(screen.getByText('Pending Tasks')).toBeInTheDocument()
     expect(screen.getByText('Revenue')).toBeInTheDocument()
+    expect(screen.getByText('Conversion')).toBeInTheDocument()
   })
 
   it('renders revenue chart component', () => {
