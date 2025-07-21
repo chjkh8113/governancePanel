@@ -13,8 +13,9 @@ Run `scripts/validate-code.sh` to automatically check:
    - ✅ TypeScript compilation succeeds
 
 2. **Test Quality** 
-   - ✅ All tests pass
+   - ✅ **All tests pass with `npm test -- --run`** (CRITICAL STEP)
    - ✅ No duplicate text conflicts
+   - ✅ i18n/context mocking properly configured
 
 3. **Code Patterns**
    - ✅ Switch case blocks properly scoped
@@ -37,9 +38,12 @@ Run `scripts/validate-code.sh` to automatically check:
 
 ### Before Committing:
 - [ ] Run validation script: `scripts/validate-code.sh`
+- [ ] **CRITICAL: Run `npm test -- --run` and verify all tests pass**
+- [ ] Run `npm run build` and verify build succeeds
 - [ ] Check GitHub Actions requirements pass locally
 - [ ] Verify no TypeScript compilation errors
 - [ ] Confirm all tests pass without warnings
+- [ ] Check all context hooks have matching providers or are mocked
 
 ## Common Error Prevention Commands
 
@@ -58,6 +62,16 @@ grep -L "import.*React" src/test/*.tsx
 
 # Check switch statement case blocks  
 grep -A 3 -B 1 "case.*:" src/ --include="*.ts" --include="*.tsx"
+
+# CRITICAL: Run tests before committing
+cd frontend && npm test -- --run
+
+# Check context hook dependencies
+grep -r "useDirection\|useLanguage" src/components/ src/pages/
+grep -r "DirectionContext\|LanguageContext" src/contexts/
+
+# Verify build works
+cd frontend && npm run build
 ```
 
 ## GitHub Actions Failure Recovery
