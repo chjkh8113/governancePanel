@@ -31,7 +31,7 @@ interface DashboardState {
   lastUpdated: Date
 }
 
-const CurrentStatusDashboard: React.FC = () => {
+const CurrentStatusHistoricalReports: React.FC = () => {
   const { t } = useTranslation()
   const { isRTL } = useLanguage()
 
@@ -101,9 +101,12 @@ const CurrentStatusDashboard: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-xl font-bold text-gray-900">
-              {t('common.navigation.dashboard-submenu.current-status')}
+              Current Status & Historical Reports
             </h1>
             <p className="text-sm text-gray-600 mt-1">
+              Comprehensive business intelligence with real-time monitoring and historical analysis
+            </p>
+            <p className="text-xs text-gray-500 mt-1">
               {isRTL 
                 ? `آخرین بروزرسانی: ${dashboardState.lastUpdated.toLocaleString('fa-IR')}`
                 : `Last updated: ${dashboardState.lastUpdated.toLocaleString()}`
@@ -263,4 +266,4 @@ const CurrentStatusDashboard: React.FC = () => {
   )
 }
 
-export default CurrentStatusDashboard
+export default CurrentStatusHistoricalReports

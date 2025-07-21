@@ -65,10 +65,10 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       isActive: true,
       submenu: [
         {
-          id: 'current-status',
-          label: t('common.navigation.dashboard-submenu.current-status'),
+          id: 'current-status-historical-reports',
+          label: 'Current Status & Historical Reports',
           icon: <TrendingUp className="icon-xs" />,
-          href: '/dashboard/current-status'
+          href: '/dashboard/current-status-historical-reports'
         },
         {
           id: 'total-customers',
