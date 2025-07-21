@@ -766,4 +766,81 @@ Required VS Code extensions:
     - **Value Proposition**: Simple tests that work > complex tests that fail
     - **Development Flow**: TypeScript + ESLint + build validation catches most real issues
 
+## Menu and Navigation Refactoring Patterns (Issue #31)
+
+### Systematic Menu Renaming Process
+
+62. **Complete Menu Name Changes**
+    - **Pattern**: When renaming navigation menus, update ALL references systematically
+    - **Required Updates**:
+      1. Translation files: `en/common.json` and `fa/common.json`
+      2. Navigation component: Update menu ID, label translation key, and submenu keys
+      3. Routing configuration: Update all route paths in App.tsx
+      4. Page components: Update translation key references  
+      5. Test files: Update both setup mocks and test expectations
+      6. GitHub Actions: Update workflow comments and validation messages
+    - **Critical**: Missing any of these causes navigation failures
+
+63. **i18n Key Naming Convention**
+    - **Pattern**: Use kebab-case for translation keys: `main-menu`, `main-menu-submenu`
+    - **Structure**: `common.navigation.[menu-name]` and `common.navigation.[menu-name]-submenu.[item]`
+    - **Example**: `dashboard` → `main-menu`, `dashboard-submenu` → `main-menu-submenu`
+    - **Consistency**: Update ALL translation key references across components
+
+64. **URL Structure Changes**
+    - **Pattern**: When changing menu names, update URL paths consistently
+    - **Structure**: `/[menu-name]/[submenu-item]` format
+    - **Example**: `/dashboard/current-status-historical-reports` → `/main-menu/current-status-historical-reports`
+    - **Update Locations**: App.tsx routes, Sidebar.tsx href attributes
+    - **Testing**: Verify navigation works after URL changes
+
+65. **Bilingual Menu Updates**
+    - **English**: Use clear, descriptive names (e.g., "Main Menu" vs "Dashboard")
+    - **Persian**: Use culturally appropriate translations (`منوی اصلی` for "Main Menu")
+    - **Consistency**: Ensure both languages reflect the same conceptual change
+    - **Validation**: Test menu display in both LTR and RTL layouts
+
+66. **Test File Maintenance for Menu Changes**
+    - **Setup Mocks**: Update translation key mocks in `test/setup.ts`
+    - **Test Expectations**: Update text expectations in test files
+    - **Comments**: Update test descriptions to reflect new menu names
+    - **Pattern**: When menu text changes, tests that verify text presence must be updated
+
+67. **GitHub Actions Workflow Updates**
+    - **Comments**: Update validation step descriptions to use new terminology
+    - **Echo Messages**: Update console output messages in workflow validation
+    - **Consistency**: Maintain professional terminology throughout CI/CD pipeline
+    - **Documentation**: Workflow comments serve as documentation for new developers
+
+### Quality Validation for Menu Renaming
+
+68. **Menu Renaming Validation Checklist**
+    - [ ] English translation key updated and functional
+    - [ ] Persian translation key updated and functional
+    - [ ] All route paths updated and accessible
+    - [ ] Navigation clicks work correctly
+    - [ ] Test files pass with new menu names
+    - [ ] GitHub Actions workflow runs successfully
+    - [ ] Both LTR and RTL layouts display correctly
+    - [ ] No broken links or 404 errors
+    - [ ] Bundle builds without errors
+    - [ ] ESLint passes with zero warnings
+
+### Error Prevention for Navigation Changes
+
+69. **Common Pitfalls in Menu Renaming**
+    - **Missing Translation Keys**: Forgetting to update submenu key names causes display failures
+    - **Inconsistent URL Updates**: Updating routes but not navigation hrefs (or vice versa)
+    - **Test File Oversights**: Forgetting to update test mocks leads to test failures  
+    - **Workflow Comments**: Not updating CI/CD comments creates confusion for developers
+    - **Bilingual Consistency**: Updating English but forgetting Persian translations
+
+70. **Systematic Verification Process**
+    1. **Build Test**: `npm run build` - Must succeed without errors
+    2. **Lint Test**: `npm run lint` - Must pass with zero warnings
+    3. **Unit Tests**: `npm test` - All tests must pass
+    4. **Manual Navigation**: Click through all menu items to verify functionality
+    5. **Language Toggle**: Test menu display in both English and Persian
+    6. **RTL Layout**: Verify menu still works correctly in RTL mode
+
 This file should be updated whenever new patterns are discovered or rules change.
