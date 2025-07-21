@@ -9,7 +9,7 @@ interface RevenueData {
 // Generate mock data for different time periods
 const generateMockData = (
   timeFilter: 'daily' | 'weekly' | 'monthly' | 'quarterly' | 'yearly',
-  baseAmount: number = 50000
+  baseAmount = 50000
 ): RevenueData[] => {
   const data: RevenueData[] = []
   const now = new Date()
@@ -83,21 +83,23 @@ const generateMockData = (
         label = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
         period = date.toISOString().split('T')[0]
         break
-      case 'weekly':
+      case 'weekly': {
         const weekStart = new Date(date)
         weekStart.setDate(date.getDate() - date.getDay())
         label = `Week of ${weekStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`
         period = `${weekStart.getFullYear()}-W${Math.ceil((weekStart.getTime() - new Date(weekStart.getFullYear(), 0, 1).getTime()) / (7 * 24 * 60 * 60 * 1000))}`
         break
+      }
       case 'monthly':
         label = date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })
         period = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
         break
-      case 'quarterly':
+      case 'quarterly': {
         const quarter = Math.floor(date.getMonth() / 3) + 1
         label = `Q${quarter} ${date.getFullYear()}`
         period = `${date.getFullYear()}-Q${quarter}`
         break
+      }
       case 'yearly':
         label = date.getFullYear().toString()
         period = date.getFullYear().toString()
