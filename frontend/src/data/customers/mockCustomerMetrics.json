@@ -1,0 +1,42 @@
+{
+  "customerMetrics": {
+    "total": 15420,
+    "netChange": 234,
+    "percentChange": 1.54,
+    "comparisonPeriod": "last-jalali-month",
+    "sparklineData": [
+      { "jalaliDate": "1403/04/28", "value": 15186 },
+      { "jalaliDate": "1403/04/29", "value": 15201 },
+      { "jalaliDate": "1403/04/30", "value": 15218 },
+      { "jalaliDate": "1403/05/01", "value": 15234 },
+      { "jalaliDate": "1403/05/02", "value": 15267 },
+      { "jalaliDate": "1403/05/03", "value": 15298 },
+      { "jalaliDate": "1403/05/04", "value": 15342 },
+      { "jalaliDate": "1403/05/05", "value": 15378 },
+      { "jalaliDate": "1403/05/06", "value": 15420 }
+    ],
+    "lastUpdated": "1403/05/06 14:30:00",
+    "previousPeriodTotal": 15186,
+    "growthRate": 1.54,
+    "monthlyGrowthHistory": [
+      { "jalaliMonth": "1403/02", "growth": 2.1 },
+      { "jalaliMonth": "1403/03", "growth": 1.8 },
+      { "jalaliMonth": "1403/04", "growth": 1.2 },
+      { "jalaliMonth": "1403/05", "growth": 1.54 }
+    ],
+    "comparisonText": {
+      "en": "Since last month",
+      "fa": "از ماه گذشته"
+    },
+    "trendDirection": "up",
+    "confidenceLevel": 0.85
+  },
+  "realTimeMetrics": {
+    "signupsToday": 47,
+    "cancellationsToday": 12,
+    "netChangeToday": 35,
+    "activeNow": 8934,
+    "peakTimeToday": "14:30",
+    "todayJalaliDate": "1403/05/06"
+  }
+}
