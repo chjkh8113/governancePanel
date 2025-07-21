@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { 
   LayoutDashboard, 
   Users, 
@@ -55,6 +56,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
   const [expandedItems, setExpandedItems] = useState<string[]>([])
   const { t } = useTranslation()
   const { isRTL } = useLanguage()
+  const navigate = useNavigate()
 
   const menuItems: MenuItem[] = [
     {
@@ -66,7 +68,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       submenu: [
         {
           id: 'current-status-historical-reports',
-          label: 'Current Status & Historical Reports',
+          label: t('common.navigation.dashboard-submenu.current-status'),
           icon: <TrendingUp className="icon-xs" />,
           href: '/dashboard/current-status-historical-reports'
         },
@@ -484,6 +486,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
             if (hasSubmenu) {
               toggleExpanded(item.id)
             } else {
+              navigate(item.href)
               onClose()
             }
           }}

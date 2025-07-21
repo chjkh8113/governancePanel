@@ -101,10 +101,13 @@ const CurrentStatusHistoricalReports: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-xl font-bold text-gray-900">
-              Current Status & Historical Reports
+              {t('common.navigation.dashboard-submenu.current-status')}
             </h1>
             <p className="text-sm text-gray-600 mt-1">
-              Comprehensive business intelligence with real-time monitoring and historical analysis
+              {isRTL 
+                ? 'هوش تجاری جامع با نظارت بلادرنگ و تجزیه و تحلیل تاریخی'
+                : 'Comprehensive business intelligence with real-time monitoring and historical analysis'
+              }
             </p>
             <p className="text-xs text-gray-500 mt-1">
               {isRTL 
