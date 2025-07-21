@@ -966,4 +966,154 @@ Required VS Code extensions:
     - **Business Terminology**: Maintain glossary of business terms in both languages
     - **User Preferences**: Consider user language preference persistence
 
+## Persian Calendar and Business Intelligence Patterns (Critical Cultural Adaptation)
+
+### Jalali Calendar Implementation Requirements
+
+86. **Persian Week Structure**
+    - **Pattern**: Persian calendar week starts Saturday and ends Friday (not Sunday-Saturday)
+    - **Order**: Saturday, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday
+    - **Implementation**: Always use full Persian day names, never abbreviated forms
+    - **Translation**: Use complete day names: "شنبه"، "یکشنبه"، "دوشنبه" etc.
+    - **Critical**: Week ordering affects calendar components, heatmaps, and date pickers
+
+87. **Persian Day Names Standards**
+    - **Full Names Required**: Never use short forms like "یکش" - always use "یکشنبه"
+    - **Professional Context**: Business applications require complete, formal day names
+    - **Consistency**: Use same naming convention across all calendar components
+    - **Cultural Accuracy**: Maintains professional Persian business standards
+
+88. **Nowruz Holiday Period Business Logic**
+    - **Definition**: First 15 days of Farvardin (Persian New Year - March 21-April 5 approximately)
+    - **Business Impact**: Sales reports drop to under 10% of normal activity
+    - **Implementation**: Special handling in charts, graphs, and KPI calculations
+    - **Visual Indicators**: Use distinct colors (red/orange) to highlight holiday periods
+    - **Data Modeling**: Apply 0.05-0.10 multiplier to normal sales figures during Nowruz
+
+89. **Persian Seasonal Sales Patterns**
+    - **Peak Periods**: End of Q2 (Shahrivar - September) and end of Q4 (Esfand - March)
+    - **Peak Multipliers**: 1.8x normal for Q2 end, 2.2x normal for Q4 end
+    - **Visual Representation**: Use green colors for peak seasons in charts
+    - **Business Intelligence**: Show sales spikes prominently in trend analysis
+    - **Strategic Importance**: Help businesses plan inventory and marketing campaigns
+
+90. **Jalali Quarter System**
+    - **Q1**: Farvardin, Ordibehesht, Khordad (Spring - Mar-Jun)
+    - **Q2**: Tir, Mordad, Shahrivar (Summer - Jun-Sep) - Peak at end
+    - **Q3**: Mehr, Aban, Azar (Autumn - Sep-Dec)
+    - **Q4**: Dey, Bahman, Esfand (Winter - Dec-Mar) - Peak at end
+    - **Implementation**: Quarter-based reporting and comparisons
+
+### Technical Implementation Patterns
+
+91. **Persian Calendar Utilities**
+    - **File Location**: `src/utils/jalaliCalendar.ts`
+    - **Core Functions**: Date conversion, business period detection, sales pattern application
+    - **Integration**: Import and use in dashboard components and mock data generation
+    - **Pattern**: `applyPersianBusinessPatterns(baseValue, date, includeVariation)`
+    - **Purpose**: Automatically adjust mock data to reflect realistic Persian business cycles
+
+92. **Visual Indicators for Business Periods**
+    - **Normal Periods**: Blue colors (`rgba(59, 130, 246, opacity)`)
+    - **Peak Seasons**: Green colors (`rgba(34, 197, 94, opacity)`)
+    - **Nowruz Holiday**: Red colors (`rgba(244, 63, 94, opacity)`)
+    - **Implementation**: Conditional color application in heatmaps and charts
+    - **Legend**: Always provide legend explaining color coding
+
+93. **Mock Data Enhancement Patterns**
+    - **Pattern**: Enhance mock data generation with Persian business intelligence
+    - **Integration**: Import jalaliCalendar utilities in mockRevenueData.ts
+    - **Application**: Apply business multipliers to base sales figures
+    - **Realism**: Generate data that reflects actual Persian business patterns
+    - **Metadata**: Include business period information in data objects
+
+94. **Calendar Component Adaptations**
+    - **Week Start**: Always start calendar grids with Saturday
+    - **Day Names**: Use complete Persian day names from translation files
+    - **Ordering**: `['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri']` for Persian layout
+    - **Color Coding**: Apply business period colors to calendar days
+    - **Tooltips**: Show business period information in calendar tooltips
+
+### Cultural Business Intelligence Integration
+
+95. **Persian Business Terminology Enhancement**
+    - **Nowruz Terms**: "دوره نوروز" (Nowruz Period), "تعطیلات نوروز" (Nowruz Holidays)
+    - **Peak Season Terms**: "فصل اوج" (Peak Season), "اوج فروش" (Sales Peak)
+    - **Calendar Terms**: "تقویم جلالی" (Jalali Calendar), "هفته از شنبه شروع می‌شود" (Week starts Saturday)
+    - **Business Impact**: "تأثیر تجاری" (Business Impact), "الگوی فروش" (Sales Pattern)
+
+96. **Dashboard Enhancement Patterns**
+    - **Seasonal Insights**: Show why sales are low/high based on Persian calendar
+    - **Predictive Analytics**: Highlight upcoming peak periods for business planning
+    - **Holiday Warnings**: Alert users about Nowruz impact on business metrics
+    - **Cultural Context**: Provide business intelligence specific to Iranian market
+    - **User Education**: Explain Persian business patterns through UI elements
+
+97. **Data Visualization Standards**
+    - **Trend Charts**: Clearly mark Nowruz dips and seasonal peaks
+    - **Heatmaps**: Use Persian week ordering and appropriate color schemes
+    - **KPI Widgets**: Account for seasonal variations in target calculations
+    - **Executive Summaries**: Include Persian calendar context in business insights
+    - **Export Features**: Ensure exported data includes Persian calendar metadata
+
+### Quality Assurance for Persian Calendar Features
+
+98. **Persian Calendar Validation Checklist**
+    - [ ] Week starts with Saturday in all calendar components
+    - [ ] Complete Persian day names used (no abbreviations)
+    - [ ] Nowruz period (first 15 days of Farvardin) properly identified
+    - [ ] Sales data shows realistic dips during Nowruz (under 10%)
+    - [ ] Peak seasons (end Q2, end Q4) show appropriate sales increases
+    - [ ] Color coding correctly identifies normal, peak, and holiday periods
+    - [ ] Persian month names and business terms properly translated
+    - [ ] Mock data reflects realistic Persian business patterns
+    - [ ] Charts and visualizations respect Persian calendar ordering
+    - [ ] Cultural business context preserved in UI/UX design
+
+99. **Business Intelligence Accuracy Standards**
+    - **Nowruz Impact**: 5-10% of normal sales during first 15 days of year
+    - **Q2 Peak**: 180% of normal sales during end of Shahrivar (late September)
+    - **Q4 Peak**: 220% of normal sales during end of Esfand (late March)
+    - **Normal Periods**: 100-120% variation based on quarter
+    - **Visual Indicators**: Color-coded periods with explanatory legends
+
+100. **Cultural Adaptation Implementation Guidelines**
+     - **User Experience**: Persian users should see familiar business patterns
+     - **Business Value**: Helps Iranian businesses understand their market cycles
+     - **Technical Excellence**: Demonstrates deep cultural and business understanding
+     - **Scalability**: Patterns can be applied to other Persian calendar features
+     - **Maintenance**: Keep Persian business intelligence updated with real market data
+
+### Error Prevention for Persian Calendar Features
+
+101. **Common Cultural Implementation Mistakes**
+     - **Week Start**: Using Sunday-Saturday ordering instead of Saturday-Friday
+     - **Day Names**: Using abbreviated forms instead of complete Persian names
+     - **Holiday Impact**: Not accounting for Nowruz business impact
+     - **Seasonal Patterns**: Missing the significance of Q2/Q4 end peaks
+     - **Color Coding**: Using generic colors instead of Persian business context colors
+
+102. **Technical Integration Pitfalls**
+     - **Date Conversion**: Incorrect Gregorian to Jalali date approximations
+     - **Business Logic**: Not applying seasonal multipliers to mock data
+     - **UI Components**: Hardcoding Western calendar assumptions
+     - **Translation Keys**: Missing Persian business terminology
+     - **Testing**: Not validating Persian calendar functionality
+
+### Future Persian Calendar Enhancements
+
+103. **Advanced Features Roadmap**
+     - **Accurate Jalali Conversion**: Replace approximation with precise conversion library
+     - **Regional Variations**: Support for different Persian calendar implementations
+     - **Historical Analysis**: Multi-year Persian business pattern analysis
+     - **Predictive Intelligence**: AI-powered Persian business cycle predictions
+     - **Cultural Holidays**: Expand beyond Nowruz to include other Persian holidays
+
+104. **Integration with Real Business Data**
+     - **API Enhancement**: Support Persian calendar metadata in backend APIs
+     - **Database Schema**: Store business period information with transaction data
+     - **Reporting**: Generate Persian calendar-aware business reports
+     - **Analytics**: Persian calendar-based business intelligence dashboards
+     - **User Preferences**: Allow users to choose Persian or Gregorian calendar views
+
 This file should be updated whenever new patterns are discovered or rules change.

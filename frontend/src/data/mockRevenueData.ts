@@ -1,9 +1,16 @@
+import { applyPersianBusinessPatterns, approximateJalaliDate, getBusinessPeriod } from '../utils/jalaliCalendar'
+
 interface RevenueData {
   period: string
   timestamp: number
   current: number
   previous: number
   label: string
+  jalaliInfo?: {
+    businessPeriod: string
+    salesMultiplier: number
+    isHoliday: boolean
+  }
 }
 
 // Generate mock data for different time periods
@@ -63,17 +70,28 @@ const generateMockData = (
     const date = dateGenerator(i)
     const timestamp = date.getTime()
     
-    // Generate realistic revenue with some trends and seasonality
+    // Apply Persian business patterns and seasonality
     const trendFactor = 1 + (i / periods) * 0.3 // 30% growth trend
-    const seasonality = 1 + 0.2 * Math.sin((i / periods) * 2 * Math.PI) // ±20% seasonal variation
-    const randomVariation = 0.8 + Math.random() * 0.4 // ±20% random variation
+    const baseSeasonality = 1 + 0.2 * Math.sin((i / periods) * 2 * Math.PI) // ±20% seasonal variation
     
-    const current = Math.round(baseAmount * trendFactor * seasonality * randomVariation)
+    // Apply Persian calendar business patterns
+    const baseValue = baseAmount * trendFactor * baseSeasonality
+    const current = applyPersianBusinessPatterns(baseValue, date, true)
     
-    // Previous period data (offset by one period)
-    const previousSeasonality = 1 + 0.2 * Math.sin(((i - 1) / periods) * 2 * Math.PI)
-    const previousVariation = 0.8 + Math.random() * 0.4
-    const previous = Math.round(baseAmount * (trendFactor * 0.9) * previousSeasonality * previousVariation)
+    // Previous period data with Persian patterns
+    const previousDate = new Date(date)
+    previousDate.setDate(previousDate.getDate() - 30) // Previous month for comparison
+    const previousBaseValue = baseAmount * (trendFactor * 0.9) * baseSeasonality
+    const previous = applyPersianBusinessPatterns(previousBaseValue, previousDate, true)
+    
+    // Get Jalali calendar information
+    const jalaliDate = approximateJalaliDate(date)
+    const businessPeriod = getBusinessPeriod(jalaliDate)
+    const jalaliInfo = {
+      businessPeriod: businessPeriod.description,
+      salesMultiplier: businessPeriod.salesMultiplier,
+      isHoliday: jalaliDate.isHoliday
+    }
 
     let label: string
     let period: string
@@ -111,7 +129,8 @@ const generateMockData = (
       timestamp,
       current,
       previous,
-      label
+      label,
+      jalaliInfo
     })
   }
 

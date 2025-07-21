@@ -230,7 +230,10 @@
         "impact-label": "Impact",
         "timeline-label": "Timeline",
         "services": "services",
-        "tickets": "tickets"
+        "tickets": "tickets",
+        "normal-period": "Normal Period",
+        "peak-season": "Peak Season", 
+        "nowruz-period": "Nowruz Holiday"
       }
     },
     "days": {

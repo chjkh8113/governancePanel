@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
+import { approximateJalaliDate, getBusinessPeriod } from '../../utils/jalaliCalendar'
 
 interface HeatmapData {
   date: string
@@ -24,8 +25,25 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
   const { isRTL } = useLanguage()
   const [selectedMetric, setSelectedMetric] = useState('revenue')
 
-  const getIntensityColor = (intensity: number): string => {
+  const getIntensityColor = (intensity: number, date?: string): string => {
     const opacity = Math.max(0.1, intensity)
+    
+    // Apply different colors based on Persian business periods
+    if (date) {
+      const jalaliDate = approximateJalaliDate(new Date(date))
+      const businessPeriod = getBusinessPeriod(jalaliDate)
+      
+      switch (businessPeriod.type) {
+        case 'nowruz':
+          return `rgba(244, 63, 94, ${opacity})` // Red for holidays
+        case 'peak_q2':
+        case 'peak_q4':
+          return `rgba(34, 197, 94, ${opacity})` // Green for peak seasons
+        default:
+          return `rgba(59, 130, 246, ${opacity})` // Blue for normal
+      }
+    }
+    
     return `rgba(59, 130, 246, ${opacity})`
   }
 
@@ -48,8 +66,9 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
 
   // Generate a simple grid layout for the last 20 days
   const generateCalendarGrid = () => {
+    // Persian/Jalali calendar week starts Saturday and ends Friday
     const days = isRTL ? 
-      [t('common.days.short.sun'), t('common.days.short.mon'), t('common.days.short.tue'), t('common.days.short.wed'), t('common.days.short.thu'), t('common.days.short.fri'), t('common.days.short.sat')] :
+      [t('common.days.full.sat'), t('common.days.full.sun'), t('common.days.full.mon'), t('common.days.full.tue'), t('common.days.full.wed'), t('common.days.full.thu'), t('common.days.full.fri')] :
       ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
     const weeks = []
     
@@ -106,7 +125,7 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
       <div className="mb-4">
         <div className="grid grid-cols-7 gap-1 text-xs text-gray-500 mb-2">
           {(isRTL ? 
-            [t('common.days.short.sun'), t('common.days.short.mon'), t('common.days.short.tue'), t('common.days.short.wed'), t('common.days.short.thu'), t('common.days.short.fri'), t('common.days.short.sat')] :
+            [t('common.days.full.sat'), t('common.days.full.sun'), t('common.days.full.mon'), t('common.days.full.tue'), t('common.days.full.wed'), t('common.days.full.thu'), t('common.days.full.fri')] :
             ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
           ).map(day => (
             <div key={day} className="text-center py-1">
@@ -123,7 +142,7 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
                   {day ? (
                     <div
                       className="w-full h-full rounded border border-gray-200 hover:border-blue-300 cursor-pointer transition-colors flex items-center justify-center group relative"
-                      style={{ backgroundColor: getIntensityColor(day.intensity) }}
+                      style={{ backgroundColor: getIntensityColor(day.intensity, day.date) }}
                       title={`${new Date(day.date).toLocaleDateString(isRTL ? 'fa-IR' : 'en-US')}: ${formatValue(day.value, selectedMetric)}`}
                     >
                       <span className="text-xs font-medium text-gray-700 opacity-0 group-hover:opacity-100">
@@ -147,18 +166,36 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
       </div>
 
       {/* Legend */}
-      <div className="flex items-center justify-between text-xs text-gray-500">
-        <span>{t('common.dashboard-page.components.less')}</span>
-        <div className="flex items-center gap-1">
-          {[0.1, 0.3, 0.5, 0.7, 1.0].map((intensity, index) => (
-            <div
-              key={index}
-              className="w-3 h-3 rounded border"
-              style={{ backgroundColor: getIntensityColor(intensity) }}
-            />
-          ))}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between text-xs text-gray-500">
+          <span>{t('common.dashboard-page.components.less')}</span>
+          <div className="flex items-center gap-1">
+            {[0.1, 0.3, 0.5, 0.7, 1.0].map((intensity, index) => (
+              <div
+                key={index}
+                className="w-3 h-3 rounded border"
+                style={{ backgroundColor: getIntensityColor(intensity) }}
+              />
+            ))}
+          </div>
+          <span>{t('common.dashboard-page.components.more')}</span>
         </div>
-        <span>{t('common.dashboard-page.components.more')}</span>
+        
+        {/* Persian Business Period Legend */}
+        <div className="flex items-center justify-center gap-4 text-xs text-gray-600 pt-2 border-t">
+          <div className="flex items-center gap-1">
+            <div className="w-3 h-3 rounded border" style={{ backgroundColor: 'rgba(59, 130, 246, 0.6)' }} />
+            <span>{t('common.dashboard-page.components.normal-period')}</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <div className="w-3 h-3 rounded border" style={{ backgroundColor: 'rgba(34, 197, 94, 0.6)' }} />
+            <span>{t('common.dashboard-page.components.peak-season')}</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <div className="w-3 h-3 rounded border" style={{ backgroundColor: 'rgba(244, 63, 94, 0.6)' }} />
+            <span>{t('common.dashboard-page.components.nowruz-period')}</span>
+          </div>
+        </div>
       </div>
     </div>
   )

@@ -229,19 +229,65 @@
         },
         "impact-label": "تأثیر",
         "timeline-label": "بازه زمانی",
+        "jalali-calendar": "تقویم جلالی",
+        "week-starts-saturday": "هفته از شنبه شروع می‌شود",
         "services": "سرویس",
-        "tickets": "تیکت"
+        "tickets": "تیکت",
+        "nowruz-period": "دوره نوروز",
+        "holiday-season": "فصل تعطیلات",
+        "peak-season": "فصل اوج فروش",
+        "low-activity": "فعالیت کم",
+        "normal-period": "دوره عادی",
+        "peak-season": "فصل اوج"
       }
     },
     "days": {
       "short": {
-        "sun": "یکش",
-        "mon": "دوش",
-        "tue": "سهش",
-        "wed": "چهارش",
-        "thu": "پنجش",
+        "sun": "یکشنبه",
+        "mon": "دوشنبه", 
+        "tue": "سه‌شنبه",
+        "wed": "چهارشنبه",
+        "thu": "پنج‌شنبه",
         "fri": "جمعه",
         "sat": "شنبه"
+      },
+      "full": {
+        "sun": "یکشنبه",
+        "mon": "دوشنبه",
+        "tue": "سه‌شنبه", 
+        "wed": "چهارشنبه",
+        "thu": "پنج‌شنبه",
+        "fri": "جمعه",
+        "sat": "شنبه"
+      },
+      "jalali_order": ["sat", "sun", "mon", "tue", "wed", "thu", "fri"]
+    },
+    "jalali_calendar": {
+      "months": {
+        "farvardin": "فروردین",
+        "ordibehesht": "اردیبهشت", 
+        "khordad": "خرداد",
+        "tir": "تیر",
+        "mordad": "مرداد",
+        "shahrivar": "شهریور",
+        "mehr": "مهر",
+        "aban": "آبان",
+        "azar": "آذر",
+        "dey": "دی",
+        "bahman": "بهمن",
+        "esfand": "اسفند"
+      },
+      "quarters": {
+        "q1": "فصل اول (فروردین-خرداد)",
+        "q2": "فصل دوم (تیر-شهریور)",
+        "q3": "فصل سوم (مهر-آذر)",
+        "q4": "فصل چهارم (دی-اسفند)"
+      },
+      "business_patterns": {
+        "nowruz_period": "15 روز اول فروردین",
+        "nowruz_impact": "فروش کمتر از 10% روزهای عادی",
+        "peak_seasons": "پایان شهریور و پایان اسفند",
+        "peak_description": "اوج فروش در پایان فصل دوم و چهارم"
       }
     }
   }
