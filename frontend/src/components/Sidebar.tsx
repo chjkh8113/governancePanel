@@ -11,7 +11,8 @@ import {
   ChevronDown,
   ChevronRight
 } from 'lucide-react'
-import { useDirection } from '../hooks/useDirection'
+import { useTranslation } from 'react-i18next'
+import { useLanguage } from '../hooks/useLanguage'
 
 interface SidebarProps {
   isOpen: boolean
@@ -29,55 +30,56 @@ interface MenuItem {
 
 const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
   const [expandedItems, setExpandedItems] = useState<string[]>([])
-  const { isRTL } = useDirection()
+  const { t } = useTranslation()
+  const { isRTL } = useLanguage()
 
   const menuItems: MenuItem[] = [
     {
       id: 'dashboard',
-      label: 'Dashboard',
+      label: t('common.navigation.dashboard'),
       icon: <LayoutDashboard size={20} />,
       href: '/',
       isActive: true
     },
     {
       id: 'customers',
-      label: 'Customers',
+      label: t('common.navigation.customers'),
       icon: <Users size={20} />,
       href: '/customers'
     },
     {
-      id: 'finance',
-      label: 'Finance',
-      icon: <DollarSign size={20} />,
-      href: '/finance'
-    },
-    {
-      id: 'it-infrastructure',
-      label: 'IT Infrastructure',
+      id: 'server-management',
+      label: t('common.navigation.server-management'),
       icon: <Server size={20} />,
-      href: '/it-infrastructure'
+      href: '/server-management'
     },
     {
-      id: 'support',
-      label: 'Support',
+      id: 'billing-payments',
+      label: t('common.navigation.billing-payments'),
+      icon: <DollarSign size={20} />,
+      href: '/billing-payments'
+    },
+    {
+      id: 'support-tickets',
+      label: t('common.navigation.support-tickets'),
       icon: <HelpCircle size={20} />,
-      href: '/support'
+      href: '/support-tickets'
     },
     {
-      id: 'reports',
-      label: 'Reports',
-      icon: <BarChart3 size={20} />,
-      href: '/reports'
-    },
-    {
-      id: 'security',
-      label: 'Security',
+      id: 'security-compliance',
+      label: t('common.navigation.security-compliance'),
       icon: <Shield size={20} />,
-      href: '/security'
+      href: '/security-compliance'
+    },
+    {
+      id: 'reports-analytics',
+      label: t('common.navigation.reports-analytics'),
+      icon: <BarChart3 size={20} />,
+      href: '/reports-analytics'
     },
     {
       id: 'settings',
-      label: 'Settings',
+      label: t('common.navigation.settings'),
       icon: <Settings size={20} />,
       href: '/settings'
     }

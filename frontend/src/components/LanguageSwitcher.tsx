@@ -1,0 +1,59 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Languages, ChevronDown } from 'lucide-react'
+import { useLanguage } from '../hooks/useLanguage'
+import { languages } from '../utils/language.utils'
+
+const LanguageSwitcher = () => {
+  const { t } = useTranslation()
+  const { currentLanguage, setLanguage, direction } = useLanguage()
+  const [isOpen, setIsOpen] = useState(false)
+
+  const handleLanguageChange = async (langCode: 'en' | 'fa') => {
+    await setLanguage(langCode)
+    setIsOpen(false)
+  }
+
+  return (
+    <div className="relative">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className={`p-2 rounded-md hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-600 flex items-center gap-1`}
+        title={t('common.language.switch-language')}
+      >
+        <Languages size={20} />
+        <span className="hidden sm:block text-xs font-medium">
+          {languages[currentLanguage].nativeName}
+        </span>
+        <ChevronDown size={14} className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+      </button>
+
+      {isOpen && (
+        <>
+          <div 
+            className="fixed inset-0 z-10" 
+            onClick={() => setIsOpen(false)}
+          />
+          <div className={`absolute top-full mt-1 z-20 bg-white border border-gray-200 rounded-md shadow-lg min-w-[140px] ${
+            direction === 'rtl' ? 'left-0' : 'right-0'
+          }`}>
+            {Object.entries(languages).map(([code, lang]) => (
+              <button
+                key={code}
+                onClick={() => handleLanguageChange(code as 'en' | 'fa')}
+                className={`w-full text-left px-3 py-2 hover:bg-gray-50 first:rounded-t-md last:rounded-b-md flex items-center justify-between ${
+                  currentLanguage === code ? 'bg-blue-50 text-blue-700' : 'text-gray-700'
+                }`}
+              >
+                <span className="font-medium">{lang.nativeName}</span>
+                <span className="text-xs text-gray-500">{lang.name}</span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+export default LanguageSwitcher
