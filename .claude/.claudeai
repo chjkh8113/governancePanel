@@ -149,4 +149,133 @@ Required VS Code extensions:
    - Fix: Use `getAllByText().toHaveLength(n)` instead of `getByText()`  
    - Prevention: Check for duplicate text across components before testing
 
+## Dashboard Layout Refactoring Patterns (Issue #15)
+
+### Core Architectural Decisions
+
+1. **Grid-Based Layout System**
+   - Use Tailwind's 12-column grid system (`xl:col-span-X`) for complex layouts
+   - Implement responsive breakpoints: mobile-first → tablet → desktop → xl screens
+   - Pattern: `grid grid-cols-1 xl:grid-cols-12 gap-4` for main layout container
+
+2. **Component Organization Strategy**
+   - **Left Column (4/12)**: Static KPIs and quick actions - content that doesn't change frequently
+   - **Center Column (5/12)**: Primary data visualization - charts and main content
+   - **Right Column (3/12)**: Dynamic content - activity feeds and contextual information
+   - Rationale: Eye tracking patterns favor left-to-right information hierarchy
+
+3. **RTL (Right-to-Left) Support Architecture**
+   - Create dedicated DirectionContext for RTL state management
+   - Use Tailwind RTL utilities: `rtl:lg:mr-64` for conditional spacing
+   - Add custom Tailwind plugins for RTL utility classes
+   - Always test both LTR and RTL layouts during development
+
+### Key Design Patterns
+
+4. **Responsive Card Design**
+   ```jsx
+   // Enhanced card pattern with consistent spacing and visual hierarchy
+   <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+     <h3 className="text-lg font-semibold text-gray-800 mb-4">Title</h3>
+     {/* Content with proper spacing */}
+   </div>
+   ```
+
+5. **Stats Card Enhancement Pattern**
+   ```jsx
+   // Always include: metric name, value, and contextual information
+   <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+     <h3 className="text-xs font-medium text-blue-800 mb-1">Metric Name</h3>
+     <p className="text-xl font-bold text-blue-900">Value</p>
+     <p className="text-xs text-blue-600">Context/Change</p>
+   </div>
+   ```
+
+6. **Activity Feed Design Pattern**
+   ```jsx
+   // Use consistent visual indicators and truncation
+   <div className="flex items-start gap-3">
+     <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+     <div className="flex-1 min-w-0">
+       <p className="text-sm text-gray-900 truncate">Primary Text</p>
+       <p className="text-xs text-gray-500">Secondary Info</p>
+     </div>
+   </div>
+   ```
+
+### Technical Implementation Patterns
+
+7. **Layout Refactoring Strategy**
+   - Always preserve existing functionality while changing layout
+   - Use `space-y-4` for consistent vertical spacing between sections
+   - Implement mobile-first responsive design: `lg:p-6` vs `p-3`
+   - Test layout with actual data, not just mock content
+
+8. **Context Provider Pattern for Global State**
+   ```jsx
+   // Create typed context with clear interface
+   interface DirectionContextType {
+     direction: Direction
+     setDirection: (direction: Direction) => void
+     isRTL: boolean
+   }
+   ```
+
+9. **Tailwind Configuration Extensions**
+   - Add custom utilities through plugins for consistent patterns
+   - Use theme.extend for custom spacing and utilities
+   - Always provide fallbacks for RTL-specific utilities
+
+### Important Constraints Discovered
+
+10. **Testing Layout Changes**
+    - Tests must be updated when layout structure changes significantly
+    - Use `getAllByText().toHaveLength(n)` for elements that may appear multiple times
+    - Test responsive behavior at different breakpoints
+    - Always check both LTR and RTL layouts
+
+11. **Performance Considerations**
+    - Grid layouts perform better than complex flexbox nesting
+    - Minimize re-renders by using stable grid column assignments
+    - Responsive images and charts need explicit sizing constraints
+
+12. **Accessibility Requirements**
+    - Maintain logical tab order in grid layouts
+    - Ensure RTL layouts preserve semantic reading order
+    - Use proper heading hierarchy even in grid contexts
+    - Color-coded elements need text alternatives
+
+### Quality Validation Checklist
+
+**Layout Refactoring Validation Steps:**
+- [ ] Layout renders correctly on mobile (< 768px)
+- [ ] Tablet layout maintains usability (768px - 1023px)  
+- [ ] Desktop layout utilizes horizontal space effectively (≥ 1024px)
+- [ ] RTL layout mirror correctly without breaking functionality
+- [ ] All interactive elements remain accessible via keyboard
+- [ ] Chart components render properly in new containers
+- [ ] No horizontal scrolling on any supported screen size
+- [ ] Visual hierarchy guides user attention appropriately
+
+**Code Quality Checks:**
+- [ ] Grid column assignments sum correctly (don't exceed 12)
+- [ ] Responsive breakpoints are consistent across components
+- [ ] RTL utilities are applied systematically
+- [ ] Context providers are properly typed and scoped
+- [ ] Test selectors work with new DOM structure
+- [ ] Build process succeeds without warnings
+- [ ] Bundle size impact is acceptable
+
+### Integration Patterns with Existing Code
+
+13. **Preserving Component Interfaces**
+    - Keep existing prop interfaces unchanged during layout refactoring  
+    - Maintain data flow patterns between parent and child components
+    - Preserve existing state management approaches
+
+14. **Chart Integration in Grid Layouts**
+    - Charts need explicit height props when container sizing changes
+    - Use `height={350}` instead of relying on container auto-sizing
+    - Test chart responsiveness in grid contexts
+
 This file should be updated whenever new patterns are discovered or rules change.
