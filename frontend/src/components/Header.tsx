@@ -38,7 +38,9 @@ const Header = ({ isSidebarOpen, onToggleSidebar }: HeaderProps) => {
         <div className="flex items-center gap-2">
           <button 
             onClick={toggleDirection}
-            className="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={`p-2 rounded-md hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+              isRTL ? 'text-blue-600 bg-blue-50' : 'text-gray-600'
+            }`}
             title={`Switch to ${isRTL ? 'LTR' : 'RTL'} layout`}
           >
             <Languages size={20} />

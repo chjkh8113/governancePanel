@@ -11,6 +11,7 @@ import {
   ChevronDown,
   ChevronRight
 } from 'lucide-react'
+import { useDirection } from '../hooks/useDirection'
 
 interface SidebarProps {
   isOpen: boolean
@@ -28,6 +29,7 @@ interface MenuItem {
 
 const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
   const [expandedItems, setExpandedItems] = useState<string[]>([])
+  const { isRTL } = useDirection()
 
   const menuItems: MenuItem[] = [
     {
@@ -143,8 +145,14 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       )}
       
       <aside className={`
-        fixed top-16 left-0 bottom-0 w-64 bg-white border-r border-gray-200 z-50 transition-transform duration-300 ease-in-out overflow-y-auto
-        ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+        fixed top-16 w-64 bg-white z-50 transition-transform duration-300 ease-in-out overflow-y-auto
+        ${isRTL ? 'right-0 border-l' : 'left-0 border-r'} border-gray-200 bottom-0
+        ${isOpen 
+          ? 'translate-x-0' 
+          : isRTL 
+            ? 'translate-x-full' 
+            : '-translate-x-full'
+        }
         lg:translate-x-0 lg:static lg:z-auto
       `}>
         <nav className="py-4">

@@ -3,11 +3,13 @@ import { apiService } from '../services/api'
 import MetricsOverview from '../components/MetricsOverview'
 import RevenueChart from '../components/RevenueChart'
 import { getMockRevenueData } from '../data/mockRevenueData'
+import { useDirection } from '../hooks/useDirection'
 
 function HomePage() {
   const [message, setMessage] = useState<string>('')
   const [loading, setLoading] = useState(true)
   const [timeFilter, setTimeFilter] = useState<'daily' | 'weekly' | 'monthly' | 'quarterly' | 'yearly'>('monthly')
+  const { isRTL } = useDirection()
 
   useEffect(() => {
     const fetchMessage = async () => {
@@ -31,10 +33,12 @@ function HomePage() {
   const revenueData = getMockRevenueData(timeFilter)
 
   return (
-    <div className="space-y-4" dir="ltr">
+    <div className={`space-y-4 ${isRTL ? 'rtl' : 'ltr'}`}>
       {/* Header Section */}
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 lg:p-6">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
+        <div className={`flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6 ${
+          isRTL ? 'text-right' : 'text-left'
+        }`}>
           <div>
             <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">
               Business Dashboard
@@ -61,8 +65,8 @@ function HomePage() {
       {/* Multi-column Grid Layout */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         
-        {/* Left Column - KPIs and Quick Stats */}
-        <div className="xl:col-span-4 space-y-4">
+        {/* Left Column (KPIs) - moves to right in RTL */}
+        <div className={`xl:col-span-4 space-y-4 ${isRTL ? 'xl:order-3' : 'xl:order-1'}`}>
           {/* Key Performance Metrics */}
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
             <h2 className="text-lg font-semibold text-gray-800 mb-4">
@@ -130,8 +134,8 @@ function HomePage() {
           </div>
         </div>
         
-        {/* Center Column - Revenue Analytics */}
-        <div className="xl:col-span-5 space-y-4">
+        {/* Center Column - Revenue Analytics - stays in center */}
+        <div className={`xl:col-span-5 space-y-4 ${isRTL ? 'xl:order-2' : 'xl:order-2'}`}>
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
             <h2 className="text-lg font-semibold text-gray-800 mb-4">
               Revenue Analytics
@@ -148,8 +152,8 @@ function HomePage() {
           </div>
         </div>
         
-        {/* Right Column - Activity & Insights */}
-        <div className="xl:col-span-3 space-y-4">
+        {/* Right Column (Activity) - moves to left in RTL */}
+        <div className={`xl:col-span-3 space-y-4 ${isRTL ? 'xl:order-1' : 'xl:order-3'}`}>
           {/* Recent Activity */}
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
             <h3 className="text-lg font-semibold text-gray-900 mb-3">Recent Activity</h3>
