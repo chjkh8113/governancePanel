@@ -27,7 +27,7 @@ const defaultMetrics: MetricData[] = [
       percentage: 12.5
     },
     progress: 75,
-    icon: <DollarSign size={24} />,
+    icon: <DollarSign className="icon-lg" />,
     color: 'green'
   },
   {
@@ -39,7 +39,7 @@ const defaultMetrics: MetricData[] = [
       percentage: 8.2
     },
     progress: 85,
-    icon: <Activity size={24} />,
+    icon: <Activity className="icon-lg" />,
     color: 'blue'
   },
   {
@@ -51,7 +51,7 @@ const defaultMetrics: MetricData[] = [
       percentage: 2.1
     },
     progress: 60,
-    icon: <Users size={24} />,
+    icon: <Users className="icon-lg" />,
     color: 'purple'
   },
   {
@@ -63,7 +63,7 @@ const defaultMetrics: MetricData[] = [
       percentage: 5.4
     },
     progress: 90,
-    icon: <BarChart3 size={24} />,
+    icon: <BarChart3 className="icon-lg" />,
     color: 'amber'
   }
 ]
@@ -104,7 +104,7 @@ const MetricsOverview = ({ metrics = defaultMetrics }: MetricsOverviewProps) => 
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
       {metrics.map((metric) => {
         const colors = getColorClasses(metric.color)
         
@@ -113,15 +113,15 @@ const MetricsOverview = ({ metrics = defaultMetrics }: MetricsOverviewProps) => 
             key={metric.id}
             className={`
               ${colors.background} ${colors.border}
-              border rounded-lg p-6 
+              border rounded-lg compact-card 
               transition-all duration-300 ease-in-out
               hover:shadow-lg hover:scale-105 hover:-translate-y-1
               cursor-pointer group
             `}
           >
-            <div className="flex items-start justify-between mb-4">
+            <div className="flex items-start justify-between mb-3">
               <div className={`
-                p-3 rounded-lg bg-white shadow-sm
+                p-2 rounded bg-white shadow-sm
                 group-hover:shadow-md transition-shadow duration-300
                 ${colors.icon}
               `}>
@@ -134,9 +134,9 @@ const MetricsOverview = ({ metrics = defaultMetrics }: MetricsOverviewProps) => 
                   ${metric.trend.direction === 'up' ? 'text-green-600' : 'text-red-600'}
                 `}>
                   {metric.trend.direction === 'up' ? (
-                    <TrendingUp size={16} />
+                    <TrendingUp className="icon-xs" />
                   ) : (
-                    <TrendingDown size={16} />
+                    <TrendingDown className="icon-xs" />
                   )}
                   <span>{metric.trend.percentage}%</span>
                 </div>
@@ -144,10 +144,10 @@ const MetricsOverview = ({ metrics = defaultMetrics }: MetricsOverviewProps) => 
             </div>
 
             <div className="mb-3">
-              <h3 className="text-sm font-medium text-gray-600 mb-1">
+              <h3 className="compact-card text-xs font-medium text-gray-600 mb-1">
                 {metric.title}
               </h3>
-              <p className="text-2xl font-bold text-gray-900">
+              <p className="metric-value text-lg font-bold text-gray-900">
                 {metric.value}
               </p>
             </div>
@@ -158,10 +158,10 @@ const MetricsOverview = ({ metrics = defaultMetrics }: MetricsOverviewProps) => 
                   <span>Progress</span>
                   <span>{metric.progress}%</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="w-full bg-gray-200 rounded-full h-1.5">
                   <div
                     className={`
-                      h-2 rounded-full transition-all duration-500 ease-out
+                      h-1.5 rounded-full transition-all duration-500 ease-out
                       ${colors.progress}
                       group-hover:shadow-sm
                     `}
