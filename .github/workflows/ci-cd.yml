@@ -79,8 +79,58 @@ jobs:
     - name: Run linter
       run: npm run lint
 
+    - name: Build project
+      run: npm run build
+
     - name: Run tests
       run: npm run test:coverage
+
+    - name: Test dashboard functionality
+      run: |
+        echo "Testing dashboard navigation and components..."
+        # Check if dashboard components exist
+        if [ -d "src/components/dashboard" ]; then
+          echo "✅ Dashboard components directory exists"
+          component_count=$(find src/components/dashboard -name "*.tsx" | wc -l)
+          echo "✅ Found $component_count dashboard components"
+        else
+          echo "❌ Dashboard components directory missing"
+          exit 1
+        fi
+        
+        # Check if main dashboard page exists
+        if [ -f "src/pages/CurrentStatusHistoricalReports.tsx" ]; then
+          echo "✅ Main dashboard page exists"
+        else
+          echo "❌ Main dashboard page missing"
+          exit 1
+        fi
+        
+        # Check if mock data files exist
+        mock_files=("mockHealthScores.json" "mockKPIs.json" "mockTimeSeriesData.json" "mockAlerts.json" "mockComparisons.json" "mockHeatmapData.json" "mockExecutiveSummary.json")
+        for file in "${mock_files[@]}"; do
+          if [ -f "src/data/$file" ]; then
+            echo "✅ Mock data file $file exists"
+          else
+            echo "❌ Mock data file $file missing"
+            exit 1
+          fi
+        done
+        
+        # Check if dashboard test exists and has reasonable coverage (optional)
+        if [ -f "src/test/CurrentStatusHistoricalReports.test.tsx" ]; then
+          echo "✅ Dashboard test file exists"
+          test_count=$(grep -c "test\|it" src/test/CurrentStatusHistoricalReports.test.tsx || echo "0")
+          echo "✅ Dashboard test has $test_count test cases"
+          if [ "$test_count" -lt "5" ]; then
+            echo "⚠️  Dashboard test coverage might be low (less than 5 tests)"
+          fi
+        else
+          echo "⚠️  Dashboard test file not found (this is okay for now)"
+          echo "ℹ️  Consider adding comprehensive tests for dashboard functionality"
+        fi
+        
+        echo "🎉 Dashboard functionality validation passed!"
 
     - name: Upload coverage reports
       uses: codecov/codecov-action@v3

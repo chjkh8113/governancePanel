@@ -1,0 +1,128 @@
+{
+  "timeSeriesData": {
+    "revenue": [
+      { "timestamp": "2024-01-01", "value": 980000 },
+      { "timestamp": "2024-01-02", "value": 1020000 },
+      { "timestamp": "2024-01-03", "value": 985000 },
+      { "timestamp": "2024-01-04", "value": 1050000 },
+      { "timestamp": "2024-01-05", "value": 1120000 },
+      { "timestamp": "2024-01-06", "value": 1090000 },
+      { "timestamp": "2024-01-07", "value": 1180000 },
+      { "timestamp": "2024-01-08", "value": 1150000 },
+      { "timestamp": "2024-01-09", "value": 1220000 },
+      { "timestamp": "2024-01-10", "value": 1190000 },
+      { "timestamp": "2024-01-11", "value": 1250000 },
+      { "timestamp": "2024-01-12", "value": 1280000 },
+      { "timestamp": "2024-01-13", "value": 1240000 },
+      { "timestamp": "2024-01-14", "value": 1300000 },
+      { "timestamp": "2024-01-15", "value": 1320000 },
+      { "timestamp": "2024-01-16", "value": 1290000 },
+      { "timestamp": "2024-01-17", "value": 1350000 },
+      { "timestamp": "2024-01-18", "value": 1380000 },
+      { "timestamp": "2024-01-19", "value": 1360000 },
+      { "timestamp": "2024-01-20", "value": 1400000 }
+    ],
+    "activeCustomers": [
+      { "timestamp": "2024-01-01", "value": 1650 },
+      { "timestamp": "2024-01-02", "value": 1658 },
+      { "timestamp": "2024-01-03", "value": 1662 },
+      { "timestamp": "2024-01-04", "value": 1675 },
+      { "timestamp": "2024-01-05", "value": 1688 },
+      { "timestamp": "2024-01-06", "value": 1692 },
+      { "timestamp": "2024-01-07", "value": 1705 },
+      { "timestamp": "2024-01-08", "value": 1718 },
+      { "timestamp": "2024-01-09", "value": 1725 },
+      { "timestamp": "2024-01-10", "value": 1739 },
+      { "timestamp": "2024-01-11", "value": 1752 },
+      { "timestamp": "2024-01-12", "value": 1765 },
+      { "timestamp": "2024-01-13", "value": 1778 },
+      { "timestamp": "2024-01-14", "value": 1789 },
+      { "timestamp": "2024-01-15", "value": 1802 },
+      { "timestamp": "2024-01-16", "value": 1815 },
+      { "timestamp": "2024-01-17", "value": 1828 },
+      { "timestamp": "2024-01-18", "value": 1835 },
+      { "timestamp": "2024-01-19", "value": 1842 },
+      { "timestamp": "2024-01-20", "value": 1847 }
+    ],
+    "serviceCount": [
+      { "timestamp": "2024-01-01", "value": 3450 },
+      { "timestamp": "2024-01-02", "value": 3445 },
+      { "timestamp": "2024-01-03", "value": 3440 },
+      { "timestamp": "2024-01-04", "value": 3435 },
+      { "timestamp": "2024-01-05", "value": 3430 },
+      { "timestamp": "2024-01-06", "value": 3425 },
+      { "timestamp": "2024-01-07", "value": 3420 },
+      { "timestamp": "2024-01-08", "value": 3410 },
+      { "timestamp": "2024-01-09", "value": 3405 },
+      { "timestamp": "2024-01-10", "value": 3395 },
+      { "timestamp": "2024-01-11", "value": 3380 },
+      { "timestamp": "2024-01-12", "value": 3370 },
+      { "timestamp": "2024-01-13", "value": 3355 },
+      { "timestamp": "2024-01-14", "value": 3340 },
+      { "timestamp": "2024-01-15", "value": 3325 },
+      { "timestamp": "2024-01-16", "value": 3310 },
+      { "timestamp": "2024-01-17", "value": 3295 },
+      { "timestamp": "2024-01-18", "value": 3280 },
+      { "timestamp": "2024-01-19", "value": 3265 },
+      { "timestamp": "2024-01-20", "value": 3246 }
+    ],
+    "serverUtilization": [
+      { "timestamp": "2024-01-01", "value": 65.2 },
+      { "timestamp": "2024-01-02", "value": 66.8 },
+      { "timestamp": "2024-01-03", "value": 67.5 },
+      { "timestamp": "2024-01-04", "value": 68.9 },
+      { "timestamp": "2024-01-05", "value": 69.7 },
+      { "timestamp": "2024-01-06", "value": 70.3 },
+      { "timestamp": "2024-01-07", "value": 71.2 },
+      { "timestamp": "2024-01-08", "value": 71.8 },
+      { "timestamp": "2024-01-09", "value": 72.4 },
+      { "timestamp": "2024-01-10", "value": 72.9 },
+      { "timestamp": "2024-01-11", "value": 73.6 },
+      { "timestamp": "2024-01-12", "value": 74.1 },
+      { "timestamp": "2024-01-13", "value": 74.3 },
+      { "timestamp": "2024-01-14", "value": 74.0 },
+      { "timestamp": "2024-01-15", "value": 73.8 },
+      { "timestamp": "2024-01-16", "value": 74.2 },
+      { "timestamp": "2024-01-17", "value": 74.6 },
+      { "timestamp": "2024-01-18", "value": 74.8 },
+      { "timestamp": "2024-01-19", "value": 74.7 },
+      { "timestamp": "2024-01-20", "value": 74.5 }
+    ]
+  },
+  "granularityOptions": [
+    { "key": "hourly", "name": { "en": "Hourly", "fa": "ساعتی" } },
+    { "key": "daily", "name": { "en": "Daily", "fa": "روزانه" } },
+    { "key": "weekly", "name": { "en": "Weekly", "fa": "هفتگی" } },
+    { "key": "monthly", "name": { "en": "Monthly", "fa": "ماهانه" } }
+  ],
+  "metrics": [
+    {
+      "key": "revenue",
+      "name": { "en": "Revenue", "fa": "درآمد" },
+      "color": "#22c55e",
+      "unit": "currency",
+      "enabled": true
+    },
+    {
+      "key": "activeCustomers",
+      "name": { "en": "Active Customers", "fa": "مشتریان فعال" },
+      "color": "#3b82f6",
+      "unit": "number",
+      "enabled": true
+    },
+    {
+      "key": "serviceCount",
+      "name": { "en": "Service Count", "fa": "تعداد سرویس" },
+      "color": "#8b5cf6",
+      "unit": "number",
+      "enabled": false
+    },
+    {
+      "key": "serverUtilization",
+      "name": { "en": "Server Utilization", "fa": "بهره‌وری سرور" },
+      "color": "#f59e0b",
+      "unit": "percentage",
+      "enabled": false
+    }
+  ]
+}

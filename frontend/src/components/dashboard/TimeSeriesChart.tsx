@@ -1,0 +1,127 @@
+import React from 'react'
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts'
+
+interface Metric {
+  key: string
+  name: { en: string; fa: string }
+  color: string
+  unit: string
+  enabled: boolean
+}
+
+interface TimeSeriesChartProps {
+  data: Record<string, Array<{ timestamp: string; value: number }>>
+  metrics: Metric[]
+  selectedMetrics: string[]
+  onMetricToggle: (metric: string) => void
+}
+
+const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, selectedMetrics, onMetricToggle }) => {
+  // Transform data for Recharts
+  const chartData = data.revenue?.map((item, index) => {
+    const result: Record<string, string | number> = { timestamp: item.timestamp, date: new Date(item.timestamp).toLocaleDateString() }
+    
+    selectedMetrics.forEach(metric => {
+      if (data[metric] && data[metric][index]) {
+        result[metric] = data[metric][index].value
+      }
+    })
+    
+    return result
+  }) || []
+
+  const formatValue = (value: number, unit: string) => {
+    switch (unit) {
+      case 'currency':
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact' }).format(value)
+      case 'percentage':
+        return `${value.toFixed(1)}%`
+      default:
+        return value.toLocaleString()
+    }
+  }
+
+  return (
+    <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
+        <h3 className="text-lg font-semibold text-gray-900">
+          Performance Trends
+        </h3>
+        
+        <div className="flex flex-wrap gap-2 mt-2 sm:mt-0">
+          {metrics.map((metric) => (
+            <button
+              key={metric.key}
+              onClick={() => onMetricToggle(metric.key)}
+              className={`compact-btn-sm rounded-md border transition-colors flex items-center gap-2 ${
+                selectedMetrics.includes(metric.key)
+                  ? 'border-blue-600 text-blue-600 bg-blue-50'
+                  : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+              }`}
+            >
+              <div 
+                className="w-3 h-3 rounded-full" 
+                style={{ backgroundColor: selectedMetrics.includes(metric.key) ? metric.color : '#d1d5db' }}
+              />
+              {metric.name.en}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="h-80">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+            <XAxis 
+              dataKey="date" 
+              tick={{ fontSize: 12 }}
+              stroke="#9ca3af"
+            />
+            <YAxis 
+              tick={{ fontSize: 12 }}
+              stroke="#9ca3af"
+              tickFormatter={(value) => {
+                if (value >= 1000000) return `${(value / 1000000).toFixed(1)}M`
+                if (value >= 1000) return `${(value / 1000).toFixed(1)}K`
+                return value.toString()
+              }}
+            />
+            <Tooltip 
+              contentStyle={{
+                backgroundColor: 'white',
+                border: '1px solid #e5e7eb',
+                borderRadius: '8px',
+                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+              }}
+              formatter={(value: number, name: string) => {
+                const metric = metrics.find(m => m.key === name)
+                return [formatValue(value, metric?.unit || 'number'), metric?.name.en || name]
+              }}
+            />
+            <Legend />
+            {selectedMetrics.map((metricKey) => {
+              const metric = metrics.find(m => m.key === metricKey)
+              if (!metric) return null
+              
+              return (
+                <Line
+                  key={metricKey}
+                  type="monotone"
+                  dataKey={metricKey}
+                  stroke={metric.color}
+                  strokeWidth={2}
+                  dot={{ fill: metric.color, r: 4 }}
+                  activeDot={{ r: 6, fill: metric.color }}
+                  name={metric.name.en}
+                />
+              )
+            })}
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  )
+}
+
+export default TimeSeriesChart
