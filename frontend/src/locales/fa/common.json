@@ -198,7 +198,50 @@
         "daily-activity": "شدت فعالیت روزانه در ماه گذشته",
         "revenue-intensity": "شدت درآمد",
         "less": "کمتر",
-        "more": "بیشتر"
+        "more": "بیشتر",
+        "addition": "افزایش",
+        "reduction": "کاهش",
+        "value": "مقدار",
+        "alerts": {
+          "just-now": "همین حالا",
+          "hours-ago": "{{count}} ساعت پیش",
+          "resolved": "حل شده"
+        },
+        "sentiment": {
+          "positive": "مثبت",
+          "neutral": "خنثی",
+          "negative": "منفی"
+        },
+        "impact": {
+          "high": "تأثیر بالا",
+          "medium": "تأثیر متوسط",
+          "low": "تأثیر پایین"
+        },
+        "severity": {
+          "high": "شدت بالا",
+          "medium": "شدت متوسط",
+          "low": "شدت پایین"
+        },
+        "priority": {
+          "high": "اولویت بالا",
+          "medium": "اولویت متوسط",
+          "low": "اولویت پایین"
+        },
+        "impact-label": "تأثیر",
+        "timeline-label": "بازه زمانی",
+        "services": "سرویس",
+        "tickets": "تیکت"
+      }
+    },
+    "days": {
+      "short": {
+        "sun": "یکش",
+        "mon": "دوش",
+        "tue": "سهش",
+        "wed": "چهارش",
+        "thu": "پنجش",
+        "fri": "جمعه",
+        "sat": "شنبه"
       }
     }
   }

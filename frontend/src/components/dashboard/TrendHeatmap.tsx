@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useLanguage } from '../../hooks/useLanguage'
 
 interface HeatmapData {
   date: string
@@ -18,6 +20,8 @@ interface TrendHeatmapProps {
 }
 
 const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
+  const { i18n, t } = useTranslation()
+  const { isRTL } = useLanguage()
   const [selectedMetric, setSelectedMetric] = useState('revenue')
 
   const getIntensityColor = (intensity: number): string => {
@@ -28,13 +32,13 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
   const formatValue = (value: number, metric: string): string => {
     switch (metric) {
       case 'revenue':
-        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact' }).format(value)
+        return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', { style: 'currency', currency: 'USD', notation: 'compact' }).format(value)
       case 'customerActivity':
         return value.toLocaleString()
       case 'serviceProvisioning':
-        return `${value} services`
+        return `${value} ${t('common.dashboard-page.components.services')}`
       case 'supportTicketVolume':
-        return `${value} tickets`
+        return `${value} ${t('common.dashboard-page.components.tickets')}`
       default:
         return value.toString()
     }
@@ -44,7 +48,9 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
 
   // Generate a simple grid layout for the last 20 days
   const generateCalendarGrid = () => {
-    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+    const days = isRTL ? 
+      [t('common.days.short.sun'), t('common.days.short.mon'), t('common.days.short.tue'), t('common.days.short.wed'), t('common.days.short.thu'), t('common.days.short.fri'), t('common.days.short.sat')] :
+      ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
     const weeks = []
     
     // Create 4 weeks of data
@@ -77,10 +83,10 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
         <div>
           <h3 className="text-lg font-semibold text-gray-900">
-            Activity Heatmap
+            {t('common.dashboard-page.components.activity-heatmap')}
           </h3>
           <p className="text-sm text-gray-500">
-            Daily activity intensity over the last month
+            {t('common.dashboard-page.components.daily-activity')}
           </p>
         </div>
         
@@ -91,7 +97,7 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
         >
           {metricOptions.map((option) => (
             <option key={option.key} value={option.key}>
-              {option.name.en}
+              {option.name[i18n.language as 'en' | 'fa']}
             </option>
           ))}
         </select>
@@ -99,7 +105,10 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
 
       <div className="mb-4">
         <div className="grid grid-cols-7 gap-1 text-xs text-gray-500 mb-2">
-          {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
+          {(isRTL ? 
+            [t('common.days.short.sun'), t('common.days.short.mon'), t('common.days.short.tue'), t('common.days.short.wed'), t('common.days.short.thu'), t('common.days.short.fri'), t('common.days.short.sat')] :
+            ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+          ).map(day => (
             <div key={day} className="text-center py-1">
               {day}
             </div>
@@ -115,7 +124,7 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
                     <div
                       className="w-full h-full rounded border border-gray-200 hover:border-blue-300 cursor-pointer transition-colors flex items-center justify-center group relative"
                       style={{ backgroundColor: getIntensityColor(day.intensity) }}
-                      title={`${new Date(day.date).toLocaleDateString()}: ${formatValue(day.value, selectedMetric)}`}
+                      title={`${new Date(day.date).toLocaleDateString(isRTL ? 'fa-IR' : 'en-US')}: ${formatValue(day.value, selectedMetric)}`}
                     >
                       <span className="text-xs font-medium text-gray-700 opacity-0 group-hover:opacity-100">
                         {new Date(day.date).getDate()}
@@ -123,7 +132,7 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
                       
                       {/* Tooltip */}
                       <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
-                        {new Date(day.date).toLocaleDateString()}<br />
+                        {new Date(day.date).toLocaleDateString(isRTL ? 'fa-IR' : 'en-US')}<br />
                         {formatValue(day.value, selectedMetric)}
                       </div>
                     </div>
@@ -139,7 +148,7 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
 
       {/* Legend */}
       <div className="flex items-center justify-between text-xs text-gray-500">
-        <span>Less</span>
+        <span>{t('common.dashboard-page.components.less')}</span>
         <div className="flex items-center gap-1">
           {[0.1, 0.3, 0.5, 0.7, 1.0].map((intensity, index) => (
             <div
@@ -149,7 +158,7 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
             />
           ))}
         </div>
-        <span>More</span>
+        <span>{t('common.dashboard-page.components.more')}</span>
       </div>
     </div>
   )

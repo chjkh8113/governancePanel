@@ -198,7 +198,50 @@
         "daily-activity": "Daily activity intensity over the last month",
         "revenue-intensity": "Revenue Intensity",
         "less": "Less",
-        "more": "More"
+        "more": "More",
+        "addition": "Addition",
+        "reduction": "Reduction",
+        "value": "Value",
+        "alerts": {
+          "just-now": "Just now",
+          "hours-ago": "{{count}}h ago",
+          "resolved": "Resolved"
+        },
+        "sentiment": {
+          "positive": "Positive",
+          "neutral": "Neutral",
+          "negative": "Negative"
+        },
+        "impact": {
+          "high": "High Impact",
+          "medium": "Medium Impact",
+          "low": "Low Impact"
+        },
+        "severity": {
+          "high": "High Severity",
+          "medium": "Medium Severity",
+          "low": "Low Severity"
+        },
+        "priority": {
+          "high": "High Priority",
+          "medium": "Medium Priority",
+          "low": "Low Priority"
+        },
+        "impact-label": "Impact",
+        "timeline-label": "Timeline",
+        "services": "services",
+        "tickets": "tickets"
+      }
+    },
+    "days": {
+      "short": {
+        "sun": "Sun",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat"
       }
     }
   }

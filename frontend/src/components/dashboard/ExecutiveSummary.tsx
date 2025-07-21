@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { AlertTriangle, CheckCircle, Target, ChevronDown, ChevronUp } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 interface Achievement {
   id: string
@@ -49,6 +50,7 @@ interface ExecutiveSummaryProps {
 }
 
 const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
+  const { i18n, t } = useTranslation()
   const [expandedSection, setExpandedSection] = useState<string | null>('achievements')
 
   const getPriorityColor = (priority: string) => {
@@ -77,10 +79,10 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="text-lg font-semibold text-gray-900">
-            Executive Summary
+            {t('common.dashboard-page.components.executive-summary')}
           </h3>
           <p className="text-sm text-gray-500">
-            {data.period.current.en} • AI-Generated Insights
+            {data.period.current[i18n.language as 'en' | 'fa']} • {t('common.dashboard-page.components.ai-generated-insights')}
           </p>
         </div>
         <div 
@@ -90,7 +92,7 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
             color: getSentimentColor(data.overallSentiment)
           }}
         >
-          {data.overallSentiment.charAt(0).toUpperCase() + data.overallSentiment.slice(1)}
+          {t(`common.dashboard-page.components.sentiment.${data.overallSentiment}`)}
         </div>
       </div>
 
@@ -104,7 +106,7 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
             <div className="flex items-center gap-2">
               <CheckCircle className="icon-sm text-green-600" />
               <span className="font-medium text-gray-900">
-                Key Achievements ({data.achievements.length})
+                {t('common.dashboard-page.components.key-achievements')} ({data.achievements.length})
               </span>
             </div>
             {expandedSection === 'achievements' ? <ChevronUp className="icon-sm" /> : <ChevronDown className="icon-sm" />}
@@ -118,14 +120,14 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
                     <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0" />
                     <div className="flex-1">
                       <h4 className="text-sm font-medium text-gray-900">
-                        {achievement.title.en}
+                        {achievement.title[i18n.language as 'en' | 'fa']}
                       </h4>
                       <p className="text-xs text-gray-600 mt-1">
-                        {achievement.description.en}
+                        {achievement.description[i18n.language as 'en' | 'fa']}
                       </p>
                       <div className="flex items-center gap-2 mt-2">
                         <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">
-                          {achievement.impact} impact
+                          {t(`common.dashboard-page.components.impact.${achievement.impact}`)}
                         </span>
                         <span className="text-xs text-gray-500">
                           {achievement.category}
@@ -148,7 +150,7 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
             <div className="flex items-center gap-2">
               <AlertTriangle className="icon-sm text-yellow-600" />
               <span className="font-medium text-gray-900">
-                Areas of Concern ({data.concerns.length})
+                {t('common.dashboard-page.components.areas-of-concern')} ({data.concerns.length})
               </span>
             </div>
             {expandedSection === 'concerns' ? <ChevronUp className="icon-sm" /> : <ChevronDown className="icon-sm" />}
@@ -162,10 +164,10 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
                     <div className="w-2 h-2 bg-yellow-500 rounded-full mt-2 flex-shrink-0" />
                     <div className="flex-1">
                       <h4 className="text-sm font-medium text-gray-900">
-                        {concern.title.en}
+                        {concern.title[i18n.language as 'en' | 'fa']}
                       </h4>
                       <p className="text-xs text-gray-600 mt-1">
-                        {concern.description.en}
+                        {concern.description[i18n.language as 'en' | 'fa']}
                       </p>
                       <div className="flex items-center gap-2 mt-2">
                         <span 
@@ -175,7 +177,7 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
                             color: getPriorityColor(concern.severity)
                           }}
                         >
-                          {concern.severity} severity
+                          {t(`common.dashboard-page.components.severity.${concern.severity}`)}
                         </span>
                         <span className="text-xs text-gray-500">
                           {concern.category}
@@ -198,7 +200,7 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
             <div className="flex items-center gap-2">
               <Target className="icon-sm text-blue-600" />
               <span className="font-medium text-gray-900">
-                Recommended Actions ({data.recommendations.length})
+                {t('common.dashboard-page.components.recommended-actions')} ({data.recommendations.length})
               </span>
             </div>
             {expandedSection === 'recommendations' ? <ChevronUp className="icon-sm" /> : <ChevronDown className="icon-sm" />}
@@ -212,10 +214,10 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
                     <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0" />
                     <div className="flex-1">
                       <h4 className="text-sm font-medium text-gray-900">
-                        {recommendation.title.en}
+                        {recommendation.title[i18n.language as 'en' | 'fa']}
                       </h4>
                       <p className="text-xs text-gray-600 mt-1">
-                        {recommendation.description.en}
+                        {recommendation.description[i18n.language as 'en' | 'fa']}
                       </p>
                       <div className="flex items-center gap-2 mt-2 text-xs">
                         <span 
@@ -225,13 +227,13 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
                             color: getPriorityColor(recommendation.priority)
                           }}
                         >
-                          {recommendation.priority} priority
+                          {t(`common.dashboard-page.components.priority.${recommendation.priority}`)}
                         </span>
                         <span className="text-gray-500">
-                          Impact: {recommendation.estimatedImpact.en}
+                          {t('common.dashboard-page.components.impact-label')}: {recommendation.estimatedImpact[i18n.language as 'en' | 'fa']}
                         </span>
                         <span className="text-gray-500">
-                          Timeline: {recommendation.timeframe.en}
+                          {t('common.dashboard-page.components.timeline-label')}: {recommendation.timeframe[i18n.language as 'en' | 'fa']}
                         </span>
                       </div>
                     </div>
@@ -245,7 +247,7 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
 
       {/* Key Insights */}
       <div className="mt-4 pt-4 border-t border-gray-100">
-        <h4 className="text-sm font-medium text-gray-900 mb-3">Key Insights</h4>
+        <h4 className="text-sm font-medium text-gray-900 mb-3">{t('common.dashboard-page.components.key-insights')}</h4>
         <div className="space-y-2">
           {data.keyInsights.map((insight, index) => (
             <div key={index} className="flex items-start gap-2">
@@ -254,7 +256,7 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
                 insight.type === 'negative' ? 'bg-red-500' : 'bg-gray-500'
               }`} />
               <p className="text-xs text-gray-600">
-                {insight.insight.en}
+                {insight.insight[i18n.language as 'en' | 'fa']}
               </p>
             </div>
           ))}

@@ -1,5 +1,7 @@
 import React from 'react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts'
+import { useTranslation } from 'react-i18next'
+import { useLanguage } from '../../hooks/useLanguage'
 
 interface Metric {
   key: string
@@ -17,6 +19,9 @@ interface TimeSeriesChartProps {
 }
 
 const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, selectedMetrics, onMetricToggle }) => {
+  const { i18n, t } = useTranslation()
+  const { isRTL } = useLanguage()
+  
   // Transform data for Recharts
   const chartData = data.revenue?.map((item, index) => {
     const result: Record<string, string | number> = { timestamp: item.timestamp, date: new Date(item.timestamp).toLocaleDateString() }
@@ -45,10 +50,10 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
         <h3 className="text-lg font-semibold text-gray-900">
-          Performance Trends
+          {t('common.dashboard-page.components.performance-trends')}
         </h3>
         
-        <div className="flex flex-wrap gap-2 mt-2 sm:mt-0">
+        <div className={`flex flex-wrap gap-2 mt-2 sm:mt-0 ${isRTL ? 'flex-row-reverse' : ''}`}>
           {metrics.map((metric) => (
             <button
               key={metric.key}
@@ -63,7 +68,7 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
                 className="w-3 h-3 rounded-full" 
                 style={{ backgroundColor: selectedMetrics.includes(metric.key) ? metric.color : '#d1d5db' }}
               />
-              {metric.name.en}
+              {metric.name[i18n.language as 'en' | 'fa']}
             </button>
           ))}
         </div>
@@ -96,7 +101,7 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
               }}
               formatter={(value: number, name: string) => {
                 const metric = metrics.find(m => m.key === name)
-                return [formatValue(value, metric?.unit || 'number'), metric?.name.en || name]
+                return [formatValue(value, metric?.unit || 'number'), metric?.name[i18n.language as 'en' | 'fa'] || name]
               }}
             />
             <Legend />
@@ -113,7 +118,7 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
                   strokeWidth={2}
                   dot={{ fill: metric.color, r: 4 }}
                   activeDot={{ r: 6, fill: metric.color }}
-                  name={metric.name.en}
+                  name={metric.name[i18n.language as 'en' | 'fa']}
                 />
               )
             })}
