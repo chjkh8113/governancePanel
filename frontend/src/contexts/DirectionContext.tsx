@@ -1,14 +1,14 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useState } from 'react'
 
-type Direction = 'ltr' | 'rtl'
+export type Direction = 'ltr' | 'rtl'
 
-interface DirectionContextType {
+export interface DirectionContextType {
   direction: Direction
   setDirection: (direction: Direction) => void
   isRTL: boolean
 }
 
-const DirectionContext = createContext<DirectionContextType | undefined>(undefined)
+export const DirectionContext = createContext<DirectionContextType | undefined>(undefined)
 
 interface DirectionProviderProps {
   children: React.ReactNode
@@ -31,12 +31,4 @@ export const DirectionProvider = ({ children, initialDirection = 'ltr' }: Direct
       </div>
     </DirectionContext.Provider>
   )
-}
-
-export const useDirection = () => {
-  const context = useContext(DirectionContext)
-  if (context === undefined) {
-    throw new Error('useDirection must be used within a DirectionProvider')
-  }
-  return context
 }

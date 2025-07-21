@@ -40,7 +40,7 @@ describe('App', () => {
   it('renders business metrics widgets', () => {
     render(<App />)
     expect(screen.getAllByText('Active Users')).toHaveLength(1)
-    expect(screen.getByText('Pending Tasks')).toBeInTheDocument()
+    expect(screen.getAllByText('Pending Tasks')).toHaveLength(2)
     expect(screen.getByText('Revenue')).toBeInTheDocument()
     expect(screen.getByText('Conversion')).toBeInTheDocument()
   })
