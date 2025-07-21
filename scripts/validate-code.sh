@@ -67,7 +67,25 @@ if grep -r "Revenue Analytics\|Key Performance\|Business Dashboard" src/componen
     echo "Consider using more specific or unique text content to avoid test conflicts."
 fi
 
-echo "6. Running tests..."
+echo "6. Checking for Fast Refresh ESLint violations..."
+if find src/contexts/ -name "*.tsx" -exec grep -l "export.*use" {} \; | grep -q .; then
+    print_warning "Found context files exporting hooks - violates Fast Refresh:"
+    find src/contexts/ -name "*.tsx" -exec grep -l "export.*use" {} \;
+    echo "Move hooks to separate files in src/hooks/ directory."
+else
+    print_status 0 "No Fast Refresh violations found"
+fi
+
+echo "7. Checking for hardcoded directional values..."
+if grep -r "dir=\"ltr\"\|dir=\"rtl\"" src/ --include="*.tsx" --include="*.ts" > /dev/null 2>&1; then
+    print_warning "Found hardcoded directional values:"
+    grep -r "dir=\"ltr\"\|dir=\"rtl\"" src/ --include="*.tsx" --include="*.ts" -n
+    echo "Use useDirection() hook and dynamic classes instead."
+else
+    print_status 0 "No hardcoded directional values found"
+fi
+
+echo "8. Running tests..."
 if npm test -- --run > /dev/null 2>&1; then
     print_status 0 "All tests passed"
 else

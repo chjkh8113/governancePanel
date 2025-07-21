@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Header from './Header'
 import Sidebar from './Sidebar'
+import { useDirection } from '../hooks/useDirection'
 
 interface MainLayoutProps {
   children: React.ReactNode
@@ -8,6 +9,7 @@ interface MainLayoutProps {
 
 const MainLayout = ({ children }: MainLayoutProps) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const { isRTL } = useDirection()
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen)
@@ -30,9 +32,11 @@ const MainLayout = ({ children }: MainLayoutProps) => {
           onClose={closeSidebar}
         />
         
-        <main className="flex-1 lg:ml-64 transition-all duration-300 ease-in-out">
-          <div className="p-6">
-            <div className="max-w-7xl mx-auto">
+        <main className={`flex-1 transition-all duration-300 ease-in-out ${
+          isRTL ? 'lg:mr-64' : 'lg:ml-64'
+        }`}>
+          <div className="p-3 lg:p-6">
+            <div className="max-w-full mx-auto">
               {children}
             </div>
           </div>

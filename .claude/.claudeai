@@ -30,7 +30,8 @@
    - Use `getByRole()` or more specific selectors when possible
    - Example: `expect(screen.getAllByText('24')).toHaveLength(2)`
    - **Critical**: Check for duplicate text content across components before writing tests
-   - Common duplicates: titles in both page and component headers (e.g., "Revenue Analytics")
+   - Common duplicates: titles in both page and component headers (e.g., "Revenue Analytics", "Active Users", "Pending Tasks")
+   - **Always verify count**: After layout changes, verify expected element counts are correct
 
 6. **Mock external dependencies properly**
    - Always mock chart libraries (recharts, d3, etc.) to avoid canvas/SVG issues
@@ -61,6 +62,11 @@ Before committing any code, ALWAYS run these checks:
    - Check for redundant type annotations on primitives
    - Verify switch statements with lexical declarations have proper scoping
    - Ensure test element selectors are specific enough
+   - **ESLint Fast Refresh check**: Verify context files don't export hooks (separate into hooks/ directory)
+5. **RTL Layout validation**:
+   - Test both LTR and RTL layouts if RTL support is implemented
+   - Verify directional utilities work correctly (`rtl:` prefixed classes)
+   - Check spacing and alignment in both directions
 
 ## ESLint Configuration Requirements
 
@@ -145,8 +151,281 @@ Required VS Code extensions:
    - Prevention: Always import React when using React.ReactNode
 
 5. **Multiple element text conflicts (test failures)**
-   - Error: "Found multiple elements" for duplicate text like "Revenue Analytics", "24"
+   - Error: "Found multiple elements" for duplicate text like "Revenue Analytics", "24", "Active Users", "Pending Tasks"
    - Fix: Use `getAllByText().toHaveLength(n)` instead of `getByText()`  
    - Prevention: Check for duplicate text across components before testing
+
+6. **React Fast Refresh ESLint violations**
+   - Error: "Fast refresh only works when a file only export components"
+   - Fix: Separate hooks and utilities from component files  
+   - Prevention: Use dedicated hooks/ directory for custom hooks, keep context files component-only
+
+## Dashboard Layout Refactoring Patterns (Issue #15)
+
+### Core Architectural Decisions
+
+1. **Grid-Based Layout System**
+   - Use Tailwind's 12-column grid system (`xl:col-span-X`) for complex layouts
+   - Implement responsive breakpoints: mobile-first → tablet → desktop → xl screens
+   - Pattern: `grid grid-cols-1 xl:grid-cols-12 gap-4` for main layout container
+
+2. **Component Organization Strategy**
+   - **Left Column (4/12)**: Static KPIs and quick actions - content that doesn't change frequently
+   - **Center Column (5/12)**: Primary data visualization - charts and main content
+   - **Right Column (3/12)**: Dynamic content - activity feeds and contextual information
+   - Rationale: Eye tracking patterns favor left-to-right information hierarchy
+
+3. **RTL (Right-to-Left) Support Architecture**
+   - Create dedicated DirectionContext for RTL state management
+   - Use Tailwind RTL utilities: `rtl:lg:mr-64` for conditional spacing
+   - Add custom Tailwind plugins for RTL utility classes
+   - Always test both LTR and RTL layouts during development
+
+### Key Design Patterns
+
+4. **Responsive Card Design**
+   ```jsx
+   // Enhanced card pattern with consistent spacing and visual hierarchy
+   <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+     <h3 className="text-lg font-semibold text-gray-800 mb-4">Title</h3>
+     {/* Content with proper spacing */}
+   </div>
+   ```
+
+5. **Stats Card Enhancement Pattern**
+   ```jsx
+   // Always include: metric name, value, and contextual information
+   <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+     <h3 className="text-xs font-medium text-blue-800 mb-1">Metric Name</h3>
+     <p className="text-xl font-bold text-blue-900">Value</p>
+     <p className="text-xs text-blue-600">Context/Change</p>
+   </div>
+   ```
+
+6. **Activity Feed Design Pattern**
+   ```jsx
+   // Use consistent visual indicators and truncation
+   <div className="flex items-start gap-3">
+     <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+     <div className="flex-1 min-w-0">
+       <p className="text-sm text-gray-900 truncate">Primary Text</p>
+       <p className="text-xs text-gray-500">Secondary Info</p>
+     </div>
+   </div>
+   ```
+
+### Technical Implementation Patterns
+
+7. **Layout Refactoring Strategy**
+   - Always preserve existing functionality while changing layout
+   - Use `space-y-4` for consistent vertical spacing between sections
+   - Implement mobile-first responsive design: `lg:p-6` vs `p-3`
+   - Test layout with actual data, not just mock content
+
+8. **Context Provider Pattern for Global State**
+   ```jsx
+   // Create typed context with clear interface
+   interface DirectionContextType {
+     direction: Direction
+     setDirection: (direction: Direction) => void
+     isRTL: boolean
+   }
+   ```
+
+9. **Tailwind Configuration Extensions**
+   - Add custom utilities through plugins for consistent patterns
+   - Use theme.extend for custom spacing and utilities
+   - Always provide fallbacks for RTL-specific utilities
+
+### Important Constraints Discovered
+
+10. **Testing Layout Changes**
+    - Tests must be updated when layout structure changes significantly
+    - Use `getAllByText().toHaveLength(n)` for elements that may appear multiple times
+    - Test responsive behavior at different breakpoints
+    - Always check both LTR and RTL layouts
+
+11. **Performance Considerations**
+    - Grid layouts perform better than complex flexbox nesting
+    - Minimize re-renders by using stable grid column assignments
+    - Responsive images and charts need explicit sizing constraints
+
+12. **Accessibility Requirements**
+    - Maintain logical tab order in grid layouts
+    - Ensure RTL layouts preserve semantic reading order
+    - Use proper heading hierarchy even in grid contexts
+    - Color-coded elements need text alternatives
+
+### Quality Validation Checklist
+
+**Layout Refactoring Validation Steps:**
+- [ ] Layout renders correctly on mobile (< 768px)
+- [ ] Tablet layout maintains usability (768px - 1023px)  
+- [ ] Desktop layout utilizes horizontal space effectively (≥ 1024px)
+- [ ] RTL layout mirror correctly without breaking functionality
+- [ ] All interactive elements remain accessible via keyboard
+- [ ] Chart components render properly in new containers
+- [ ] No horizontal scrolling on any supported screen size
+- [ ] Visual hierarchy guides user attention appropriately
+
+**Code Quality Checks:**
+- [ ] Grid column assignments sum correctly (don't exceed 12)
+- [ ] Responsive breakpoints are consistent across components
+- [ ] RTL utilities are applied systematically
+- [ ] Context providers are properly typed and scoped
+- [ ] Test selectors work with new DOM structure
+- [ ] Build process succeeds without warnings
+- [ ] Bundle size impact is acceptable
+
+### Integration Patterns with Existing Code
+
+13. **Preserving Component Interfaces**
+    - Keep existing prop interfaces unchanged during layout refactoring  
+    - Maintain data flow patterns between parent and child components
+    - Preserve existing state management approaches
+
+14. **Chart Integration in Grid Layouts**
+    - Charts need explicit height props when container sizing changes
+    - Use `height={350}` instead of relying on container auto-sizing
+    - Test chart responsiveness in grid contexts
+
+## RTL Implementation Patterns (GitHub Actions Fix)
+
+### ESLint Fast Refresh Violations
+
+15. **Context and Hook Separation**
+    - **Problem**: React Fast Refresh requires files to export only components OR only utilities, not both
+    - **Pattern**: Create separate files for hooks and context providers
+    - **Solution**:
+      ```
+      src/contexts/DirectionContext.tsx  // Only export DirectionProvider component
+      src/hooks/useDirection.ts          // Only export useDirection hook  
+      ```
+    - **Prevention**: Use dedicated hooks/ directory, never export hooks from context files
+
+16. **RTL Toggle Implementation** 
+    - **UI Pattern**: Add toggle button in header/settings area
+    - **Icon**: Use `Languages` icon from lucide-react for RTL toggle
+    - **State Management**: Use React Context for global RTL state
+    - **Integration**: Wrap App with DirectionProvider at root level
+
+17. **Tailwind RTL Configuration**
+    - **Plugin Setup**: Add custom RTL utilities via Tailwind plugins
+    - **Direction Classes**: Use `dir="ltr"/"rtl"` attribute on container divs
+    - **Responsive RTL**: Use `rtl:` prefix for RTL-specific styles
+    - **Example**: `rtl:lg:mr-64` for RTL margin adjustments
+
+### Testing Multiple Text Elements After Layout Changes
+
+18. **Text Duplication Validation Pattern**
+    - **Issue**: Layout changes often create duplicate text across sections
+    - **Solution**: Always use `getAllByText().toHaveLength(n)` for potentially duplicate text
+    - **Validation Steps**:
+      1. Run test after layout changes
+      2. Count expected occurrences manually in UI
+      3. Update test with correct count: `.toHaveLength(actualCount)`
+    - **Common Duplicates**: Component titles, metric labels, action button text
+
+19. **Test Maintenance Strategy** 
+    - **Pattern**: After major layout refactors, expect test failures
+    - **Process**: 
+      1. Fix ESLint issues first (Fast Refresh violations)
+      2. Update text element counts in tests
+      3. Verify test logic still makes sense
+      4. Run full test suite before committing
+    - **Prevention**: Use more specific selectors (`getByRole`, `data-testid`) when possible
+
+### Error Recovery Workflow
+
+20. **GitHub Actions Failure Recovery Steps**
+    1. Check ESLint output first (most common failure)
+    2. Fix Fast Refresh violations by separating hooks
+    3. Update test element counts after layout changes
+    4. Verify build still succeeds locally
+    5. Push fixes and monitor new CI run
+    6. Update documentation with new patterns discovered
+
+## RTL Layout Implementation Lessons (Critical Issue Resolution)
+
+### Root Cause Analysis
+
+**Problem**: RTL toggle button existed but layout didn't actually change direction
+**Root Cause**: Components weren't connected to the direction context state
+**Impact**: Non-functional RTL feature that appeared to work but had no visual effect
+
+### Implementation Patterns Learned
+
+21. **Context Integration Anti-Pattern**
+    - **Wrong**: Hardcoding `dir="ltr"` in component templates  
+    - **Right**: Using `useDirection()` hook and dynamic classes
+    - **Example**: `<div className={isRTL ? 'rtl' : 'ltr'}>` instead of `dir="ltr"`
+
+22. **Grid Column Reordering for RTL**
+    - **Pattern**: Use CSS Grid `order` property for RTL column swapping
+    - **Implementation**: 
+      ```jsx
+      <div className={`xl:col-span-4 ${isRTL ? 'xl:order-3' : 'xl:order-1'}`}>  // KPIs
+      <div className={`xl:col-span-5 ${isRTL ? 'xl:order-2' : 'xl:order-2'}`}>  // Center 
+      <div className={`xl:col-span-3 ${isRTL ? 'xl:order-1' : 'xl:order-3'}`}>  // Activity
+      ```
+    - **Result**: Activity column moves left, KPIs move right, center stays centered
+
+23. **Sidebar RTL Positioning** 
+    - **Challenge**: Fixed positioning needs conditional left/right placement
+    - **Pattern**: 
+      ```jsx
+      className={`${isRTL ? 'right-0 border-l' : 'left-0 border-r'} border-gray-200`}
+      ```
+    - **Translation**: RTL needs `translate-x-full` instead of `-translate-x-full`
+
+24. **MainLayout Margin Adjustments**
+    - **Pattern**: Conditional margin classes based on RTL state
+    - **Implementation**: `${isRTL ? 'lg:mr-64' : 'lg:ml-64'}` 
+    - **Avoid**: Static `rtl:` prefixes when dynamic state is involved
+
+### Quality Validation for RTL
+
+25. **RTL Testing Checklist**
+    - [ ] Toggle button visually indicates active state (highlight when RTL active)
+    - [ ] Grid columns reorder correctly (Activity left ↔ KPIs right)
+    - [ ] Sidebar appears on correct side (right in RTL, left in LTR)
+    - [ ] Text alignment follows direction (right-aligned in RTL)
+    - [ ] No hardcoded directional values remain (`dir="ltr"`, `left-0`, etc.)
+    - [ ] Build and lint pass without errors
+    - [ ] All existing functionality preserved
+
+26. **RTL Implementation Red Flags**
+    - **Red Flag**: Toggle exists but layout doesn't change → Check context integration
+    - **Red Flag**: Some elements mirror but others don't → Check for hardcoded directions  
+    - **Red Flag**: Sidebar/layout breaks on toggle → Check positioning classes
+    - **Red Flag**: Content overlaps in RTL → Check margin/padding adjustments
+
+### Development Guidelines
+
+27. **RTL-First Development Approach**
+    - Always test both LTR and RTL during development
+    - Use conditional classes instead of Tailwind RTL prefixes for complex layouts
+    - Implement visual feedback for RTL toggle state
+    - Test with actual content, not empty placeholders
+
+28. **Context State Management Pattern**
+    - Create context at app root level (`<DirectionProvider>` wrapping `<App>`)
+    - Use hooks in every component that needs directional awareness
+    - Provide visual feedback when RTL is active (button highlights, etc.)
+    - Maintain state persistence across page navigations
+
+### Error Prevention Rules
+
+29. **Avoid Static Directional Values**
+    - **Never**: Hardcode `dir="ltr"` or `dir="rtl"` in components  
+    - **Never**: Use only Tailwind `rtl:` prefixes for complex state-driven layouts
+    - **Always**: Use context hook: `const { isRTL } = useDirection()`
+    - **Always**: Test toggle functionality after major layout changes
+
+30. **Component Architecture for RTL**
+    - **Layout components** (HomePage, MainLayout): Must use direction context
+    - **UI components** (Sidebar, Header): Must support RTL positioning  
+    - **Content components**: Should use appropriate text alignment
+    - **All components**: Should avoid hardcoded directional assumptions
 
 This file should be updated whenever new patterns are discovered or rules change.
