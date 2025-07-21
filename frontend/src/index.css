@@ -1,3 +1,124 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Compact UI Variables */
+:root {
+  /* Typography Scale - Reduced */
+  --font-xs: 0.625rem;    /* 10px - down from 12px */
+  --font-sm: 0.75rem;     /* 12px - down from 14px */
+  --font-base: 0.813rem;  /* 13px - down from 16px */
+  --font-lg: 0.938rem;    /* 15px - down from 18px */
+  --font-xl: 1.125rem;    /* 18px - down from 20px */
+  --font-2xl: 1.375rem;   /* 22px - down from 24px */
+  
+  /* Spacing Scale - Compact */
+  --space-xs: 0.125rem;   /* 2px */
+  --space-sm: 0.25rem;    /* 4px */
+  --space-md: 0.375rem;   /* 6px - down from 8px */
+  --space-lg: 0.5rem;     /* 8px - down from 12px */
+  --space-xl: 0.75rem;    /* 12px - down from 16px */
+  --space-2xl: 1rem;      /* 16px - down from 20px */
+  --space-3xl: 1.25rem;   /* 20px - down from 24px */
+  
+  /* Component Dimensions - Compact */
+  --header-height: 3rem;     /* 48px - down from 64px */
+  --sidebar-width: 14rem;    /* 224px - down from 256px */
+  --button-height-sm: 1.75rem; /* 28px - down from 32px */
+  --button-height-md: 2rem;    /* 32px - down from 40px */
+  --input-height: 2rem;       /* 32px - down from 40px */
+  --card-padding: 0.75rem;    /* 12px - down from 24px */
+  --table-row-height: 2.25rem; /* 36px - down from 48px */
+  
+  /* Icon Sizes - Compact */
+  --icon-xs: 0.75rem;     /* 12px */
+  --icon-sm: 0.875rem;    /* 14px - down from 16px */
+  --icon-md: 1rem;        /* 16px - down from 20px */
+  --icon-lg: 1.125rem;    /* 18px - down from 24px */
+  --icon-xl: 1.25rem;     /* 20px - down from 32px */
+}
+
+/* Global Compact Overrides */
+.compact-ui {
+  font-size: var(--font-base);
+}
+
+/* Header Compact Styles */
+.compact-header {
+  height: var(--header-height);
+  padding: 0 var(--space-xl);
+}
+
+.compact-header h1 {
+  font-size: var(--font-lg);
+}
+
+/* Sidebar Compact Styles */
+.compact-sidebar {
+  width: var(--sidebar-width);
+  top: var(--header-height);
+}
+
+.compact-nav-item {
+  padding: var(--space-md) var(--space-xl);
+  font-size: var(--font-sm);
+}
+
+.compact-nav-icon {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+/* Button Compact Styles */
+.compact-btn {
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--font-sm);
+  height: var(--button-height-md);
+}
+
+.compact-btn-sm {
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-xs);
+  height: var(--button-height-sm);
+}
+
+/* Card Compact Styles */
+.compact-card {
+  padding: var(--card-padding);
+}
+
+.compact-card h3 {
+  font-size: var(--font-sm);
+}
+
+.compact-card .metric-value {
+  font-size: var(--font-xl);
+}
+
+/* Table Compact Styles */
+.compact-table td,
+.compact-table th {
+  padding: var(--space-sm) var(--space-md);
+  height: var(--table-row-height);
+  font-size: var(--font-sm);
+}
+
+/* Form Compact Styles */
+.compact-input {
+  height: var(--input-height);
+  padding: 0 var(--space-lg);
+  font-size: var(--font-sm);
+}
+
+/* List Compact Styles */
+.compact-list-item {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-sm);
+}
+
+/* Icon Override Classes */
+.icon-xs { width: var(--icon-xs); height: var(--icon-xs); }
+.icon-sm { width: var(--icon-sm); height: var(--icon-sm); }
+.icon-md { width: var(--icon-md); height: var(--icon-md); }
+.icon-lg { width: var(--icon-lg); height: var(--icon-lg); }
+.icon-xl { width: var(--icon-xl); height: var(--icon-xl); }
