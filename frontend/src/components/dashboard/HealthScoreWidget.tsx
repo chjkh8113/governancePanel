@@ -31,7 +31,7 @@ interface HealthScoreWidgetProps {
 }
 
 const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }) => {
-  const { i18n } = useTranslation()
+  const { i18n, t } = useTranslation()
   // const { isRTL } = useLanguage()
   const [expandedScore, setExpandedScore] = useState<string | null>(null)
 
@@ -115,15 +115,15 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
       <div className="flex items-center justify-between mb-4">
         <div>
           <h2 className="text-lg font-semibold text-gray-900">
-            Business Health Score
+            {t('common.dashboard-page.components.health-score')}
           </h2>
           <p className="text-xs text-gray-500 mt-1">
-            Real-time business performance overview
+            {t('common.dashboard-page.components.real-time-overview')}
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs text-gray-500">
           <div className={`w-2 h-2 rounded-full bg-green-500 animate-pulse`} />
-          Live
+          {t('common.dashboard-page.components.live-indicator')}
         </div>
       </div>
 

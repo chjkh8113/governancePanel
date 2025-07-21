@@ -1,5 +1,6 @@
 import React from 'react'
 import { Calendar, Filter } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 interface QuickFiltersProps {
   selectedTimeRange: string
@@ -7,19 +8,21 @@ interface QuickFiltersProps {
 }
 
 const QuickFilters: React.FC<QuickFiltersProps> = ({ selectedTimeRange, onTimeRangeChange }) => {
+  const { t } = useTranslation()
+  
   const timeRanges = [
-    { key: 'last24hours', label: 'Last 24 Hours' },
-    { key: 'last7days', label: 'Last 7 Days' },
-    { key: 'last30days', label: 'Last 30 Days' },
-    { key: 'lastQuarter', label: 'Last Quarter' },
-    { key: 'ytd', label: 'Year to Date' }
+    { key: 'last24hours', label: t('common.dashboard-page.time-ranges.last-24-hours') },
+    { key: 'last7days', label: t('common.dashboard-page.time-ranges.last-7-days') },
+    { key: 'last30days', label: t('common.dashboard-page.time-ranges.last-30-days') },
+    { key: 'lastQuarter', label: t('common.dashboard-page.time-ranges.last-quarter') },
+    { key: 'ytd', label: t('common.dashboard-page.time-ranges.year-to-date') }
   ]
 
   return (
     <div className="flex flex-wrap items-center gap-4">
       <div className="flex items-center gap-2">
         <Calendar className="icon-sm text-gray-500" />
-        <span className="text-sm font-medium text-gray-700">Time Range:</span>
+        <span className="text-sm font-medium text-gray-700">{t('common.dashboard-page.time-ranges.time-range')}:</span>
       </div>
       
       <div className="flex flex-wrap gap-2">
@@ -40,7 +43,7 @@ const QuickFilters: React.FC<QuickFiltersProps> = ({ selectedTimeRange, onTimeRa
       
       <button className="compact-btn-sm bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 flex items-center gap-2">
         <Filter className="icon-xs" />
-        Advanced Filters
+        {t('common.buttons.advanced-filters')}
       </button>
     </div>
   )

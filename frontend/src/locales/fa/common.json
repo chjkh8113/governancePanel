@@ -12,7 +12,12 @@
       "back": "بازگشت",
       "next": "بعدی",
       "previous": "قبلی",
-      "refresh": "تازه‌سازی"
+      "refresh": "تازه‌سازی",
+      "export": "خروجی",
+      "share": "اشتراک‌گذاری",
+      "auto-on": "خودکار فعال",
+      "auto-off": "خودکار غیرفعال",
+      "advanced-filters": "فیلترهای پیشرفته"
     },
     "navigation": {
       "home": "خانه",
@@ -128,6 +133,33 @@
     "direction": {
       "ltr": "چپ به راست",
       "rtl": "راست به چپ"
+    },
+    "dashboard-page": {
+      "current-status-reports": "نمایش وضعیت فعلی و گزارشگیری در بازه تاریخی",
+      "last-updated": "آخرین بروزرسانی",
+      "comprehensive-intelligence": "هوش تجاری جامع با نظارت بلادرنگ و تجزیه و تحلیل تاریخی",
+      "time-ranges": {
+        "last-24-hours": "۲۴ ساعت اخیر",
+        "last-7-days": "۷ روز اخیر",
+        "last-30-days": "۳۰ روز اخیر",
+        "last-quarter": "فصل قبل",
+        "year-to-date": "از ابتدای سال",
+        "time-range": "بازه زمانی"
+      },
+      "export": {
+        "modal-title": "خروجی داشبورد",
+        "excel-title": "گزارش اکسل",
+        "excel-description": "داده‌های کامل داشبورد به همراه نمودارها",
+        "pdf-title": "خلاصه اجرایی PDF",
+        "pdf-description": "گزارش اجرایی با برند سازمان",
+        "png-title": "تصاویر PNG",
+        "png-description": "تصاویر با کیفیت بالا از نمودارها"
+      },
+      "components": {
+        "health-score": "امتیاز سلامت کسب‌وکار",
+        "live-indicator": "زنده",
+        "real-time-overview": "بررسی عملکرد کسب‌وکار به‌صورت لحظه‌ای"
+      }
     }
   }
 }
