@@ -60,7 +60,14 @@ else
     print_status 1 "TypeScript compilation failed"
 fi
 
-echo "5. Running tests..."
+echo "5. Checking for duplicate text content across components..."
+if grep -r "Revenue Analytics\|Key Performance\|Business Dashboard" src/components/ src/pages/ > /dev/null 2>&1; then
+    print_warning "Found potential duplicate text content:"
+    grep -r "Revenue Analytics\|Key Performance\|Business Dashboard" src/components/ src/pages/ -n
+    echo "Consider using more specific or unique text content to avoid test conflicts."
+fi
+
+echo "6. Running tests..."
 if npm test -- --run > /dev/null 2>&1; then
     print_status 0 "All tests passed"
 else

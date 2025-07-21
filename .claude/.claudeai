@@ -29,6 +29,8 @@
    - Use `getAllByText()` when multiple elements may contain the same text
    - Use `getByRole()` or more specific selectors when possible
    - Example: `expect(screen.getAllByText('24')).toHaveLength(2)`
+   - **Critical**: Check for duplicate text content across components before writing tests
+   - Common duplicates: titles in both page and component headers (e.g., "Revenue Analytics")
 
 6. **Mock external dependencies properly**
    - Always mock chart libraries (recharts, d3, etc.) to avoid canvas/SVG issues
@@ -96,6 +98,8 @@ Required VS Code extensions:
 2. Define TypeScript interfaces first
 3. Plan test strategy (especially for external dependencies)
 4. Consider loading/error/empty states
+5. **Check for title/text conflicts**: Search for duplicate text content across components
+6. **Avoid generic titles**: Use specific, unique component titles when possible
 
 ### Before adding dependencies:
 1. Check if library needs mocking in tests
@@ -114,5 +118,35 @@ Required VS Code extensions:
 - `Found multiple elements`: Use `getAllByText()` or more specific selector
 - `ResizeObserver not defined`: Add polyfill in test setup
 - Chart rendering issues: Mock the entire chart library
+- **Multiple text elements pattern**: Component titles duplicated across page and component headers
+
+## Recurring Error Pattern History
+
+### GitHub Actions Failures Encountered:
+
+1. **TypeScript `any` type usage (lines 54:52, 59:30)**
+   - Error: "Unexpected any"  
+   - Fix: Define proper interfaces (e.g., `TooltipProps`)
+   - Prevention: Use interface definitions instead of `any`
+
+2. **Redundant type annotations (line 12:3)**  
+   - Error: Type annotation on primitive assignment
+   - Fix: Remove `: number` from `baseAmount = 50000`
+   - Prevention: Let TypeScript infer primitive types
+
+3. **Lexical declarations in case blocks (lines 87:9, 97:9)**
+   - Error: "Unexpected lexical declaration in case block"
+   - Fix: Add curly braces `{ }` around case statements
+   - Prevention: Always scope case blocks with declarations
+
+4. **Missing React imports in tests (lines 8:39, 9:29, 10:29)**
+   - Error: "Unexpected any" in test mocks 
+   - Fix: Add `import React from 'react'` and proper types
+   - Prevention: Always import React when using React.ReactNode
+
+5. **Multiple element text conflicts (test failures)**
+   - Error: "Found multiple elements" for duplicate text like "Revenue Analytics", "24"
+   - Fix: Use `getAllByText().toHaveLength(n)` instead of `getByText()`  
+   - Prevention: Check for duplicate text across components before testing
 
 This file should be updated whenever new patterns are discovered or rules change.

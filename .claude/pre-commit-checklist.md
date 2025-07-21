@@ -18,6 +18,8 @@
 
 ### Testing
 - [ ] Tests use specific selectors (avoid `getByText` for common text)
+- [ ] Check for duplicate text content across components before writing tests
+- [ ] Use `getAllByText()` and verify count when multiple elements expected
 - [ ] External dependencies (charts, etc.) properly mocked
 - [ ] Test coverage maintained or improved
 - [ ] No test warnings about act() or React state updates
@@ -53,6 +55,9 @@ grep -A 5 -B 1 "case.*:" src/
 ```bash
 # Find multiple element conflicts
 grep -r "getByText.*['\"].*['\"]" src/test/
+
+# Check for duplicate text across components
+grep -r "Revenue Analytics\|Key Performance\|Business Dashboard" src/components/ src/pages/
 
 # Check for missing React imports
 grep -L "import.*React" src/test/*.tsx
