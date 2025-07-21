@@ -178,6 +178,52 @@ When encountering new error patterns:
 - Fast error resolution using documented patterns
 - Proactive error prevention through validation scripts
 
+## Self-Hosted Runner Configuration Rules (Added from Issue #22 Resolution)
+
+### RULE 6: Self-Hosted Runner Management (MEDIUM PRIORITY)
+**Ensure proper configuration and maintenance of self-hosted GitHub Actions runners.**
+
+- All workflow jobs use `runs-on: self-hosted` instead of `ubuntu-latest`
+- Direct deployment without SSH when runner is on target machine
+- Comprehensive documentation for runner setup and maintenance
+- Proper security configuration with minimal required permissions
+
+### Self-Hosted Runner Best Practices
+```yaml
+# ✅ Good: Self-hosted runner configuration
+jobs:
+  test-frontend:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+
+# ✅ Good: Direct deployment on self-hosted runner
+deploy:
+  runs-on: self-hosted
+  steps:
+    - name: Deploy directly
+      run: |
+        cd /opt/app
+        docker compose -f docker-compose.prod.yml up -d
+```
+
+### Runner Requirements Checklist
+- [ ] Linux machine with adequate resources (4+ CPU, 8GB+ RAM)
+- [ ] Docker and Docker Compose installed
+- [ ] Node.js 18+ and Go 1.23+ for project builds
+- [ ] Proper file permissions for deployment directory (/opt/app)
+- [ ] Firewall configured for necessary ports
+- [ ] Runner installed as system service for reliability
+
+### Security Considerations
+- Use minimal required permissions for runner user
+- Configure firewall to restrict unnecessary access
+- Regular updates of runner software and dependencies  
+- Monitor runner logs for suspicious activity
+- Use GitHub secrets for sensitive configuration
+
 ---
 
 **CRITICAL REMINDER: Always run `npm test -- --run` before committing. This single command would have prevented the most recent CI failure.**
