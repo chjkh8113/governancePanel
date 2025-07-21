@@ -1,0 +1,118 @@
+# Claude AI Development Rules and Guidelines
+
+## Code Quality Standards
+
+### TypeScript/JavaScript Rules
+
+1. **Never use `any` type**
+   - Always define proper interfaces and types
+   - Use union types, generics, or `unknown` instead of `any`
+   - Example: `interface Props { children: React.ReactNode }` instead of `{ children: any }`
+
+2. **Avoid redundant type annotations**
+   - Don't explicitly type when TypeScript can infer
+   - ❌ `const count: number = 0`
+   - ✅ `const count = 0`
+
+3. **Switch statement case blocks**
+   - Always wrap case blocks with lexical declarations in curly braces
+   - ❌ `case 'foo': const x = 1; break;`
+   - ✅ `case 'foo': { const x = 1; break; }`
+
+4. **React imports**
+   - Always import React when using React types
+   - `import React from 'react'` when using `React.ReactNode`, `React.Component`, etc.
+
+### Testing Rules
+
+5. **Handle multiple text elements**
+   - Use `getAllByText()` when multiple elements may contain the same text
+   - Use `getByRole()` or more specific selectors when possible
+   - Example: `expect(screen.getAllByText('24')).toHaveLength(2)`
+
+6. **Mock external dependencies properly**
+   - Always mock chart libraries (recharts, d3, etc.) to avoid canvas/SVG issues
+   - Define proper TypeScript interfaces for mocked components
+   - Add necessary polyfills (ResizeObserver, etc.) in test setup
+
+### Component Development Rules
+
+7. **Chart and visualization components**
+   - Always provide loading, error, and empty states
+   - Include proper TypeScript interfaces for data structures
+   - Mock chart libraries completely in tests to avoid rendering issues
+
+8. **API integration**
+   - Always mock API calls in tests
+   - Provide proper error handling and loading states
+   - Use consistent data structures and error formats
+
+## Pre-Commit Validation Checklist
+
+Before committing any code, ALWAYS run these checks:
+
+1. **Linting**: `npm run lint` - Must pass with 0 warnings and 0 errors
+2. **Type checking**: `npm run build` or `tsc` - Must compile without errors  
+3. **Testing**: `npm test` - All tests must pass
+4. **Common pattern check**:
+   - Search for `any` type usage: `grep -r ": any" src/`
+   - Check for redundant type annotations on primitives
+   - Verify switch statements with lexical declarations have proper scoping
+   - Ensure test element selectors are specific enough
+
+## ESLint Configuration Requirements
+
+Ensure these rules are enforced in .eslintrc:
+
+```json
+{
+  "rules": {
+    "@typescript-eslint/no-explicit-any": "error",
+    "@typescript-eslint/no-inferrable-types": "error", 
+    "no-case-declarations": "error"
+  }
+}
+```
+
+## Workflow Integration
+
+### GitHub Actions
+Always include these steps in CI pipeline:
+1. ESLint with --max-warnings 0
+2. TypeScript compilation check
+3. Test execution with coverage
+4. Build verification
+
+### Development Environment
+Required VS Code extensions:
+- ESLint
+- TypeScript Hero
+- Jest Test Explorer
+
+## Error Pattern Prevention
+
+### Before creating components:
+1. Check existing patterns in the codebase
+2. Define TypeScript interfaces first
+3. Plan test strategy (especially for external dependencies)
+4. Consider loading/error/empty states
+
+### Before adding dependencies:
+1. Check if library needs mocking in tests
+2. Verify TypeScript support
+3. Consider bundle size impact
+4. Plan polyfill requirements for tests
+
+## Common Fixes Reference
+
+### TypeScript Errors
+- `Unexpected any`: Define proper interface
+- `Type number trivially inferred`: Remove `: number` annotation
+- `Unexpected lexical declaration in case block`: Add `{ }` around case
+
+### Test Errors  
+- `Found multiple elements`: Use `getAllByText()` or more specific selector
+- `ResizeObserver not defined`: Add polyfill in test setup
+- Chart rendering issues: Mock the entire chart library
+
+This file should be updated whenever new patterns are discovered or rules change.
