@@ -29,6 +29,14 @@ interface TrendPredictorProps {
 const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
   const { t } = useTranslation();
 
+  // Format seasonal factors
+  const formattedSeasonalFactors = useMemo(() => 
+    data?.seasonalFactors.map(factor => 
+      t(`customer.analytics.seasonalFactors.${factor}`)
+    ).join(', ') || '',
+    [data?.seasonalFactors, t]
+  );
+
   if (!data) return null;
 
   // Determine confidence color and icon
@@ -38,13 +46,6 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
     return { color: 'text-red-600', label: 'Low' };
   };
 
-  // Format seasonal factors
-  const formattedSeasonalFactors = useMemo(() => 
-    data.seasonalFactors.map(factor => 
-      t(`customer.analytics.seasonalFactors.${factor}`)
-    ).join(', '),
-    [data.seasonalFactors, t]
-  );
 
   // Determine overall trend direction
   const trendDirection = data.predictedGrowth >= 0 ? 'positive' : 'negative';

@@ -42,29 +42,27 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
   selectedSegment 
 }) => {
   const { t } = useTranslation();
-
-  if (!data) return null;
   
-  const { segments } = data;
-
   // Calculate total metrics
-  const totalCustomers = Object.values(segments).reduce((sum, segment) => sum + segment.customers, 0);
-  const totalRevenue = Object.values(segments).reduce((sum, segment) => sum + segment.revenue, 0);
+  const totalCustomers = data ? Object.values(data.segments).reduce((sum, segment) => sum + segment.customers, 0) : 0;
+  const totalRevenue = data ? Object.values(data.segments).reduce((sum, segment) => sum + segment.revenue, 0) : 0;
 
   // Segment performance calculation
   const segmentPerformance = useMemo(() => {
+    if (!data) return [];
+    const { segments } = data;
     return Object.entries(segments).map(([segmentKey, segment]) => ({
       key: segmentKey,
       name: t(`customer.segments.${segmentKey}`),
       customers: segment.customers,
       revenue: segment.revenue,
       churnRisk: segment.churnRisk,
-      customerPercentage: (segment.customers / totalCustomers) * 100,
-      revenuePercentage: (segment.revenue / totalRevenue) * 100,
+      customerPercentage: totalCustomers > 0 ? (segment.customers / totalCustomers) * 100 : 0,
+      revenuePercentage: totalRevenue > 0 ? (segment.revenue / totalRevenue) * 100 : 0,
       color: SEGMENT_COLORS[segmentKey as keyof typeof SEGMENT_COLORS],
       Icon: SEGMENT_ICONS[segmentKey as keyof typeof SEGMENT_ICONS],
     })).sort((a, b) => b.revenue - a.revenue);
-  }, [segments, t, totalCustomers, totalRevenue]);
+  }, [data, t, totalCustomers, totalRevenue]);
 
   // Churn risk color classification
   const getChurnRiskColor = (risk: number) => {
@@ -177,7 +175,7 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
       <div className="border-t pt-4 grid grid-cols-3 gap-4 text-sm">
         <div className="text-center">
           <div className="text-lg font-semibold text-purple-600">
-            {segmentPerformance[0].name}
+            {segmentPerformance.length > 0 ? segmentPerformance[0].name : 'N/A'}
           </div>
           <div className="text-gray-600">
             {t('customer.analytics.topPerformingSegment')}
@@ -193,7 +191,7 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
         </div>
         <div className="text-center">
           <div className="text-lg font-semibold text-green-600">
-            ${Math.max(...segmentPerformance.map(s => s.revenue)).toLocaleString()}
+            ${segmentPerformance.length > 0 ? Math.max(...segmentPerformance.map(s => s.revenue)).toLocaleString() : '0'}
           </div>
           <div className="text-gray-600">
             {t('customer.analytics.highestRevenue')}

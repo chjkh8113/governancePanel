@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TrendingUp, TrendingDown, Target } from 'lucide-react';
 
@@ -42,13 +42,7 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
   const { t, i18n } = useTranslation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  useEffect(() => {
-    if (canvasRef.current && data) {
-      drawGauge();
-    }
-  }, [data, i18n.language]);
-
-  const drawGauge = () => {
+  const drawGauge = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -113,7 +107,13 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
       const y = centerY + Math.sin(angle) * (radius + 15) + 4;
       ctx.fillText(i.toString(), x, y);
     }
-  };
+  }, [data]);
+
+  useEffect(() => {
+    if (canvasRef.current && data) {
+      drawGauge();
+    }
+  }, [data, i18n.language, drawGauge]);
 
   const getStatusColor = (status: string) => {
     switch (status) {
