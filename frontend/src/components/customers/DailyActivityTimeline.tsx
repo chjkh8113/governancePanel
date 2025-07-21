@@ -7,9 +7,13 @@ interface DailyActivityTimelineProps {
   dateRange: string
 }
 
-const DailyActivityTimeline: React.FC<DailyActivityTimelineProps> = ({ _data, _dateRange }) => {
+const DailyActivityTimeline: React.FC<DailyActivityTimelineProps> = ({
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const _ = useTranslation()
+  data: _data,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  dateRange: _dateRange
+}) => {
+  const { t } = useTranslation()
 
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
@@ -17,10 +21,10 @@ const DailyActivityTimeline: React.FC<DailyActivityTimelineProps> = ({ _data, _d
         <Calendar className="icon-lg text-teal-600" />
         <div>
           <h3 className="text-lg font-semibold text-gray-900">
-            Daily Activity Timeline
+            {t('customer.analytics.dailyActivityTimeline')}
           </h3>
           <p className="text-sm text-gray-500">
-            30-day Jalali timeline (Saturday-Friday weeks)
+            {t('customer.analytics.30DayJalaliTimeline')}
           </p>
         </div>
       </div>

@@ -6,9 +6,11 @@ interface HealthScoreDashboardProps {
   data: unknown
 }
 
-const HealthScoreDashboard: React.FC<HealthScoreDashboardProps> = ({ _data }) => {
+const HealthScoreDashboard: React.FC<HealthScoreDashboardProps> = ({
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const _ = useTranslation()
+  data: _data
+}) => {
+  const { t } = useTranslation()
 
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
@@ -16,10 +18,10 @@ const HealthScoreDashboard: React.FC<HealthScoreDashboardProps> = ({ _data }) =>
         <Heart className="icon-lg text-red-600" />
         <div>
           <h3 className="text-lg font-semibold text-gray-900">
-            Customer Health Score
+            {t('customer.analytics.customerHealthScore')}
           </h3>
           <p className="text-sm text-gray-500">
-            Payment, Usage, Engagement, Support health metrics
+            {t('customer.analytics.healthMetricsDescription')}
           </p>
         </div>
       </div>
