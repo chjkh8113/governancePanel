@@ -49,7 +49,7 @@ vi.mock('react-i18next', () => ({
     }
   }),
   initReactI18next: {},
-  Trans: ({ children }: any) => children
+  Trans: ({ children }: { children: React.ReactNode }) => children
 }))
 
 // Mock the language context to return English defaults
