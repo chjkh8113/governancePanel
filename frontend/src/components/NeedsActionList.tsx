@@ -1,0 +1,104 @@
+import { AlertTriangle, Clock, User } from 'lucide-react'
+
+interface ActionItem {
+  id: number
+  title: string
+  priority: 'high' | 'medium' | 'low'
+  assignee: string
+  dueDate: string
+  type: string
+}
+
+interface NeedsActionListProps {
+  className?: string
+}
+
+const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
+  const actionItems: ActionItem[] = [
+    {
+      id: 1,
+      title: "Critical server maintenance required",
+      priority: "high",
+      assignee: "John Doe",
+      dueDate: "Today",
+      type: "Server"
+    },
+    {
+      id: 2,
+      title: "Customer payment overdue",
+      priority: "high",
+      assignee: "Jane Smith",
+      dueDate: "2 hours ago",
+      type: "Billing"
+    },
+    {
+      id: 3,
+      title: "Security compliance audit",
+      priority: "medium",
+      assignee: "Mike Johnson",
+      dueDate: "Tomorrow",
+      type: "Security"
+    },
+    {
+      id: 4,
+      title: "Support ticket escalation",
+      priority: "high",
+      assignee: "Sarah Wilson",
+      dueDate: "1 day ago",
+      type: "Support"
+    }
+  ]
+
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case 'high': return 'text-red-600 bg-red-50 border-red-200'
+      case 'medium': return 'text-yellow-600 bg-yellow-50 border-yellow-200'
+      case 'low': return 'text-green-600 bg-green-50 border-green-200'
+      default: return 'text-gray-600 bg-gray-50 border-gray-200'
+    }
+  }
+
+  return (
+    <div className={`bg-white rounded-lg shadow-sm border border-gray-200 p-4 ${className}`}>
+      <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+        <AlertTriangle size={20} className="text-red-600" />
+        Needs Action List
+      </h3>
+      
+      <div className="space-y-3 max-h-[250px] overflow-y-auto">
+        {actionItems.map(item => (
+          <div key={item.id} className={`border rounded-lg p-3 ${getPriorityColor(item.priority)}`}>
+            <div className="flex items-start justify-between mb-2">
+              <h4 className="text-sm font-medium text-gray-900 flex-1">{item.title}</h4>
+              <span className={`text-xs px-2 py-1 rounded uppercase font-semibold ${
+                item.priority === 'high' ? 'bg-red-100 text-red-700' :
+                item.priority === 'medium' ? 'bg-yellow-100 text-yellow-700' :
+                'bg-green-100 text-green-700'
+              }`}>
+                {item.priority}
+              </span>
+            </div>
+            
+            <div className="flex items-center gap-4 text-xs text-gray-600">
+              <div className="flex items-center gap-1">
+                <User size={12} />
+                <span>{item.assignee}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Clock size={12} />
+                <span>{item.dueDate}</span>
+              </div>
+              <span className="text-gray-500">• {item.type}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      
+      <button className="w-full mt-3 text-sm text-blue-600 hover:text-blue-700 font-medium">
+        View all action items →
+      </button>
+    </div>
+  )
+}
+
+export default NeedsActionList
