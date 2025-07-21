@@ -36,8 +36,8 @@ describe('App', () => {
 
   it('renders B2B SaaS sidebar menu items', () => {
     render(<App />)
-    // Test that the Dashboard main menu item is present
-    expect(screen.getByText('Dashboard')).toBeInTheDocument()
+    // Test that the Main Menu item is present
+    expect(screen.getByText('Main Menu')).toBeInTheDocument()
     
     // The sidebar exists and has menu items (even if collapsed)
     // We just need to verify the sidebar navigation structure exists

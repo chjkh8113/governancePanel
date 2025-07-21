@@ -12,7 +12,7 @@ function App() {
         <MainLayout>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/dashboard/current-status-historical-reports" element={<CurrentStatusHistoricalReports />} />
+            <Route path="/main-menu/current-status-historical-reports" element={<CurrentStatusHistoricalReports />} />
           </Routes>
         </MainLayout>
       </Router>

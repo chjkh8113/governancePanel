@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TrendingUp, TrendingDown, ChevronDown, ChevronUp, Info } from 'lucide-react'
-// import { useLanguage } from '../../hooks/useLanguage'
+import { useLanguage } from '../../hooks/useLanguage'
 
 interface HealthSubScore {
   id: string
@@ -31,8 +31,8 @@ interface HealthScoreWidgetProps {
 }
 
 const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }) => {
-  const { i18n } = useTranslation()
-  // const { isRTL } = useLanguage()
+  const { i18n, t } = useTranslation()
+  const { isRTL } = useLanguage()
   const [expandedScore, setExpandedScore] = useState<string | null>(null)
 
   const getHealthColor = (score: number): string => {
@@ -89,7 +89,7 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center">
             <div className="text-2xl font-bold text-gray-900">{value}</div>
-            <div className="text-xs text-gray-500 uppercase tracking-wider">Score</div>
+            <div className="text-xs text-gray-500 uppercase tracking-wider">{t('common.dashboard-page.components.score-label')}</div>
           </div>
         </div>
       </div>
@@ -115,15 +115,15 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
       <div className="flex items-center justify-between mb-4">
         <div>
           <h2 className="text-lg font-semibold text-gray-900">
-            Business Health Score
+            {t('common.dashboard-page.components.health-score')}
           </h2>
           <p className="text-xs text-gray-500 mt-1">
-            Real-time business performance overview
+            {t('common.dashboard-page.components.real-time-overview')}
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs text-gray-500">
           <div className={`w-2 h-2 rounded-full bg-green-500 animate-pulse`} />
-          Live
+          {t('common.dashboard-page.components.live-indicator')}
         </div>
       </div>
 
@@ -155,19 +155,19 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
               key={score.id}
               className="border border-gray-100 rounded-lg p-3 hover:shadow-sm transition-shadow"
             >
-              <div className="flex items-center justify-between">
+              <div className={`flex items-center justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
                 <div className="flex-1">
-                  <div className="flex items-center gap-3">
+                  <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
                     <h3 className="text-sm font-medium text-gray-900">
                       {score.name[i18n.language as 'en' | 'fa']}
                     </h3>
-                    <div className="flex items-center gap-1">
+                    <div className={`flex items-center gap-1 ${isRTL ? 'flex-row-reverse' : ''}`}>
                       <span className="text-sm font-bold text-gray-900">
                         {score.value}%
                       </span>
                       <div className={`flex items-center gap-1 text-xs ${
                         score.change > 0 ? 'text-green-600' : score.change < 0 ? 'text-red-600' : 'text-gray-500'
-                      }`}>
+                      } ${isRTL ? 'flex-row-reverse' : ''}`}>
                         {score.change > 0 ? (
                           <TrendingUp className="icon-xs" />
                         ) : score.change < 0 ? (
@@ -182,7 +182,7 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
                 
                 <button
                   onClick={() => setExpandedScore(expandedScore === score.id ? null : score.id)}
-                  className="compact-btn-sm text-gray-400 hover:text-gray-600 ml-2"
+                  className={`compact-btn-sm text-gray-400 hover:text-gray-600 ${isRTL ? 'mr-2' : 'ml-2'}`}
                 >
                   {expandedScore === score.id ? <ChevronUp className="icon-xs" /> : <ChevronDown className="icon-xs" />}
                 </button>
@@ -214,16 +214,16 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
 
       {/* Health Status Summary */}
       <div className="mt-4 pt-4 border-t border-gray-100">
-        <div className="flex items-center gap-2 text-xs text-gray-500">
+        <div className={`flex items-center gap-2 text-xs text-gray-500 ${isRTL ? 'flex-row-reverse text-right' : ''}`}>
           <Info className="icon-xs" />
           <span>
             {data.overall >= 80 
-              ? 'All systems performing well. Continue monitoring key metrics.'
+              ? t('common.dashboard-page.components.health-status.excellent')
               : data.overall >= 60
-              ? 'Good performance with some areas for improvement.'
+              ? t('common.dashboard-page.components.health-status.good')
               : data.overall >= 40
-              ? 'Multiple areas need attention. Review recommendations.'
-              : 'Critical issues detected. Immediate action required.'
+              ? t('common.dashboard-page.components.health-status.needs-attention')
+              : t('common.dashboard-page.components.health-status.critical')
             }
           </span>
         </div>

@@ -12,11 +12,16 @@
       "back": "بازگشت",
       "next": "بعدی",
       "previous": "قبلی",
-      "refresh": "تازه‌سازی"
+      "refresh": "تازه‌سازی",
+      "export": "خروجی",
+      "share": "اشتراک‌گذاری",
+      "auto-on": "خودکار فعال",
+      "auto-off": "خودکار غیرفعال",
+      "advanced-filters": "فیلترهای پیشرفته"
     },
     "navigation": {
       "home": "خانه",
-      "dashboard": "صفحه اصلی",
+      "main-menu": "منوی اصلی",
       "infrastructure": "زیرساخت و منابع سخت‌افزاری",
       "security": "امنیت و دسترسی‌ها",
       "customer-management": "مدیریت تعامل با مشتری",
@@ -26,7 +31,7 @@
       "monitoring": "مانیتورینگ و شاخص‌های عملکردی",
       "platform": "مدیریت پلتفرم",
       "profile": "پروفایل",
-      "dashboard-submenu": {
+      "main-menu-submenu": {
         "current-status": "نمایش وضعیت فعلی و گزارشگیری در بازه تاریخی",
         "total-customers": "نمایش تعداد کل مشتریان فعال + درصد تغییر ماه قبل",
         "monthly-revenue": "نمایش درآمد از ابتدای ماه + درصد تغییر ماه قبل",
@@ -128,6 +133,43 @@
     "direction": {
       "ltr": "چپ به راست",
       "rtl": "راست به چپ"
+    },
+    "dashboard-page": {
+      "current-status-reports": "نمایش وضعیت فعلی و گزارشگیری در بازه تاریخی",
+      "last-updated": "آخرین بروزرسانی",
+      "comprehensive-intelligence": "هوش تجاری جامع با نظارت بلادرنگ و تجزیه و تحلیل تاریخی",
+      "time-ranges": {
+        "last-24-hours": "۲۴ ساعت اخیر",
+        "last-7-days": "۷ روز اخیر",
+        "last-30-days": "۳۰ روز اخیر",
+        "last-quarter": "فصل قبل",
+        "year-to-date": "از ابتدای سال",
+        "time-range": "بازه زمانی"
+      },
+      "export": {
+        "modal-title": "خروجی داشبورد",
+        "excel-title": "گزارش اکسل",
+        "excel-description": "داده‌های کامل داشبورد به همراه نمودارها",
+        "pdf-title": "خلاصه اجرایی PDF",
+        "pdf-description": "گزارش اجرایی با برند سازمان",
+        "png-title": "تصاویر PNG",
+        "png-description": "تصاویر با کیفیت بالا از نمودارها"
+      },
+      "components": {
+        "health-score": "امتیاز سلامت کسب‌وکار",
+        "live-indicator": "زنده",
+        "real-time-overview": "بررسی عملکرد کسب‌وکار به‌صورت لحظه‌ای",
+        "score-label": "امتیاز",
+        "health-status": {
+          "excellent": "تمام سیستم‌ها به درستی کار می‌کنند. نظارت بر شاخص‌های کلیدی ادامه یابد.",
+          "good": "عملکرد خوب با برخی زمینه‌های قابل بهبود.",
+          "needs-attention": "چندین زمینه نیاز به توجه دارند. توصیه‌ها را بررسی کنید.",
+          "critical": "مشکلات بحرانی شناسایی شده. اقدام فوری ضروری است."
+        },
+        "period-comparison": "مقایسه دوره‌ای",
+        "kpi-grid-title": "شاخص‌های کلیدی عملکرد",
+        "kpi-grid-subtitle": "نمای کلی از معیارهای کسب‌وکار به‌صورت لحظه‌ای"
+      }
     }
   }
 }

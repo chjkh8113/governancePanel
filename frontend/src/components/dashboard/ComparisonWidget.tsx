@@ -23,7 +23,7 @@ interface ComparisonWidgetProps {
 }
 
 const ComparisonWidget: React.FC<ComparisonWidgetProps> = ({ data }) => {
-  const { i18n } = useTranslation()
+  const { i18n, t } = useTranslation()
 
   const formatValue = (value: number, unit: string): string => {
     switch (unit) {
@@ -42,7 +42,7 @@ const ComparisonWidget: React.FC<ComparisonWidgetProps> = ({ data }) => {
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
       <div className="mb-4">
         <h3 className="text-lg font-semibold text-gray-900">
-          Period Comparison
+          {t('common.dashboard-page.components.period-comparison')}
         </h3>
         <p className="text-sm text-gray-500">
           {data.period.current[i18n.language as 'en' | 'fa']} vs {data.period.previous[i18n.language as 'en' | 'fa']}

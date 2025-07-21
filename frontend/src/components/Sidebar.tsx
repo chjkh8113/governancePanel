@@ -60,65 +60,65 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
 
   const menuItems: MenuItem[] = [
     {
-      id: 'dashboard',
-      label: t('common.navigation.dashboard'),
+      id: 'main-menu',
+      label: t('common.navigation.main-menu'),
       icon: <LayoutDashboard className="icon-sm" />,
       href: '/',
       isActive: true,
       submenu: [
         {
           id: 'current-status-historical-reports',
-          label: t('common.navigation.dashboard-submenu.current-status'),
+          label: t('common.navigation.main-menu-submenu.current-status'),
           icon: <TrendingUp className="icon-xs" />,
-          href: '/dashboard/current-status-historical-reports'
+          href: '/main-menu/current-status-historical-reports'
         },
         {
           id: 'total-customers',
-          label: t('common.navigation.dashboard-submenu.total-customers'),
+          label: t('common.navigation.main-menu-submenu.total-customers'),
           icon: <Users className="icon-xs" />,
-          href: '/dashboard/customers'
+          href: '/main-menu/customers'
         },
         {
           id: 'monthly-revenue',
-          label: t('common.navigation.dashboard-submenu.monthly-revenue'),
+          label: t('common.navigation.main-menu-submenu.monthly-revenue'),
           icon: <DollarSign className="icon-xs" />,
-          href: '/dashboard/revenue'
+          href: '/main-menu/revenue'
         },
         {
           id: 'active-services',
-          label: t('common.navigation.dashboard-submenu.active-services'),
+          label: t('common.navigation.main-menu-submenu.active-services'),
           icon: <Server className="icon-xs" />,
-          href: '/dashboard/services'
+          href: '/main-menu/services'
         },
         {
           id: 'service-sales',
-          label: t('common.navigation.dashboard-submenu.service-sales'),
+          label: t('common.navigation.main-menu-submenu.service-sales'),
           icon: <PieChart className="icon-xs" />,
-          href: '/dashboard/sales'
+          href: '/main-menu/sales'
         },
         {
           id: 'top-customers',
-          label: t('common.navigation.dashboard-submenu.top-customers'),
+          label: t('common.navigation.main-menu-submenu.top-customers'),
           icon: <Star className="icon-xs" />,
-          href: '/dashboard/top-customers'
+          href: '/main-menu/top-customers'
         },
         {
           id: 'total-revenue',
-          label: t('common.navigation.dashboard-submenu.total-revenue'),
+          label: t('common.navigation.main-menu-submenu.total-revenue'),
           icon: <Receipt className="icon-xs" />,
-          href: '/dashboard/total-revenue'
+          href: '/main-menu/total-revenue'
         },
         {
           id: 'total-payments',
-          label: t('common.navigation.dashboard-submenu.total-payments'),
+          label: t('common.navigation.main-menu-submenu.total-payments'),
           icon: <CreditCard className="icon-xs" />,
-          href: '/dashboard/payments'
+          href: '/main-menu/payments'
         },
         {
           id: 'excel-export',
-          label: t('common.navigation.dashboard-submenu.excel-export'),
+          label: t('common.navigation.main-menu-submenu.excel-export'),
           icon: <FileText className="icon-xs" />,
-          href: '/dashboard/export'
+          href: '/main-menu/export'
         }
       ]
     },

@@ -12,11 +12,16 @@
       "back": "Back",
       "next": "Next",
       "previous": "Previous",
-      "refresh": "Refresh"
+      "refresh": "Refresh",
+      "export": "Export",
+      "share": "Share",
+      "auto-on": "Auto ON",
+      "auto-off": "Auto OFF",
+      "advanced-filters": "Advanced Filters"
     },
     "navigation": {
       "home": "Home",
-      "dashboard": "Dashboard",
+      "main-menu": "Main Menu",
       "infrastructure": "Infrastructure & Hardware",
       "security": "Security & Access",
       "customer-management": "Customer Management",
@@ -26,7 +31,7 @@
       "monitoring": "Monitoring & KPIs",
       "platform": "Platform Management",
       "profile": "Profile",
-      "dashboard-submenu": {
+      "main-menu-submenu": {
         "current-status": "Current Status & Historical Reports",
         "total-customers": "Total Active Customers + % Change",
         "monthly-revenue": "Monthly Revenue + % Change",
@@ -128,6 +133,43 @@
     "direction": {
       "ltr": "LTR",
       "rtl": "RTL"
+    },
+    "dashboard-page": {
+      "current-status-reports": "Current Status & Historical Reports",
+      "last-updated": "Last updated",
+      "comprehensive-intelligence": "Comprehensive business intelligence with real-time monitoring and historical analysis",
+      "time-ranges": {
+        "last-24-hours": "Last 24 Hours",
+        "last-7-days": "Last 7 Days",
+        "last-30-days": "Last 30 Days",
+        "last-quarter": "Last Quarter",
+        "year-to-date": "Year to Date",
+        "time-range": "Time Range"
+      },
+      "export": {
+        "modal-title": "Export Dashboard",
+        "excel-title": "Excel Report",
+        "excel-description": "Complete dashboard data with charts",
+        "pdf-title": "PDF Executive Summary",
+        "pdf-description": "Branded executive report",
+        "png-title": "PNG Images",
+        "png-description": "High-resolution chart images"
+      },
+      "components": {
+        "health-score": "Business Health Score",
+        "live-indicator": "Live",
+        "real-time-overview": "Real-time business performance overview",
+        "score-label": "Score",
+        "health-status": {
+          "excellent": "All systems performing well. Continue monitoring key metrics.",
+          "good": "Good performance with some areas for improvement.",
+          "needs-attention": "Multiple areas need attention. Review recommendations.",
+          "critical": "Critical issues detected. Immediate action required."
+        },
+        "period-comparison": "Period Comparison",
+        "kpi-grid-title": "Key Performance Indicators",
+        "kpi-grid-subtitle": "Real-time business metrics overview"
+      }
     }
   }
 }

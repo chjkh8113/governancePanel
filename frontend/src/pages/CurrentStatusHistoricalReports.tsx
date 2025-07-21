@@ -103,19 +103,13 @@ const CurrentStatusHistoricalReports: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-xl font-bold text-gray-900">
-              {t('common.navigation.dashboard-submenu.current-status')}
+              {t('common.navigation.main-menu-submenu.current-status')}
             </h1>
             <p className="text-sm text-gray-600 mt-1">
-              {isRTL 
-                ? 'هوش تجاری جامع با نظارت بلادرنگ و تجزیه و تحلیل تاریخی'
-                : 'Comprehensive business intelligence with real-time monitoring and historical analysis'
-              }
+              {t('common.dashboard-page.comprehensive-intelligence')}
             </p>
             <p className="text-xs text-gray-500 mt-1">
-              {isRTL 
-                ? `آخرین بروزرسانی: ${dashboardState.lastUpdated.toLocaleString('fa-IR')}`
-                : `Last updated: ${dashboardState.lastUpdated.toLocaleString()}`
-              }
+              {t('common.dashboard-page.last-updated')}: {dashboardState.lastUpdated.toLocaleString(isRTL ? 'fa-IR' : 'en-US')}
             </p>
           </div>
           
@@ -134,12 +128,12 @@ const CurrentStatusHistoricalReports: React.FC = () => {
               className="compact-btn-sm border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 flex items-center gap-2"
             >
               <Download className="icon-xs" />
-              Export
+              {t('common.buttons.export')}
             </button>
             
             <button className="compact-btn-sm border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 flex items-center gap-2">
               <Share2 className="icon-xs" />
-              Share
+              {t('common.buttons.share')}
             </button>
             
             <button
@@ -151,7 +145,7 @@ const CurrentStatusHistoricalReports: React.FC = () => {
               }`}
             >
               <Settings className="icon-xs" />
-              {dashboardState.autoRefresh ? 'Auto ON' : 'Auto OFF'}
+              {dashboardState.autoRefresh ? t('common.buttons.auto-on') : t('common.buttons.auto-off')}
             </button>
           </div>
         </div>
@@ -230,29 +224,29 @@ const CurrentStatusHistoricalReports: React.FC = () => {
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
             <div className="p-6">
               <h3 className="text-lg font-medium text-gray-900 mb-4">
-                Export Dashboard
+                {t('common.dashboard-page.export.modal-title')}
               </h3>
               <div className="space-y-3">
                 <button
                   onClick={() => handleExport('excel')}
                   className="w-full text-left px-4 py-2 border border-gray-200 rounded-md hover:bg-gray-50"
                 >
-                  <div className="font-medium">Excel Report</div>
-                  <div className="text-sm text-gray-500">Complete dashboard data with charts</div>
+                  <div className="font-medium">{t('common.dashboard-page.export.excel-title')}</div>
+                  <div className="text-sm text-gray-500">{t('common.dashboard-page.export.excel-description')}</div>
                 </button>
                 <button
                   onClick={() => handleExport('pdf')}
                   className="w-full text-left px-4 py-2 border border-gray-200 rounded-md hover:bg-gray-50"
                 >
-                  <div className="font-medium">PDF Executive Summary</div>
-                  <div className="text-sm text-gray-500">Branded executive report</div>
+                  <div className="font-medium">{t('common.dashboard-page.export.pdf-title')}</div>
+                  <div className="text-sm text-gray-500">{t('common.dashboard-page.export.pdf-description')}</div>
                 </button>
                 <button
                   onClick={() => handleExport('png')}
                   className="w-full text-left px-4 py-2 border border-gray-200 rounded-md hover:bg-gray-50"
                 >
-                  <div className="font-medium">PNG Images</div>
-                  <div className="text-sm text-gray-500">High-resolution chart images</div>
+                  <div className="font-medium">{t('common.dashboard-page.export.png-title')}</div>
+                  <div className="text-sm text-gray-500">{t('common.dashboard-page.export.png-description')}</div>
                 </button>
               </div>
               <div className="flex justify-end gap-3 mt-6">
@@ -260,7 +254,7 @@ const CurrentStatusHistoricalReports: React.FC = () => {
                   onClick={() => setShowExportModal(false)}
                   className="compact-btn text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50"
                 >
-                  Cancel
+                  {t('common.buttons.cancel')}
                 </button>
               </div>
             </div>
