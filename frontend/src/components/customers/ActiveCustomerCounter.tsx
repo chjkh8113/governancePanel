@@ -29,16 +29,30 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
   const { t } = useTranslation()
   const { isRTL } = useLanguage()
   
-  const [displayCount, setDisplayCount] = useState(data.total)
+  // Add safety check for data
+  const safeData = data || {
+    total: 0,
+    netChange: 0,
+    percentChange: 0,
+    comparisonPeriod: '',
+    sparklineData: [],
+    lastUpdated: '',
+    previousPeriodTotal: 0,
+    growthRate: 0,
+    trendDirection: 'up' as const,
+    confidenceLevel: 0
+  }
+  
+  const [displayCount, setDisplayCount] = useState(safeData.total)
   const [isAnimating, setIsAnimating] = useState(false)
-  const prevCountRef = useRef(data.total)
+  const prevCountRef = useRef(safeData.total)
 
   // Animate counter changes
   useEffect(() => {
-    if (prevCountRef.current !== data.total) {
+    if (prevCountRef.current !== safeData.total) {
       setIsAnimating(true)
       const startValue = prevCountRef.current
-      const endValue = data.total
+      const endValue = safeData.total
       const duration = 2000 // 2 seconds
       const startTime = Date.now()
 
@@ -57,13 +71,13 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
           requestAnimationFrame(animate)
         } else {
           setIsAnimating(false)
-          prevCountRef.current = data.total
+          prevCountRef.current = safeData.total
         }
       }
       
       requestAnimationFrame(animate)
     }
-  }, [data.total])
+  }, [safeData.total])
 
   const formatNumber = (num: number): string => {
     return isRTL 
@@ -85,13 +99,14 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
     return formatNumber(num)
   }
 
-  const isPositiveChange = data.percentChange > 0
+  const isPositiveChange = safeData.percentChange > 0
   const TrendIcon = isPositiveChange ? TrendingUp : TrendingDown
   const trendColor = isPositiveChange ? 'text-green-600' : 'text-red-600'
   const trendBgColor = isPositiveChange ? 'bg-green-50' : 'bg-red-50'
 
   // Format Jalali date for display
   const formatJalaliDate = (jalaliDateStr: string): string => {
+    if (!jalaliDateStr) return ''
     // Convert "1403/05/06 14:30:00" to readable format
     const [datePart] = jalaliDateStr.split(' ')
     const [year, month, day] = datePart.split('/')
@@ -151,10 +166,10 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
           <div className={`flex items-center gap-1 px-2 py-1 rounded-full ${trendBgColor}`}>
             <TrendIcon className={`icon-xs ${trendColor}`} />
             <span className={`text-sm font-medium ${trendColor}`}>
-              {isPositiveChange ? '+' : ''}{formatNumber(data.netChange)}
+              {isPositiveChange ? '+' : ''}{formatNumber(safeData.netChange)}
             </span>
             <span className={`text-sm font-medium ${trendColor}`}>
-              ({isPositiveChange ? '+' : ''}{data.percentChange.toFixed(1)}%)
+              ({isPositiveChange ? '+' : ''}{safeData.percentChange.toFixed(1)}%)
             </span>
           </div>
           
@@ -171,13 +186,13 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
             {t('common.customers.growth-trend')}
           </span>
           <span className="text-xs text-gray-500">
-            {t('common.customers.last-days', { count: data.sparklineData.length })}
+            {t('common.customers.last-days', { count: safeData.sparklineData.length })}
           </span>
         </div>
         
         <div className="h-16">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={data.sparklineData}>
+            <LineChart data={safeData.sparklineData}>
               <Line
                 type="monotone"
                 dataKey="value"
@@ -213,7 +228,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
         <div className="grid grid-cols-3 gap-4 text-center">
           <div>
             <div className="text-lg font-semibold text-gray-900">
-              {formatCompactNumber(data.previousPeriodTotal)}
+              {formatCompactNumber(safeData.previousPeriodTotal)}
             </div>
             <div className="text-xs text-gray-500">
               {t('common.customers.last-month')}
@@ -222,7 +237,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
           
           <div>
             <div className="text-lg font-semibold text-blue-600">
-              {data.growthRate.toFixed(1)}%
+              {safeData.growthRate.toFixed(1)}%
             </div>
             <div className="text-xs text-gray-500">
               {t('common.customers.growth-rate')}
@@ -231,7 +246,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
           
           <div>
             <div className="text-lg font-semibold text-gray-900">
-              {Math.round(data.confidenceLevel * 100)}%
+              {Math.round(safeData.confidenceLevel * 100)}%
             </div>
             <div className="text-xs text-gray-500">
               {t('common.customers.confidence')}
@@ -241,7 +256,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
         
         <div className="mt-3 text-center">
           <p className="text-xs text-gray-400">
-            {t('common.customers.last-updated')}: {formatJalaliDate(data.lastUpdated)}
+            {t('common.customers.last-updated')}: {formatJalaliDate(safeData.lastUpdated)}
           </p>
         </div>
       </div>

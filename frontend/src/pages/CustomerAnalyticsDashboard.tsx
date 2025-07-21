@@ -144,13 +144,13 @@ const CustomerAnalyticsDashboard: React.FC = () => {
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
             <div className="xl:col-span-1">
               <ActiveCustomerCounter 
-                data={customerMetrics as unknown as never}
+                data={customerMetrics.customerMetrics as unknown as never}
                 isRealTime={dashboardState.realTimeUpdates}
               />
             </div>
             <div className="xl:col-span-2">
               <CustomerStatusCards
-                data={statusBreakdown as unknown as never}
+                data={statusBreakdown.statusBreakdown as unknown as never}
                 onSegmentClick={handleSegmentFilter}
                 selectedSegment={dashboardState.selectedSegment}
               />
