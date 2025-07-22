@@ -1,5 +1,13 @@
 name: CI/CD Pipeline
 
+# LESSON LEARNED: Be careful with workflow conditions!
+# Previously, build-and-push was skipped on PRs because it had:
+# if: github.event_name == 'push' || (github.event_name == 'pull_request' && contains(github.head_ref, 'self-hosted-runner'))
+# This meant it only ran on direct pushes or PRs with 'self-hosted-runner' in the branch name.
+# Now:
+# - build-and-push: runs on all pushes and PRs (to ensure images are built and tested)
+# - deploy: only runs on pushes to main branch (not on PRs for safety)
+
 on:
   push:
     branches: [ main, develop ]
@@ -234,7 +242,8 @@ jobs:
   build-and-push:
     needs: [validate-docker-compose, test-frontend, test-backend]
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && contains(github.head_ref, 'self-hosted-runner'))
+    # Run on all pushes to main/develop and all pull requests
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     
     permissions:
       contents: read
@@ -297,7 +306,8 @@ jobs:
   deploy:
     needs: build-and-push
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && contains(github.head_ref, 'self-hosted-runner'))
+    # Only deploy on pushes to main branch (not on PRs)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     
     steps:
     - name: Checkout code
