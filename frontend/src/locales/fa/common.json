@@ -105,6 +105,167 @@
       "sales-promotions": "برنامه فروش و پروموشن"
     }
   },
+  "taskLocationsMap": {
+    "title": "نقشه موقعیت وظایف",
+    "subtitle": "نمای تعاملی نقشه",
+    "description": "موقعیت وظایف در سراسر مناطق",
+    "tasks": "وظیفه",
+    "locations": {
+      "serverFarmA": "مزرعه سرور الف",
+      "newYork": "نیویورک",
+      "cloudRegionB": "منطقه ابری ب",
+      "california": "کالیفرنیا",
+      "dataCenterC": "مرکز داده ج",
+      "london": "لندن",
+      "edgeNodeD": "گره لبه د",
+      "tokyo": "توکیو"
+    },
+    "status": {
+      "active": "فعال",
+      "maintenance": "تعمیرات"
+    }
+  },
+  "needsActionList": {
+    "title": "لیست نیازمند اقدام",
+    "viewAllItems": "مشاهده همه موارد →",
+    "priority": {
+      "high": "بالا",
+      "medium": "متوسط",
+      "low": "پایین"
+    },
+    "dueDate": {
+      "today": "امروز",
+      "tomorrow": "فردا",
+      "hoursAgo": "{{count}} ساعت پیش",
+      "dayAgo": "{{count}} روز پیش"
+    },
+    "types": {
+      "server": "سرور",
+      "billing": "صورتحساب",
+      "security": "امنیت",
+      "support": "پشتیبانی"
+    },
+    "items": {
+      "serverMaintenance": {
+        "title": "تعمیرات اضطراری سرور مورد نیاز",
+        "assignee": "جان دو"
+      },
+      "paymentOverdue": {
+        "title": "پرداخت مشتری معوق شده",
+        "assignee": "جین اسمیت"
+      },
+      "securityAudit": {
+        "title": "ممیزی انطباق امنیتی",
+        "assignee": "مایک جانسون"
+      },
+      "supportEscalation": {
+        "title": "تصعید تیکت پشتیبانی",
+        "assignee": "سارا ویلسون"
+      }
+    }
+  },
+  "tasksOverview": {
+    "title": "نمای کلی وظایف",
+    "completed": "تکمیل شده",
+    "completedPercentage": "{{percent}}% از کل",
+    "inProgress": "در حال انجام",
+    "inProgressDescription": "وظایف فعال",
+    "overdue": "عقب‌افتاده",
+    "overdueDescription": "نیاز به توجه",
+    "pending": "در انتظار",
+    "pendingDescription": "منتظر شروع",
+    "overallProgress": "پیشرفت کلی",
+    "totalTasks": "کل وظایف: {{count}}"
+  },
+  "employeeEntryChart": {
+    "title": "نمودار ورود کارمندان",
+    "totalStaff": "کل کارکنان",
+    "totalStaffDescription": "کارمندان فعال",
+    "monthlyGrowth": "رشد ماهانه",
+    "monthlyGrowthDescription": "خالص این ماه",
+    "avgEntry": "ورود میانگین",
+    "avgEntryDescription": "در هر ماه",
+    "entryExitChartTitle": "نمودار ورود/خروج کارمندان",
+    "entryExitChartSubtitle": "نمایش تعاملی خط زمانی",
+    "recentActivity": "فعالیت اخیر",
+    "net": "خالص: {{value}}",
+    "months": {
+      "jan": "ژانویه",
+      "feb": "فوریه",
+      "mar": "مارس",
+      "apr": "آوریل",
+      "may": "می",
+      "jun": "ژوئن"
+    }
+  },
+  "extendedContentArea": {
+    "title": "محتوای توسعه‌یافته",
+    "itemsShown": "{{shown}} از {{total}} مورد نمایش داده شده",
+    "viewAllUpdates": "مشاهده همه بروزرسانی‌ها →",
+    "contentTypes": {
+      "systemAlert": "هشدار سیستم",
+      "performanceReport": "گزارش عملکرد",
+      "documentation": "مستندات"
+    },
+    "systemAlert": {
+      "title": "تعمیرات سرور برنامه‌ریزی شده",
+      "description": "زمان خاموشی برنامه‌ریزی شده برای سرورهای اصلی یکشنبه ۲:۰۰ صبح - ۴:۰۰ صبح EST"
+    },
+    "performanceReport": {
+      "title": "معیارهای عملکرد ماهانه موجود است",
+      "description": "مشاهده تحلیل‌های دقیق برای رضایت مشتری و زمان کارکرد سیستم"
+    },
+    "documentation": {
+      "title": "راهنمای انطباق جدید منتشر شد",
+      "description": "پروتکل‌های امنیتی بروزرسانی شده و رویه‌های مدیریت داده اکنون در دسترس هستند"
+    },
+    "timeAgo": {
+      "hoursAgo": "{{count}} ساعت پیش",
+      "dayAgo": "{{count}} روز پیش",
+      "justNow": "همین الان"
+    }
+  },
+  "employeesList": {
+    "title": "لیست کارمندان",
+    "onlineCount": "{{count}}/{{total}} آنلاین",
+    "viewAllEmployees": "مشاهده همه کارمندان →",
+    "status": {
+      "online": "آنلاین",
+      "away": "دور",
+      "offline": "آفلاین"
+    },
+    "timeAgo": {
+      "minAgo": "{{count}} دقیقه پیش",
+      "hoursAgo": "{{count}} ساعت پیش"
+    },
+    "employees": {
+      "johnSmith": {
+        "name": "جان اسمیت",
+        "role": "مدیر سیستم",
+        "department": "عملیات فناوری اطلاعات"
+      },
+      "sarahJohnson": {
+        "name": "سارا جانسون",
+        "role": "سرپرست پشتیبانی مشتری",
+        "department": "پشتیبانی"
+      },
+      "mikeChen": {
+        "name": "مایک چن",
+        "role": "تحلیلگر امنیت",
+        "department": "امنیت"
+      },
+      "emilyDavis": {
+        "name": "امیلی دیویس",
+        "role": "متخصص صورتحساب",
+        "department": "امور مالی"
+      },
+      "robertWilson": {
+        "name": "رابرت ویلسون",
+        "role": "مهندس DevOps",
+        "department": "مهندسی"
+      }
+    }
+  },
   "header": {
     "app-name": "مدیریت B2B SaaS",
     "toggle-sidebar": "تغییر حالت نوار کناری",
@@ -119,7 +280,8 @@
     "offline": "آفلاین",
     "checking": "در حال بررسی...",
     "healthy": "API سالم است",
-    "failed": "اتصال به بک‌اند ناموفق"
+    "failed": "اتصال به بک‌اند ناموفق",
+    "retry": "تلاش مجدد"
   },
   "dashboard": {
     "title": "داشبورد مدیریت B2B SaaS",
