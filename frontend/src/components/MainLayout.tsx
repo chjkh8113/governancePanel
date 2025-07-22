@@ -18,7 +18,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 compact-ui">
+    <div className="min-h-screen bg-bg-secondary compact-ui">
       <Header 
         isSidebarOpen={isSidebarOpen} 
         onToggleSidebar={toggleSidebar}
