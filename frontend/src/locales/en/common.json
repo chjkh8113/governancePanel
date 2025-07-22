@@ -352,5 +352,56 @@
         "low": "Low"
       }
     }
+  },
+  "errors": {
+    "boundary": {
+      "application": "Application Error",
+      "applicationDescription": "Something went wrong with the application. We're working to fix this issue.",
+      "page": "Page Error", 
+      "component": "Component Error",
+      "tryAgain": "Try Again",
+      "goHome": "Go to Homepage",
+      "reportIssue": "Report Issue",
+      "maxRetries": "Maximum retry attempts reached. Please refresh the page or contact support."
+    },
+    "network": {
+      "offline": "No internet connection detected",
+      "connectionProblem": "Connection Problem",
+      "checkConnection": "Please check your internet connection and try again.",
+      "timeout": "Request timeout. Please check your connection and try again.",
+      "networkError": "Network error. Please check your internet connection.",
+      "serverUnavailable": "Unable to connect to server. Please try again later."
+    },
+    "auth": {
+      "required": "Authentication required. Please log in.",
+      "accessDenied": "Access denied. You don't have permission to perform this action.",
+      "accessRequired": "Access Required",
+      "needLogin": "You need to log in to access this content."
+    },
+    "server": {
+      "error": "Server Error",
+      "description": "Something went wrong on our end. Please try again in a moment.",
+      "internal": "Internal server error. Our team has been notified.",
+      "notFound": "The requested resource was not found.",
+      "conflict": "Conflict detected. The resource may have been modified.",
+      "tooManyRequests": "Too many requests. Please wait a moment before trying again."
+    },
+    "validation": {
+      "invalid": "Invalid Input",
+      "invalidRequest": "Invalid request. Please check your input.",
+      "failed": "Validation failed. Please check your input."
+    },
+    "general": {
+      "loading": "Loading...",
+      "tryAgain": "Try Again",
+      "somethingWrong": "Something went wrong",
+      "noData": "No Data Available",
+      "noDataDescription": "There's nothing to display right now.",
+      "notFound": "Not Found"
+    },
+    "status": {
+      "online": "Online",
+      "offline": "Offline"
+    }
   }
 }
