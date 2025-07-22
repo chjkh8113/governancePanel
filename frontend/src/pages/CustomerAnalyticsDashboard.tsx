@@ -150,7 +150,7 @@ const CustomerAnalyticsDashboard: React.FC = () => {
             </div>
             <div className="xl:col-span-2">
               <CustomerStatusCards
-                data={statusBreakdown.statusBreakdown as unknown as never}
+                data={statusBreakdown as unknown as never}
                 onSegmentClick={handleSegmentFilter}
                 selectedSegment={dashboardState.selectedSegment}
               />
@@ -184,10 +184,10 @@ const CustomerAnalyticsDashboard: React.FC = () => {
           {/* Row 5: Daily Activity Timeline & Health Score Dashboard */}
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
             <DailyActivityTimeline 
-              data={dailyActivity as unknown as never}
+              data={dailyActivity.dailyActivity as unknown as never}
               dateRange={dashboardState.selectedDateRange}
             />
-            <HealthScoreDashboard data={healthScores as unknown as never} />
+            <HealthScoreDashboard data={healthScores.healthScores as unknown as never} />
           </div>
           
         </div>
