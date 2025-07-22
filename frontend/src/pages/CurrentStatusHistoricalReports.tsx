@@ -117,7 +117,7 @@ const CurrentStatusHistoricalReports: React.FC = () => {
             <button
               onClick={handleRefresh}
               disabled={isLoading}
-              className="compact-btn-sm bg-interactive-primary text-white rounded-md hover:bg-interactive-hover disabled:opacity-50 flex items-center gap-2">
+              className="compact-btn-sm bg-interactive-primary text-white rounded-md hover:bg-interactive-hover disabled:opacity-50 flex items-center gap-2"
             >
               <RefreshCw className={`icon-xs ${isLoading ? 'animate-spin' : ''}`} />
               {t('common.buttons.refresh')}
