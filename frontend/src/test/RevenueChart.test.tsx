@@ -70,11 +70,11 @@ describe('RevenueChart', () => {
     const weeklyButton = screen.getByText('Weekly')
     const monthlyButton = screen.getByText('Monthly')
     
-    // Weekly should be highlighted (have specific classes)
-    expect(weeklyButton.className).toContain('bg-white text-blue-600')
+    // Weekly should be highlighted (have specific semantic classes)
+    expect(weeklyButton.className).toContain('bg-bg-primary text-text-accent')
     
-    // Monthly should not be highlighted
-    expect(monthlyButton.className).toContain('text-gray-600')
+    // Monthly should not be highlighted (uses secondary text)
+    expect(monthlyButton.className).toContain('text-text-secondary')
   })
 
   it('calls onTimeFilterChange when time filter button is clicked', () => {
