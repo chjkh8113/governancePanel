@@ -183,14 +183,14 @@ const RevenueChart: React.FC<RevenueChartProps> = ({
       </div>
 
       {/* Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
         {/* Time Filter Buttons */}
-        <div className="flex items-center gap-1 bg-bg-tertiary rounded-lg p-1">
+        <div className="flex items-center gap-1 bg-bg-tertiary rounded-lg p-1 overflow-x-auto scrollbar-hide">
           {timeFilters.map((filter) => (
             <button
               key={filter.value}
               onClick={() => onTimeFilterChange(filter.value)}
-              className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
+              className={`px-2 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap ${
                 timeFilter === filter.value
                   ? 'bg-bg-primary text-text-accent shadow-sm'
                   : 'text-text-secondary hover:text-text-primary'
@@ -202,37 +202,40 @@ const RevenueChart: React.FC<RevenueChartProps> = ({
         </div>
 
         {/* Chart Options */}
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <label className="text-sm text-text-secondary">Chart Type:</label>
+        <div className="flex flex-wrap items-center gap-2 md:gap-4">
+          <div className="flex items-center gap-2 min-w-0">
+            <label htmlFor="chart-type-select" className="text-xs md:text-sm text-text-secondary whitespace-nowrap">
+              Chart Type:
+            </label>
             <select
+              id="chart-type-select"
               value={chartType}
               onChange={(e) => setChartType(e.target.value as ChartType)}
-              className="px-2 py-1 text-sm border border-border-secondary rounded-md focus:outline-none focus:ring-2 focus:ring-text-accent"
+              className="px-2 py-1 text-xs md:text-sm border border-border-secondary rounded-md focus:outline-none focus:ring-2 focus:ring-text-accent min-w-[80px]"
             >
               <option value="area">Area</option>
               <option value="line">Line</option>
             </select>
           </div>
           
-          <label className="flex items-center gap-2 text-sm text-text-secondary">
+          <label className="flex items-center gap-2 text-xs md:text-sm text-text-secondary cursor-pointer hover:text-text-primary transition-colors">
             <input
               type="checkbox"
               checked={showComparison}
               onChange={() => onTimeFilterChange(timeFilter)} // Trigger parent update
               className="rounded border-border-secondary text-text-accent focus:ring-text-accent"
             />
-            Show Comparison
+            <span className="select-none">Show Comparison</span>
           </label>
           
-          <label className="flex items-center gap-2 text-sm text-text-secondary">
+          <label className="flex items-center gap-2 text-xs md:text-sm text-text-secondary cursor-pointer hover:text-text-primary transition-colors">
             <input
               type="checkbox"
               checked={showGrid}
               onChange={(e) => setShowGrid(e.target.checked)}
               className="rounded border-border-secondary text-text-accent focus:ring-text-accent"
             />
-            Grid Lines
+            <span className="select-none">Grid Lines</span>
           </label>
         </div>
       </div>
