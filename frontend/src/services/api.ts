@@ -102,43 +102,44 @@ function handleApiError(error: AxiosError) {
 
   const { status, data } = error.response
   const url = error.config?.url || 'unknown'
+  const errorData = data as any // Type assertion for unknown API response structure
 
   // Handle specific HTTP status codes
   switch (status) {
     case 400:
       return createValidationError(
-        data?.message || 'Invalid request. Please check your input.',
-        { status, url, details: data }
+        errorData?.message || 'Invalid request. Please check your input.',
+        { status, url, details: errorData }
       )
 
     case 401:
       return createAuthError(
-        data?.message || 'Authentication required. Please log in.',
+        errorData?.message || 'Authentication required. Please log in.',
         status
       )
 
     case 403:
       return createAuthError(
-        data?.message || 'Access denied. You don\'t have permission to perform this action.',
+        errorData?.message || 'Access denied. You don\'t have permission to perform this action.',
         status
       )
 
     case 404:
       return createClientError(
-        data?.message || 'The requested resource was not found.',
+        errorData?.message || 'The requested resource was not found.',
         { status, url }
       )
 
     case 409:
       return createValidationError(
-        data?.message || 'Conflict detected. The resource may have been modified.',
-        { status, url, details: data }
+        errorData?.message || 'Conflict detected. The resource may have been modified.',
+        { status, url, details: errorData }
       )
 
     case 422:
       return createValidationError(
-        data?.message || 'Validation failed. Please check your input.',
-        { status, url, errors: data?.errors || data }
+        errorData?.message || 'Validation failed. Please check your input.',
+        { status, url, errors: errorData?.errors || errorData }
       )
 
     case 429:
@@ -167,7 +168,7 @@ function handleApiError(error: AxiosError) {
       // 4xx client errors
       if (status >= 400 && status < 500) {
         return createClientError(
-          data?.message || `Client error (${status}). Please check your request.`,
+          errorData?.message || `Client error (${status}). Please check your request.`,
           { status, url }
         )
       }
@@ -175,7 +176,7 @@ function handleApiError(error: AxiosError) {
       // 5xx server errors
       if (status >= 500) {
         return createServerError(
-          data?.message || `Server error (${status}). Please try again later.`,
+          errorData?.message || `Server error (${status}). Please try again later.`,
           status,
           true
         )

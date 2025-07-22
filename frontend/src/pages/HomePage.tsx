@@ -10,7 +10,7 @@ import EmployeesList from '../components/EmployeesList'
 import { useLanguage } from '../hooks/useLanguage'
 import { useError } from '../contexts/ErrorContext'
 import { SectionErrorBoundary } from '../components/ErrorBoundary'
-import { LoadingState, NetworkStatus } from '../components/ErrorStates'
+import { NetworkStatus } from '../components/ErrorStates'
 
 function HomePage() {
   const [message, setMessage] = useState<string>('')
@@ -44,7 +44,6 @@ function HomePage() {
 
   // Determine connection status
   const isHealthy = !healthError && message === 'API is healthy'
-  const connectionStatus = loading ? 'checking' : isHealthy ? 'online' : 'offline'
 
 
   return (

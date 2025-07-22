@@ -1,15 +1,17 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { render, screen, fireEvent } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { ErrorBoundary, ApplicationErrorBoundary, PageErrorBoundary, SectionErrorBoundary } from '../ErrorBoundary'
 
 // Mock console.error to avoid noise in test output
 const originalConsoleError = console.error
 beforeEach(() => {
   console.error = vi.fn()
+  vi.useFakeTimers()
 })
 
 afterEach(() => {
   console.error = originalConsoleError
+  vi.useRealTimers()
 })
 
 // Component that throws an error for testing
@@ -71,9 +73,10 @@ describe('ErrorBoundary', () => {
     // Click retry button
     fireEvent.click(screen.getByText('Try Again'))
     
-    // Wait for retry delay, then rerender with no error
-    await waitFor(() => {}, { timeout: 1100 }) // Wait longer than 1s delay
+    // Fast-forward timers to simulate delay
+    vi.advanceTimersByTime(1000)
     
+    // Rerender with no error after delay
     rerender(
       <ErrorBoundary>
         <ThrowError shouldThrow={false} />
@@ -132,20 +135,21 @@ describe('ErrorBoundary', () => {
     
     // Click retry multiple times
     fireEvent.click(retryButton)
-    await waitFor(() => {}, { timeout: 1100 })
+    vi.advanceTimersByTime(1000)
     
-    fireEvent.click(screen.getByText(/Try Again \(1\/3\)/))
-    await waitFor(() => {}, { timeout: 2100 })
+    const retryButton2 = screen.getByText(/Try Again \(1\/3\)/)
+    fireEvent.click(retryButton2)
+    vi.advanceTimersByTime(2000)
     
-    fireEvent.click(screen.getByText(/Try Again \(2\/3\)/))
-    await waitFor(() => {}, { timeout: 4100 })
+    const retryButton3 = screen.getByText(/Try Again \(2\/3\)/)
+    fireEvent.click(retryButton3)
+    vi.advanceTimersByTime(4000)
     
-    fireEvent.click(screen.getByText(/Try Again \(3\/3\)/))
+    const retryButton4 = screen.getByText(/Try Again \(3\/3\)/)
+    fireEvent.click(retryButton4)
     
     // Should show max retries message
-    await waitFor(() => {
-      expect(screen.getByText('Maximum retry attempts reached. Please refresh the page or contact support.')).toBeInTheDocument()
-    })
+    expect(screen.getByText('Maximum retry attempts reached. Please refresh the page or contact support.')).toBeInTheDocument()
   })
 
   it('displays error details in development', () => {

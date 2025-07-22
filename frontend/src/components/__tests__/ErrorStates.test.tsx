@@ -8,7 +8,7 @@ import {
   Skeleton,
   SkeletonGroup
 } from '../ErrorStates'
-import { Search, AlertTriangle } from 'lucide-react'
+import { AlertTriangle } from 'lucide-react'
 
 describe('LoadingState', () => {
   it('renders loading state with default message', () => {
