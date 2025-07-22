@@ -76,3 +76,9 @@ CORS is configured to allow all origins in development.
 - Test setup file: `src/test/setup.ts`
 - Backend uses Go's built-in testing framework
 - Integration tests should use the docker-compose setup for database testing
+
+### Important: Always Run Tests Before Pushing
+- **Frontend tests**: `cd frontend && npm test -- --run`
+- **Backend tests**: `cd backend && go test ./...`
+- **Lint check**: `cd frontend && npm run lint`
+- When implementing i18n, ensure test mocks are updated in `src/test/setup.ts`
