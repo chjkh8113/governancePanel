@@ -1,6 +1,7 @@
 import { render, screen, act, fireEvent, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { ErrorProvider, useError } from '../ErrorContext'
+import { ErrorProvider } from '../ErrorContext'
+import { useError } from '../../hooks/useError'
 import { createNetworkError, createAuthError } from '../../utils/errorHelpers'
 
 // Test component to access error context

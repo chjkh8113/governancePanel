@@ -244,7 +244,7 @@ export const apiService = {
   },
 
   // Generic GET with retry support
-  async get<T>(url: string, config?: unknown): Promise<T> {
+  async get<T>(url: string, config?: Record<string, unknown>): Promise<T> {
     return retryRequest(async () => {
       const response = await api.get(url, config)
       return response.data
@@ -252,19 +252,19 @@ export const apiService = {
   },
 
   // Generic POST with retry support
-  async post<T>(url: string, data?: unknown, config?: unknown): Promise<T> {
+  async post<T>(url: string, data?: unknown, config?: Record<string, unknown>): Promise<T> {
     const response = await api.post(url, data, config)
     return response.data
   },
 
   // Generic PUT with retry support
-  async put<T>(url: string, data?: unknown, config?: unknown): Promise<T> {
+  async put<T>(url: string, data?: unknown, config?: Record<string, unknown>): Promise<T> {
     const response = await api.put(url, data, config)
     return response.data
   },
 
   // Generic DELETE with retry support
-  async delete<T>(url: string, config?: unknown): Promise<T> {
+  async delete<T>(url: string, config?: Record<string, unknown>): Promise<T> {
     const response = await api.delete(url, config)
     return response.data
   },

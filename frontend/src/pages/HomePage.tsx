@@ -8,7 +8,7 @@ import EmployeeEntryChart from '../components/EmployeeEntryChart'
 import ExtendedContentArea from '../components/ExtendedContentArea'
 import EmployeesList from '../components/EmployeesList'
 import { useLanguage } from '../hooks/useLanguage'
-import { useError } from '../contexts/ErrorContext'
+import { useError } from '../hooks/useError'
 import { SectionErrorBoundary } from '../components/ErrorBoundary'
 import { NetworkStatus } from '../components/ErrorStates'
 
