@@ -94,29 +94,35 @@ const EmployeesList = ({ className = "" }: EmployeesListProps) => {
         </div>
       </div>
       
-      <div className="space-y-1 max-h-[180px] overflow-y-auto">
+      <div className="space-y-2 max-h-[240px] overflow-y-auto pr-1">
         {employees.map(employee => (
-          <div key={employee.id} className="flex items-center gap-2 compact-list-item border border-border-secondary rounded hover:bg-bg-secondary transition-colors">
+          <div key={employee.id} className="flex items-center gap-3 p-2 border border-border-secondary rounded-md hover:bg-bg-secondary transition-colors group">
             <div className="flex-shrink-0 relative">
-              <div className="w-6 h-6 bg-bg-secondary rounded-full flex items-center justify-center">
-                <User className="icon-xs text-text-tertiary" />
+              <div className="w-8 h-8 bg-bg-secondary rounded-full flex items-center justify-center">
+                <User className="icon-sm text-text-tertiary" />
               </div>
-              <div className={`absolute -bottom-0.5 -right-0.5 w-2 h-2 ${getStatusColor(employee.status)} rounded-full border border-white`}></div>
+              <div className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 ${getStatusColor(employee.status)} rounded-full border-2 border-bg-primary z-base`}></div>
             </div>
             
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-0.5">
-                <p className="text-xs font-medium text-text-primary truncate">
+              <div className="flex items-center gap-2">
+                <p className="text-xs font-medium text-text-primary truncate" title={employee.name}>
                   {employee.name}
                 </p>
                 {getStatusIcon(employee.status)}
               </div>
-              <p className="text-xs text-text-tertiary truncate">{employee.role}</p>
-              <p className="text-xs text-text-tertiary">{employee.department}</p>
+              <div className="mt-1 space-y-0.5">
+                <p className="text-xs text-text-tertiary truncate" title={employee.role}>
+                  {employee.role}
+                </p>
+                <p className="text-xs text-text-tertiary truncate" title={employee.department}>
+                  {employee.department}
+                </p>
+              </div>
             </div>
             
-            <div className="flex-shrink-0 text-right">
-              <p className="text-xs text-text-tertiary">{employee.lastActivity}</p>
+            <div className="flex-shrink-0 text-right min-w-[60px]">
+              <p className="text-xs text-text-tertiary whitespace-nowrap">{employee.lastActivity}</p>
             </div>
           </div>
         ))}
