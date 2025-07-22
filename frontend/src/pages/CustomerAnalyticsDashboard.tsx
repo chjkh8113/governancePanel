@@ -84,16 +84,16 @@ const CustomerAnalyticsDashboard: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 compact-ui">
+    <div className="min-h-screen bg-bg-secondary compact-ui">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200">
+      <div className="bg-bg-primary shadow-sm border-b border-border-primary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">
+              <h1 className="text-2xl font-bold text-text-primary">
                 {t('common.customers.analytics-dashboard')}
               </h1>
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-sm text-text-tertiary mt-1">
                 {t('common.customers.comprehensive-insights')}
               </p>
             </div>
@@ -101,14 +101,14 @@ const CustomerAnalyticsDashboard: React.FC = () => {
             <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
               {/* Real-time indicator */}
               <div className="flex items-center gap-2">
-                <div className={`w-2 h-2 rounded-full ${dashboardState.realTimeUpdates ? 'bg-green-500 animate-pulse' : 'bg-gray-400'}`} />
-                <span className="text-sm text-gray-600">
+                <div className={`w-2 h-2 rounded-full ${dashboardState.realTimeUpdates ? 'bg-status-success animate-pulse' : 'bg-text-tertiary'}`} />
+                <span className="text-sm text-text-secondary">
                   {dashboardState.realTimeUpdates ? t('common.customers.live') : t('common.customers.paused')}
                 </span>
               </div>
               
               {/* Last updated */}
-              <div className="text-xs text-gray-500">
+              <div className="text-xs text-text-tertiary">
                 {t('common.customers.last-updated')}: {dashboardState.lastUpdated.toLocaleTimeString(isRTL ? 'fa-IR' : 'en-US')}
               </div>
               
@@ -117,8 +117,8 @@ const CustomerAnalyticsDashboard: React.FC = () => {
                 onClick={toggleRealTimeUpdates}
                 className={`px-3 py-1 text-xs rounded-md border ${
                   dashboardState.realTimeUpdates 
-                    ? 'bg-green-50 text-green-700 border-green-200' 
-                    : 'bg-gray-50 text-gray-700 border-gray-200'
+                    ? 'bg-status-success/10 text-status-success border-status-success/30' 
+                    : 'bg-bg-secondary text-text-secondary border-border-primary'
                 }`}
               >
                 {dashboardState.realTimeUpdates ? t('common.customers.pause-updates') : t('common.customers.start-updates')}
@@ -127,7 +127,7 @@ const CustomerAnalyticsDashboard: React.FC = () => {
               <button
                 onClick={handleRefresh}
                 disabled={isLoading}
-                className="px-3 py-1 text-xs bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50"
+                className="px-3 py-1 text-xs bg-interactive-primary text-white rounded-md hover:bg-interactive-hover disabled:opacity-50"
               >
                 {isLoading ? t('common.customers.refreshing') : t('common.customers.refresh')}
               </button>
