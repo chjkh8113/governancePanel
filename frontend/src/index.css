@@ -27,7 +27,7 @@
   font-display: swap;
 }
 
-/* Compact UI Variables */
+/* Compact UI Variables & Theme System */
 :root {
   /* Typography Scale - Reduced */
   --font-xs: 0.625rem;    /* 10px - down from 12px */
@@ -61,6 +61,58 @@
   --icon-md: 1rem;        /* 16px - down from 20px */
   --icon-lg: 1.125rem;    /* 18px - down from 24px */
   --icon-xl: 1.25rem;     /* 20px - down from 32px */
+
+  /* Light Theme Colors */
+  --color-bg-primary: 255 255 255;     /* white */
+  --color-bg-secondary: 249 250 251;   /* gray-50 */
+  --color-bg-tertiary: 243 244 246;    /* gray-100 */
+  --color-bg-accent: 239 246 255;      /* blue-50 */
+  --color-bg-accent-hover: 219 234 254;/* blue-100 */
+  
+  --color-text-primary: 17 24 39;      /* gray-900 */
+  --color-text-secondary: 55 65 81;    /* gray-700 */
+  --color-text-tertiary: 107 114 128;  /* gray-500 */
+  --color-text-accent: 29 78 216;      /* blue-700 */
+  --color-text-accent-hover: 37 99 235;/* blue-600 */
+  
+  --color-border-primary: 229 231 235; /* gray-200 */
+  --color-border-secondary: 209 213 219;/* gray-300 */
+  --color-border-accent: 29 78 216;    /* blue-700 */
+  
+  --color-interactive-primary: 37 99 235;   /* blue-600 */
+  --color-interactive-hover: 29 78 216;     /* blue-700 */
+  --color-interactive-focus: 59 130 246;    /* blue-500 */
+  
+  --color-success: 34 197 94;          /* green-500 */
+  --color-warning: 245 158 11;         /* amber-500 */
+  --color-error: 239 68 68;            /* red-500 */
+}
+
+/* Dark Theme Colors */
+:root.dark {
+  --color-bg-primary: 17 24 39;        /* gray-900 */
+  --color-bg-secondary: 31 41 55;      /* gray-800 */
+  --color-bg-tertiary: 55 65 81;       /* gray-700 */
+  --color-bg-accent: 30 58 138;        /* blue-900 */
+  --color-bg-accent-hover: 30 64 175;  /* blue-800 */
+  
+  --color-text-primary: 243 244 246;   /* gray-100 */
+  --color-text-secondary: 209 213 219; /* gray-300 */
+  --color-text-tertiary: 156 163 175;  /* gray-400 */
+  --color-text-accent: 147 197 253;    /* blue-300 */
+  --color-text-accent-hover: 96 165 250;/* blue-400 */
+  
+  --color-border-primary: 75 85 99;    /* gray-600 */
+  --color-border-secondary: 107 114 128;/* gray-500 */
+  --color-border-accent: 147 197 253;  /* blue-300 */
+  
+  --color-interactive-primary: 59 130 246;  /* blue-500 */
+  --color-interactive-hover: 37 99 235;     /* blue-600 */
+  --color-interactive-focus: 96 165 250;    /* blue-400 */
+  
+  --color-success: 74 222 128;         /* green-400 */
+  --color-warning: 251 191 36;         /* amber-400 */
+  --color-error: 248 113 113;          /* red-400 */
 }
 
 /* Global Compact Overrides */

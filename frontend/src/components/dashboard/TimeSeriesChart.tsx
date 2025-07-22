@@ -47,9 +47,9 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-900">
+        <h3 className="text-lg font-semibold text-text-primary">
           {t('common.dashboard-page.components.performance-trends')}
         </h3>
         
@@ -60,8 +60,8 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
               onClick={() => onMetricToggle(metric.key)}
               className={`compact-btn-sm rounded-md border transition-colors flex items-center gap-2 ${
                 selectedMetrics.includes(metric.key)
-                  ? 'border-blue-600 text-blue-600 bg-blue-50'
-                  : 'border-gray-300 text-gray-700 hover:bg-gray-50'
+                  ? 'border-border-accent text-text-accent bg-bg-accent'
+                  : 'border-border-secondary text-text-secondary hover:bg-bg-secondary'
               }`}
             >
               <div 
@@ -94,8 +94,8 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
             />
             <Tooltip 
               contentStyle={{
-                backgroundColor: 'white',
-                border: '1px solid #e5e7eb',
+                backgroundColor: 'var(--bg-primary)',
+                border: '1px solid var(--border-primary)',
                 borderRadius: '8px',
                 boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
               }}

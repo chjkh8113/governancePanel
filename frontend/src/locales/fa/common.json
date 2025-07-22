@@ -131,6 +131,15 @@
       "persian": "فارسی",
       "switch-language": "تغییر زبان"
     },
+    "theme": {
+      "light": "روشن",
+      "dark": "تاریک",
+      "system": "سیستم",
+      "toggle": "تغییر پوسته",
+      "switch-to-light": "تغییر به حالت روشن",
+      "switch-to-dark": "تغییر به حالت تاریک",
+      "switch-to-system": "تغییر به حالت سیستم"
+    },
     "direction": {
       "ltr": "چپ به راست",
       "rtl": "راست به چپ"

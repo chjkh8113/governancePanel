@@ -495,25 +495,25 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
             ${paddingClass}
             ${isRTL ? 'text-right' : 'text-left'}
             ${item.isActive 
-              ? `bg-blue-50 text-blue-700 ${isRTL ? 'border-l-2 border-blue-700' : 'border-r-2 border-blue-700'}` 
-              : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
+              ? `bg-bg-accent text-text-accent ${isRTL ? 'border-l-2 border-border-accent' : 'border-r-2 border-border-accent'}` 
+              : 'text-text-secondary hover:bg-bg-secondary hover:text-text-primary'
             }
             ${depth > 0 ? 'text-xs' : 'text-sm'}
           `}
         >
-          <span className={`flex-shrink-0 compact-nav-icon ${item.isActive ? 'text-blue-700' : 'text-gray-500'}`}>
+          <span className={`flex-shrink-0 compact-nav-icon ${item.isActive ? 'text-text-accent' : 'text-text-tertiary'}`}>
             {item.icon}
           </span>
           <span className="flex-1 font-medium">{item.label}</span>
           {hasSubmenu && (
-            <span className={`flex-shrink-0 ${item.isActive ? 'text-blue-700' : 'text-gray-400'}`}>
+            <span className={`flex-shrink-0 ${item.isActive ? 'text-text-accent' : 'text-text-tertiary'}`}>
               {isExpanded ? <ChevronDown className="icon-xs" /> : <ChevronRight className="icon-xs" />}
             </span>
           )}
         </button>
         
         {hasSubmenu && isExpanded && item.submenu && (
-          <div className="bg-gray-50 border-t border-gray-100">
+          <div className="bg-bg-secondary border-t border-border-primary">
             {item.submenu.map(subItem => renderMenuItem(subItem, depth + 1))}
           </div>
         )}
@@ -531,8 +531,8 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       )}
       
       <aside className={`
-        fixed bg-white z-50 transition-transform duration-300 ease-in-out overflow-y-auto compact-sidebar
-        ${isRTL ? 'right-0 border-l' : 'left-0 border-r'} border-gray-200 bottom-0
+        fixed bg-bg-primary z-50 transition-transform duration-300 ease-in-out overflow-y-auto compact-sidebar
+        ${isRTL ? 'right-0 border-l' : 'left-0 border-r'} border-border-primary bottom-0
         ${isOpen 
           ? 'translate-x-0' 
           : isRTL 
