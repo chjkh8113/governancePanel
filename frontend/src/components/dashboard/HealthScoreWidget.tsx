@@ -88,8 +88,8 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center">
-            <div className="text-2xl font-bold text-gray-900">{value}</div>
-            <div className="text-xs text-gray-500 uppercase tracking-wider">{t('common.dashboard-page.components.score-label')}</div>
+            <div className="text-2xl font-bold text-text-primary">{value}</div>
+            <div className="text-xs text-text-tertiary uppercase tracking-wider">{t('common.dashboard-page.components.score-label')}</div>
           </div>
         </div>
       </div>
@@ -98,7 +98,7 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
 
   const MiniProgress: React.FC<{ value: number; color: string }> = ({ value, color }) => (
     <div className="flex-1">
-      <div className="bg-gray-200 rounded-full h-2">
+      <div className="bg-bg-tertiary rounded-full h-2">
         <div 
           className="h-2 rounded-full transition-all duration-1000 ease-out"
           style={{ 
@@ -111,17 +111,17 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
   )
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-lg font-semibold text-gray-900">
+          <h2 className="text-lg font-semibold text-text-primary">
             {t('common.dashboard-page.components.health-score')}
           </h2>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-text-tertiary mt-1">
             {t('common.dashboard-page.components.real-time-overview')}
           </p>
         </div>
-        <div className="flex items-center gap-2 text-xs text-gray-500">
+        <div className="flex items-center gap-2 text-xs text-text-tertiary">
           <div className={`w-2 h-2 rounded-full bg-green-500 animate-pulse`} />
           {t('common.dashboard-page.components.live-indicator')}
         </div>
@@ -153,20 +153,20 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
           {subScores.map((score) => (
             <div 
               key={score.id}
-              className="border border-gray-100 rounded-lg p-3 hover:shadow-sm transition-shadow"
+              className="border border-border-secondary rounded-lg p-3 hover:shadow-sm transition-shadow"
             >
               <div className={`flex items-center justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
                 <div className="flex-1">
                   <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                    <h3 className="text-sm font-medium text-gray-900">
+                    <h3 className="text-sm font-medium text-text-primary">
                       {score.name[i18n.language as 'en' | 'fa']}
                     </h3>
                     <div className={`flex items-center gap-1 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                      <span className="text-sm font-bold text-gray-900">
+                      <span className="text-sm font-bold text-text-primary">
                         {score.value}%
                       </span>
                       <div className={`flex items-center gap-1 text-xs ${
-                        score.change > 0 ? 'text-green-600' : score.change < 0 ? 'text-red-600' : 'text-gray-500'
+                        score.change > 0 ? 'text-green-600' : score.change < 0 ? 'text-red-600' : 'text-text-tertiary'
                       } ${isRTL ? 'flex-row-reverse' : ''}`}>
                         {score.change > 0 ? (
                           <TrendingUp className="icon-xs" />
@@ -182,24 +182,24 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
                 
                 <button
                   onClick={() => setExpandedScore(expandedScore === score.id ? null : score.id)}
-                  className={`compact-btn-sm text-gray-400 hover:text-gray-600 ${isRTL ? 'mr-2' : 'ml-2'}`}
+                  className={`compact-btn-sm text-text-tertiary hover:text-text-secondary ${isRTL ? 'mr-2' : 'ml-2'}`}
                 >
                   {expandedScore === score.id ? <ChevronUp className="icon-xs" /> : <ChevronDown className="icon-xs" />}
                 </button>
               </div>
 
               {expandedScore === score.id && (
-                <div className="mt-3 pt-3 border-t border-gray-100">
-                  <p className="text-xs text-gray-600 mb-3">
+                <div className="mt-3 pt-3 border-t border-border-secondary">
+                  <p className="text-xs text-text-secondary mb-3">
                     {score.description[i18n.language as 'en' | 'fa']}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {score.subMetrics.map((metric, index) => (
-                      <div key={index} className="bg-gray-50 rounded p-2">
-                        <div className="text-xs text-gray-500 mb-1">
+                      <div key={index} className="bg-bg-secondary rounded p-2">
+                        <div className="text-xs text-text-tertiary mb-1">
                           {metric.name[i18n.language as 'en' | 'fa']}
                         </div>
-                        <div className="text-sm font-medium text-gray-900">
+                        <div className="text-sm font-medium text-text-primary">
                           {metric.value}{metric.unit}
                         </div>
                       </div>
@@ -213,8 +213,8 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
       </div>
 
       {/* Health Status Summary */}
-      <div className="mt-4 pt-4 border-t border-gray-100">
-        <div className={`flex items-center gap-2 text-xs text-gray-500 ${isRTL ? 'flex-row-reverse text-right' : ''}`}>
+      <div className="mt-4 pt-4 border-t border-border-secondary">
+        <div className={`flex items-center gap-2 text-xs text-text-tertiary ${isRTL ? 'flex-row-reverse text-right' : ''}`}>
           <Info className="icon-xs" />
           <span>
             {data.overall >= 80 

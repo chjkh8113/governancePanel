@@ -39,29 +39,29 @@ const ComparisonWidget: React.FC<ComparisonWidgetProps> = ({ data }) => {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card">
       <div className="mb-4">
-        <h3 className="text-lg font-semibold text-gray-900">
+        <h3 className="text-lg font-semibold text-text-primary">
           {t('common.dashboard-page.components.period-comparison')}
         </h3>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-text-tertiary">
           {data.period.current[i18n.language as 'en' | 'fa']} vs {data.period.previous[i18n.language as 'en' | 'fa']}
         </p>
       </div>
 
       <div className="space-y-3">
         {data.metrics.map((metric, index) => (
-          <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+          <div key={index} className="flex items-center justify-between p-3 bg-bg-secondary rounded-lg">
             <div className="flex-1">
-              <div className="text-sm font-medium text-gray-900">
+              <div className="text-sm font-medium text-text-primary">
                 {metric.name[i18n.language as 'en' | 'fa']}
               </div>
-              <div className="text-xs text-gray-500 mt-1">
+              <div className="text-xs text-text-tertiary mt-1">
                 {formatValue(metric.previous, metric.unit)} → {formatValue(metric.current, metric.unit)}
               </div>
             </div>
             <div className={`flex items-center gap-1 text-sm font-medium ${
-              metric.change > 0 ? 'text-green-600' : metric.change < 0 ? 'text-red-600' : 'text-gray-500'
+              metric.change > 0 ? 'text-green-600' : metric.change < 0 ? 'text-red-600' : 'text-text-tertiary'
             }`}>
               {metric.trend === 'up' && <TrendingUp className="icon-xs" />}
               {metric.trend === 'down' && <TrendingDown className="icon-xs" />}

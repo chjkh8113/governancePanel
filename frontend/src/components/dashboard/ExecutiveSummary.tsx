@@ -75,13 +75,13 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-lg font-semibold text-gray-900">
+          <h3 className="text-lg font-semibold text-text-primary">
             {t('common.dashboard-page.components.executive-summary')}
           </h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-text-tertiary">
             {data.period.current[i18n.language as 'en' | 'fa']} • {t('common.dashboard-page.components.ai-generated-insights')}
           </p>
         </div>
@@ -98,14 +98,14 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
 
       <div className="space-y-4">
         {/* Achievements Section */}
-        <div className="border border-gray-200 rounded-lg">
+        <div className="border border-border-primary rounded-lg">
           <button
             onClick={() => toggleSection('achievements')}
-            className="w-full flex items-center justify-between p-3 text-left hover:bg-gray-50"
+            className="w-full flex items-center justify-between p-3 text-left hover:bg-bg-secondary"
           >
             <div className="flex items-center gap-2">
               <CheckCircle className="icon-sm text-green-600" />
-              <span className="font-medium text-gray-900">
+              <span className="font-medium text-text-primary">
                 {t('common.dashboard-page.components.key-achievements')} ({data.achievements.length})
               </span>
             </div>
@@ -113,23 +113,23 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
           </button>
           
           {expandedSection === 'achievements' && (
-            <div className="border-t border-gray-200 p-3">
+            <div className="border-t border-border-primary p-3">
               <div className="space-y-3">
                 {data.achievements.slice(0, 3).map((achievement) => (
                   <div key={achievement.id} className="flex items-start gap-3">
                     <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0" />
                     <div className="flex-1">
-                      <h4 className="text-sm font-medium text-gray-900">
+                      <h4 className="text-sm font-medium text-text-primary">
                         {achievement.title[i18n.language as 'en' | 'fa']}
                       </h4>
-                      <p className="text-xs text-gray-600 mt-1">
+                      <p className="text-xs text-text-secondary mt-1">
                         {achievement.description[i18n.language as 'en' | 'fa']}
                       </p>
                       <div className="flex items-center gap-2 mt-2">
                         <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">
                           {t(`common.dashboard-page.components.impact.${achievement.impact}`)}
                         </span>
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs text-text-tertiary">
                           {achievement.category}
                         </span>
                       </div>
@@ -142,14 +142,14 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
         </div>
 
         {/* Concerns Section */}
-        <div className="border border-gray-200 rounded-lg">
+        <div className="border border-border-primary rounded-lg">
           <button
             onClick={() => toggleSection('concerns')}
-            className="w-full flex items-center justify-between p-3 text-left hover:bg-gray-50"
+            className="w-full flex items-center justify-between p-3 text-left hover:bg-bg-secondary"
           >
             <div className="flex items-center gap-2">
               <AlertTriangle className="icon-sm text-yellow-600" />
-              <span className="font-medium text-gray-900">
+              <span className="font-medium text-text-primary">
                 {t('common.dashboard-page.components.areas-of-concern')} ({data.concerns.length})
               </span>
             </div>
@@ -157,16 +157,16 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
           </button>
           
           {expandedSection === 'concerns' && (
-            <div className="border-t border-gray-200 p-3">
+            <div className="border-t border-border-primary p-3">
               <div className="space-y-3">
                 {data.concerns.slice(0, 3).map((concern) => (
                   <div key={concern.id} className="flex items-start gap-3">
                     <div className="w-2 h-2 bg-yellow-500 rounded-full mt-2 flex-shrink-0" />
                     <div className="flex-1">
-                      <h4 className="text-sm font-medium text-gray-900">
+                      <h4 className="text-sm font-medium text-text-primary">
                         {concern.title[i18n.language as 'en' | 'fa']}
                       </h4>
-                      <p className="text-xs text-gray-600 mt-1">
+                      <p className="text-xs text-text-secondary mt-1">
                         {concern.description[i18n.language as 'en' | 'fa']}
                       </p>
                       <div className="flex items-center gap-2 mt-2">
@@ -179,7 +179,7 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
                         >
                           {t(`common.dashboard-page.components.severity.${concern.severity}`)}
                         </span>
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs text-text-tertiary">
                           {concern.category}
                         </span>
                       </div>
@@ -192,14 +192,14 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
         </div>
 
         {/* Recommendations Section */}
-        <div className="border border-gray-200 rounded-lg">
+        <div className="border border-border-primary rounded-lg">
           <button
             onClick={() => toggleSection('recommendations')}
-            className="w-full flex items-center justify-between p-3 text-left hover:bg-gray-50"
+            className="w-full flex items-center justify-between p-3 text-left hover:bg-bg-secondary"
           >
             <div className="flex items-center gap-2">
               <Target className="icon-sm text-blue-600" />
-              <span className="font-medium text-gray-900">
+              <span className="font-medium text-text-primary">
                 {t('common.dashboard-page.components.recommended-actions')} ({data.recommendations.length})
               </span>
             </div>
@@ -207,16 +207,16 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
           </button>
           
           {expandedSection === 'recommendations' && (
-            <div className="border-t border-gray-200 p-3">
+            <div className="border-t border-border-primary p-3">
               <div className="space-y-3">
                 {data.recommendations.slice(0, 3).map((recommendation) => (
                   <div key={recommendation.id} className="flex items-start gap-3">
                     <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0" />
                     <div className="flex-1">
-                      <h4 className="text-sm font-medium text-gray-900">
+                      <h4 className="text-sm font-medium text-text-primary">
                         {recommendation.title[i18n.language as 'en' | 'fa']}
                       </h4>
-                      <p className="text-xs text-gray-600 mt-1">
+                      <p className="text-xs text-text-secondary mt-1">
                         {recommendation.description[i18n.language as 'en' | 'fa']}
                       </p>
                       <div className="flex items-center gap-2 mt-2 text-xs">
@@ -247,7 +247,7 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
 
       {/* Key Insights */}
       <div className="mt-4 pt-4 border-t border-gray-100">
-        <h4 className="text-sm font-medium text-gray-900 mb-3">{t('common.dashboard-page.components.key-insights')}</h4>
+        <h4 className="text-sm font-medium text-text-primary mb-3">{t('common.dashboard-page.components.key-insights')}</h4>
         <div className="space-y-2">
           {data.keyInsights.map((insight, index) => (
             <div key={index} className="flex items-start gap-2">
@@ -255,7 +255,7 @@ const ExecutiveSummary: React.FC<ExecutiveSummaryProps> = ({ data }) => {
                 insight.type === 'positive' ? 'bg-green-500' : 
                 insight.type === 'negative' ? 'bg-red-500' : 'bg-gray-500'
               }`} />
-              <p className="text-xs text-gray-600">
+              <p className="text-xs text-text-secondary">
                 {insight.insight[i18n.language as 'en' | 'fa']}
               </p>
             </div>

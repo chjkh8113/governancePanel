@@ -94,10 +94,10 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-gray-900">
+        <h2 className="text-lg font-semibold text-text-primary">
           {t('common.dashboard-page.components.kpi-grid-title')}
         </h2>
-        <div className="text-xs text-gray-500">
+        <div className="text-xs text-text-tertiary">
           {t('common.dashboard-page.components.kpi-grid-subtitle')}
         </div>
       </div>
@@ -110,7 +110,7 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
           return (
             <div
               key={metric.id}
-              className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card hover:shadow-md transition-shadow group"
+              className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card hover:shadow-md transition-shadow group"
             >
               {/* Header with Icon and Category */}
               <div className="flex items-center justify-between mb-3">
@@ -127,7 +127,7 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
                   {/* Trend Indicator */}
                   <div className={`flex items-center gap-1 text-xs font-medium ${
                     metric.change > 0 ? 'text-green-600' : 
-                    metric.change < 0 ? 'text-red-600' : 'text-gray-500'
+                    metric.change < 0 ? 'text-red-600' : 'text-text-tertiary'
                   }`}>
                     {metric.trend === 'up' && <TrendingUp className="icon-xs" />}
                     {metric.trend === 'down' && <TrendingDown className="icon-xs" />}
@@ -144,25 +144,25 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
 
               {/* Metric Name */}
               <div className="mb-2">
-                <h3 className="text-xs text-gray-500 uppercase tracking-wider">
+                <h3 className="text-xs text-text-tertiary uppercase tracking-wider">
                   {metric.name[i18n.language as 'en' | 'fa']}
                 </h3>
               </div>
 
               {/* Main Value */}
               <div className="mb-3">
-                <div className="text-2xl font-bold text-gray-900">
+                <div className="text-2xl font-bold text-text-primary">
                   {formatValue(metric.value, metric.unit, metric.format)}
                 </div>
               </div>
 
               {/* Target Progress */}
               <div className="mb-3">
-                <div className="flex items-center justify-between text-xs text-gray-500 mb-1">
+                <div className="flex items-center justify-between text-xs text-text-tertiary mb-1">
                   <span>{t('common.dashboard-page.components.target-progress')}</span>
                   <span>{Math.round(targetProgress)}%</span>
                 </div>
-                <div className="bg-gray-200 rounded-full h-1.5">
+                <div className="bg-bg-tertiary rounded-full h-1.5">
                   <div
                     className="h-1.5 rounded-full transition-all duration-1000 ease-out"
                     style={{
@@ -171,7 +171,7 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
                     }}
                   />
                 </div>
-                <div className="flex justify-between text-xs text-gray-400 mt-1">
+                <div className="flex justify-between text-xs text-text-tertiary mt-1">
                   <span>{t('common.dashboard-page.components.current')}</span>
                   <span>{t('common.dashboard-page.components.target')}: {formatValue(metric.target, metric.unit, metric.format)}</span>
                 </div>
@@ -198,8 +198,8 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
               </div>
 
               {/* Hover Details */}
-              <div className="opacity-0 group-hover:opacity-100 transition-opacity mt-2 pt-2 border-t border-gray-100">
-                <div className="text-xs text-gray-500">
+              <div className="opacity-0 group-hover:opacity-100 transition-opacity mt-2 pt-2 border-t border-border-secondary">
+                <div className="text-xs text-text-tertiary">
                   {t('common.dashboard-page.components.last-updated')}: {new Date(metric.lastUpdated).toLocaleTimeString(isRTL ? 'fa-IR' : 'en-US')}
                 </div>
               </div>
@@ -209,31 +209,31 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
       </div>
 
       {/* Summary Stats */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
-        <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-gray-200">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card">
+        <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-border-primary">
           <div className="text-center py-4">
             <div className="text-lg font-bold text-green-600">
               {metrics.filter(m => m.change > 0).length}
             </div>
-            <div className="text-xs text-gray-500">{t('common.dashboard-page.components.trending-up')}</div>
+            <div className="text-xs text-text-tertiary">{t('common.dashboard-page.components.trending-up')}</div>
           </div>
           <div className="text-center py-4">
             <div className="text-lg font-bold text-red-600">
               {metrics.filter(m => m.change < 0).length}
             </div>
-            <div className="text-xs text-gray-500">{t('common.dashboard-page.components.trending-down')}</div>
+            <div className="text-xs text-text-tertiary">{t('common.dashboard-page.components.trending-down')}</div>
           </div>
           <div className="text-center py-4">
             <div className="text-lg font-bold text-blue-600">
               {metrics.filter(m => getTargetProgress(m.value, m.target) >= 90).length}
             </div>
-            <div className="text-xs text-gray-500">{t('common.dashboard-page.components.on-target')}</div>
+            <div className="text-xs text-text-tertiary">{t('common.dashboard-page.components.on-target')}</div>
           </div>
           <div className="text-center py-4">
             <div className="text-lg font-bold text-gray-600">
               {Math.round(metrics.reduce((acc, m) => acc + getTargetProgress(m.value, m.target), 0) / metrics.length)}%
             </div>
-            <div className="text-xs text-gray-500">{t('common.dashboard-page.components.avg-progress')}</div>
+            <div className="text-xs text-text-tertiary">{t('common.dashboard-page.components.avg-progress')}</div>
           </div>
         </div>
       </div>
