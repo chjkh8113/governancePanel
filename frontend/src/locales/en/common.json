@@ -111,7 +111,8 @@
       "switch-direction": "Switch to {{direction}} layout",
       "notifications": "Notifications",
       "user-settings": "User Settings",
-      "admin": "Admin"
+      "admin": "Admin",
+      "go-to-home": "Go to Home"
     },
     "status": {
       "online": "Online",

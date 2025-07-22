@@ -111,7 +111,8 @@
       "switch-direction": "تغییر به چیدمان {{direction}}",
       "notifications": "اعلان‌ها",
       "user-settings": "تنظیمات کاربری",
-      "admin": "مدیر"
+      "admin": "مدیر",
+      "go-to-home": "بازگشت به خانه"
     },
     "status": {
       "online": "آنلاین",
