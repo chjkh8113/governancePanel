@@ -1,6 +1,32 @@
 import { render, screen } from '@testing-library/react'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import App from '../App'
+
+// Mock useError hook for App tests
+vi.mock('../hooks/useError', () => ({
+  useError: () => ({
+    state: {
+      errors: [],
+      isOnline: true
+    },
+    errors: [],
+    addError: vi.fn(),
+    removeError: vi.fn(),
+    clearErrors: vi.fn(),
+    hasErrors: false,
+    hasNetworkErrors: false,
+    hasAuthErrors: false
+  })
+}))
+
+// Mock the API service for App tests
+vi.mock('../services/api', () => ({
+  apiService: {
+    getHealth: vi.fn().mockResolvedValue({ message: 'API is healthy' }),
+    getApiBaseUrl: vi.fn().mockReturnValue('http://localhost:8080')
+  },
+  setGlobalErrorHandler: vi.fn()
+}))
 
 describe('App', () => {
   it('renders without crashing', () => {
