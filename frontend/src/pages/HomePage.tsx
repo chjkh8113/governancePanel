@@ -28,8 +28,9 @@ function HomePage() {
       const data = await apiService.getHealth()
       setMessage(data?.message || 'API is healthy')
       setLastHealthCheck(Date.now())
-    } catch (error: any) {
-      const errorMessage = error?.message || t('common.status.failed')
+    } catch (error: unknown) {
+      const apiError = error as { message?: string }
+      const errorMessage = apiError?.message || t('common.status.failed')
       setMessage('')
       setHealthError(errorMessage)
     } finally {

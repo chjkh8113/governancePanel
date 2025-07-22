@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useReducer, ReactNode } from 'react'
+import React, { createContext, useReducer, ReactNode } from 'react'
 
 export interface AppError {
   id: string
@@ -6,7 +6,7 @@ export interface AppError {
   type: 'network' | 'validation' | 'auth' | 'server' | 'client' | 'unknown'
   statusCode?: number
   timestamp: number
-  details?: any
+  details?: unknown
   retryable?: boolean
 }
 
@@ -31,7 +31,7 @@ const initialState: ErrorState = {
 
 function errorReducer(state: ErrorState, action: ErrorAction): ErrorState {
   switch (action.type) {
-    case 'ADD_ERROR':
+    case 'ADD_ERROR': {
       const newError: AppError = {
         ...action.payload,
         id: `error_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
@@ -41,6 +41,7 @@ function errorReducer(state: ErrorState, action: ErrorAction): ErrorState {
         ...state,
         errors: [...state.errors, newError]
       }
+    }
     
     case 'REMOVE_ERROR':
       return {
@@ -71,7 +72,7 @@ function errorReducer(state: ErrorState, action: ErrorAction): ErrorState {
   }
 }
 
-interface ErrorContextType {
+export interface ErrorContextType {
   state: ErrorState
   addError: (error: Omit<AppError, 'id' | 'timestamp'>) => string
   removeError: (id: string) => void
@@ -83,7 +84,7 @@ interface ErrorContextType {
   hasAuthErrors: boolean
 }
 
-const ErrorContext = createContext<ErrorContextType | undefined>(undefined)
+export const ErrorContext = createContext<ErrorContextType | undefined>(undefined)
 
 interface ErrorProviderProps {
   children: ReactNode
@@ -91,6 +92,20 @@ interface ErrorProviderProps {
 
 export const ErrorProvider: React.FC<ErrorProviderProps> = ({ children }) => {
   const [state, dispatch] = useReducer(errorReducer, initialState)
+
+  const addError = React.useCallback((error: Omit<AppError, 'id' | 'timestamp'>): string => {
+    const errorId = `error_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+    dispatch({ type: 'ADD_ERROR', payload: error })
+    
+    // Auto-remove non-critical errors after 10 seconds
+    if (error.type !== 'auth' && error.type !== 'server') {
+      setTimeout(() => {
+        dispatch({ type: 'REMOVE_ERROR', payload: { id: errorId } })
+      }, 10000)
+    }
+    
+    return errorId
+  }, [])
 
   // Network status monitoring
   React.useEffect(() => {
@@ -119,21 +134,7 @@ export const ErrorProvider: React.FC<ErrorProviderProps> = ({ children }) => {
       window.removeEventListener('online', handleOnline)
       window.removeEventListener('offline', handleOffline)
     }
-  }, [])
-
-  const addError = (error: Omit<AppError, 'id' | 'timestamp'>): string => {
-    const errorId = `error_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
-    dispatch({ type: 'ADD_ERROR', payload: error })
-    
-    // Auto-remove non-critical errors after 10 seconds
-    if (error.type !== 'auth' && error.type !== 'server') {
-      setTimeout(() => {
-        removeError(errorId)
-      }, 10000)
-    }
-    
-    return errorId
-  }
+  }, [addError])
 
   const removeError = (id: string) => {
     dispatch({ type: 'REMOVE_ERROR', payload: { id } })
@@ -170,46 +171,4 @@ export const ErrorProvider: React.FC<ErrorProviderProps> = ({ children }) => {
   )
 }
 
-export const useError = (): ErrorContextType => {
-  const context = useContext(ErrorContext)
-  if (context === undefined) {
-    throw new Error('useError must be used within an ErrorProvider')
-  }
-  return context
-}
 
-// Utility functions for common error scenarios
-export const createNetworkError = (message: string, statusCode?: number): Omit<AppError, 'id' | 'timestamp'> => ({
-  message,
-  type: 'network',
-  statusCode,
-  retryable: true
-})
-
-export const createValidationError = (message: string, details?: any): Omit<AppError, 'id' | 'timestamp'> => ({
-  message,
-  type: 'validation',
-  details,
-  retryable: false
-})
-
-export const createAuthError = (message: string, statusCode?: number): Omit<AppError, 'id' | 'timestamp'> => ({
-  message,
-  type: 'auth',
-  statusCode,
-  retryable: false
-})
-
-export const createServerError = (message: string, statusCode?: number, retryable = true): Omit<AppError, 'id' | 'timestamp'> => ({
-  message,
-  type: 'server',
-  statusCode,
-  retryable
-})
-
-export const createClientError = (message: string, details?: any): Omit<AppError, 'id' | 'timestamp'> => ({
-  message,
-  type: 'client',
-  details,
-  retryable: false
-})

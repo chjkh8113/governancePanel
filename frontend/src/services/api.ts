@@ -1,10 +1,11 @@
 import axios, { AxiosError, AxiosResponse } from 'axios'
-import { createNetworkError, createAuthError, createServerError, createValidationError, createClientError } from '../contexts/ErrorContext'
+import { createNetworkError, createAuthError, createServerError, createValidationError, createClientError } from '../utils/errorHelpers'
+import type { ApiError, ErrorHandler, ErrorResponse } from '../types/errors'
 
 // Global error callback - will be set by the error provider
-let globalErrorHandler: ((error: any) => void) | null = null
+let globalErrorHandler: ErrorHandler | null = null
 
-export const setGlobalErrorHandler = (handler: (error: any) => void) => {
+export const setGlobalErrorHandler = (handler: ErrorHandler) => {
   globalErrorHandler = handler
 }
 
@@ -102,7 +103,7 @@ function handleApiError(error: AxiosError) {
 
   const { status, data } = error.response
   const url = error.config?.url || 'unknown'
-  const errorData = data as any // Type assertion for unknown API response structure
+  const errorData = data as ErrorResponse
 
   // Handle specific HTTP status codes
   switch (status) {
@@ -192,19 +193,20 @@ function handleApiError(error: AxiosError) {
 // Retry mechanism with exponential backoff
 export async function retryRequest<T>(
   requestFn: () => Promise<T>,
-  maxRetries: number = 3,
-  baseDelay: number = 1000
+  maxRetries = 3,
+  baseDelay = 1000
 ): Promise<T> {
-  let lastError: any
+  let lastError: unknown
   
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
       return await requestFn()
-    } catch (error: any) {
+    } catch (error: unknown) {
       lastError = error
+      const apiError = error as ApiError
       
       // Don't retry for client errors or auth errors
-      if (error.type === 'client' || error.type === 'auth' || error.type === 'validation') {
+      if (apiError.type === 'client' || apiError.type === 'auth' || apiError.type === 'validation') {
         throw error
       }
       
@@ -227,8 +229,9 @@ export async function retryRequest<T>(
 }
 
 // Helper to check if error is retryable
-export function isRetryableError(error: any): boolean {
-  return error?.retryable === true
+export function isRetryableError(error: unknown): boolean {
+  const apiError = error as ApiError
+  return apiError?.retryable === true
 }
 
 export const apiService = {
@@ -241,7 +244,7 @@ export const apiService = {
   },
 
   // Generic GET with retry support
-  async get<T>(url: string, config?: any): Promise<T> {
+  async get<T>(url: string, config?: unknown): Promise<T> {
     return retryRequest(async () => {
       const response = await api.get(url, config)
       return response.data
@@ -249,19 +252,19 @@ export const apiService = {
   },
 
   // Generic POST with retry support
-  async post<T>(url: string, data?: any, config?: any): Promise<T> {
+  async post<T>(url: string, data?: unknown, config?: unknown): Promise<T> {
     const response = await api.post(url, data, config)
     return response.data
   },
 
   // Generic PUT with retry support
-  async put<T>(url: string, data?: any, config?: any): Promise<T> {
+  async put<T>(url: string, data?: unknown, config?: unknown): Promise<T> {
     const response = await api.put(url, data, config)
     return response.data
   },
 
   // Generic DELETE with retry support
-  async delete<T>(url: string, config?: any): Promise<T> {
+  async delete<T>(url: string, config?: unknown): Promise<T> {
     const response = await api.delete(url, config)
     return response.data
   },
@@ -272,7 +275,7 @@ export const apiService = {
   },
 
   // Health check with network status
-  async checkConnectivity(): Promise<{ isHealthy: boolean; responseTime: number; error?: any }> {
+  async checkConnectivity(): Promise<{ isHealthy: boolean; responseTime: number; error?: unknown }> {
     const startTime = Date.now()
     try {
       await this.getHealth()

@@ -1,6 +1,7 @@
 import { render, screen, act, fireEvent, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { ErrorProvider, useError, createNetworkError, createAuthError } from '../ErrorContext'
+import { ErrorProvider, useError } from '../ErrorContext'
+import { createNetworkError, createAuthError } from '../../utils/errorHelpers'
 
 // Test component to access error context
 const TestComponent = () => {
@@ -278,7 +279,9 @@ describe('ErrorContext', () => {
 
   it('throws error when used outside provider', () => {
     // Suppress console.error for this test
-    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {
+      // Suppress console output during test
+    })
     
     expect(() => {
       render(<TestComponent />)
