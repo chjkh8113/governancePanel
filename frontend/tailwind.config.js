@@ -11,6 +11,11 @@ export default {
         'safe-left': 'env(safe-area-inset-left)',
         'safe-right': 'env(safe-area-inset-right)',
       },
+      // Font families
+      fontFamily: {
+        'iran-sans': ['IRANSans', 'Tahoma', 'Arial Unicode MS', 'Arial', 'sans-serif'],
+        'inter': ['Inter', 'system-ui', 'Avenir', 'Helvetica', 'Arial', 'sans-serif'],
+      },
     },
   },
   plugins: [

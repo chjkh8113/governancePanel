@@ -2,6 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Font Face Declarations */
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/css/fonts/sans-light/IRANSans.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/css/fonts/sans-light/IRANSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/css/fonts/sans-light/IRANSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Compact UI Variables */
 :root {
   /* Typography Scale - Reduced */
@@ -124,3 +149,26 @@
 .icon-md { width: var(--icon-md); height: var(--icon-md); }
 .icon-lg { width: var(--icon-lg); height: var(--icon-lg); }
 .icon-xl { width: var(--icon-xl); height: var(--icon-xl); }
+
+/* Persian/Farsi Font Support */
+[lang="fa"],
+[dir="rtl"],
+.persian-text {
+  font-family: 'IRANSans', 'Tahoma', 'Arial Unicode MS', 'Arial', sans-serif;
+}
+
+/* Ensure English text uses the default font stack */
+[lang="en"],
+[dir="ltr"] {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+/* Mixed content support - prioritize IRANSans for RTL elements */
+[dir="rtl"] * {
+  font-family: 'IRANSans', 'Tahoma', 'Arial Unicode MS', 'Arial', sans-serif;
+}
+
+/* Override for LTR elements within RTL context */
+[dir="rtl"] [dir="ltr"] {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}

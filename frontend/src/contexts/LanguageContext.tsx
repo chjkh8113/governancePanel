@@ -61,7 +61,11 @@ export const LanguageProvider = ({ children }: LanguageProviderProps) => {
 
   return (
     <LanguageContext.Provider value={value}>
-      <div dir={direction} className={direction === 'rtl' ? 'rtl' : 'ltr'}>
+      <div 
+        dir={direction} 
+        lang={currentLanguage}
+        className={direction === 'rtl' ? 'rtl' : 'ltr'}
+      >
         {children}
       </div>
     </LanguageContext.Provider>
