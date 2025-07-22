@@ -83,40 +83,40 @@ const EmployeesList = ({ className = "" }: EmployeesListProps) => {
   const totalCount = employees.length
 
   return (
-    <div className={`bg-white rounded-lg shadow-sm border border-gray-200 compact-card ${className}`}>
+    <div className={`bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card ${className}`}>
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-semibold text-gray-800 flex items-center gap-2">
+        <h3 className="text-sm font-semibold text-text-secondary flex items-center gap-2">
           <User className="icon-sm text-blue-600" />
           Employees List
         </h3>
-        <div className="text-xs text-gray-500">
+        <div className="text-xs text-text-tertiary">
           <span className="text-green-600 font-medium">{onlineCount}</span>/{totalCount} online
         </div>
       </div>
       
       <div className="space-y-1 max-h-[180px] overflow-y-auto">
         {employees.map(employee => (
-          <div key={employee.id} className="flex items-center gap-2 compact-list-item border border-gray-100 rounded hover:bg-gray-50 transition-colors">
+          <div key={employee.id} className="flex items-center gap-2 compact-list-item border border-border-secondary rounded hover:bg-bg-secondary transition-colors">
             <div className="flex-shrink-0 relative">
-              <div className="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center">
-                <User className="icon-xs text-gray-600" />
+              <div className="w-6 h-6 bg-bg-secondary rounded-full flex items-center justify-center">
+                <User className="icon-xs text-text-tertiary" />
               </div>
               <div className={`absolute -bottom-0.5 -right-0.5 w-2 h-2 ${getStatusColor(employee.status)} rounded-full border border-white`}></div>
             </div>
             
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-0.5">
-                <p className="text-xs font-medium text-gray-900 truncate">
+                <p className="text-xs font-medium text-text-primary truncate">
                   {employee.name}
                 </p>
                 {getStatusIcon(employee.status)}
               </div>
-              <p className="text-xs text-gray-500 truncate">{employee.role}</p>
-              <p className="text-xs text-gray-400">{employee.department}</p>
+              <p className="text-xs text-text-tertiary truncate">{employee.role}</p>
+              <p className="text-xs text-text-tertiary">{employee.department}</p>
             </div>
             
             <div className="flex-shrink-0 text-right">
-              <p className="text-xs text-gray-500">{employee.lastActivity}</p>
+              <p className="text-xs text-text-tertiary">{employee.lastActivity}</p>
             </div>
           </div>
         ))}

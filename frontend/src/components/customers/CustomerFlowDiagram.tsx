@@ -70,13 +70,13 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
 
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-sm">
+    <div className="bg-bg-primary p-6 rounded-lg shadow-sm">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h3 className="text-lg font-semibold">
             {t('customer.analytics.customerFlow')}
           </h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-text-tertiary">
             {data.jalaliMonth} ({data.period})
           </p>
         </div>
@@ -110,21 +110,21 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
         {/* Flow Connections */}
         <div className="space-y-3">
           {data.flows.map((flow, index) => (
-            <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+            <div key={index} className="flex items-center justify-between p-3 bg-bg-secondary rounded-lg">
               <div className="flex items-center gap-3">
                 <div className={`px-3 py-1 rounded-full text-sm font-medium ${getNodeColor(flow.source)}`}>
                   {flow.source}
                 </div>
-                <ArrowRight className="w-4 h-4 text-gray-400" />
+                <ArrowRight className="w-4 h-4 text-text-tertiary" />
                 <div className={`px-3 py-1 rounded-full text-sm font-medium ${getNodeColor(flow.target)}`}>
                   {flow.target}
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="font-semibold text-gray-900">
+                <span className="font-semibold text-text-primary">
                   {flow.value.toLocaleString()}
                 </span>
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-text-tertiary">
                   ({flow.percentage.toFixed(1)}%)
                 </span>
               </div>
@@ -167,8 +167,8 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
       </div>
 
       {/* Summary Stats */}
-      <div className="mt-6 pt-4 border-t border-gray-200">
-        <div className="grid grid-cols-4 gap-4 text-center text-sm text-gray-600">
+      <div className="mt-6 pt-4 border-t border-border-primary">
+        <div className="grid grid-cols-4 gap-4 text-center text-sm text-text-secondary">
           <div>
             <div className="font-medium">Total Flows</div>
             <div>{data.flows.length}</div>

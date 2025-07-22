@@ -35,15 +35,15 @@ function HomePage() {
   return (
     <div className={`space-y-4 ${isRTL ? 'rtl' : 'ltr'}`}>
       {/* Header Section */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 lg:p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-4 lg:p-6">
         <div className={`flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6 ${
           isRTL ? 'text-right' : 'text-left'
         }`}>
           <div>
-            <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">
+            <h1 className="text-2xl lg:text-3xl font-bold text-text-primary mb-2">
               {t('common.dashboard.title')}
             </h1>
-            <p className="text-gray-600">
+            <p className="text-text-secondary">
               {t('common.dashboard.subtitle')}
             </p>
           </div>
@@ -54,7 +54,7 @@ function HomePage() {
               ) : (
                 <div className="w-2 h-2 bg-green-500 rounded-full"></div>
               )}
-              <span className="text-sm text-gray-700">
+              <span className="text-sm text-text-secondary">
                 {t('common.dashboard.online-status')}: {loading ? t('common.status.checking') : message === 'API is healthy' ? t('common.status.online') : t('common.status.offline')}
               </span>
             </div>

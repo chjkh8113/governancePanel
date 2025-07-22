@@ -121,7 +121,7 @@ const MetricsOverview = ({ metrics = defaultMetrics }: MetricsOverviewProps) => 
           >
             <div className="flex items-start justify-between mb-3">
               <div className={`
-                p-2 rounded bg-white shadow-sm
+                p-2 rounded bg-bg-primary shadow-sm
                 group-hover:shadow-md transition-shadow duration-300
                 ${colors.icon}
               `}>
@@ -144,21 +144,21 @@ const MetricsOverview = ({ metrics = defaultMetrics }: MetricsOverviewProps) => 
             </div>
 
             <div className="mb-3">
-              <h3 className="compact-card text-xs font-medium text-gray-600 mb-1">
+              <h3 className="compact-card text-xs font-medium text-text-tertiary mb-1">
                 {metric.title}
               </h3>
-              <p className="metric-value text-lg font-bold text-gray-900">
+              <p className="metric-value text-lg font-bold text-text-primary">
                 {metric.value}
               </p>
             </div>
 
             {metric.progress !== undefined && (
               <div className="space-y-2">
-                <div className="flex justify-between text-xs text-gray-500">
+                <div className="flex justify-between text-xs text-text-tertiary">
                   <span>Progress</span>
                   <span>{metric.progress}%</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-1.5">
+                <div className="w-full bg-bg-secondary rounded-full h-1.5">
                   <div
                     className={`
                       h-1.5 rounded-full transition-all duration-500 ease-out

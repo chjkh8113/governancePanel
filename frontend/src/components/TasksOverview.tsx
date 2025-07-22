@@ -16,8 +16,8 @@ const TasksOverview = ({ className = "" }: TasksOverviewProps) => {
   const completionRate = Math.round((taskMetrics.completed / taskMetrics.total) * 100)
 
   return (
-    <div className={`bg-white rounded-lg shadow-sm border border-gray-200 compact-card ${className}`}>
-      <h3 className="text-sm font-semibold text-gray-800 mb-3 flex items-center gap-2">
+    <div className={`bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card ${className}`}>
+      <h3 className="text-sm font-semibold text-text-secondary mb-3 flex items-center gap-2">
         <Target className="icon-sm text-blue-600" />
         Tasks Overview
       </h3>
@@ -51,23 +51,23 @@ const TasksOverview = ({ className = "" }: TasksOverviewProps) => {
           <p className="text-xs text-red-600">Need attention</p>
         </div>
         
-        <div className="bg-gray-50 border border-gray-200 rounded compact-card text-center">
+        <div className="bg-bg-secondary border border-border-secondary rounded compact-card text-center">
           <div className="flex items-center justify-center gap-1 mb-1">
             <Clock className="icon-sm text-gray-600" />
-            <span className="text-xs font-medium text-gray-800">Pending</span>
+            <span className="text-xs font-medium text-text-secondary">Pending</span>
           </div>
-          <p className="text-lg font-bold text-gray-900">{taskMetrics.pending}</p>
-          <p className="text-xs text-gray-600">Awaiting start</p>
+          <p className="text-lg font-bold text-text-primary">{taskMetrics.pending}</p>
+          <p className="text-xs text-text-tertiary">Awaiting start</p>
         </div>
       </div>
 
       {/* Progress Bar */}
       <div className="mb-3">
-        <div className="flex justify-between text-xs text-gray-600 mb-1">
+        <div className="flex justify-between text-xs text-text-tertiary mb-1">
           <span>Overall Progress</span>
           <span>{completionRate}%</span>
         </div>
-        <div className="w-full bg-gray-200 rounded-full h-1.5">
+        <div className="w-full bg-bg-secondary rounded-full h-1.5">
           <div 
             className="bg-green-600 h-1.5 rounded-full transition-all duration-300" 
             style={{ width: `${completionRate}%` }}
@@ -76,8 +76,8 @@ const TasksOverview = ({ className = "" }: TasksOverviewProps) => {
       </div>
 
       {/* Total Tasks */}
-      <div className="text-center text-sm text-gray-500">
-        Total Tasks: <span className="font-medium text-gray-900">{taskMetrics.total}</span>
+      <div className="text-center text-sm text-text-tertiary">
+        Total Tasks: <span className="font-medium text-text-primary">{taskMetrics.total}</span>
       </div>
     </div>
   )

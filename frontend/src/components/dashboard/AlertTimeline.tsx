@@ -56,14 +56,14 @@ const AlertTimeline: React.FC<AlertTimelineProps> = ({ alerts, severityLevels })
     .slice(0, 10) // Show last 10 alerts
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-900">
+        <h3 className="text-lg font-semibold text-text-primary">
           {t('common.dashboard-page.components.recent-alerts')}
         </h3>
         <div className="flex items-center gap-1">
           <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
-          <span className="text-xs text-gray-500">{t('common.dashboard-page.components.live-indicator')}</span>
+          <span className="text-xs text-text-tertiary">{t('common.dashboard-page.components.live-indicator')}</span>
         </div>
       </div>
 
@@ -75,7 +75,7 @@ const AlertTimeline: React.FC<AlertTimelineProps> = ({ alerts, severityLevels })
             <div key={alert.id} className="relative">
               {/* Timeline line */}
               {index < sortedAlerts.length - 1 && (
-                <div className="absolute left-4 top-8 bottom-0 w-px bg-gray-200" />
+                <div className="absolute left-4 top-8 bottom-0 w-px bg-border-secondary" />
               )}
               
               <div className="flex items-start gap-3">
@@ -102,23 +102,23 @@ const AlertTimeline: React.FC<AlertTimelineProps> = ({ alerts, severityLevels })
                     >
                       {severity.name[i18n.language as 'en' | 'fa']}
                     </span>
-                    <div className="flex items-center gap-1 text-xs text-gray-500">
+                    <div className="flex items-center gap-1 text-xs text-text-tertiary">
                       <Clock className="icon-xs" />
                       {formatTime(alert.timestamp)}
                     </div>
                   </div>
                   
                   <div className="mt-1">
-                    <p className="text-sm font-medium text-gray-900">
+                    <p className="text-sm font-medium text-text-primary">
                       {alert.message[i18n.language as 'en' | 'fa']}
                     </p>
-                    <p className="text-xs text-gray-500 mt-1 line-clamp-2">
+                    <p className="text-xs text-text-tertiary mt-1 line-clamp-2">
                       {alert.details[i18n.language as 'en' | 'fa']}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between mt-2">
-                    <span className="text-xs text-gray-400 capitalize">
+                    <span className="text-xs text-text-tertiary capitalize">
                       {alert.source}
                     </span>
                     {alert.resolved && (
@@ -134,7 +134,7 @@ const AlertTimeline: React.FC<AlertTimelineProps> = ({ alerts, severityLevels })
         })}
       </div>
 
-      <div className="mt-4 pt-3 border-t border-gray-100">
+      <div className="mt-4 pt-3 border-t border-border-secondary">
         <button className="w-full text-sm text-blue-600 hover:text-blue-700 font-medium">
           {t('common.dashboard-page.components.view-all-alerts')}
         </button>
