@@ -15,6 +15,28 @@ const resources = {
   },
 }
 
+// Log when i18n is ready
+i18n.on('initialized', (options) => {
+  if (process.env.NODE_ENV === 'development') {
+    console.log('i18n initialized with options:', {
+      lng: options.lng,
+      fallbackLng: options.fallbackLng,
+      defaultNS: options.defaultNS,
+      resources: Object.keys(options.resources || {})
+    })
+  }
+})
+
+i18n.on('loaded', (loaded) => {
+  if (process.env.NODE_ENV === 'development') {
+    console.log('i18n translations loaded:', loaded)
+  }
+})
+
+i18n.on('failedLoading', (lng, ns, msg) => {
+  console.error(`Failed loading ${lng}/${ns}: ${msg}`)
+})
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -23,6 +45,9 @@ i18n
     fallbackLng: 'en',
     defaultNS: 'common',
     lng: 'fa', // Set Persian as default language
+    
+    // Debug mode - set to false in production
+    debug: process.env.NODE_ENV === 'development',
     
     detection: {
       order: ['localStorage', 'navigator', 'htmlTag'],
@@ -36,6 +61,22 @@ i18n
     react: {
       useSuspense: false,
     },
+    
+    // Handle missing translations
+    missingKeyHandler: (lng, ns, key, _fallbackValue) => {
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(`Missing translation: ${lng}/${ns}/${key}`)
+      }
+    },
+    
+    // Return empty string instead of the key for missing translations
+    returnEmptyString: false,
+    
+    // Return the key if translation is not found
+    returnNull: false,
+    
+    // Load translations on init
+    initImmediate: true,
   })
 
 export default i18n
