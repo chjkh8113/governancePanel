@@ -337,6 +337,11 @@
     }
   },
   "customer": {
+    "segments": {
+      "enterprise": "سازمانی",
+      "business": "تجاری",
+      "starter": "شروع"
+    },
     "analytics": {
       "dailyActivityTimeline": "جدول زمانی فعالیت مشتریان",
       "30DayJalaliTimeline": "جدول زمانی ۳۰ روزه",
@@ -344,6 +349,8 @@
       "forecastPeriod": "پیش‌بینی برای {{period}}",
       "predictedGrowth": "رشد پیش‌بینی شده",
       "seasonalFactors": "عوامل فصلی",
+      "seasonalFactors.nowruz": "تعطیلات نوروز",
+      "seasonalFactors.summer": "فصل تابستان",
       "finalPrediction": "پیش‌بینی نهایی",
       "forecastMonths": "ماه‌های پیش‌بینی",
       "aiPredictionDisclaimer": "پیش‌بینی‌های هوش مصنوعی بر اساس الگوهای تاریخی",

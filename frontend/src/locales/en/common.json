@@ -303,6 +303,11 @@
     }
   },
   "customer": {
+    "segments": {
+      "enterprise": "Enterprise",
+      "business": "Business",
+      "starter": "Starter"
+    },
     "analytics": {
       "dailyActivityTimeline": "Customer Activity Timeline",
       "30DayJalaliTimeline": "30-Day Activity Timeline",
@@ -310,6 +315,8 @@
       "forecastPeriod": "Forecast for {{period}}",
       "predictedGrowth": "Predicted Growth",
       "seasonalFactors": "Seasonal Factors",
+      "seasonalFactors.nowruz": "Nowruz Holiday",
+      "seasonalFactors.summer": "Summer Season",
       "finalPrediction": "Final Prediction",
       "forecastMonths": "Forecast Months",
       "aiPredictionDisclaimer": "AI predictions based on historical patterns",
