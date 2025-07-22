@@ -63,7 +63,7 @@ i18n
     },
     
     // Handle missing translations
-    missingKeyHandler: (lng, ns, key, fallbackValue) => {
+    missingKeyHandler: (lng, ns, key, _fallbackValue) => {
       if (process.env.NODE_ENV === 'development') {
         console.warn(`Missing translation: ${lng}/${ns}/${key}`)
       }
