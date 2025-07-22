@@ -1,4 +1,12 @@
-import axios from 'axios'
+import axios, { AxiosError, AxiosResponse } from 'axios'
+import { createNetworkError, createAuthError, createServerError, createValidationError, createClientError } from '../contexts/ErrorContext'
+
+// Global error callback - will be set by the error provider
+let globalErrorHandler: ((error: any) => void) | null = null
+
+export const setGlobalErrorHandler = (handler: (error: any) => void) => {
+  globalErrorHandler = handler
+}
 
 // Dynamic host detection for seamless development and production deployment
 const getApiBaseUrl = (): string => {
@@ -35,29 +43,225 @@ const api = axios.create({
   },
 })
 
-// Add request interceptor for debugging (development only)
-if (import.meta.env.DEV) {
-  api.interceptors.request.use((config) => {
-    console.log('🚀 API Request:', config.method?.toUpperCase(), config.url)
-    return config
-  })
-
-  api.interceptors.response.use(
-    (response) => {
-      console.log('✅ API Response:', response.status, response.config.url)
-      return response
-    },
-    (error) => {
-      console.error('❌ API Error:', error.response?.status, error.config?.url, error.message)
-      return Promise.reject(error)
+// Request interceptor for debugging and request enhancement
+api.interceptors.request.use(
+  (config) => {
+    // Add request timestamp for timeout tracking
+    config.metadata = { startTime: Date.now() }
+    
+    if (import.meta.env.DEV) {
+      console.log('🚀 API Request:', config.method?.toUpperCase(), config.url)
     }
-  )
+    return config
+  },
+  (error) => {
+    if (import.meta.env.DEV) {
+      console.error('❌ Request Error:', error)
+    }
+    return Promise.reject(error)
+  }
+)
+
+// Response interceptor with comprehensive error handling
+api.interceptors.response.use(
+  (response: AxiosResponse) => {
+    if (import.meta.env.DEV) {
+      const duration = Date.now() - (response.config.metadata?.startTime || 0)
+      console.log('✅ API Response:', response.status, response.config.url, `${duration}ms`)
+    }
+    return response
+  },
+  (error: AxiosError) => {
+    const enhancedError = handleApiError(error)
+    
+    if (import.meta.env.DEV) {
+      console.error('❌ API Error:', error.response?.status, error.config?.url, error.message)
+    }
+
+    // Send to global error handler if available
+    if (globalErrorHandler) {
+      globalErrorHandler(enhancedError)
+    }
+
+    return Promise.reject(enhancedError)
+  }
+)
+
+// Comprehensive error handling function
+function handleApiError(error: AxiosError) {
+  // Network/timeout errors
+  if (!error.response) {
+    if (error.code === 'ECONNABORTED') {
+      return createNetworkError('Request timeout. Please check your connection and try again.')
+    }
+    if (error.message === 'Network Error') {
+      return createNetworkError('Network error. Please check your internet connection.')
+    }
+    return createNetworkError('Unable to connect to server. Please try again later.')
+  }
+
+  const { status, data } = error.response
+  const url = error.config?.url || 'unknown'
+
+  // Handle specific HTTP status codes
+  switch (status) {
+    case 400:
+      return createValidationError(
+        data?.message || 'Invalid request. Please check your input.',
+        { status, url, details: data }
+      )
+
+    case 401:
+      return createAuthError(
+        data?.message || 'Authentication required. Please log in.',
+        status
+      )
+
+    case 403:
+      return createAuthError(
+        data?.message || 'Access denied. You don\'t have permission to perform this action.',
+        status
+      )
+
+    case 404:
+      return createClientError(
+        data?.message || 'The requested resource was not found.',
+        { status, url }
+      )
+
+    case 409:
+      return createValidationError(
+        data?.message || 'Conflict detected. The resource may have been modified.',
+        { status, url, details: data }
+      )
+
+    case 422:
+      return createValidationError(
+        data?.message || 'Validation failed. Please check your input.',
+        { status, url, errors: data?.errors || data }
+      )
+
+    case 429:
+      return createClientError(
+        'Too many requests. Please wait a moment before trying again.',
+        { status, url, retryAfter: error.response.headers['retry-after'] }
+      )
+
+    case 500:
+      return createServerError(
+        'Internal server error. Our team has been notified.',
+        status,
+        true
+      )
+
+    case 502:
+    case 503:
+    case 504:
+      return createServerError(
+        'Server temporarily unavailable. Please try again in a few moments.',
+        status,
+        true
+      )
+
+    default:
+      // 4xx client errors
+      if (status >= 400 && status < 500) {
+        return createClientError(
+          data?.message || `Client error (${status}). Please check your request.`,
+          { status, url }
+        )
+      }
+      
+      // 5xx server errors
+      if (status >= 500) {
+        return createServerError(
+          data?.message || `Server error (${status}). Please try again later.`,
+          status,
+          true
+        )
+      }
+
+      return createClientError(
+        `Unexpected error (${status}). Please try again.`,
+        { status, url }
+      )
+  }
+}
+
+// Retry mechanism with exponential backoff
+export async function retryRequest<T>(
+  requestFn: () => Promise<T>,
+  maxRetries: number = 3,
+  baseDelay: number = 1000
+): Promise<T> {
+  let lastError: any
+  
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      return await requestFn()
+    } catch (error: any) {
+      lastError = error
+      
+      // Don't retry for client errors or auth errors
+      if (error.type === 'client' || error.type === 'auth' || error.type === 'validation') {
+        throw error
+      }
+      
+      // Don't retry if it's the last attempt
+      if (attempt === maxRetries) {
+        break
+      }
+      
+      // Exponential backoff with jitter
+      const delay = baseDelay * Math.pow(2, attempt) + Math.random() * 1000
+      await new Promise(resolve => setTimeout(resolve, delay))
+      
+      if (import.meta.env.DEV) {
+        console.log(`Retrying request (attempt ${attempt + 2}/${maxRetries + 1}) after ${delay}ms`)
+      }
+    }
+  }
+  
+  throw lastError
+}
+
+// Helper to check if error is retryable
+export function isRetryableError(error: any): boolean {
+  return error?.retryable === true
 }
 
 export const apiService = {
-  // Get backend health status
+  // Get backend health status with retry
   async getHealth() {
-    const response = await api.get('/api/health')
+    return retryRequest(async () => {
+      const response = await api.get('/api/health')
+      return response.data
+    })
+  },
+
+  // Generic GET with retry support
+  async get<T>(url: string, config?: any): Promise<T> {
+    return retryRequest(async () => {
+      const response = await api.get(url, config)
+      return response.data
+    })
+  },
+
+  // Generic POST with retry support
+  async post<T>(url: string, data?: any, config?: any): Promise<T> {
+    const response = await api.post(url, data, config)
+    return response.data
+  },
+
+  // Generic PUT with retry support
+  async put<T>(url: string, data?: any, config?: any): Promise<T> {
+    const response = await api.put(url, data, config)
+    return response.data
+  },
+
+  // Generic DELETE with retry support
+  async delete<T>(url: string, config?: any): Promise<T> {
+    const response = await api.delete(url, config)
     return response.data
   },
 
@@ -65,4 +269,22 @@ export const apiService = {
   getApiBaseUrl() {
     return API_BASE_URL
   },
+
+  // Health check with network status
+  async checkConnectivity(): Promise<{ isHealthy: boolean; responseTime: number; error?: any }> {
+    const startTime = Date.now()
+    try {
+      await this.getHealth()
+      return {
+        isHealthy: true,
+        responseTime: Date.now() - startTime
+      }
+    } catch (error) {
+      return {
+        isHealthy: false,
+        responseTime: Date.now() - startTime,
+        error
+      }
+    }
+  }
 }

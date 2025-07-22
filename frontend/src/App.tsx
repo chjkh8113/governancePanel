@@ -1,3 +1,4 @@
+import React from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import MainLayout from './components/MainLayout'
 import HomePage from './pages/HomePage'
@@ -5,24 +6,61 @@ import CurrentStatusHistoricalReports from './pages/CurrentStatusHistoricalRepor
 import CustomerAnalyticsDashboard from './pages/CustomerAnalyticsDashboard'
 import { LanguageProvider } from './contexts/LanguageContext'
 import { ThemeProvider } from './contexts/ThemeContext'
+import { ErrorProvider, useError } from './contexts/ErrorContext'
+import { ApplicationErrorBoundary } from './components/ErrorBoundary'
+import { setGlobalErrorHandler } from './services/api'
 import './config/i18n.config'
+
+// Component to connect API error handler to Error Context
+const ErrorHandler: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { addError } = useError()
+
+  React.useEffect(() => {
+    // Connect API service to global error handler
+    setGlobalErrorHandler((error) => {
+      addError({
+        message: error.message || 'An unexpected error occurred',
+        type: error.type || 'unknown',
+        statusCode: error.statusCode,
+        details: error.details,
+        retryable: error.retryable
+      })
+    })
+  }, [addError])
+
+  return <>{children}</>
+}
 
 function App() {
   return (
-    <ThemeProvider>
-      <LanguageProvider>
-        <Router>
-          <MainLayout>
-            <Routes>
-              <Route path="/" element={<Navigate to="/home" replace />} />
-              <Route path="/home" element={<HomePage />} />
-              <Route path="/main-menu/current-status-historical-reports" element={<CurrentStatusHistoricalReports />} />
-              <Route path="/main-menu/customers" element={<CustomerAnalyticsDashboard />} />
-            </Routes>
-          </MainLayout>
-        </Router>
-      </LanguageProvider>
-    </ThemeProvider>
+    <ApplicationErrorBoundary
+      onError={(error, errorInfo) => {
+        // In production, send to error reporting service
+        if (process.env.NODE_ENV === 'production') {
+          // TODO: Send to error reporting service
+          console.error('Application Error:', error, errorInfo)
+        }
+      }}
+    >
+      <ErrorProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <ErrorHandler>
+              <Router>
+                <MainLayout>
+                  <Routes>
+                    <Route path="/" element={<Navigate to="/home" replace />} />
+                    <Route path="/home" element={<HomePage />} />
+                    <Route path="/main-menu/current-status-historical-reports" element={<CurrentStatusHistoricalReports />} />
+                    <Route path="/main-menu/customers" element={<CustomerAnalyticsDashboard />} />
+                  </Routes>
+                </MainLayout>
+              </Router>
+            </ErrorHandler>
+          </LanguageProvider>
+        </ThemeProvider>
+      </ErrorProvider>
+    </ApplicationErrorBoundary>
   )
 }
 
