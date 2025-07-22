@@ -61,6 +61,16 @@
   --icon-md: 1rem;        /* 16px - down from 20px */
   --icon-lg: 1.125rem;    /* 18px - down from 24px */
   --icon-xl: 1.25rem;     /* 20px - down from 32px */
+  
+  /* Z-Index Scale System */
+  --z-base: 0;            /* Base level content */
+  --z-dropdown: 10;       /* Dropdowns and tooltips */
+  --z-sticky: 20;         /* Sticky elements */
+  --z-fixed: 30;          /* Fixed positioned elements */
+  --z-backdrop: 40;       /* Modal backdrops */
+  --z-modal: 50;          /* Modals and overlays */
+  --z-notification: 60;   /* Notifications and toasts */
+  --z-tooltip: 1000;      /* Tooltips (highest priority) */
 
   /* Light Theme Colors */
   --color-bg-primary: 255 255 255;     /* white */
@@ -223,4 +233,20 @@
 /* Override for LTR elements within RTL context */
 [dir="rtl"] [dir="ltr"] {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+/* Z-Index Utility Classes */
+.z-base { z-index: var(--z-base); }
+.z-dropdown { z-index: var(--z-dropdown); }
+.z-sticky { z-index: var(--z-sticky); }
+.z-fixed { z-index: var(--z-fixed); }
+.z-backdrop { z-index: var(--z-backdrop); }
+.z-modal { z-index: var(--z-modal); }
+.z-notification { z-index: var(--z-notification); }
+.z-tooltip { z-index: var(--z-tooltip); }
+
+/* Ensure proper stacking context */
+.stacking-context {
+  position: relative;
+  z-index: 0;
 }
