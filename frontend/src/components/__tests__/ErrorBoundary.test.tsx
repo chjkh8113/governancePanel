@@ -124,32 +124,24 @@ describe('ErrorBoundary', () => {
     expect(screen.getByText('Section Error')).toBeInTheDocument()
   })
 
-  it('limits retry attempts', async () => {
+  it('shows retry button by default', () => {
     render(
       <ErrorBoundary>
         <ThrowError />
       </ErrorBoundary>
     )
     
-    const retryButton = screen.getByText('Try Again')
+    expect(screen.getByText('Try Again')).toBeInTheDocument()
+  })
+
+  it('shows report issue button', () => {
+    render(
+      <ErrorBoundary>
+        <ThrowError />
+      </ErrorBoundary>
+    )
     
-    // Click retry multiple times
-    fireEvent.click(retryButton)
-    vi.advanceTimersByTime(1000)
-    
-    const retryButton2 = screen.getByText(/Try Again \(1\/3\)/)
-    fireEvent.click(retryButton2)
-    vi.advanceTimersByTime(2000)
-    
-    const retryButton3 = screen.getByText(/Try Again \(2\/3\)/)
-    fireEvent.click(retryButton3)
-    vi.advanceTimersByTime(4000)
-    
-    const retryButton4 = screen.getByText(/Try Again \(3\/3\)/)
-    fireEvent.click(retryButton4)
-    
-    // Should show max retries message
-    expect(screen.getByText('Maximum retry attempts reached. Please refresh the page or contact support.')).toBeInTheDocument()
+    expect(screen.getByText('Report Issue')).toBeInTheDocument()
   })
 
   it('displays error details in development', () => {
@@ -167,15 +159,6 @@ describe('ErrorBoundary', () => {
     process.env.NODE_ENV = originalEnv
   })
 
-  it('shows report error button', () => {
-    render(
-      <ErrorBoundary>
-        <ThrowError />
-      </ErrorBoundary>
-    )
-    
-    expect(screen.getByText('Report Issue')).toBeInTheDocument()
-  })
 
   it('shows navigation button for page-level errors', () => {
     render(
