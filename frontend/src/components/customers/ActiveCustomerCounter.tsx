@@ -126,7 +126,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
@@ -134,10 +134,10 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
             <Users className="icon-lg text-blue-600" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-gray-900">
+            <h3 className="text-lg font-semibold text-text-primary">
               {t('common.customers.active-customers')}
             </h3>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-text-tertiary">
               {t('common.customers.real-time-count')}
             </p>
           </div>
@@ -157,7 +157,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
 
       {/* Main Counter */}
       <div className="mb-6">
-        <div className={`text-5xl font-bold text-gray-900 mb-2 ${isAnimating ? 'text-blue-600' : ''} transition-colors duration-300`}>
+        <div className={`text-5xl font-bold text-text-primary mb-2 ${isAnimating ? 'text-blue-600' : ''} transition-colors duration-300`}>
           {formatCompactNumber(displayCount)}
         </div>
         
@@ -173,7 +173,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
             </span>
           </div>
           
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-text-tertiary">
             {t('common.customers.since-last-month')}
           </span>
         </div>
@@ -182,10 +182,10 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
       {/* Sparkline Chart */}
       <div className="mb-4">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-medium text-gray-700">
+          <span className="text-sm font-medium text-text-secondary">
             {t('common.customers.growth-trend')}
           </span>
-          <span className="text-xs text-gray-500">
+          <span className="text-xs text-text-tertiary">
             {t('common.customers.last-days', { count: safeData.sparklineData.length })}
           </span>
         </div>
@@ -205,11 +205,11 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
                 content={({ active, payload, label }) => {
                   if (active && payload && payload.length) {
                     return (
-                      <div className="bg-white p-2 border border-gray-200 rounded-lg shadow-sm">
+                      <div className="bg-bg-primary p-2 border border-border-primary rounded-lg shadow-sm">
                         <p className="text-sm font-medium">
                           {formatCompactNumber(payload[0].value as number)}
                         </p>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-text-tertiary">
                           {formatJalaliDate(label as string)}
                         </p>
                       </div>
@@ -224,13 +224,13 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
       </div>
 
       {/* Footer Stats */}
-      <div className="pt-4 border-t border-gray-100">
+      <div className="pt-4 border-t border-border-primary">
         <div className="grid grid-cols-3 gap-4 text-center">
           <div>
-            <div className="text-lg font-semibold text-gray-900">
+            <div className="text-lg font-semibold text-text-primary">
               {formatCompactNumber(safeData.previousPeriodTotal)}
             </div>
-            <div className="text-xs text-gray-500">
+            <div className="text-xs text-text-tertiary">
               {t('common.customers.last-month')}
             </div>
           </div>
@@ -239,23 +239,23 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
             <div className="text-lg font-semibold text-blue-600">
               {safeData.growthRate.toFixed(1)}%
             </div>
-            <div className="text-xs text-gray-500">
+            <div className="text-xs text-text-tertiary">
               {t('common.customers.growth-rate')}
             </div>
           </div>
           
           <div>
-            <div className="text-lg font-semibold text-gray-900">
+            <div className="text-lg font-semibold text-text-primary">
               {Math.round(safeData.confidenceLevel * 100)}%
             </div>
-            <div className="text-xs text-gray-500">
+            <div className="text-xs text-text-tertiary">
               {t('common.customers.confidence')}
             </div>
           </div>
         </div>
         
         <div className="mt-3 text-center">
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-text-tertiary">
             {t('common.customers.last-updated')}: {formatJalaliDate(safeData.lastUpdated)}
           </p>
         </div>

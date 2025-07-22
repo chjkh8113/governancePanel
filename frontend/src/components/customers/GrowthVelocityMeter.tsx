@@ -136,7 +136,7 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
   if (!data) return null;
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-sm">
+    <div className="bg-bg-primary p-6 rounded-lg shadow-sm">
       <div className="flex items-center justify-between mb-6">
         <h3 className="text-lg font-semibold">
           {t('customer.analytics.growthVelocityMeter')}
@@ -159,10 +159,10 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
             className="block"
           />
           <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-center">
-            <div className="text-2xl font-bold text-gray-900">
+            <div className="text-2xl font-bold text-text-primary">
               {data.current.toFixed(1)}%
             </div>
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-text-tertiary">
               {t('customer.analytics.current')}
             </div>
           </div>
@@ -175,15 +175,15 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
           <div className="text-lg font-semibold text-blue-600">
             {data.target.toFixed(1)}%
           </div>
-          <div className="text-sm text-gray-500">
+          <div className="text-sm text-text-tertiary">
             {t('customer.analytics.target')}
           </div>
         </div>
         <div className="text-center">
-          <div className="text-lg font-semibold text-gray-600">
+          <div className="text-lg font-semibold text-text-secondary">
             {data.historical.toFixed(1)}%
           </div>
-          <div className="text-sm text-gray-500">
+          <div className="text-sm text-text-tertiary">
             {t('customer.analytics.historical')}
           </div>
         </div>
@@ -191,7 +191,7 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
           <div className="text-lg font-semibold text-purple-600">
             {data.projectedNextMonth.value.toFixed(1)}%
           </div>
-          <div className="text-sm text-gray-500">
+          <div className="text-sm text-text-tertiary">
             {t('customer.analytics.projected')}
           </div>
         </div>
@@ -199,13 +199,13 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
 
       {/* Growth Factors */}
       <div className="mb-4">
-        <h4 className="text-sm font-medium text-gray-700 mb-3">
+        <h4 className="text-sm font-medium text-text-secondary mb-3">
           {t('customer.analytics.growthFactors')}
         </h4>
         <div className="space-y-2">
           {data.factors.map((factor, index) => (
-            <div key={index} className="flex items-center justify-between py-2 px-3 bg-gray-50 rounded">
-              <span className="text-sm text-gray-700">
+            <div key={index} className="flex items-center justify-between py-2 px-3 bg-bg-secondary rounded">
+              <span className="text-sm text-text-secondary">
                 {factor.name[i18n.language as 'en' | 'fa']}
               </span>
               <div className="flex items-center gap-2">
@@ -226,7 +226,7 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
       </div>
 
       {/* Benchmarks */}
-      <div className="grid grid-cols-3 gap-3 text-xs text-gray-500">
+      <div className="grid grid-cols-3 gap-3 text-xs text-text-tertiary">
         <div className="text-center">
           <div className="font-medium">{t('customer.analytics.industry')}</div>
           <div>{data.benchmarks.industry}%</div>
