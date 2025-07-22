@@ -105,10 +105,20 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
   const trendBgColor = isPositiveChange ? 'bg-green-50' : 'bg-red-50'
 
   // Format Jalali date for display
-  const formatJalaliDate = (jalaliDateStr: string): string => {
+  const formatJalaliDate = (jalaliDateStr: string | number | undefined): string => {
     if (!jalaliDateStr) return ''
+    
+    // Convert to string if it's not already
+    const dateString = String(jalaliDateStr)
+    
+    // Handle different date formats
+    if (!dateString.includes('/')) {
+      // If it's a timestamp or different format, return as is
+      return dateString
+    }
+    
     // Convert "1403/05/06 14:30:00" to readable format
-    const [datePart] = jalaliDateStr.split(' ')
+    const [datePart] = dateString.split(' ')
     const [year, month, day] = datePart.split('/')
     
     const monthNames = isRTL ? [
@@ -210,7 +220,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
                           {formatCompactNumber(payload[0].value as number)}
                         </p>
                         <p className="text-xs text-gray-500">
-                          {formatJalaliDate(label as string)}
+                          {formatJalaliDate(label)}
                         </p>
                       </div>
                     )
