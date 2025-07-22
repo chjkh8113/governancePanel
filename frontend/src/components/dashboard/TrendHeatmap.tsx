@@ -98,13 +98,13 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
   const calendarData = generateCalendarGrid()
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
         <div>
-          <h3 className="text-lg font-semibold text-gray-900">
+          <h3 className="text-lg font-semibold text-text-primary">
             {t('common.dashboard-page.components.activity-heatmap')}
           </h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-text-tertiary">
             {t('common.dashboard-page.components.daily-activity')}
           </p>
         </div>
@@ -112,7 +112,7 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
         <select
           value={selectedMetric}
           onChange={(e) => setSelectedMetric(e.target.value)}
-          className="mt-2 sm:mt-0 compact-btn border border-gray-300 rounded-md text-sm"
+          className="mt-2 sm:mt-0 compact-btn border border-border-secondary rounded-md text-sm"
         >
           {metricOptions.map((option) => (
             <option key={option.key} value={option.key}>
@@ -123,7 +123,7 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
       </div>
 
       <div className="mb-4">
-        <div className="grid grid-cols-7 gap-1 text-xs text-gray-500 mb-2">
+        <div className="grid grid-cols-7 gap-1 text-xs text-text-tertiary mb-2">
           {(isRTL ? 
             [t('common.days.full.sat'), t('common.days.full.sun'), t('common.days.full.mon'), t('common.days.full.tue'), t('common.days.full.wed'), t('common.days.full.thu'), t('common.days.full.fri')] :
             ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -141,11 +141,11 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
                 <div key={dayIndex} className="aspect-square">
                   {day ? (
                     <div
-                      className="w-full h-full rounded border border-gray-200 hover:border-blue-300 cursor-pointer transition-colors flex items-center justify-center group relative"
+                      className="w-full h-full rounded border border-border-primary hover:border-blue-300 cursor-pointer transition-colors flex items-center justify-center group relative"
                       style={{ backgroundColor: getIntensityColor(day.intensity, day.date) }}
                       title={`${new Date(day.date).toLocaleDateString(isRTL ? 'fa-IR' : 'en-US')}: ${formatValue(day.value, selectedMetric)}`}
                     >
-                      <span className="text-xs font-medium text-gray-700 opacity-0 group-hover:opacity-100">
+                      <span className="text-xs font-medium text-text-secondary opacity-0 group-hover:opacity-100">
                         {new Date(day.date).getDate()}
                       </span>
                       
@@ -156,7 +156,7 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
                       </div>
                     </div>
                   ) : (
-                    <div className="w-full h-full bg-gray-100 rounded" />
+                    <div className="w-full h-full bg-bg-tertiary rounded" />
                   )}
                 </div>
               ))}
@@ -167,7 +167,7 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
 
       {/* Legend */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs text-gray-500">
+        <div className="flex items-center justify-between text-xs text-text-tertiary">
           <span>{t('common.dashboard-page.components.less')}</span>
           <div className="flex items-center gap-1">
             {[0.1, 0.3, 0.5, 0.7, 1.0].map((intensity, index) => (
@@ -182,7 +182,7 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
         </div>
         
         {/* Persian Business Period Legend */}
-        <div className="flex items-center justify-center gap-4 text-xs text-gray-600 pt-2 border-t">
+        <div className="flex items-center justify-center gap-4 text-xs text-text-secondary pt-2 border-t">
           <div className="flex items-center gap-1">
             <div className="w-3 h-3 rounded border" style={{ backgroundColor: 'rgba(59, 130, 246, 0.6)' }} />
             <span>{t('common.dashboard-page.components.normal-period')}</span>
