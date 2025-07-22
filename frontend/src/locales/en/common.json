@@ -131,6 +131,15 @@
       "persian": "Persian",
       "switch-language": "Switch Language"
     },
+    "theme": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "toggle": "Toggle Theme",
+      "switch-to-light": "Switch to Light Mode",
+      "switch-to-dark": "Switch to Dark Mode",
+      "switch-to-system": "Switch to System Mode"
+    },
     "direction": {
       "ltr": "LTR",
       "rtl": "RTL"
