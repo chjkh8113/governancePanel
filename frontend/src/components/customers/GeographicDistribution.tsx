@@ -54,7 +54,7 @@ const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data })
   };
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-sm">
+    <div className="bg-bg-primary p-6 rounded-lg shadow-sm">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h3 className="text-lg font-semibold">
@@ -66,10 +66,10 @@ const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data })
         </div>
         <div className="flex items-center gap-3">
           <div className="text-sm">
-            <span className="font-medium text-gray-700">
+            <span className="font-medium text-text-secondary">
               {data.totalCustomers.toLocaleString()}
             </span>
-            <span className="text-gray-500 ml-1">
+            <span className="text-text-tertiary ml-1">
               {t('customer.analytics.totalCustomers')}
             </span>
           </div>
@@ -81,17 +81,17 @@ const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data })
         {sortedProvinces.map((province, index) => (
           <div 
             key={province.id} 
-            className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+            className="flex items-center justify-between p-3 bg-bg-secondary rounded-lg hover:bg-bg-tertiary transition-colors"
           >
             <div className="flex items-center gap-4">
-              <div className="w-10 text-center text-sm font-medium text-gray-500">
+              <div className="w-10 text-center text-sm font-medium text-text-tertiary">
                 #{index + 1}
               </div>
               <div>
-                <div className="font-semibold text-gray-900">
+                <div className="font-semibold text-text-primary">
                   {province.nameFa} ({province.nameEn})
                 </div>
-                <div className="text-xs text-gray-500">
+                <div className="text-xs text-text-tertiary">
                   {province.customers.toLocaleString()} {t('customer.analytics.customers')}
                 </div>
               </div>
@@ -110,7 +110,7 @@ const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data })
                   <TrendingDown className={`w-4 h-4 ${getGrowthColor(province.growth)}`} />
                 )}
               </div>
-              <div className="text-sm text-gray-500">
+              <div className="text-sm text-text-tertiary">
                 {province.percentage.toFixed(1)}%
               </div>
             </div>
@@ -119,7 +119,7 @@ const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data })
       </div>
 
       {/* Top Cities */}
-      <div className="grid grid-cols-3 gap-4 border-t pt-4 text-sm">
+      <div className="grid grid-cols-3 gap-4 border-t border-border-primary pt-4 text-sm">
         {data.topCities.map((city, index) => (
           <div key={index} className="text-center">
             <div className="flex items-center justify-center gap-2 mb-1">
@@ -129,7 +129,7 @@ const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data })
               </span>
             </div>
             <div className="flex items-center justify-center gap-2">
-              <span className="text-gray-900 font-medium">
+              <span className="text-text-primary font-medium">
                 {city.customers.toLocaleString()}
               </span>
               <span className={`text-sm font-medium ${

@@ -51,13 +51,13 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
   const trendDirection = data.predictedGrowth >= 0 ? 'positive' : 'negative';
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-sm">
+    <div className="bg-bg-primary p-6 rounded-lg shadow-sm">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h3 className="text-lg font-semibold">
             {t('customer.analytics.aiTrendPredictor')}
           </h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-text-tertiary">
             {t('customer.analytics.forecastPeriod', { period: data.forecastPeriod })}
           </p>
         </div>
@@ -88,7 +88,7 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
               {data.predictedGrowth > 0 ? '+' : ''}{data.predictedGrowth.toFixed(1)}%
             </span>
           </div>
-          <div className="text-gray-600 text-sm">
+          <div className="text-text-secondary text-sm">
             {t('customer.analytics.predictedGrowth')}
           </div>
         </div>
@@ -99,7 +99,7 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
               {formattedSeasonalFactors}
             </span>
           </div>
-          <div className="text-gray-600 text-sm">
+          <div className="text-text-secondary text-sm">
             {t('customer.analytics.seasonalFactors')}
           </div>
         </div>
@@ -107,7 +107,7 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
           <div className="text-lg font-semibold text-purple-600">
             {data.data[data.data.length - 1].predicted.toLocaleString()}
           </div>
-          <div className="text-gray-600 text-sm">
+          <div className="text-text-secondary text-sm">
             {t('customer.analytics.finalPrediction')}
           </div>
         </div>
@@ -115,14 +115,14 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
           <div className="text-lg font-semibold text-indigo-600">
             {data.data.length}
           </div>
-          <div className="text-gray-600 text-sm">
+          <div className="text-text-secondary text-sm">
             {t('customer.analytics.forecastMonths')}
           </div>
         </div>
       </div>
 
       {/* Prediction Timeline */}
-      <div className="border-t border-gray-200 pt-6">
+      <div className="border-t border-border-primary pt-6">
         <div className="flex justify-between items-end h-32">
           {data.data.map((point, index) => {
             const confidenceStyle = getConfidenceStyle(point.confidence);
@@ -134,7 +134,7 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
                   style={{ height: `${height}%` }}
                   title={`Confidence: ${point.confidence * 100}%`}
                 />
-                <div className="text-xs text-gray-600 mt-2">
+                <div className="text-xs text-text-secondary mt-2">
                   {point.jalaliDate.split('/').slice(1).join('/')}
                 </div>
               </div>
@@ -144,7 +144,7 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
       </div>
 
       {/* AI Context */}
-      <div className="mt-6 pt-4 border-t border-gray-200 text-xs text-gray-500">
+      <div className="mt-6 pt-4 border-t border-border-primary text-xs text-text-tertiary">
         <div className="flex items-center gap-2">
           <BarChart className="w-4 h-4" />
           <span>

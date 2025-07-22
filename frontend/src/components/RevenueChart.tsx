@@ -64,16 +64,16 @@ interface TooltipProps {
 const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-white p-4 border border-gray-200 rounded-lg shadow-lg">
-        <p className="font-semibold text-gray-900 mb-2">{label}</p>
+      <div className="bg-bg-primary p-4 border border-border-primary rounded-lg shadow-lg">
+        <p className="font-semibold text-text-primary mb-2">{label}</p>
         {payload.map((entry, index: number) => (
           <div key={index} className="flex items-center gap-2 mb-1">
             <div 
               className="w-3 h-3 rounded"
               style={{ backgroundColor: entry.color }}
             />
-            <span className="text-sm text-gray-600">{entry.name}:</span>
-            <span className="font-medium text-gray-900">
+            <span className="text-sm text-text-secondary">{entry.name}:</span>
+            <span className="font-medium text-text-primary">
               {formatCurrency(entry.value)}
             </span>
           </div>
@@ -86,10 +86,10 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
 
 const LoadingState = ({ height }: { height: number }) => (
   <div 
-    className="flex items-center justify-center bg-gray-50 rounded-lg animate-pulse"
+    className="flex items-center justify-center bg-bg-secondary rounded-lg animate-pulse"
     style={{ height }}
   >
-    <div className="flex items-center gap-2 text-gray-500">
+    <div className="flex items-center gap-2 text-text-tertiary">
       <BarChart3 className="w-6 h-6 animate-spin" />
       <span>Loading chart data...</span>
     </div>
@@ -113,15 +113,15 @@ const ErrorState = ({ error, height }: { error: string; height: number }) => (
 
 const EmptyState = ({ height }: { height: number }) => (
   <div 
-    className="flex items-center justify-center bg-gray-50 rounded-lg border border-gray-200"
+    className="flex items-center justify-center bg-bg-secondary rounded-lg border border-border-primary"
     style={{ height }}
   >
     <div className="text-center">
-      <div className="text-gray-400 mb-2">
+      <div className="text-text-tertiary mb-2">
         <BarChart3 className="w-8 h-8 mx-auto" />
       </div>
-      <p className="text-gray-600 font-medium">No data available</p>
-      <p className="text-gray-500 text-sm">Try selecting a different time period</p>
+      <p className="text-text-secondary font-medium">No data available</p>
+      <p className="text-text-tertiary text-sm">Try selecting a different time period</p>
     </div>
   </div>
 )
@@ -157,15 +157,15 @@ const RevenueChart: React.FC<RevenueChartProps> = ({
   const ChartComponent = chartType === 'area' ? AreaChart : LineChart
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
         <div className="mb-4 sm:mb-0">
-          <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-blue-600" />
+          <h3 className="text-lg font-semibold text-text-primary flex items-center gap-2">
+            <TrendingUp className="w-5 h-5 text-text-accent" />
             Revenue Analytics
           </h3>
-          <p className="text-sm text-gray-600 mt-1">
+          <p className="text-sm text-text-secondary mt-1">
             Track revenue trends with comparative analysis
           </p>
         </div>
@@ -173,7 +173,7 @@ const RevenueChart: React.FC<RevenueChartProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={exportChart}
-            className="flex items-center gap-1 px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
+            className="flex items-center gap-1 px-3 py-2 text-sm text-text-secondary hover:text-text-primary hover:bg-bg-secondary rounded-md transition-colors"
             title="Export chart"
           >
             <Download className="w-4 h-4" />
@@ -185,15 +185,15 @@ const RevenueChart: React.FC<RevenueChartProps> = ({
       {/* Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         {/* Time Filter Buttons */}
-        <div className="flex items-center gap-1 bg-gray-100 rounded-lg p-1">
+        <div className="flex items-center gap-1 bg-bg-tertiary rounded-lg p-1">
           {timeFilters.map((filter) => (
             <button
               key={filter.value}
               onClick={() => onTimeFilterChange(filter.value)}
               className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
                 timeFilter === filter.value
-                  ? 'bg-white text-blue-600 shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
+                  ? 'bg-bg-primary text-text-accent shadow-sm'
+                  : 'text-text-secondary hover:text-text-primary'
               }`}
             >
               {filter.label}
@@ -204,33 +204,33 @@ const RevenueChart: React.FC<RevenueChartProps> = ({
         {/* Chart Options */}
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
-            <label className="text-sm text-gray-600">Chart Type:</label>
+            <label className="text-sm text-text-secondary">Chart Type:</label>
             <select
               value={chartType}
               onChange={(e) => setChartType(e.target.value as ChartType)}
-              className="px-2 py-1 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-2 py-1 text-sm border border-border-secondary rounded-md focus:outline-none focus:ring-2 focus:ring-text-accent"
             >
               <option value="area">Area</option>
               <option value="line">Line</option>
             </select>
           </div>
           
-          <label className="flex items-center gap-2 text-sm text-gray-600">
+          <label className="flex items-center gap-2 text-sm text-text-secondary">
             <input
               type="checkbox"
               checked={showComparison}
               onChange={() => onTimeFilterChange(timeFilter)} // Trigger parent update
-              className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+              className="rounded border-border-secondary text-text-accent focus:ring-text-accent"
             />
             Show Comparison
           </label>
           
-          <label className="flex items-center gap-2 text-sm text-gray-600">
+          <label className="flex items-center gap-2 text-sm text-text-secondary">
             <input
               type="checkbox"
               checked={showGrid}
               onChange={(e) => setShowGrid(e.target.checked)}
-              className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+              className="rounded border-border-secondary text-text-accent focus:ring-text-accent"
             />
             Grid Lines
           </label>
@@ -324,31 +324,31 @@ const RevenueChart: React.FC<RevenueChartProps> = ({
       </div>
 
       {/* Summary Stats */}
-      <div className="mt-6 pt-6 border-t border-gray-200">
+      <div className="mt-6 pt-6 border-t border-border-primary">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="text-center">
-            <p className="text-sm text-gray-600">Current Total</p>
-            <p className="text-lg font-semibold text-gray-900">
+            <p className="text-sm text-text-secondary">Current Total</p>
+            <p className="text-lg font-semibold text-text-primary">
               {formatCurrency(data.reduce((sum, item) => sum + item.current, 0))}
             </p>
           </div>
           {showComparison && (
             <div className="text-center">
-              <p className="text-sm text-gray-600">Previous Total</p>
-              <p className="text-lg font-semibold text-gray-700">
+              <p className="text-sm text-text-secondary">Previous Total</p>
+              <p className="text-lg font-semibold text-text-secondary">
                 {formatCurrency(data.reduce((sum, item) => sum + item.previous, 0))}
               </p>
             </div>
           )}
           <div className="text-center">
-            <p className="text-sm text-gray-600">Average</p>
-            <p className="text-lg font-semibold text-gray-900">
+            <p className="text-sm text-text-secondary">Average</p>
+            <p className="text-lg font-semibold text-text-primary">
               {formatCurrency(data.reduce((sum, item) => sum + item.current, 0) / data.length)}
             </p>
           </div>
           <div className="text-center">
-            <p className="text-sm text-gray-600">Data Points</p>
-            <p className="text-lg font-semibold text-gray-900">{data.length}</p>
+            <p className="text-sm text-text-secondary">Data Points</p>
+            <p className="text-lg font-semibold text-text-primary">{data.length}</p>
           </div>
         </div>
       </div>

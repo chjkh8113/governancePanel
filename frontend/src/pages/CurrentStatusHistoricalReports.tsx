@@ -97,18 +97,18 @@ const CurrentStatusHistoricalReports: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 compact-ui">
+    <div className="min-h-screen bg-bg-secondary compact-ui">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200 px-4 py-3">
+      <div className="bg-bg-primary shadow-sm border-b border-border-primary px-4 py-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl font-bold text-gray-900">
+            <h1 className="text-xl font-bold text-text-primary">
               {t('common.navigation.main-menu-submenu.current-status')}
             </h1>
-            <p className="text-sm text-gray-600 mt-1">
+            <p className="text-sm text-text-secondary mt-1">
               {t('common.dashboard-page.comprehensive-intelligence')}
             </p>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-text-tertiary mt-1">
               {t('common.dashboard-page.last-updated')}: {dashboardState.lastUpdated.toLocaleString(isRTL ? 'fa-IR' : 'en-US')}
             </p>
           </div>
@@ -117,7 +117,7 @@ const CurrentStatusHistoricalReports: React.FC = () => {
             <button
               onClick={handleRefresh}
               disabled={isLoading}
-              className="compact-btn-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50 flex items-center gap-2"
+              className="compact-btn-sm bg-interactive-primary text-white rounded-md hover:bg-interactive-hover disabled:opacity-50 flex items-center gap-2"
             >
               <RefreshCw className={`icon-xs ${isLoading ? 'animate-spin' : ''}`} />
               {t('common.buttons.refresh')}
@@ -125,13 +125,13 @@ const CurrentStatusHistoricalReports: React.FC = () => {
             
             <button
               onClick={() => setShowExportModal(true)}
-              className="compact-btn-sm border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 flex items-center gap-2"
+              className="compact-btn-sm border border-border-secondary text-text-secondary rounded-md hover:bg-bg-secondary flex items-center gap-2"
             >
               <Download className="icon-xs" />
               {t('common.buttons.export')}
             </button>
             
-            <button className="compact-btn-sm border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 flex items-center gap-2">
+            <button className="compact-btn-sm border border-border-secondary text-text-secondary rounded-md hover:bg-bg-secondary flex items-center gap-2">
               <Share2 className="icon-xs" />
               {t('common.buttons.share')}
             </button>
@@ -140,8 +140,8 @@ const CurrentStatusHistoricalReports: React.FC = () => {
               onClick={() => setDashboardState(prev => ({ ...prev, autoRefresh: !prev.autoRefresh }))}
               className={`compact-btn-sm rounded-md flex items-center gap-2 ${
                 dashboardState.autoRefresh 
-                  ? 'bg-green-100 text-green-700 border border-green-200' 
-                  : 'border border-gray-300 text-gray-700 hover:bg-gray-50'
+                  ? 'bg-status-success/10 text-status-success border border-status-success/30' 
+                  : 'border border-border-secondary text-text-secondary hover:bg-bg-secondary'
               }`}
             >
               <Settings className="icon-xs" />
@@ -152,7 +152,7 @@ const CurrentStatusHistoricalReports: React.FC = () => {
       </div>
 
       {/* Quick Filters */}
-      <div className="px-4 py-3 bg-white border-b border-gray-100">
+      <div className="px-4 py-3 bg-bg-primary border-b border-border-primary">
         <QuickFilters
           selectedTimeRange={dashboardState.selectedTimeRange}
           onTimeRangeChange={handleTimeRangeChange}
@@ -221,38 +221,38 @@ const CurrentStatusHistoricalReports: React.FC = () => {
       {/* Export Modal */}
       {showExportModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
+          <div className="bg-bg-primary rounded-lg shadow-xl max-w-md w-full">
             <div className="p-6">
-              <h3 className="text-lg font-medium text-gray-900 mb-4">
+              <h3 className="text-lg font-medium text-text-primary mb-4">
                 {t('common.dashboard-page.export.modal-title')}
               </h3>
               <div className="space-y-3">
                 <button
                   onClick={() => handleExport('excel')}
-                  className="w-full text-left px-4 py-2 border border-gray-200 rounded-md hover:bg-gray-50"
+                  className="w-full text-left px-4 py-2 border border-border-primary rounded-md hover:bg-bg-secondary"
                 >
                   <div className="font-medium">{t('common.dashboard-page.export.excel-title')}</div>
-                  <div className="text-sm text-gray-500">{t('common.dashboard-page.export.excel-description')}</div>
+                  <div className="text-sm text-text-tertiary">{t('common.dashboard-page.export.excel-description')}</div>
                 </button>
                 <button
                   onClick={() => handleExport('pdf')}
-                  className="w-full text-left px-4 py-2 border border-gray-200 rounded-md hover:bg-gray-50"
+                  className="w-full text-left px-4 py-2 border border-border-primary rounded-md hover:bg-bg-secondary"
                 >
                   <div className="font-medium">{t('common.dashboard-page.export.pdf-title')}</div>
-                  <div className="text-sm text-gray-500">{t('common.dashboard-page.export.pdf-description')}</div>
+                  <div className="text-sm text-text-tertiary">{t('common.dashboard-page.export.pdf-description')}</div>
                 </button>
                 <button
                   onClick={() => handleExport('png')}
-                  className="w-full text-left px-4 py-2 border border-gray-200 rounded-md hover:bg-gray-50"
+                  className="w-full text-left px-4 py-2 border border-border-primary rounded-md hover:bg-bg-secondary"
                 >
                   <div className="font-medium">{t('common.dashboard-page.export.png-title')}</div>
-                  <div className="text-sm text-gray-500">{t('common.dashboard-page.export.png-description')}</div>
+                  <div className="text-sm text-text-tertiary">{t('common.dashboard-page.export.png-description')}</div>
                 </button>
               </div>
               <div className="flex justify-end gap-3 mt-6">
                 <button
                   onClick={() => setShowExportModal(false)}
-                  className="compact-btn text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50"
+                  className="compact-btn text-text-secondary border border-border-secondary rounded-md hover:bg-bg-secondary"
                 >
                   {t('common.buttons.cancel')}
                 </button>

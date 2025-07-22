@@ -59,8 +59,8 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
   }
 
   return (
-    <div className={`bg-white rounded-lg shadow-sm border border-gray-200 compact-card ${className}`}>
-      <h3 className="text-sm font-semibold text-gray-800 mb-3 flex items-center gap-2">
+    <div className={`bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card ${className}`}>
+      <h3 className="text-sm font-semibold text-text-secondary mb-3 flex items-center gap-2">
         <AlertTriangle className="icon-sm text-red-600" />
         Needs Action List
       </h3>
@@ -69,7 +69,7 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
         {actionItems.map(item => (
           <div key={item.id} className={`border rounded compact-list-item ${getPriorityColor(item.priority)}`}>
             <div className="flex items-start justify-between mb-2">
-              <h4 className="text-xs font-medium text-gray-900 flex-1">{item.title}</h4>
+              <h4 className="text-xs font-medium text-text-primary flex-1">{item.title}</h4>
               <span className={`text-xs px-1 py-0.5 rounded uppercase font-semibold ${
                 item.priority === 'high' ? 'bg-red-100 text-red-700' :
                 item.priority === 'medium' ? 'bg-yellow-100 text-yellow-700' :
@@ -79,7 +79,7 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
               </span>
             </div>
             
-            <div className="flex items-center gap-3 text-xs text-gray-600">
+            <div className="flex items-center gap-3 text-xs text-text-tertiary">
               <div className="flex items-center gap-1">
                 <User className="icon-xs" />
                 <span>{item.assignee}</span>
@@ -88,7 +88,7 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
                 <Clock className="icon-xs" />
                 <span>{item.dueDate}</span>
               </div>
-              <span className="text-gray-500">• {item.type}</span>
+              <span className="text-text-tertiary">• {item.type}</span>
             </div>
           </div>
         ))}

@@ -67,7 +67,7 @@ const CustomerStatusCards: React.FC<CustomerStatusCardsProps> = ({
   }
 
   const getTrendColor = (change: number, isGoodWhenUp = true) => {
-    if (change === 0) return 'text-gray-500'
+    if (change === 0) return 'text-text-tertiary'
     const isPositive = change > 0
     const isGood = isGoodWhenUp ? isPositive : !isPositive
     return isGood ? 'text-green-600' : 'text-red-600'
@@ -82,23 +82,23 @@ const CustomerStatusCards: React.FC<CustomerStatusCardsProps> = ({
   const statusEntries = Object.entries(data.statusBreakdown)
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h3 className="text-lg font-semibold text-gray-900">
+          <h3 className="text-lg font-semibold text-text-primary">
             {t('common.customers.status-breakdown')}
           </h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-text-tertiary">
             {t('common.customers.customer-segments')}
           </p>
         </div>
         
         <div className="text-right">
-          <div className="text-2xl font-bold text-gray-900">
+          <div className="text-2xl font-bold text-text-primary">
             {formatNumber(data.totalCustomers)}
           </div>
-          <div className="text-xs text-gray-500">
+          <div className="text-xs text-text-tertiary">
             {t('common.customers.total-customers')}
           </div>
         </div>
@@ -119,7 +119,7 @@ const CustomerStatusCards: React.FC<CustomerStatusCardsProps> = ({
                 hover:shadow-md hover:scale-105
                 ${isSelected 
                   ? 'border-blue-500 bg-blue-50' 
-                  : 'border-gray-200 hover:border-gray-300'
+                  : 'border-border-primary hover:border-border-secondary'
                 }
               `}
               style={{
@@ -140,10 +140,10 @@ const CustomerStatusCards: React.FC<CustomerStatusCardsProps> = ({
                 </div>
                 
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-sm font-medium text-gray-900 truncate">
+                  <h4 className="text-sm font-medium text-text-primary truncate">
                     {t(`common.customers.status.${statusKey}`)}
                   </h4>
-                  <p className="text-xs text-gray-500 truncate">
+                  <p className="text-xs text-text-tertiary truncate">
                     {statusData.description[i18n.language as 'en' | 'fa']}
                   </p>
                 </div>
@@ -151,10 +151,10 @@ const CustomerStatusCards: React.FC<CustomerStatusCardsProps> = ({
 
               {/* Count and Percentage */}
               <div className="mb-3">
-                <div className="text-2xl font-bold text-gray-900">
+                <div className="text-2xl font-bold text-text-primary">
                   {formatNumber(statusData.count)}
                 </div>
-                <div className="text-sm text-gray-600">
+                <div className="text-sm text-text-secondary">
                   {statusData.percentage.toFixed(1)}% {t('common.customers.of-total')}
                 </div>
               </div>
@@ -181,7 +181,7 @@ const CustomerStatusCards: React.FC<CustomerStatusCardsProps> = ({
 
               {/* Progress Bar */}
               <div className="mt-3">
-                <div className="bg-gray-200 rounded-full h-1">
+                <div className="bg-bg-tertiary rounded-full h-1">
                   <div
                     className="h-1 rounded-full transition-all duration-500"
                     style={{
@@ -204,13 +204,13 @@ const CustomerStatusCards: React.FC<CustomerStatusCardsProps> = ({
       </div>
 
       {/* Summary Footer */}
-      <div className="mt-6 pt-4 border-t border-gray-100">
+      <div className="mt-6 pt-4 border-t border-border-primary">
         <div className="grid grid-cols-3 gap-4 text-center">
           <div>
             <div className="text-lg font-semibold text-green-600">
               {formatNumber(data.statusBreakdown.active.count + data.statusBreakdown.trial.count)}
             </div>
-            <div className="text-xs text-gray-500">
+            <div className="text-xs text-text-tertiary">
               {t('common.customers.healthy-customers')}
             </div>
           </div>
@@ -219,7 +219,7 @@ const CustomerStatusCards: React.FC<CustomerStatusCardsProps> = ({
             <div className="text-lg font-semibold text-yellow-600">
               {formatNumber(data.statusBreakdown.suspended.count + data.statusBreakdown.atRisk.count)}
             </div>
-            <div className="text-xs text-gray-500">
+            <div className="text-xs text-text-tertiary">
               {t('common.customers.at-risk-customers')}
             </div>
           </div>
@@ -228,7 +228,7 @@ const CustomerStatusCards: React.FC<CustomerStatusCardsProps> = ({
             <div className="text-lg font-semibold text-red-600">
               {formatNumber(data.statusBreakdown.churned.count)}
             </div>
-            <div className="text-xs text-gray-500">
+            <div className="text-xs text-text-tertiary">
               {t('common.customers.lost-this-month')}
             </div>
           </div>

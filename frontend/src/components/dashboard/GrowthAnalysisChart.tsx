@@ -42,12 +42,12 @@ const GrowthAnalysisChart: React.FC<GrowthAnalysisChartProps> = ({ data }) => {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 compact-card">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card">
       <div className="mb-4">
-        <h3 className="text-lg font-semibold text-gray-900">
+        <h3 className="text-lg font-semibold text-text-primary">
           {t('common.dashboard-page.components.growth-analysis')}
         </h3>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-text-tertiary">
           {t('common.dashboard-page.components.revenue-progression')}
         </p>
       </div>
@@ -72,8 +72,8 @@ const GrowthAnalysisChart: React.FC<GrowthAnalysisChartProps> = ({ data }) => {
             />
             <Tooltip 
               contentStyle={{
-                backgroundColor: 'white',
-                border: '1px solid #e5e7eb',
+                backgroundColor: 'var(--bg-primary)',
+                border: '1px solid var(--border-primary)',
                 borderRadius: '8px',
                 boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
               }}
@@ -97,17 +97,17 @@ const GrowthAnalysisChart: React.FC<GrowthAnalysisChartProps> = ({ data }) => {
 
       <div className="mt-4 grid grid-cols-3 gap-4 text-sm">
         <div className="text-center">
-          <div className="text-gray-500">{t('common.dashboard-page.components.starting-value')}</div>
-          <div className="font-semibold text-gray-900">{formatCurrency(data.startingValue)}</div>
+          <div className="text-text-tertiary">{t('common.dashboard-page.components.starting-value')}</div>
+          <div className="font-semibold text-text-primary">{formatCurrency(data.startingValue)}</div>
         </div>
         <div className="text-center">
-          <div className="text-gray-500">{t('common.dashboard-page.components.net-change')}</div>
+          <div className="text-text-tertiary">{t('common.dashboard-page.components.net-change')}</div>
           <div className={`font-semibold ${data.endingValue > data.startingValue ? 'text-green-600' : 'text-red-600'}`}>
             {formatCurrency(data.endingValue - data.startingValue)}
           </div>
         </div>
         <div className="text-center">
-          <div className="text-gray-500">{t('common.dashboard-page.components.ending-value')}</div>
+          <div className="text-text-tertiary">{t('common.dashboard-page.components.ending-value')}</div>
           <div className="font-semibold text-green-600">{formatCurrency(data.endingValue)}</div>
         </div>
       </div>

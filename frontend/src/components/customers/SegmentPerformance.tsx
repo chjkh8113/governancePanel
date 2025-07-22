@@ -72,22 +72,22 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
   };
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-sm">
+    <div className="bg-bg-primary p-6 rounded-lg shadow-sm">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h3 className="text-lg font-semibold">
             {t('customer.analytics.segmentPerformance')}
           </h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-text-tertiary">
             {t('customer.analytics.customerTiers')}
           </p>
         </div>
         <div className="flex items-center gap-3">
           <div className="text-sm">
-            <span className="font-medium text-gray-700">
+            <span className="font-medium text-text-secondary">
               {totalCustomers.toLocaleString()}
             </span>
-            <span className="text-gray-500 ml-1">
+            <span className="text-text-tertiary ml-1">
               {t('customer.analytics.totalCustomers')}
             </span>
           </div>
@@ -95,7 +95,7 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
             <span className="font-medium text-green-700">
               ${totalRevenue.toLocaleString()}
             </span>
-            <span className="text-gray-500 ml-1">
+            <span className="text-text-tertiary ml-1">
               {t('customer.analytics.totalRevenue')}
             </span>
           </div>
@@ -113,7 +113,7 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
                 p-4 rounded-lg border transition-all duration-200 
                 ${selectedSegment === segment.key 
                   ? 'border-blue-300 bg-blue-50' 
-                  : 'border-gray-200 hover:bg-gray-50'
+                  : 'border-border-primary hover:bg-bg-secondary'
                 }
               `}
             >
@@ -128,20 +128,20 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
                     <SegmentIcon className="w-6 h-6" />
                   </div>
                   <div>
-                    <div className="font-semibold text-gray-900">
+                    <div className="font-semibold text-text-primary">
                       {segment.name}
                     </div>
-                    <div className="text-sm text-gray-500">
+                    <div className="text-sm text-text-tertiary">
                       {segment.customers.toLocaleString()} {t('customer.analytics.customers')}
                     </div>
                   </div>
                 </div>
                 <div className="flex items-center gap-6">
                   <div className="text-center">
-                    <div className="text-sm text-gray-700 font-medium">
+                    <div className="text-sm text-text-secondary font-medium">
                       {segment.customerPercentage.toFixed(1)}%
                     </div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-text-tertiary">
                       {t('customer.analytics.customerShare')}
                     </div>
                   </div>
@@ -149,7 +149,7 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
                     <div className="text-sm text-green-700 font-medium">
                       ${segment.revenue.toLocaleString()}
                     </div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-text-tertiary">
                       {segment.revenuePercentage.toFixed(1)}%
                     </div>
                   </div>
@@ -160,7 +160,7 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
                     `}>
                       {segment.churnRisk}%
                     </div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-text-tertiary">
                       {t('customer.analytics.churnRisk')}
                     </div>
                   </div>
@@ -177,7 +177,7 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
           <div className="text-lg font-semibold text-purple-600">
             {segmentPerformance.length > 0 ? segmentPerformance[0].name : 'N/A'}
           </div>
-          <div className="text-gray-600">
+          <div className="text-text-secondary">
             {t('customer.analytics.topPerformingSegment')}
           </div>
         </div>
@@ -185,7 +185,7 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
           <div className="text-lg font-semibold text-red-600">
             {segmentPerformance.find(s => s.churnRisk > 30)?.name || 'N/A'}
           </div>
-          <div className="text-gray-600">
+          <div className="text-text-secondary">
             {t('customer.analytics.highestChurnRisk')}
           </div>
         </div>
@@ -193,7 +193,7 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
           <div className="text-lg font-semibold text-green-600">
             ${segmentPerformance.length > 0 ? Math.max(...segmentPerformance.map(s => s.revenue)).toLocaleString() : '0'}
           </div>
-          <div className="text-gray-600">
+          <div className="text-text-secondary">
             {t('customer.analytics.highestRevenue')}
           </div>
         </div>

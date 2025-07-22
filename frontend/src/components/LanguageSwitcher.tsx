@@ -18,7 +18,7 @@ const LanguageSwitcher = () => {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`compact-btn-sm rounded-md hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-600 flex items-center gap-1`}
+        className={`compact-btn-sm rounded-md hover:text-text-primary hover:bg-bg-secondary focus:outline-none focus:ring-2 focus:ring-blue-500 text-text-tertiary flex items-center gap-1`}
         title={t('common.language.switch-language')}
       >
         <Languages className="icon-sm" />
@@ -34,19 +34,19 @@ const LanguageSwitcher = () => {
             className="fixed inset-0 z-10" 
             onClick={() => setIsOpen(false)}
           />
-          <div className={`absolute top-full mt-1 z-20 bg-white border border-gray-200 rounded-md shadow-lg min-w-[140px] ${
+          <div className={`absolute top-full mt-1 z-20 bg-bg-primary border border-border-primary rounded-md shadow-lg min-w-[140px] ${
             direction === 'rtl' ? 'left-0' : 'right-0'
           }`}>
             {Object.entries(languages).map(([code, lang]) => (
               <button
                 key={code}
                 onClick={() => handleLanguageChange(code as 'en' | 'fa')}
-                className={`w-full text-left compact-btn-sm hover:bg-gray-50 first:rounded-t-md last:rounded-b-md flex items-center justify-between ${
-                  currentLanguage === code ? 'bg-blue-50 text-blue-700' : 'text-gray-700'
+                className={`w-full text-left compact-btn-sm hover:bg-bg-secondary first:rounded-t-md last:rounded-b-md flex items-center justify-between ${
+                  currentLanguage === code ? 'bg-blue-50 text-blue-700' : 'text-text-secondary'
                 }`}
               >
                 <span className="font-medium">{lang.nativeName}</span>
-                <span className="text-xs text-gray-500">{lang.name}</span>
+                <span className="text-xs text-text-tertiary">{lang.name}</span>
               </button>
             ))}
           </div>
