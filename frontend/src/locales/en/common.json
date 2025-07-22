@@ -290,6 +290,59 @@
         "thu": "Thu",
         "fri": "Fri",
         "sat": "Sat"
+      },
+      "full": {
+        "sun": "Sunday",
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday"
+      }
+    }
+  },
+  "customer": {
+    "analytics": {
+      "dailyActivityTimeline": "Customer Activity Timeline",
+      "30DayJalaliTimeline": "30-Day Activity Timeline",
+      "aiTrendPredictor": "AI Growth Predictor",
+      "forecastPeriod": "Forecast for {{period}}",
+      "predictedGrowth": "Predicted Growth",
+      "seasonalFactors": "Seasonal Factors",
+      "finalPrediction": "Final Prediction",
+      "forecastMonths": "Forecast Months",
+      "aiPredictionDisclaimer": "AI predictions based on historical patterns",
+      "segmentPerformance": "Segment Performance",
+      "customerTiers": "Customer Tiers",
+      "totalCustomers": "Total Customers",
+      "totalRevenue": "Total Revenue",
+      "customers": "customers",
+      "customerShare": "Customer Share",
+      "churnRisk": "Churn Risk",
+      "topPerformingSegment": "Top Performing",
+      "highestChurnRisk": "Highest Risk",
+      "highestRevenue": "Highest Revenue",
+      "customerFlow": "Customer Flow",
+      "customerHealthScore": "Health Score",
+      "healthMetricsDescription": "Real-time customer health metrics",
+      "cohortAnalysis": "Cohort Analysis",
+      "growthVelocityMeter": "Growth Velocity",
+      "current": "Current",
+      "target": "Target",
+      "historical": "Historical",
+      "projected": "Projected",
+      "growthFactors": "Growth Factors",
+      "industry": "Industry",
+      "competitors": "Competitors",
+      "bestInClass": "Best in Class",
+      "geographicDistribution": "Geographic Distribution",
+      "customersByProvince": "Customers by Province",
+      "density": {
+        "veryHigh": "Very High",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
       }
     }
   }
