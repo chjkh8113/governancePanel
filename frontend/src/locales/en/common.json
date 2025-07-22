@@ -1,4 +1,5 @@
 {
+  "common": {
   "buttons": {
     "save": "Save",
     "cancel": "Cancel",
@@ -401,5 +402,6 @@
       "online": "Online",
       "offline": "Offline"
     }
+  }
   }
 }
