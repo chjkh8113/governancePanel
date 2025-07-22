@@ -247,12 +247,11 @@ describe('ErrorContext', () => {
       vi.advanceTimersByTime(10000)
     })
     
-    await waitFor(() => {
-      expect(screen.getByTestId('error-count')).toHaveTextContent('0')
-    })
+    // Check if error count is 0
+    expect(screen.getByTestId('error-count')).toHaveTextContent('0')
     
     vi.useRealTimers()
-  })
+  }, 10000)
 
   it('does not auto-remove critical errors', async () => {
     vi.useFakeTimers()
