@@ -1,339 +1,336 @@
 {
-  "common": {
-    "buttons": {
-      "save": "ذخیره",
-      "cancel": "لغو",
-      "submit": "ارسال",
-      "close": "بستن",
-      "edit": "ویرایش",
-      "delete": "حذف",
-      "add": "افزودن",
-      "view": "مشاهده",
-      "back": "بازگشت",
-      "next": "بعدی",
-      "previous": "قبلی",
-      "refresh": "تازه‌سازی",
-      "export": "خروجی",
-      "share": "اشتراک‌گذاری",
-      "auto-on": "خودکار روشن",
-      "auto-off": "خودکار خاموش",
-      "advanced-filters": "فیلترهای پیشرفته"
+  "buttons": {
+    "save": "ذخیره",
+    "cancel": "لغو",
+    "submit": "ارسال",
+    "close": "بستن",
+    "edit": "ویرایش",
+    "delete": "حذف",
+    "add": "افزودن",
+    "view": "مشاهده",
+    "back": "بازگشت",
+    "next": "بعدی",
+    "previous": "قبلی",
+    "refresh": "تازه‌سازی",
+    "export": "خروجی",
+    "share": "اشتراک‌گذاری",
+    "auto-on": "خودکار روشن",
+    "auto-off": "خودکار خاموش",
+    "advanced-filters": "فیلترهای پیشرفته"
+  },
+  "navigation": {
+    "home": "خانه",
+    "main-menu": "منوی اصلی",
+    "infrastructure": "زیرساخت و سخت‌افزار",
+    "security": "امنیت و دسترسی",
+    "customer-management": "مدیریت مشتریان",
+    "finance": "امور مالی",
+    "reports": "گزارش‌ها",
+    "support": "پشتیبانی و تیکت‌ها",
+    "monitoring": "مانیتورینگ و شاخص‌های عملکردی",
+    "platform": "مدیریت پلتفرم",
+    "profile": "پروفایل",
+    "main-menu-submenu": {
+      "current-status": "وضعیت فعلی و گزارش‌های تاریخی",
+      "total-customers": "کل مشتریان فعال + تغییرات",
+      "monthly-revenue": "درآمد ماهانه + تغییرات",
+      "active-services": "سرویس‌های فعال + تغییرات",
+      "service-sales": "درآمد سرویس‌ها + تغییرات",
+      "top-customers": "۳ مشتری برتر",
+      "total-revenue": "کل درآمد از ابتدای ماه",
+      "total-payments": "کل پرداخت‌ها از ابتدای ماه",
+      "excel-export": "دریافت خروجی اکسل از تمامی لیست‌ها"
     },
-    "navigation": {
-      "home": "خانه",
-      "main-menu": "منوی اصلی",
-      "infrastructure": "زیرساخت و سخت‌افزار",
-      "security": "امنیت و دسترسی",
-      "customer-management": "مدیریت مشتریان",
-      "finance": "امور مالی",
-      "reports": "گزارش‌ها",
-      "support": "پشتیبانی و تیکت‌ها",
-      "monitoring": "مانیتورینگ و شاخص‌های عملکردی",
-      "platform": "مدیریت پلتفرم",
-      "profile": "پروفایل",
-      "main-menu-submenu": {
-        "current-status": "وضعیت فعلی و گزارش‌های تاریخی",
-        "total-customers": "کل مشتریان فعال + تغییرات",
-        "monthly-revenue": "درآمد ماهانه + تغییرات",
-        "active-services": "سرویس‌های فعال + تغییرات",
-        "service-sales": "درآمد سرویس‌ها + تغییرات",
-        "top-customers": "۳ مشتری برتر",
-        "total-revenue": "کل درآمد از ابتدای ماه",
-        "total-payments": "کل پرداخت‌ها از ابتدای ماه",
-        "excel-export": "دریافت خروجی اکسل از تمامی لیست‌ها"
-      },
-      "infrastructure-submenu": {
-        "datacenter-management": "مدیریت دیتاسنترها",
-        "server-hardware": "مدیریت سرورها و سخت‌افزارها",
-        "storage-management": "مدیریت فضای ذخیره‌سازی (Ceph)",
-        "traffic-management": "مدیریت ترافیک",
-        "quota-management": "مدیریت کوتا",
-        "ip-management": "مدیریت IP ها",
-        "ip-monitoring": "مانیتورینگ مصرف IP",
-        "datacenter-resources": "مدیریت منابع کل دیتاسنتر"
-      },
-      "security-submenu": {
-        "panel-security": "امنیت پنل",
-        "customer-services-security": "امنیت سرویس‌های مشتریان",
-        "api-access": "مدیریت دسترسی API ها",
-        "app-access": "مدیریت دسترسی برنامه‌های کاربردی",
-        "event-management": "مدیریت رخدادها"
-      },
-      "customer-management-submenu": {
-        "new-customer": "تعریف مشتری جدید",
-        "customer-status": "نمایش تعداد مشتریان فعال / معلق / بدهکار",
-        "customer-list": "نمایش لیست مشتریان (نام، وضعیت، گروه، پلن، مانده حساب، سرویس‌ها)",
-        "highest-debt": "نمایش مشتریان با بیشترین بدهی",
-        "revenue-plans": "تعریف پلن درآمدی و مدیریت پلن‌ها",
-        "contract-management": "مدیریت قراردادها",
-        "project-management": "مدیریت پروژه‌ها",
-        "signup-monitoring": "مانیتورینگ ثبت‌نام کاربر جدید"
-      },
-      "finance-submenu": {
-        "customer-wallet": "مدیریت کیف پول مشتری",
-        "tax-management": "مدیریت مالیات",
-        "tax-reports": "گزارش مالیات",
-        "payments-invoices": "مدیریت پرداخت‌ها و فاکتورها",
-        "official-invoice": "گزارش فاکتور رسمی",
-        "plan-revenue": "درآمد به تفکیک پلن فروش",
-        "service-sales-timeline": "فروش سرویس‌ها به تفکیک هفته / ماه / فصل / سال",
-        "channel-sales": "فروش به تفکیک کانال‌های فروش در بازه‌های مختلف",
-        "provincial-sales": "فروش از ابتدای سال به تفکیک استان"
-      },
-      "reports-submenu": {
-        "organization-reports": "گزارش به سازمان‌ها",
-        "tax-reports": "گزارش مالیات",
-        "official-invoices": "گزارش فاکتور رسمی",
-        "excel-export": "دریافت خروجی اکسل از تمامی لیست‌ها"
-      },
-      "support-submenu": {
-        "ticketing-management": "مدیریت تیکتینگ",
-        "ticket-monitoring": "مانیتورینگ تیکت‌ها",
-        "website-notifications": "مدیریت نوتیفیکیشن وب‌سایت",
-        "email-management": "مدیریت ارسال ایمیل",
-        "sms-management": "مدیریت ارسال پیامک",
-        "noc-shifts": "مدیریت شیفت کاری NOC"
-      },
-      "monitoring-submenu": {
-        "monitoring": "مانیتورینگ",
-        "sla-monitoring": "مانیتورینگ سطح تفاهق با مشتری",
-        "signup-monitoring": "مانیتورینگ ثبت‌نام کاربر جدید",
-        "machine-creation": "مانیتورینگ ساخت ماشین جدید"
-      },
-      "platform-submenu": {
-        "user-profile": "مدیریت پروفایل کاربری",
-        "sales-promotions": "برنامه فروش و پروموشن"
-      }
+    "infrastructure-submenu": {
+      "datacenter-management": "مدیریت دیتاسنترها",
+      "server-hardware": "مدیریت سرورها و سخت‌افزارها",
+      "storage-management": "مدیریت فضای ذخیره‌سازی (Ceph)",
+      "traffic-management": "مدیریت ترافیک",
+      "quota-management": "مدیریت کوتا",
+      "ip-management": "مدیریت IP ها",
+      "ip-monitoring": "مانیتورینگ مصرف IP",
+      "datacenter-resources": "مدیریت منابع کل دیتاسنتر"
     },
-    "header": {
-      "app-name": "مدیریت B2B SaaS",
-      "toggle-sidebar": "تغییر حالت نوار کناری",
-      "switch-direction": "تغییر به چیدمان {{direction}}",
-      "notifications": "اعلان‌ها",
-      "user-settings": "تنظیمات کاربری",
-      "admin": "مدیر",
-      "go-to-home": "بازگشت به خانه"
+    "security-submenu": {
+      "panel-security": "امنیت پنل",
+      "customer-services-security": "امنیت سرویس‌های مشتریان",
+      "api-access": "مدیریت دسترسی API ها",
+      "app-access": "مدیریت دسترسی برنامه‌های کاربردی",
+      "event-management": "مدیریت رخدادها"
     },
+    "customer-management-submenu": {
+      "new-customer": "تعریف مشتری جدید",
+      "customer-status": "نمایش تعداد مشتریان فعال / معلق / بدهکار",
+      "customer-list": "نمایش لیست مشتریان (نام، وضعیت، گروه، پلن، مانده حساب، سرویس‌ها)",
+      "highest-debt": "نمایش مشتریان با بیشترین بدهی",
+      "revenue-plans": "تعریف پلن درآمدی و مدیریت پلن‌ها",
+      "contract-management": "مدیریت قراردادها",
+      "project-management": "مدیریت پروژه‌ها",
+      "signup-monitoring": "مانیتورینگ ثبت‌نام کاربر جدید"
+    },
+    "finance-submenu": {
+      "customer-wallet": "مدیریت کیف پول مشتری",
+      "tax-management": "مدیریت مالیات",
+      "tax-reports": "گزارش مالیات",
+      "payments-invoices": "مدیریت پرداخت‌ها و فاکتورها",
+      "official-invoice": "گزارش فاکتور رسمی",
+      "plan-revenue": "درآمد به تفکیک پلن فروش",
+      "service-sales-timeline": "فروش سرویس‌ها به تفکیک هفته / ماه / فصل / سال",
+      "channel-sales": "فروش به تفکیک کانال‌های فروش در بازه‌های مختلف",
+      "provincial-sales": "فروش از ابتدای سال به تفکیک استان"
+    },
+    "reports-submenu": {
+      "organization-reports": "گزارش به سازمان‌ها",
+      "tax-reports": "گزارش مالیات",
+      "official-invoices": "گزارش فاکتور رسمی",
+      "excel-export": "دریافت خروجی اکسل از تمامی لیست‌ها"
+    },
+    "support-submenu": {
+      "ticketing-management": "مدیریت تیکتینگ",
+      "ticket-monitoring": "مانیتورینگ تیکت‌ها",
+      "website-notifications": "مدیریت نوتیفیکیشن وب‌سایت",
+      "email-management": "مدیریت ارسال ایمیل",
+      "sms-management": "مدیریت ارسال پیامک",
+      "noc-shifts": "مدیریت شیفت کاری NOC"
+    },
+    "monitoring-submenu": {
+      "monitoring": "مانیتورینگ",
+      "sla-monitoring": "مانیتورینگ سطح تفاهق با مشتری",
+      "signup-monitoring": "مانیتورینگ ثبت‌نام کاربر جدید",
+      "machine-creation": "مانیتورینگ ساخت ماشین جدید"
+    },
+    "platform-submenu": {
+      "user-profile": "مدیریت پروفایل کاربری",
+      "sales-promotions": "برنامه فروش و پروموشن"
+    }
+  },
+  "header": {
+    "app-name": "مدیریت B2B SaaS",
+    "toggle-sidebar": "تغییر حالت نوار کناری",
+    "switch-direction": "تغییر به چیدمان {{direction}}",
+    "notifications": "اعلان‌ها",
+    "user-settings": "تنظیمات کاربری",
+    "admin": "مدیر",
+    "go-to-home": "بازگشت به خانه"
+  },
+  "status": {
+    "online": "آنلاین",
+    "offline": "آفلاین",
+    "checking": "در حال بررسی...",
+    "healthy": "API سالم است",
+    "failed": "اتصال به بک‌اند ناموفق"
+  },
+  "dashboard": {
+    "title": "داشبورد مدیریت B2B SaaS",
+    "subtitle": "مدیریت جامع ارائه‌دهندگان میزبانی و خدمات ابری",
+    "online-status": "وضعیت آنلاین"
+  },
+  "language": {
+    "english": "انگلیسی",
+    "persian": "فارسی",
+    "switch-language": "تغییر زبان"
+  },
+  "theme": {
+    "light": "روشن",
+    "dark": "تاریک",
+    "system": "سیستم",
+    "toggle": "تغییر پوسته",
+    "switch-to-light": "تغییر به حالت روشن",
+    "switch-to-dark": "تغییر به حالت تاریک",
+    "switch-to-system": "تغییر به حالت سیستم"
+  },
+  "direction": {
+    "ltr": "چپ به راست",
+    "rtl": "راست به چپ"
+  },
+  "dashboard-page": {
+    "current-status-reports": "نمایش وضعیت فعلی و گزارشگیری در بازه تاریخی",
+    "last-updated": "آخرین بروزرسانی",
+    "comprehensive-intelligence": "هوش تجاری جامع با نظارت بلادرنگ و تجزیه و تحلیل تاریخی",
+    "time-ranges": {
+      "last-24-hours": "۲۴ ساعت اخیر",
+      "last-7-days": "۷ روز اخیر",
+      "last-30-days": "۳۰ روز اخیر",
+      "last-quarter": "فصل قبل",
+      "year-to-date": "از ابتدای سال",
+      "time-range": "بازه زمانی"
+    },
+    "export": {
+      "modal-title": "خروجی داشبورد",
+      "excel-title": "گزارش اکسل",
+      "excel-description": "داده‌های کامل داشبورد به همراه نمودارها",
+      "pdf-title": "خلاصه اجرایی PDF",
+      "pdf-description": "گزارش اجرایی با برند سازمان",
+      "png-title": "تصاویر PNG",
+      "png-description": "تصاویر با کیفیت بالا از نمودارها"
+    },
+    "components": {
+      "health-score": "امتیاز سلامت کسب‌وکار",
+      "live-indicator": "زنده",
+      "real-time-overview": "بررسی عملکرد کسب‌وکار به‌صورت لحظه‌ای",
+      "score-label": "امتیاز",
+      "health-status": {
+        "excellent": "تمام سیستم‌ها به درستی کار می‌کنند. نظارت بر شاخص‌های کلیدی ادامه یابد.",
+        "good": "عملکرد خوب با برخی زمینه‌های قابل بهبود.",
+        "needs-attention": "چندین زمینه نیاز به توجه دارند. توصیه‌ها را بررسی کنید.",
+        "critical": "مشکلات بحرانی شناسایی شده. اقدام فوری ضروری است."
+      },
+      "period-comparison": "مقایسه دوره‌ای",
+      "kpi-grid-title": "شاخص‌های کلیدی عملکرد",
+      "kpi-grid-subtitle": "نمای کلی از معیارهای کسب‌وکار به‌صورت لحظه‌ای",
+      "target-progress": "پیشرفت هدف",
+      "current": "فعلی",
+      "target": "هدف",
+      "last-updated": "آخرین بروزرسانی",
+      "performance-trends": "روند عملکرد",
+      "trending-up": "روند صعودی",
+      "trending-down": "روند نزولی",
+      "on-target": "در مسیر هدف",
+      "avg-progress": "میانگین پیشرفت",
+      "growth-analysis": "تحلیل رشد",
+      "revenue-progression": "تفکیک پیشرفت درآمد",
+      "starting": "شروع",
+      "ending": "پایان",
+      "starting-value": "مقدار اولیه",
+      "net-change": "تغییر خالص",
+      "ending-value": "مقدار نهایی",
+      "recent-alerts": "هشدارهای اخیر",
+      "view-all-alerts": "مشاهده همه هشدارها ←",
+      "executive-summary": "خلاصه اجرایی",
+      "ai-generated-insights": "بینش‌های تولید شده توسط هوش مصنوعی",
+      "this-month": "این ماه",
+      "key-achievements": "دستاورد‌های کلیدی",
+      "areas-of-concern": "نقاط نگران‌کننده",
+      "recommended-actions": "اقدامات پیشنهادی",
+      "key-insights": "بینش‌های کلیدی",
+      "activity-heatmap": "نقشه حرارتی فعالیت",
+      "daily-activity": "شدت فعالیت روزانه در ماه گذشته",
+      "revenue-intensity": "شدت درآمد",
+      "less": "کمتر",
+      "more": "بیشتر",
+      "addition": "افزایش",
+      "reduction": "کاهش",
+      "value": "مقدار",
+      "alerts": {
+        "just-now": "همین حالا",
+        "hours-ago": "{{count}} ساعت پیش",
+        "resolved": "حل شده"
+      },
+      "sentiment": {
+        "positive": "مثبت",
+        "neutral": "خنثی",
+        "negative": "منفی"
+      },
+      "impact": {
+        "high": "تأثیر بالا",
+        "medium": "تأثیر متوسط",
+        "low": "تأثیر پایین"
+      },
+      "severity": {
+        "high": "شدت بالا",
+        "medium": "شدت متوسط",
+        "low": "شدت پایین"
+      },
+      "priority": {
+        "high": "اولویت بالا",
+        "medium": "اولویت متوسط",
+        "low": "اولویت پایین"
+      },
+      "impact-label": "تأثیر",
+      "timeline-label": "بازه زمانی",
+      "jalali-calendar": "تقویم جلالی",
+      "week-starts-saturday": "هفته از شنبه شروع می‌شود",
+      "services": "سرویس",
+      "tickets": "تیکت",
+      "nowruz-period": "دوره نوروز",
+      "holiday-season": "فصل تعطیلات",
+      "peak-season": "فصل اوج فروش",
+      "low-activity": "فعالیت کم",
+      "normal-period": "دوره عادی"
+    }
+  },
+  "days": {
+    "short": {
+      "sun": "یکشنبه",
+      "mon": "دوشنبه", 
+      "tue": "سه‌شنبه",
+      "wed": "چهارشنبه",
+      "thu": "پنج‌شنبه",
+      "fri": "جمعه",
+      "sat": "شنبه"
+    },
+    "full": {
+      "sun": "یکشنبه",
+      "mon": "دوشنبه",
+      "tue": "سه‌شنبه", 
+      "wed": "چهارشنبه",
+      "thu": "پنج‌شنبه",
+      "fri": "جمعه",
+      "sat": "شنبه"
+    },
+    "jalali_order": ["sat", "sun", "mon", "tue", "wed", "thu", "fri"]
+  },
+  "jalali_calendar": {
+    "months": {
+      "farvardin": "فروردین",
+      "ordibehesht": "اردیبهشت", 
+      "khordad": "خرداد",
+      "tir": "تیر",
+      "mordad": "مرداد",
+      "shahrivar": "شهریور",
+      "mehr": "مهر",
+      "aban": "آبان",
+      "azar": "آذر",
+      "dey": "دی",
+      "bahman": "بهمن",
+      "esfand": "اسفند"
+    },
+    "quarters": {
+      "q1": "فصل اول (فروردین-خرداد)",
+      "q2": "فصل دوم (تیر-شهریور)",
+      "q3": "فصل سوم (مهر-آذر)",
+      "q4": "فصل چهارم (دی-اسفند)"
+    },
+    "business_patterns": {
+      "nowruz_period": "15 روز اول فروردین",
+      "nowruz_impact": "فروش کمتر از 10% روزهای عادی",
+      "peak_seasons": "پایان شهریور و پایان اسفند",
+      "peak_description": "اوج فروش در پایان فصل دوم و چهارم"
+    }
+  },
+  "customers": {
+    "analytics-dashboard": "داشبورد تحلیل مشتریان",
+    "comprehensive-insights": "بینش‌های جامع مشتریان با نظارت لحظه‌ای",
+    "active-customers": "مشتریان فعال",
+    "real-time-count": "شمارش لحظه‌ای مشتریان",
+    "live": "زنده",
+    "paused": "متوقف",
+    "last-updated": "آخرین بروزرسانی",
+    "pause-updates": "توقف بروزرسانی",
+    "start-updates": "شروع بروزرسانی",
+    "refresh": "تازه‌سازی",
+    "refreshing": "در حال تازه‌سازی...",
+    "since-last-month": "از ماه گذشته",
+    "growth-trend": "روند رشد",
+    "last-days": "{{count}} روز اخیر",
+    "last-month": "ماه گذشته",
+    "growth-rate": "نرخ رشد",
+    "confidence": "اعتماد",
+    "status-breakdown": "تفکیک وضعیت مشتریان",
+    "customer-segments": "نمای کلی بخش‌های مشتریان",
+    "total-customers": "کل مشتریان",
+    "of-total": "از کل",
+    "healthy-customers": "مشتریان سالم",
+    "at-risk-customers": "مشتریان در معرض خطر",
+    "lost-this-month": "از دست رفته این ماه",
+    "filtered-by": "فیلتر بر اساس",
+    "clear-filter": "حذف فیلتر",
     "status": {
-      "online": "آنلاین",
-      "offline": "آفلاین",
-      "checking": "در حال بررسی...",
-      "healthy": "API سالم است",
-      "failed": "اتصال به بک‌اند ناموفق"
-    },
-    "dashboard": {
-      "title": "داشبورد مدیریت B2B SaaS",
-      "subtitle": "مدیریت جامع ارائه‌دهندگان میزبانی و خدمات ابری",
-      "online-status": "وضعیت آنلاین"
-    },
-    "language": {
-      "english": "انگلیسی",
-      "persian": "فارسی",
-      "switch-language": "تغییر زبان"
-    },
-    "theme": {
-      "light": "روشن",
-      "dark": "تاریک",
-      "system": "سیستم",
-      "toggle": "تغییر پوسته",
-      "switch-to-light": "تغییر به حالت روشن",
-      "switch-to-dark": "تغییر به حالت تاریک",
-      "switch-to-system": "تغییر به حالت سیستم"
-    },
-    "direction": {
-      "ltr": "چپ به راست",
-      "rtl": "راست به چپ"
-    },
-    "dashboard-page": {
-      "current-status-reports": "نمایش وضعیت فعلی و گزارشگیری در بازه تاریخی",
-      "last-updated": "آخرین بروزرسانی",
-      "comprehensive-intelligence": "هوش تجاری جامع با نظارت بلادرنگ و تجزیه و تحلیل تاریخی",
-      "time-ranges": {
-        "last-24-hours": "۲۴ ساعت اخیر",
-        "last-7-days": "۷ روز اخیر",
-        "last-30-days": "۳۰ روز اخیر",
-        "last-quarter": "فصل قبل",
-        "year-to-date": "از ابتدای سال",
-        "time-range": "بازه زمانی"
-      },
-      "export": {
-        "modal-title": "خروجی داشبورد",
-        "excel-title": "گزارش اکسل",
-        "excel-description": "داده‌های کامل داشبورد به همراه نمودارها",
-        "pdf-title": "خلاصه اجرایی PDF",
-        "pdf-description": "گزارش اجرایی با برند سازمان",
-        "png-title": "تصاویر PNG",
-        "png-description": "تصاویر با کیفیت بالا از نمودارها"
-      },
-      "components": {
-        "health-score": "امتیاز سلامت کسب‌وکار",
-        "live-indicator": "زنده",
-        "real-time-overview": "بررسی عملکرد کسب‌وکار به‌صورت لحظه‌ای",
-        "score-label": "امتیاز",
-        "health-status": {
-          "excellent": "تمام سیستم‌ها به درستی کار می‌کنند. نظارت بر شاخص‌های کلیدی ادامه یابد.",
-          "good": "عملکرد خوب با برخی زمینه‌های قابل بهبود.",
-          "needs-attention": "چندین زمینه نیاز به توجه دارند. توصیه‌ها را بررسی کنید.",
-          "critical": "مشکلات بحرانی شناسایی شده. اقدام فوری ضروری است."
-        },
-        "period-comparison": "مقایسه دوره‌ای",
-        "kpi-grid-title": "شاخص‌های کلیدی عملکرد",
-        "kpi-grid-subtitle": "نمای کلی از معیارهای کسب‌وکار به‌صورت لحظه‌ای",
-        "target-progress": "پیشرفت هدف",
-        "current": "فعلی",
-        "target": "هدف",
-        "last-updated": "آخرین بروزرسانی",
-        "performance-trends": "روند عملکرد",
-        "trending-up": "روند صعودی",
-        "trending-down": "روند نزولی",
-        "on-target": "در مسیر هدف",
-        "avg-progress": "میانگین پیشرفت",
-        "growth-analysis": "تحلیل رشد",
-        "revenue-progression": "تفکیک پیشرفت درآمد",
-        "starting": "شروع",
-        "ending": "پایان",
-        "starting-value": "مقدار اولیه",
-        "net-change": "تغییر خالص",
-        "ending-value": "مقدار نهایی",
-        "recent-alerts": "هشدارهای اخیر",
-        "view-all-alerts": "مشاهده همه هشدارها ←",
-        "executive-summary": "خلاصه اجرایی",
-        "ai-generated-insights": "بینش‌های تولید شده توسط هوش مصنوعی",
-        "this-month": "این ماه",
-        "key-achievements": "دستاورد‌های کلیدی",
-        "areas-of-concern": "نقاط نگران‌کننده",
-        "recommended-actions": "اقدامات پیشنهادی",
-        "key-insights": "بینش‌های کلیدی",
-        "activity-heatmap": "نقشه حرارتی فعالیت",
-        "daily-activity": "شدت فعالیت روزانه در ماه گذشته",
-        "revenue-intensity": "شدت درآمد",
-        "less": "کمتر",
-        "more": "بیشتر",
-        "addition": "افزایش",
-        "reduction": "کاهش",
-        "value": "مقدار",
-        "alerts": {
-          "just-now": "همین حالا",
-          "hours-ago": "{{count}} ساعت پیش",
-          "resolved": "حل شده"
-        },
-        "sentiment": {
-          "positive": "مثبت",
-          "neutral": "خنثی",
-          "negative": "منفی"
-        },
-        "impact": {
-          "high": "تأثیر بالا",
-          "medium": "تأثیر متوسط",
-          "low": "تأثیر پایین"
-        },
-        "severity": {
-          "high": "شدت بالا",
-          "medium": "شدت متوسط",
-          "low": "شدت پایین"
-        },
-        "priority": {
-          "high": "اولویت بالا",
-          "medium": "اولویت متوسط",
-          "low": "اولویت پایین"
-        },
-        "impact-label": "تأثیر",
-        "timeline-label": "بازه زمانی",
-        "jalali-calendar": "تقویم جلالی",
-        "week-starts-saturday": "هفته از شنبه شروع می‌شود",
-        "services": "سرویس",
-        "tickets": "تیکت",
-        "nowruz-period": "دوره نوروز",
-        "holiday-season": "فصل تعطیلات",
-        "peak-season": "فصل اوج فروش",
-        "low-activity": "فعالیت کم",
-        "normal-period": "دوره عادی",
-        "peak-season": "فصل اوج"
-      }
-    },
-    "days": {
-      "short": {
-        "sun": "یکشنبه",
-        "mon": "دوشنبه", 
-        "tue": "سه‌شنبه",
-        "wed": "چهارشنبه",
-        "thu": "پنج‌شنبه",
-        "fri": "جمعه",
-        "sat": "شنبه"
-      },
-      "full": {
-        "sun": "یکشنبه",
-        "mon": "دوشنبه",
-        "tue": "سه‌شنبه", 
-        "wed": "چهارشنبه",
-        "thu": "پنج‌شنبه",
-        "fri": "جمعه",
-        "sat": "شنبه"
-      },
-      "jalali_order": ["sat", "sun", "mon", "tue", "wed", "thu", "fri"]
-    },
-    "jalali_calendar": {
-      "months": {
-        "farvardin": "فروردین",
-        "ordibehesht": "اردیبهشت", 
-        "khordad": "خرداد",
-        "tir": "تیر",
-        "mordad": "مرداد",
-        "shahrivar": "شهریور",
-        "mehr": "مهر",
-        "aban": "آبان",
-        "azar": "آذر",
-        "dey": "دی",
-        "bahman": "بهمن",
-        "esfand": "اسفند"
-      },
-      "quarters": {
-        "q1": "فصل اول (فروردین-خرداد)",
-        "q2": "فصل دوم (تیر-شهریور)",
-        "q3": "فصل سوم (مهر-آذر)",
-        "q4": "فصل چهارم (دی-اسفند)"
-      },
-      "business_patterns": {
-        "nowruz_period": "15 روز اول فروردین",
-        "nowruz_impact": "فروش کمتر از 10% روزهای عادی",
-        "peak_seasons": "پایان شهریور و پایان اسفند",
-        "peak_description": "اوج فروش در پایان فصل دوم و چهارم"
-      }
-    },
-    "customers": {
-      "analytics-dashboard": "داشبورد تحلیل مشتریان",
-      "comprehensive-insights": "بینش‌های جامع مشتریان با نظارت لحظه‌ای",
-      "active-customers": "مشتریان فعال",
-      "real-time-count": "شمارش لحظه‌ای مشتریان",
-      "live": "زنده",
-      "paused": "متوقف",
-      "last-updated": "آخرین بروزرسانی",
-      "pause-updates": "توقف بروزرسانی",
-      "start-updates": "شروع بروزرسانی",
-      "refresh": "تازه‌سازی",
-      "refreshing": "در حال تازه‌سازی...",
-      "since-last-month": "از ماه گذشته",
-      "growth-trend": "روند رشد",
-      "last-days": "{{count}} روز اخیر",
-      "last-month": "ماه گذشته",
-      "growth-rate": "نرخ رشد",
-      "confidence": "اعتماد",
-      "status-breakdown": "تفکیک وضعیت مشتریان",
-      "customer-segments": "نمای کلی بخش‌های مشتریان",
-      "total-customers": "کل مشتریان",
-      "of-total": "از کل",
-      "healthy-customers": "مشتریان سالم",
-      "at-risk-customers": "مشتریان در معرض خطر",
-      "lost-this-month": "از دست رفته این ماه",
-      "filtered-by": "فیلتر بر اساس",
-      "clear-filter": "حذف فیلتر",
-      "status": {
-        "active": "فعال",
-        "trial": "آزمایشی",
-        "suspended": "معلق",
-        "atRisk": "در معرض خطر",
-        "churned": "ترک کرده"
-      }
+      "active": "فعال",
+      "trial": "آزمایشی",
+      "suspended": "معلق",
+      "atRisk": "در معرض خطر",
+      "churned": "ترک کرده"
     }
   },
   "customer": {
