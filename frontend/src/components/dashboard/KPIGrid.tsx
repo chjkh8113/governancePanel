@@ -110,7 +110,7 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
           return (
             <div
               key={metric.id}
-              className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card hover:shadow-md transition-shadow group"
+              className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card hover:shadow-md transition-shadow group relative overflow-hidden"
             >
               {/* Header with Icon and Category */}
               <div className="flex items-center justify-between mb-3">
@@ -143,37 +143,37 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
               </div>
 
               {/* Metric Name */}
-              <div className="mb-2">
-                <h3 className="text-xs text-text-tertiary uppercase tracking-wider">
+              <div className="mb-3">
+                <h3 className="text-xs text-text-tertiary uppercase tracking-wider line-clamp-2 min-h-[2rem]">
                   {metric.name[i18n.language as 'en' | 'fa']}
                 </h3>
               </div>
 
               {/* Main Value */}
-              <div className="mb-3">
-                <div className="text-2xl font-bold text-text-primary">
+              <div className="mb-4">
+                <div className="text-xl md:text-2xl font-bold text-text-primary">
                   {formatValue(metric.value, metric.unit, metric.format)}
                 </div>
               </div>
 
               {/* Target Progress */}
-              <div className="mb-3">
-                <div className="flex items-center justify-between text-xs text-text-tertiary mb-1">
-                  <span>{t('common.dashboard-page.components.target-progress')}</span>
-                  <span>{Math.round(targetProgress)}%</span>
+              <div className="mb-4 space-y-1">
+                <div className="flex items-center justify-between text-xs text-text-tertiary">
+                  <span className="truncate mr-1">{t('common.dashboard-page.components.target-progress')}</span>
+                  <span className="font-medium">{Math.round(targetProgress)}%</span>
                 </div>
-                <div className="bg-bg-tertiary rounded-full h-1.5">
+                <div className="bg-bg-tertiary rounded-full h-2 overflow-hidden">
                   <div
-                    className="h-1.5 rounded-full transition-all duration-1000 ease-out"
+                    className="h-2 rounded-full transition-all duration-1000 ease-out"
                     style={{
                       width: `${targetProgress}%`,
                       backgroundColor: category.color
                     }}
                   />
                 </div>
-                <div className="flex justify-between text-xs text-text-tertiary mt-1">
-                  <span>{t('common.dashboard-page.components.current')}</span>
-                  <span>{t('common.dashboard-page.components.target')}: {formatValue(metric.target, metric.unit, metric.format)}</span>
+                <div className="flex justify-between text-xs text-text-tertiary gap-2">
+                  <span className="truncate">{t('common.dashboard-page.components.current')}</span>
+                  <span className="truncate font-medium">{t('common.dashboard-page.components.target')}: {formatValue(metric.target, metric.unit, metric.format)}</span>
                 </div>
               </div>
 
@@ -198,7 +198,7 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
               </div>
 
               {/* Hover Details */}
-              <div className="opacity-0 group-hover:opacity-100 transition-opacity mt-2 pt-2 border-t border-border-secondary">
+              <div className="absolute inset-x-0 bottom-0 p-3 bg-bg-primary opacity-0 group-hover:opacity-100 transition-opacity z-dropdown rounded-b-lg border-t border-border-secondary">
                 <div className="text-xs text-text-tertiary">
                   {t('common.dashboard-page.components.last-updated')}: {new Date(metric.lastUpdated).toLocaleTimeString(isRTL ? 'fa-IR' : 'en-US')}
                 </div>
