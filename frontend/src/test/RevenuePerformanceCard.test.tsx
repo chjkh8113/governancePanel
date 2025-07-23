@@ -25,38 +25,40 @@ describe('RevenuePerformanceCard', () => {
     render(<RevenuePerformanceCard metrics={mockMetrics} isLoading={false} />)
     
     // Check title
-    expect(screen.getByText('revenue.performance.title')).toBeInTheDocument()
+    expect(screen.getByText('Revenue Performance')).toBeInTheDocument()
     
     // Check metric labels
-    expect(screen.getByText('revenue.performance.mtdRevenue')).toBeInTheDocument()
-    expect(screen.getByText('revenue.performance.targetAchieved')).toBeInTheDocument()
-    expect(screen.getByText('revenue.performance.dailyRunRate')).toBeInTheDocument()
-    expect(screen.getByText('revenue.performance.projectedMonthEnd')).toBeInTheDocument()
-    expect(screen.getByText('revenue.performance.changeFromLastMonth')).toBeInTheDocument()
+    expect(screen.getByText('MTD Revenue')).toBeInTheDocument()
+    expect(screen.getByText('Target Achieved')).toBeInTheDocument()
+    expect(screen.getByText('Daily Run Rate')).toBeInTheDocument()
+    expect(screen.getByText('Projected Month End')).toBeInTheDocument()
+    // vs Last Month appears multiple times
+    const vsLastMonthElements = screen.getAllByText('vs Last Month')
+    expect(vsLastMonthElements.length).toBeGreaterThan(0)
   })
 
   it('displays formatted currency values', () => {
     render(<RevenuePerformanceCard metrics={mockMetrics} isLoading={false} />)
     
-    // Check for formatted currency - the component shows IRR 1,250,000,000
-    const currencyElement = screen.getByText('IRR 1,250,000,000')
-    expect(currencyElement).toBeInTheDocument()
+    // Check for formatted currency - use getAllByText since the value appears multiple times
+    const currencyElements = screen.getAllByText('IRR 1,250,000,000')
+    expect(currencyElements.length).toBeGreaterThan(0)
   })
 
   it('shows correct target achievement percentage', () => {
     render(<RevenuePerformanceCard metrics={mockMetrics} isLoading={false} />)
     
-    // The percentage appears in progress section
-    const percentageElement = screen.getByText('62.5%')
-    expect(percentageElement).toBeInTheDocument()
+    // The percentage appears in progress section - use getAllByText since it might appear multiple times
+    const percentageElements = screen.getAllByText('62.5%')
+    expect(percentageElements.length).toBeGreaterThan(0)
   })
 
   it('displays positive change indicator', () => {
     render(<RevenuePerformanceCard metrics={mockMetrics} isLoading={false} />)
     
-    // The component shows the exact change percentage
-    const changeElement = screen.getByText('+15.5%')
-    expect(changeElement).toBeInTheDocument()
+    // The component shows the exact change percentage - use getAllByText since it might appear multiple times
+    const changeElements = screen.getAllByText('+15.5%')
+    expect(changeElements.length).toBeGreaterThan(0)
   })
 
   it('shows progress bar with correct width', () => {
@@ -91,8 +93,8 @@ describe('RevenuePerformanceCard', () => {
     const negativeMetrics = { ...mockMetrics, changeFromLastMonth: -8.5 }
     render(<RevenuePerformanceCard metrics={negativeMetrics} isLoading={false} />)
     
-    // Should show negative percentage
-    const changeElement = screen.getByText('-8.5%')
-    expect(changeElement).toBeInTheDocument()
+    // Should show negative percentage - use getAllByText since it might appear multiple times
+    const changeElements = screen.getAllByText('-8.5%')
+    expect(changeElements.length).toBeGreaterThan(0)
   })
 })

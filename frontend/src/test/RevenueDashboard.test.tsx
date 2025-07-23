@@ -88,8 +88,8 @@ const renderRevenueDashboard = () => {
 describe('RevenueDashboard', () => {
   it('renders the dashboard with title', () => {
     renderRevenueDashboard()
-    expect(screen.getByText('revenue.dashboard.title')).toBeInTheDocument()
-    expect(screen.getByText('revenue.dashboard.subtitle')).toBeInTheDocument()
+    expect(screen.getByText('Revenue Dashboard')).toBeInTheDocument()
+    expect(screen.getByText('Real-time revenue performance and analytics')).toBeInTheDocument()
   })
 
   it('renders period selector with options', () => {
