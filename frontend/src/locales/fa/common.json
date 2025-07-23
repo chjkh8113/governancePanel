@@ -558,5 +558,57 @@
       "offline": "آفلاین"
     }
   }
+  },
+  "revenue": {
+    "dashboard": {
+      "title": "داشبورد درآمد",
+      "subtitle": "عملکرد و تحلیل درآمد به صورت لحظه‌ای"
+    },
+    "periods": {
+      "today": "امروز",
+      "weekToDate": "از ابتدای هفته",
+      "monthToDate": "از ابتدای ماه",
+      "quarterToDate": "از ابتدای فصل",
+      "yearToDate": "از ابتدای سال"
+    },
+    "performance": {
+      "title": "عملکرد درآمد",
+      "mtdRevenue": "درآمد از ابتدای ماه",
+      "monthlyTarget": "هدف ماهانه",
+      "targetAchieved": "هدف محقق شده",
+      "dailyRunRate": "نرخ روزانه",
+      "projectedMonthEnd": "پیش‌بینی پایان ماه",
+      "changeFromLastMonth": "نسبت به ماه قبل"
+    },
+    "dailyChart": {
+      "title": "تجمع درآمد روزانه",
+      "currentMonth": "ماه جاری",
+      "previousMonth": "ماه قبل",
+      "targetLine": "هدف",
+      "today": "امروز"
+    },
+    "breakdown": {
+      "title": "تفکیک درآمد",
+      "recurring": "اشتراک‌های تکرار شونده",
+      "oneTime": "پرداخت‌های یکباره",
+      "upgrades": "ارتقاء/افزودنی‌ها",
+      "services": "خدمات حرفه‌ای"
+    },
+    "health": {
+      "title": "شاخص‌های سلامت درآمد",
+      "collectionEfficiency": "کارایی وصول",
+      "onTimePayments": "پرداخت‌های به موقع",
+      "avgDaysToPayment": "میانگین روز تا پرداخت",
+      "refundsImpact": "تأثیر بازپرداخت‌ها",
+      "mrrQuality": "کیفیت درآمد ماهانه تکرارشونده"
+    },
+    "comparative": {
+      "title": "عملکرد مقایسه‌ای",
+      "weekOverWeek": "هفته به هفته",
+      "monthToDate": "از ابتدای ماه",
+      "quarterProgress": "پیشرفت فصلی",
+      "yearOverYear": "سال به سال",
+      "insights": "بینش‌های سریع"
+    }
   }
 }

@@ -524,5 +524,57 @@
         "engineering": "Engineering"
       }
     }
+  },
+  "revenue": {
+    "dashboard": {
+      "title": "Revenue Dashboard",
+      "subtitle": "Real-time revenue performance and analytics"
+    },
+    "periods": {
+      "today": "Today",
+      "weekToDate": "Week to Date",
+      "monthToDate": "Month to Date",
+      "quarterToDate": "Quarter to Date", 
+      "yearToDate": "Year to Date"
+    },
+    "performance": {
+      "title": "Revenue Performance",
+      "mtdRevenue": "MTD Revenue",
+      "monthlyTarget": "Monthly Target",
+      "targetAchieved": "Target Achieved",
+      "dailyRunRate": "Daily Run Rate",
+      "projectedMonthEnd": "Projected Month End",
+      "changeFromLastMonth": "vs Last Month"
+    },
+    "dailyChart": {
+      "title": "Daily Revenue Accumulation",
+      "currentMonth": "Current Month",
+      "previousMonth": "Previous Month",
+      "targetLine": "Target",
+      "today": "Today"
+    },
+    "breakdown": {
+      "title": "Revenue Breakdown",
+      "recurring": "Recurring Subscriptions",
+      "oneTime": "One-time Payments",
+      "upgrades": "Upgrades/Add-ons",
+      "services": "Professional Services"
+    },
+    "health": {
+      "title": "Revenue Health Indicators",
+      "collectionEfficiency": "Collection Efficiency",
+      "onTimePayments": "On-time Payments",
+      "avgDaysToPayment": "Avg Days to Payment",
+      "refundsImpact": "Refunds Impact",
+      "mrrQuality": "MRR Quality"
+    },
+    "comparative": {
+      "title": "Comparative Performance",
+      "weekOverWeek": "Week over Week",
+      "monthToDate": "Month to Date",
+      "quarterProgress": "Quarter Progress", 
+      "yearOverYear": "Year over Year",
+      "insights": "Quick Insights"
+    }
   }
 }
