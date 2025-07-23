@@ -554,7 +554,12 @@
       "currentMonth": "Current Month",
       "previousMonth": "Previous Month",
       "targetLine": "Target",
-      "today": "Today"
+      "today": "Today",
+      "dailyRevenue": "Daily Revenue",
+      "cumulative": "Cumulative",
+      "target": "Target",
+      "aheadOfSchedule": "Ahead of schedule by {{amount}}",
+      "behindSchedule": "Behind schedule by {{amount}}"
     },
     "breakdown": {
       "title": "Revenue Breakdown",

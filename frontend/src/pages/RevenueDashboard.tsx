@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DollarSign, TrendingUp, Calendar, Filter } from 'lucide-react'
 import RevenuePerformanceCard from '../components/RevenuePerformanceCard'
+import DailyRevenueChart from '../components/DailyRevenueChart'
 import { fetchRevenueData, RevenueMetrics, DailyRevenue, HealthIndicators, ComparativeMetrics } from '../services/mockRevenueData'
 
 interface RevenueData {
@@ -79,18 +80,11 @@ const RevenueDashboard = () => {
 
         {/* Daily Revenue Chart - 8 columns */}
         <div className="lg:col-span-8">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-semibold mb-4">
-              {t('revenue.dailyChart.title')}
-            </h2>
-            {isLoading ? (
-              <div className="animate-pulse">
-                <div className="h-64 bg-gray-200 rounded"></div>
-              </div>
-            ) : (
-              <div className="h-64">Daily Revenue Chart</div>
-            )}
-          </div>
+          <DailyRevenueChart
+            dailyData={revenueData?.dailyData || []}
+            monthlyTarget={revenueData?.metrics.monthlyTarget || 0}
+            isLoading={isLoading}
+          />
         </div>
 
         {/* Revenue Breakdown - 4 columns */}

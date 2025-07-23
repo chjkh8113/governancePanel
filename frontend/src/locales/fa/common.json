@@ -588,7 +588,12 @@
       "currentMonth": "ماه جاری",
       "previousMonth": "ماه قبل",
       "targetLine": "هدف",
-      "today": "امروز"
+      "today": "امروز",
+      "dailyRevenue": "درآمد روزانه",
+      "cumulative": "تجمعی",
+      "target": "هدف",
+      "aheadOfSchedule": "{{amount}} جلوتر از برنامه",
+      "behindSchedule": "{{amount}} عقب‌تر از برنامه"
     },
     "breakdown": {
       "title": "تفکیک درآمد",
