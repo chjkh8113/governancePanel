@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Sector } from 'recharts'
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts'
 import { TrendingUp, TrendingDown, DollarSign } from 'lucide-react'
 import { RevenueContribution } from '../../services/mockSalesData'
 
@@ -12,7 +12,6 @@ interface RevenueContributionChartProps {
 const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartProps) => {
   const { t, i18n } = useTranslation()
   const isRTL = i18n.dir() === 'rtl'
-  const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [displayMode, setDisplayMode] = useState<'value' | 'percentage'>('percentage')
 
   const formatCurrency = (amount: number) => {
@@ -33,57 +32,6 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
     }).format(percentage / 100)
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const renderActiveShape = (props: any) => {
-    const RADIAN = Math.PI / 180
-    const {
-      cx, cy, midAngle, innerRadius, outerRadius, startAngle, endAngle,
-      fill, payload, value, percent
-    } = props
-    const sin = Math.sin(-RADIAN * midAngle)
-    const cos = Math.cos(-RADIAN * midAngle)
-    const sx = cx + (outerRadius + 10) * cos
-    const sy = cy + (outerRadius + 10) * sin
-    const mx = cx + (outerRadius + 30) * cos
-    const my = cy + (outerRadius + 30) * sin
-    const ex = mx + (cos >= 0 ? 1 : -1) * 22
-    const ey = my
-    const textAnchor = cos >= 0 ? 'start' : 'end'
-
-    return (
-      <g>
-        <text x={cx} y={cy} dy={8} textAnchor="middle" fill={fill} className="text-sm font-medium">
-          {payload.name}
-        </text>
-        <Sector
-          cx={cx}
-          cy={cy}
-          innerRadius={innerRadius}
-          outerRadius={outerRadius + 10}
-          startAngle={startAngle}
-          endAngle={endAngle}
-          fill={fill}
-        />
-        <Sector
-          cx={cx}
-          cy={cy}
-          startAngle={startAngle}
-          endAngle={endAngle}
-          innerRadius={outerRadius + 6}
-          outerRadius={outerRadius + 10}
-          fill={fill}
-        />
-        <path d={`M${sx},${sy}L${mx},${my}L${ex},${ey}`} stroke={fill} fill="none" />
-        <circle cx={ex} cy={ey} r={2} fill={fill} stroke="none" />
-        <text x={ex + (cos >= 0 ? 1 : -1) * 12} y={ey} textAnchor={textAnchor} fill="#333" className="text-sm">
-          {formatCurrency(value)}
-        </text>
-        <text x={ex + (cos >= 0 ? 1 : -1) * 12} y={ey} dy={18} textAnchor={textAnchor} fill="#999" className="text-xs">
-          {`(${formatPercentage(percent * 100)})`}
-        </text>
-      </g>
-    )
-  }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const CustomTooltip = ({ active, payload }: any) => {
@@ -227,8 +175,6 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
-              activeIndex={activeIndex}
-              activeShape={renderActiveShape}
               data={chartData}
               cx="50%"
               cy="50%"
@@ -236,8 +182,6 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
               outerRadius={120}
               fill="#8884d8"
               dataKey="value"
-              onMouseEnter={(_, index) => setActiveIndex(index)}
-              onMouseLeave={() => setActiveIndex(null)}
             >
               {chartData.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={entry.color} />

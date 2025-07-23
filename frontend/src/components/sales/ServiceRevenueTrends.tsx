@@ -58,7 +58,10 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
-      const isForecast = payload[0].payload.isForecast
+      // Check if this data point is from forecast data by comparing dates
+      const dataDate = new Date(payload[0].payload.date)
+      const today = new Date()
+      const isForecast = dataDate > today
       return (
         <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-200">
           <p className="text-sm font-semibold text-gray-900 mb-2">
@@ -132,7 +135,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
 
   const filteredTrendData = trendData.filter(d => new Date(d.date) >= filterDate)
   const combinedData = showForecast 
-    ? [...filteredTrendData, ...forecastData.map(f => ({ ...f, isForecast: true }))]
+    ? [...filteredTrendData, ...forecastData]
     : filteredTrendData
 
   // Calculate statistics
@@ -313,7 +316,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
                   stroke={serviceColors[service as keyof typeof serviceColors]}
                   strokeWidth={2}
                   dot={false}
-                  strokeDasharray={combinedData.some(d => d.isForecast) ? "5 5" : undefined}
+                  strokeDasharray={showForecast ? "5 5" : undefined}
                 />
               ))
             ) : (
