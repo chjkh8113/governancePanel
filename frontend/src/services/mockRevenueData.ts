@@ -198,10 +198,11 @@ export const fetchRevenueData = async (period: string) => {
     case 'mtd': // Month to date
       startDate.setDate(1);
       break;
-    case 'qtd': // Quarter to date
+    case 'qtd': { // Quarter to date
       const quarter = Math.floor(endDate.getMonth() / 3);
       startDate.setMonth(quarter * 3, 1);
       break;
+    }
     case 'ytd': // Year to date
       startDate.setMonth(0, 1);
       break;

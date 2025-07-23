@@ -84,7 +84,7 @@ const DailyRevenueChart = ({
     }).format(d)
   }
   
-  const CustomTooltip = ({ active, payload }: any) => {
+  const CustomTooltip = ({ active, payload }: { active?: boolean; payload?: Array<{ payload: { date: string; revenue: number; cumulativeRevenue: number; previousCumulative: number | null; targetLine: number } }> }) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (

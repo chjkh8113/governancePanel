@@ -114,7 +114,7 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
     return insights
   }
 
-  const CustomTooltip = ({ active, payload }: any) => {
+  const CustomTooltip = ({ active, payload }: { active?: boolean; payload?: Array<{ payload: { name: string; current: number; previous: number; change: number } }> }) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (

@@ -6,7 +6,7 @@ import RevenueDashboard from '../pages/RevenueDashboard'
 
 // Mock the components
 vi.mock('../components/RevenuePerformanceCard', () => ({
-  default: ({ metrics, isLoading }: any) => (
+  default: ({ metrics, isLoading }: { metrics: { mtdRevenue?: number }; isLoading: boolean }) => (
     <div data-testid="revenue-performance-card">
       {isLoading ? 'Loading...' : `MTD Revenue: ${metrics.mtdRevenue || 0}`}
     </div>
@@ -14,7 +14,7 @@ vi.mock('../components/RevenuePerformanceCard', () => ({
 }))
 
 vi.mock('../components/DailyRevenueChart', () => ({
-  default: ({ isLoading }: any) => (
+  default: ({ isLoading }: { isLoading: boolean }) => (
     <div data-testid="daily-revenue-chart">
       {isLoading ? 'Loading...' : 'Daily Revenue Chart'}
     </div>
@@ -22,7 +22,7 @@ vi.mock('../components/DailyRevenueChart', () => ({
 }))
 
 vi.mock('../components/RevenueBreakdown', () => ({
-  default: ({ isLoading }: any) => (
+  default: ({ isLoading }: { isLoading: boolean }) => (
     <div data-testid="revenue-breakdown">
       {isLoading ? 'Loading...' : 'Revenue Breakdown'}
     </div>
@@ -30,7 +30,7 @@ vi.mock('../components/RevenueBreakdown', () => ({
 }))
 
 vi.mock('../components/RevenueHealthIndicators', () => ({
-  default: ({ isLoading }: any) => (
+  default: ({ isLoading }: { isLoading: boolean }) => (
     <div data-testid="revenue-health">
       {isLoading ? 'Loading...' : 'Health Indicators'}
     </div>
@@ -38,7 +38,7 @@ vi.mock('../components/RevenueHealthIndicators', () => ({
 }))
 
 vi.mock('../components/ComparativePerformance', () => ({
-  default: ({ isLoading }: any) => (
+  default: ({ isLoading }: { isLoading: boolean }) => (
     <div data-testid="comparative-performance">
       {isLoading ? 'Loading...' : 'Comparative Performance'}
     </div>
