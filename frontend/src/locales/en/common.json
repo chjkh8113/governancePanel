@@ -658,6 +658,20 @@
         "low": "Low Risk",
         "very-low": "Very Low Risk"
       }
+    },
+    "trends": {
+      "title": "Service Performance Trends",
+      "lineChart": "Line Chart",
+      "areaChart": "Area Chart",
+      "total": "Total",
+      "totalServices": "Total Services",
+      "avgPerCustomer": "Avg per Customer",
+      "activationRate": "Activation Rate",
+      "utilizationRate": "Utilization Rate",
+      "servicesPerCustomer": "services per customer",
+      "within24Hours": "within 24 hours",
+      "activeUsage": "active usage",
+      "seasonalityNote": "Peak season detected - consider scaling resources to handle increased demand"
     }
   }
 }

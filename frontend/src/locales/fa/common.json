@@ -692,6 +692,20 @@
         "low": "ریسک پایین",
         "very-low": "ریسک بسیار پایین"
       }
+    },
+    "trends": {
+      "title": "روندهای عملکرد خدمات",
+      "lineChart": "نمودار خطی",
+      "areaChart": "نمودار منطقه‌ای",
+      "total": "مجموع",
+      "totalServices": "مجموع خدمات",
+      "avgPerCustomer": "میانگین هر مشتری",
+      "activationRate": "نرخ فعال‌سازی",
+      "utilizationRate": "نرخ استفاده",
+      "servicesPerCustomer": "خدمات برای هر مشتری",
+      "within24Hours": "در 24 ساعت",
+      "activeUsage": "استفاده فعال",
+      "seasonalityNote": "فصل اوج شناسایی شد - برای مدیریت تقاضای افزایش یافته، افزایش منابع را در نظر بگیرید"
     }
   }
 }

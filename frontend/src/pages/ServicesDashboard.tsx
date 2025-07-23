@@ -5,6 +5,7 @@ import { fetchServicesData, ServicesData } from '../services/mockServicesData'
 import ActiveServicesSummary from '../components/ActiveServicesSummary'
 import ServiceTypeDistribution from '../components/ServiceTypeDistribution'
 import ServiceLifecycleAnalytics from '../components/ServiceLifecycleAnalytics'
+import ServicePerformanceTrends from '../components/ServicePerformanceTrends'
 
 const ServicesDashboard = () => {
   const { t } = useTranslation()
@@ -101,6 +102,14 @@ const ServicesDashboard = () => {
               mediumTerm: 0,
               longTerm: 0
             }}
+            isLoading={isLoading}
+          />
+        </div>
+
+        {/* Service Performance Trends - Full width */}
+        <div className="lg:col-span-12">
+          <ServicePerformanceTrends
+            trends={servicesData?.trends || []}
             isLoading={isLoading}
           />
         </div>
