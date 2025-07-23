@@ -657,6 +657,19 @@
       "capacityUtilization": "استفاده از ظرفیت",
       "capacityWarning": "به آستانه بحرانی ظرفیت رسیده‌اید",
       "realTime": "به‌روزرسانی بلادرنگ"
+    },
+    "distribution": {
+      "title": "توزیع انواع خدمات",
+      "types": {
+        "vps": "سرورهای مجازی (VPS)",
+        "storage": "خدمات ذخیره‌سازی",
+        "networking": "شبکه/CDN",
+        "backup": "خدمات پشتیبان‌گیری",
+        "managed": "خدمات مدیریت شده"
+      },
+      "resources": "منابع",
+      "revenue": "درآمد",
+      "totalTypes": "{{count}} نوع خدمات فعال"
     }
   }
 }

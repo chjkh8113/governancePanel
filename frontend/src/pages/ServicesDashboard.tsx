@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Filter, Server } from 'lucide-react'
 import { fetchServicesData, ServicesData } from '../services/mockServicesData'
 import ActiveServicesSummary from '../components/ActiveServicesSummary'
+import ServiceTypeDistribution from '../components/ServiceTypeDistribution'
 
 const ServicesDashboard = () => {
   const { t } = useTranslation()
@@ -75,10 +76,18 @@ const ServicesDashboard = () => {
           />
         </div>
 
+        {/* Service Type Distribution - 4 columns */}
+        <div className="lg:col-span-4">
+          <ServiceTypeDistribution
+            serviceTypes={servicesData?.serviceTypes || []}
+            isLoading={isLoading}
+          />
+        </div>
+
         {/* Placeholder for other components */}
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-4">
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <p className="text-gray-500">Other dashboard components will be added here</p>
+            <p className="text-gray-500">More components coming...</p>
           </div>
         </div>
       </div>

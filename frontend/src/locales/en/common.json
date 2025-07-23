@@ -623,6 +623,19 @@
       "capacityUtilization": "Capacity Utilization",
       "capacityWarning": "Critical capacity threshold reached",
       "realTime": "Real-time updates"
+    },
+    "distribution": {
+      "title": "Service Type Distribution",
+      "types": {
+        "vps": "Virtual Servers (VPS)",
+        "storage": "Storage Services",
+        "networking": "Networking/CDN",
+        "backup": "Backup Services",
+        "managed": "Managed Services"
+      },
+      "resources": "resources",
+      "revenue": "revenue",
+      "totalTypes": "{{count}} service types active"
     }
   }
 }
