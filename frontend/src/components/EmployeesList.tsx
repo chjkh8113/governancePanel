@@ -1,12 +1,14 @@
 import { User, UserCheck, UserX, Clock } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 interface Employee {
   id: number
-  name: string
-  role: string
-  department: string
+  nameKey: string
+  roleKey: string
+  departmentKey: string
   status: 'online' | 'away' | 'offline'
-  lastActivity: string
+  lastActivityValue: number
+  lastActivityUnit: 'min' | 'hours'
 }
 
 interface EmployeesListProps {
@@ -14,46 +16,53 @@ interface EmployeesListProps {
 }
 
 const EmployeesList = ({ className = "" }: EmployeesListProps) => {
+  const { t } = useTranslation()
+  
   const employees: Employee[] = [
     {
       id: 1,
-      name: "John Smith",
-      role: "System Administrator",
-      department: "IT Operations",
+      nameKey: "common.employeesList.employees.johnSmith",
+      roleKey: "common.employeesList.roles.systemAdmin",
+      departmentKey: "common.employeesList.departments.itOperations",
       status: "online",
-      lastActivity: "2 min ago"
+      lastActivityValue: 2,
+      lastActivityUnit: "min"
     },
     {
       id: 2,
-      name: "Sarah Johnson",
-      role: "Customer Support Lead",
-      department: "Support",
+      nameKey: "common.employeesList.employees.sarahJohnson",
+      roleKey: "common.employeesList.roles.supportLead",
+      departmentKey: "common.employeesList.departments.support",
       status: "online",
-      lastActivity: "5 min ago"
+      lastActivityValue: 5,
+      lastActivityUnit: "min"
     },
     {
       id: 3,
-      name: "Mike Chen",
-      role: "Security Analyst",
-      department: "Security",
+      nameKey: "common.employeesList.employees.mikeChen",
+      roleKey: "common.employeesList.roles.securityAnalyst",
+      departmentKey: "common.employeesList.departments.security",
       status: "away",
-      lastActivity: "15 min ago"
+      lastActivityValue: 15,
+      lastActivityUnit: "min"
     },
     {
       id: 4,
-      name: "Emily Davis",
-      role: "Billing Specialist",
-      department: "Finance",
+      nameKey: "common.employeesList.employees.emilyDavis",
+      roleKey: "common.employeesList.roles.billingSpecialist",
+      departmentKey: "common.employeesList.departments.finance",
       status: "online",
-      lastActivity: "1 min ago"
+      lastActivityValue: 1,
+      lastActivityUnit: "min"
     },
     {
       id: 5,
-      name: "Robert Wilson",
-      role: "DevOps Engineer",
-      department: "Engineering",
+      nameKey: "common.employeesList.employees.robertWilson",
+      roleKey: "common.employeesList.roles.devopsEngineer",
+      departmentKey: "common.employeesList.departments.engineering",
       status: "offline",
-      lastActivity: "2 hours ago"
+      lastActivityValue: 2,
+      lastActivityUnit: "hours"
     }
   ]
 
@@ -87,10 +96,10 @@ const EmployeesList = ({ className = "" }: EmployeesListProps) => {
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-sm font-semibold text-text-secondary flex items-center gap-2">
           <User className="icon-sm text-blue-600" />
-          Employees List
+          {t('common.employeesList.title')}
         </h3>
         <div className="text-xs text-text-tertiary">
-          <span className="text-green-600 font-medium">{onlineCount}</span>/{totalCount} online
+          <span className="text-green-600 font-medium">{onlineCount}</span>/{totalCount} {t('common.employeesList.online')}
         </div>
       </div>
       
@@ -106,30 +115,32 @@ const EmployeesList = ({ className = "" }: EmployeesListProps) => {
             
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <p className="text-xs font-medium text-text-primary truncate" title={employee.name}>
-                  {employee.name}
+                <p className="text-xs font-medium text-text-primary truncate" title={t(employee.nameKey)}>
+                  {t(employee.nameKey)}
                 </p>
                 {getStatusIcon(employee.status)}
               </div>
               <div className="mt-1 space-y-0.5">
-                <p className="text-xs text-text-tertiary truncate" title={employee.role}>
-                  {employee.role}
+                <p className="text-xs text-text-tertiary truncate" title={t(employee.roleKey)}>
+                  {t(employee.roleKey)}
                 </p>
-                <p className="text-xs text-text-tertiary truncate" title={employee.department}>
-                  {employee.department}
+                <p className="text-xs text-text-tertiary truncate" title={t(employee.departmentKey)}>
+                  {t(employee.departmentKey)}
                 </p>
               </div>
             </div>
             
             <div className="flex-shrink-0 text-right min-w-[60px]">
-              <p className="text-xs text-text-tertiary whitespace-nowrap">{employee.lastActivity}</p>
+              <p className="text-xs text-text-tertiary whitespace-nowrap">
+                {employee.lastActivityValue} {t(`common.employeesList.lastActivity.${employee.lastActivityUnit}Ago`)}
+              </p>
             </div>
           </div>
         ))}
       </div>
       
       <button className="w-full mt-2 text-xs text-blue-600 hover:text-blue-700 font-medium compact-btn-sm">
-        View all employees →
+        {t('common.employeesList.viewAll')} →
       </button>
     </div>
   )
