@@ -144,11 +144,13 @@ describe('RevenueDashboard', () => {
 
   it('uses responsive grid layout', () => {
     renderRevenueDashboard()
-    const mainContent = screen.getByText('revenue.dashboard.title').parentElement?.parentElement
-    expect(mainContent).toHaveClass('p-6', 'space-y-6')
+    // Find the main container div
+    const container = document.querySelector('.p-6.space-y-6')
+    expect(container).toBeInTheDocument()
     
     // Check grid layout
-    const gridContainer = mainContent?.querySelector('.grid')
+    const gridContainer = container?.querySelector('.grid')
+    expect(gridContainer).toBeInTheDocument()
     expect(gridContainer).toHaveClass('grid-cols-1', 'lg:grid-cols-12')
   })
 })

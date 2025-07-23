@@ -38,32 +38,24 @@ describe('RevenuePerformanceCard', () => {
   it('displays formatted currency values', () => {
     render(<RevenuePerformanceCard metrics={mockMetrics} isLoading={false} />)
     
-    // Check for IRR currency format (would be mocked in tests)
-    const mtdElement = screen.getByText((content, element) => {
-      return element?.textContent?.includes('1,250,000,000') || 
-             element?.textContent?.includes('IRR1.3B') ||
-             element?.textContent?.includes('1.3B')
-    })
-    expect(mtdElement).toBeInTheDocument()
+    // Check for formatted currency - the component shows IRR 1,250,000,000
+    const currencyElement = screen.getByText('IRR 1,250,000,000')
+    expect(currencyElement).toBeInTheDocument()
   })
 
   it('shows correct target achievement percentage', () => {
     render(<RevenuePerformanceCard metrics={mockMetrics} isLoading={false} />)
     
-    const percentageElement = screen.getByText((content, element) => {
-      return element?.textContent?.includes('62.5%') || 
-             element?.textContent?.includes('63%')
-    })
+    // The percentage appears in progress section
+    const percentageElement = screen.getByText('62.5%')
     expect(percentageElement).toBeInTheDocument()
   })
 
   it('displays positive change indicator', () => {
     render(<RevenuePerformanceCard metrics={mockMetrics} isLoading={false} />)
     
-    const changeElement = screen.getByText((content, element) => {
-      return element?.textContent?.includes('+15.5%') || 
-             element?.textContent?.includes('+16%')
-    })
+    // The component shows the exact change percentage
+    const changeElement = screen.getByText('+15.5%')
     expect(changeElement).toBeInTheDocument()
   })
 
@@ -99,11 +91,8 @@ describe('RevenuePerformanceCard', () => {
     const negativeMetrics = { ...mockMetrics, changeFromLastMonth: -8.5 }
     render(<RevenuePerformanceCard metrics={negativeMetrics} isLoading={false} />)
     
-    const changeElement = screen.getByText((content, element) => {
-      return element?.textContent?.includes('-8.5%') || 
-             element?.textContent?.includes('-8%') ||
-             element?.textContent?.includes('8.5%')
-    })
+    // Should show negative percentage
+    const changeElement = screen.getByText('-8.5%')
     expect(changeElement).toBeInTheDocument()
   })
 })

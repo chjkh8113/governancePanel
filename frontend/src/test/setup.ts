@@ -152,7 +152,8 @@ vi.mock('react-i18next', () => ({
     },
     i18n: {
       language: 'en',
-      changeLanguage: vi.fn()
+      changeLanguage: vi.fn(),
+      dir: vi.fn(() => 'ltr')
     }
   }),
   initReactI18next: {},
