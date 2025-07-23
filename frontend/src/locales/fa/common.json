@@ -110,85 +110,52 @@
     "subtitle": "نمای تعاملی نقشه",
     "description": "موقعیت وظایف در سراسر مناطق",
     "tasks": "وظیفه",
-    "locations": {
-      "serverFarmA": "مزرعه سرور الف",
-      "newYork": "نیویورک",
-      "cloudRegionB": "منطقه ابری ب",
-      "california": "کالیفرنیا",
-      "dataCenterC": "مرکز داده ج",
-      "london": "لندن",
-      "edgeNodeD": "گره لبه د",
-      "tokyo": "توکیو"
-    },
-    "status": {
-      "active": "فعال",
-      "maintenance": "تعمیرات"
-    }
+    "serverFarmA": "مزرعه سرور الف",
+    "newYork": "نیویورک",
+    "cloudRegionB": "منطقه ابری ب",
+    "california": "کالیفرنیا",
+    "dataCenterC": "مرکز داده ج",
+    "london": "لندن",
+    "edgeNodeD": "گره لبه د",
+    "tokyo": "توکیو",
+    "active": "فعال",
+    "maintenance": "تعمیرات"
   },
   "needsActionList": {
     "title": "لیست نیازمند اقدام",
-    "viewAllItems": "مشاهده همه موارد →",
+    "dueToday": "امروز",
+    "dueTomorrow": "فردا",
+    "dueIn": "موعد در",
+    "days": "روز",
+    "viewAll": "مشاهده همه موارد",
     "priority": {
       "high": "بالا",
       "medium": "متوسط",
       "low": "پایین"
     },
-    "dueDate": {
-      "today": "امروز",
-      "tomorrow": "فردا",
-      "hoursAgo": "{{count}} ساعت پیش",
-      "dayAgo": "{{count}} روز پیش"
-    },
-    "types": {
-      "server": "سرور",
-      "billing": "صورتحساب",
-      "security": "امنیت",
-      "support": "پشتیبانی"
-    },
-    "items": {
-      "serverMaintenance": {
-        "title": "تعمیرات اضطراری سرور مورد نیاز",
-        "assignee": "جان دو"
-      },
-      "paymentOverdue": {
-        "title": "پرداخت مشتری معوق شده",
-        "assignee": "جین اسمیت"
-      },
-      "securityAudit": {
-        "title": "ممیزی انطباق امنیتی",
-        "assignee": "مایک جانسون"
-      },
-      "supportEscalation": {
-        "title": "تصعید تیکت پشتیبانی",
-        "assignee": "سارا ویلسون"
-      }
+    "tasks": {
+      "serverMaintenance": "تعمیرات سرور برای مشتری ABC",
+      "reviewCompliance": "بررسی گزارش انطباق امنیتی",
+      "updateBilling": "بروزرسانی اطلاعات صورتحساب برای مشتری XYZ",
+      "resolveTicket": "حل تیکت پشتیبانی بحرانی #1234",
+      "approveResource": "تایید درخواست تخصیص منابع"
     }
   },
   "tasksOverview": {
     "title": "نمای کلی وظایف",
+    "viewDetails": "مشاهده جزئیات",
+    "in_progress": "در حال انجام",
     "completed": "تکمیل شده",
-    "completedPercentage": "{{percent}}% از کل",
-    "inProgress": "در حال انجام",
-    "inProgressDescription": "وظایف فعال",
-    "overdue": "عقب‌افتاده",
-    "overdueDescription": "نیاز به توجه",
-    "pending": "در انتظار",
-    "pendingDescription": "منتظر شروع",
-    "overallProgress": "پیشرفت کلی",
-    "totalTasks": "کل وظایف: {{count}}"
+    "upcoming": "آینده",
+    "in_progressDesc": "پیکربندی‌های فعال مشتری",
+    "completedDesc": "تمام شده در این ماه",
+    "upcomingDesc": "برنامه‌ریزی شده برای هفته آینده"
   },
   "employeeEntryChart": {
     "title": "نمودار ورود کارمندان",
-    "totalStaff": "کل کارکنان",
-    "totalStaffDescription": "کارمندان فعال",
-    "monthlyGrowth": "رشد ماهانه",
-    "monthlyGrowthDescription": "خالص این ماه",
-    "avgEntry": "ورود میانگین",
-    "avgEntryDescription": "در هر ماه",
-    "entryExitChartTitle": "نمودار ورود/خروج کارمندان",
-    "entryExitChartSubtitle": "نمایش تعاملی خط زمانی",
-    "recentActivity": "فعالیت اخیر",
-    "net": "خالص: {{value}}",
+    "subtitle": "معیارهای عملکرد تیم",
+    "ticketsResolved": "تیکت‌های حل شده",
+    "tasksCompleted": "وظایف تکمیل شده",
     "months": {
       "jan": "ژانویه",
       "feb": "فوریه",
@@ -196,74 +163,67 @@
       "apr": "آوریل",
       "may": "می",
       "jun": "ژوئن"
+    },
+    "statistics": {
+      "totalTickets": "کل تیکت‌ها",
+      "totalTasks": "کل وظایف",
+      "avgResolutionTime": "میانگین زمان حل",
+      "hours": "ساعت"
     }
   },
   "extendedContentArea": {
     "title": "محتوای توسعه‌یافته",
-    "itemsShown": "{{shown}} از {{total}} مورد نمایش داده شده",
-    "viewAllUpdates": "مشاهده همه بروزرسانی‌ها →",
-    "contentTypes": {
-      "systemAlert": "هشدار سیستم",
-      "performanceReport": "گزارش عملکرد",
-      "documentation": "مستندات"
-    },
-    "systemAlert": {
-      "title": "تعمیرات سرور برنامه‌ریزی شده",
-      "description": "زمان خاموشی برنامه‌ریزی شده برای سرورهای اصلی یکشنبه ۲:۰۰ صبح - ۴:۰۰ صبح EST"
-    },
-    "performanceReport": {
-      "title": "معیارهای عملکرد ماهانه موجود است",
-      "description": "مشاهده تحلیل‌های دقیق برای رضایت مشتری و زمان کارکرد سیستم"
-    },
-    "documentation": {
-      "title": "راهنمای انطباق جدید منتشر شد",
-      "description": "پروتکل‌های امنیتی بروزرسانی شده و رویه‌های مدیریت داده اکنون در دسترس هستند"
-    },
-    "timeAgo": {
-      "hoursAgo": "{{count}} ساعت پیش",
-      "dayAgo": "{{count}} روز پیش",
-      "justNow": "همین الان"
-    }
+    "viewDetails": "مشاهده جزئیات",
+    "documentation": "مستندات",
+    "security": "امنیت",
+    "performance": "عملکرد",
+    "compliance": "انطباق",
+    "updated": "بروزرسانی شده",
+    "ago": "پیش",
+    "hours": "ساعت",
+    "days": "روز",
+    "apiDocs": "بروزرسانی مستندات API",
+    "apiDocsDesc": "نقاط پایانی جدید برای مدیریت مشتریان اضافه شده",
+    "securityPatch": "یادداشت‌های وصله امنیتی",
+    "securityPatchDesc": "بروزرسانی‌های امنیتی حیاتی بر همه سرورها اعمال شد",
+    "performanceReport": "گزارش بهینه‌سازی عملکرد",
+    "performanceReportDesc": "معیارها و بهبودهای عملکرد ماهانه",
+    "complianceUpdate": "بروزرسانی انطباق",
+    "complianceUpdateDesc": "چک لیست انطباق GDPR تکمیل شد"
   },
   "employeesList": {
     "title": "لیست کارمندان",
-    "onlineCount": "{{count}}/{{total}} آنلاین",
-    "viewAllEmployees": "مشاهده همه کارمندان →",
+    "online": "آنلاین",
+    "viewAll": "مشاهده همه کارمندان",
     "status": {
       "online": "آنلاین",
       "away": "دور",
       "offline": "آفلاین"
     },
-    "timeAgo": {
-      "minAgo": "{{count}} دقیقه پیش",
-      "hoursAgo": "{{count}} ساعت پیش"
+    "lastActivity": {
+      "minAgo": "دقیقه پیش",
+      "hoursAgo": "ساعت پیش"
     },
     "employees": {
-      "johnSmith": {
-        "name": "جان اسمیت",
-        "role": "مدیر سیستم",
-        "department": "عملیات فناوری اطلاعات"
-      },
-      "sarahJohnson": {
-        "name": "سارا جانسون",
-        "role": "سرپرست پشتیبانی مشتری",
-        "department": "پشتیبانی"
-      },
-      "mikeChen": {
-        "name": "مایک چن",
-        "role": "تحلیلگر امنیت",
-        "department": "امنیت"
-      },
-      "emilyDavis": {
-        "name": "امیلی دیویس",
-        "role": "متخصص صورتحساب",
-        "department": "امور مالی"
-      },
-      "robertWilson": {
-        "name": "رابرت ویلسون",
-        "role": "مهندس DevOps",
-        "department": "مهندسی"
-      }
+      "johnSmith": "جان اسمیت",
+      "sarahJohnson": "سارا جانسون",
+      "mikeChen": "مایک چن",
+      "emilyDavis": "امیلی دیویس",
+      "robertWilson": "رابرت ویلسون"
+    },
+    "roles": {
+      "systemAdmin": "مدیر سیستم",
+      "supportLead": "سرپرست پشتیبانی مشتری",
+      "securityAnalyst": "تحلیلگر امنیت",
+      "billingSpecialist": "متخصص صورتحساب",
+      "devopsEngineer": "مهندس DevOps"
+    },
+    "departments": {
+      "itOperations": "عملیات IT",
+      "support": "پشتیبانی",
+      "security": "امنیت",
+      "finance": "امور مالی",
+      "engineering": "مهندسی"
     }
   },
   "header": {
