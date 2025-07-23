@@ -4,6 +4,10 @@ import { Filter, TrendingUp, Download } from 'lucide-react'
 import { fetchSalesData, SalesData } from '../services/mockSalesData'
 import ServiceRevenueGrid from '../components/sales/ServiceRevenueGrid'
 import RevenueContributionChart from '../components/sales/RevenueContributionChart'
+import ServiceGrowthMatrix from '../components/sales/ServiceGrowthMatrix'
+import MonthlyRevenueComparison from '../components/sales/MonthlyRevenueComparison'
+import ServicePerformanceHeatmap from '../components/sales/ServicePerformanceHeatmap'
+import PerformersPanel from '../components/sales/PerformersPanel'
 
 const SalesDashboard = () => {
   const { t } = useTranslation()
@@ -193,11 +197,31 @@ const SalesDashboard = () => {
                 isLoading={isLoading}
               />
               
-              {/* Placeholder for next component */}
-              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                <p className="text-gray-500">More components coming...</p>
-              </div>
+              {/* Service Growth Matrix */}
+              <ServiceGrowthMatrix
+                data={salesData?.growthMatrix || []}
+                isLoading={isLoading}
+              />
             </div>
+            
+            {/* Monthly Revenue Comparison */}
+            <MonthlyRevenueComparison
+              data={salesData?.monthlyComparison || []}
+              isLoading={isLoading}
+            />
+            
+            {/* Service Performance Heatmap */}
+            <ServicePerformanceHeatmap
+              data={salesData?.performanceHeatmap || []}
+              isLoading={isLoading}
+            />
+            
+            {/* Top Performers & Underperformers */}
+            <PerformersPanel
+              topPerformers={salesData?.topPerformers || []}
+              underPerformers={salesData?.underPerformers || []}
+              isLoading={isLoading}
+            />
           </>
         )}
       </div>

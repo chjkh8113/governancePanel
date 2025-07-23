@@ -11,7 +11,7 @@ import {
   ReferenceLine,
   Cell
 } from 'recharts'
-import { Target, TrendingUp, Download, ZoomIn, ZoomOut } from 'lucide-react'
+import { Target, Download, ZoomIn, ZoomOut } from 'lucide-react'
 import { ServiceGrowthPoint } from '../../services/mockSalesData'
 
 interface ServiceGrowthMatrixProps {
@@ -72,6 +72,7 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload

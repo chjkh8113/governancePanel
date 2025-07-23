@@ -86,7 +86,9 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
 
   // Sort data
   const sortedData = [...filteredData].sort((a, b) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let aValue: any = a[sortKey]
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let bValue: any = b[sortKey]
     
     if (sortKey === 'name') {

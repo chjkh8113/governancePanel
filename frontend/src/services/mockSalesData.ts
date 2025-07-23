@@ -100,12 +100,6 @@ export interface SalesData {
   totalCustomers: number
 }
 
-// Helper function to generate trend
-const getTrend = (change: number): 'up' | 'down' | 'stable' => {
-  if (change > 2) return 'up'
-  if (change < -2) return 'down'
-  return 'stable'
-}
 
 // Helper function to determine quadrant
 const getQuadrant = (revenue: number, growthRate: number): 'stars' | 'cashCows' | 'questionMarks' | 'dogs' => {
@@ -119,7 +113,8 @@ const getQuadrant = (revenue: number, growthRate: number): 'stars' | 'cashCows' 
 }
 
 // Generate mock sales data
-export const fetchSalesData = async (period: string, filters: any): Promise<SalesData> => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const fetchSalesData = async (_period: string, _filters: any): Promise<SalesData> => {
   // Simulate API delay
   await new Promise(resolve => setTimeout(resolve, 1000))
 

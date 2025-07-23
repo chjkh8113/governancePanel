@@ -70,7 +70,6 @@ const ServicePerformanceHeatmap = ({ data, isLoading }: ServicePerformanceHeatma
 
   // Filter data based on selected period
   let filteredData = data
-  const now = new Date()
   
   switch (selectedPeriod) {
     case '30days':

@@ -8,8 +8,7 @@ import {
   CartesianGrid, 
   Tooltip, 
   ResponsiveContainer,
-  Legend,
-  Cell
+  Legend
 } from 'recharts'
 import { BarChart3, TrendingUp, TrendingDown, Filter } from 'lucide-react'
 import { MonthlyComparison } from '../../services/mockSalesData'
@@ -45,6 +44,7 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
     return `${percentage >= 0 ? '+' : '-'}${formatted}%`
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload

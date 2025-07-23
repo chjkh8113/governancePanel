@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend, Sector } from 'recharts'
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Sector } from 'recharts'
 import { TrendingUp, TrendingDown, DollarSign } from 'lucide-react'
 import { RevenueContribution } from '../../services/mockSalesData'
 
@@ -33,6 +33,7 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
     }).format(percentage / 100)
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const renderActiveShape = (props: any) => {
     const RADIAN = Math.PI / 180
     const {
@@ -84,6 +85,7 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
     )
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload
@@ -115,9 +117,11 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
     return null
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const CustomLegend = ({ payload }: any) => {
     return (
       <div className="grid grid-cols-2 gap-3 mt-4">
+        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
         {payload.map((entry: any, index: number) => {
           const service = data[index]
           return (

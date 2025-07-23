@@ -49,6 +49,7 @@ const ServiceTypeDistribution = ({ serviceTypes, isLoading }: ServiceTypeDistrib
     return null
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const CustomLabel = (props: any) => {
     const { cx, cy, midAngle, innerRadius, outerRadius, percent } = props
     if (!cx || !cy || midAngle === undefined || !innerRadius || !outerRadius || percent === undefined) {
