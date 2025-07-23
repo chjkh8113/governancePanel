@@ -401,8 +401,9 @@
     "status": {
       "online": "Online",
       "offline": "Offline"
-    },
-    "taskLocationsMap": {
+    }
+  },
+  "taskLocationsMap": {
       "title": "Task Locations Map",
       "subtitle": "Interactive Map View",
       "description": "Task locations across regions",
