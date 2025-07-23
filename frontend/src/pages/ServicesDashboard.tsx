@@ -1,18 +1,28 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Filter, Server } from 'lucide-react'
+import { fetchServicesData, ServicesData } from '../services/mockServicesData'
 
 const ServicesDashboard = () => {
   const { t } = useTranslation()
   const [selectedPeriod, setSelectedPeriod] = useState('current')
   const [isLoading, setIsLoading] = useState(true)
+  const [servicesData, setServicesData] = useState<ServicesData | null>(null)
 
   useEffect(() => {
-    // Simulate data loading
-    const timer = setTimeout(() => {
-      setIsLoading(false)
-    }, 1000)
-    return () => clearTimeout(timer)
+    const loadData = async () => {
+      setIsLoading(true)
+      try {
+        const data = await fetchServicesData(selectedPeriod)
+        setServicesData(data)
+      } catch (error) {
+        console.error('Failed to load services data:', error)
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    
+    loadData()
   }, [selectedPeriod])
 
   return (
