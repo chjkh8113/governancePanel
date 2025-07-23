@@ -93,7 +93,7 @@ export interface ServicesData {
 }
 
 // Generate realistic service data
-export const fetchServicesData = async (period: string): Promise<ServicesData> => {
+export const fetchServicesData = async (_period: string): Promise<ServicesData> => {
   // Simulate API delay
   await new Promise(resolve => setTimeout(resolve, 800))
 
@@ -250,7 +250,3 @@ export const fetchServicesData = async (period: string): Promise<ServicesData> =
   }
 }
 
-// Helper function to generate random variation
-const randomVariation = (base: number, variance: number = 0.1): number => {
-  return base + (base * (Math.random() - 0.5) * variance)
-}

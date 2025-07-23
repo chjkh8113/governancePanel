@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts'
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts'
 import { Package, TrendingUp, TrendingDown, Cpu, DollarSign } from 'lucide-react'
 import { ServiceType } from '../services/mockServicesData'
 
@@ -32,7 +32,10 @@ const ServiceTypeDistribution = ({ serviceTypes, isLoading }: ServiceTypeDistrib
     }).format(num / 100)
   }
 
-  const CustomTooltip = ({ active, payload }: any) => {
+  const CustomTooltip = ({ active, payload }: {
+    active?: boolean
+    payload?: Array<{ payload: ServiceType }>
+  }) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (
@@ -46,7 +49,14 @@ const ServiceTypeDistribution = ({ serviceTypes, isLoading }: ServiceTypeDistrib
     return null
   }
 
-  const CustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }: any) => {
+  const CustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }: {
+    cx: number
+    cy: number
+    midAngle: number
+    innerRadius: number
+    outerRadius: number
+    percent: number
+  }) => {
     const RADIAN = Math.PI / 180
     const radius = innerRadius + (outerRadius - innerRadius) * 0.5
     const x = cx + radius * Math.cos(-midAngle * RADIAN)

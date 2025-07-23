@@ -8,8 +8,7 @@ import {
   YAxis, 
   CartesianGrid, 
   Tooltip, 
-  ResponsiveContainer,
-  Legend
+  ResponsiveContainer
 } from 'recharts'
 import { TrendingUp, Calendar, Zap, Users } from 'lucide-react'
 import { ServiceTrend } from '../services/mockServicesData'
@@ -47,9 +46,13 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
     }).format(num)
   }
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload, label }: {
+    active?: boolean
+    payload?: Array<{ value: number; dataKey: string; color: string }>
+    label?: string
+  }) => {
     if (active && payload && payload.length) {
-      const total = payload.reduce((sum: number, entry: any) => sum + (entry.value || 0), 0)
+      const total = payload.reduce((sum: number, entry) => sum + (entry.value || 0), 0)
       return (
         <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-200">
           <p className="text-sm font-semibold text-gray-900 mb-2">{label}</p>
@@ -58,7 +61,7 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
               <span className="text-sm font-medium text-gray-700">{t('services.trends.total')}:</span>
               <span className="text-sm font-bold text-gray-900">{formatNumber(total)}</span>
             </div>
-            {payload.map((entry: any) => (
+            {payload.map((entry) => (
               <div key={entry.dataKey} className="flex justify-between items-center">
                 <div className="flex items-center gap-2">
                   <div 
