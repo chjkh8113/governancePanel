@@ -17,7 +17,7 @@ vi.mock('../config/i18n.config', () => ({
 // Mock i18next to always return English
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string) => {
+    t: (key: string, _options?: Record<string, unknown>) => {
       const translations: Record<string, string> = {
         'common.header.app-name': 'B2B SaaS Management',
         'common.header.toggle-sidebar': 'Toggle sidebar',

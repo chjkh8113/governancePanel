@@ -76,3 +76,20 @@ CORS is configured to allow all origins in development.
 - Test setup file: `src/test/setup.ts`
 - Backend uses Go's built-in testing framework
 - Integration tests should use the docker-compose setup for database testing
+
+### Important: Always Run Tests Before Pushing
+- **Frontend tests**: `cd frontend && npm test -- --run`
+- **Backend tests**: `cd backend && go test ./...`
+- **Lint check**: `cd frontend && npm run lint`
+- When implementing i18n, ensure test mocks are updated in `src/test/setup.ts`
+
+### GitHub Actions Troubleshooting
+**Important**: If GitHub Actions fails but tests pass locally, check for:
+1. **ESLint warnings**: The CI uses `--max-warnings 0`, so ANY warning will fail the build
+2. **TypeScript strict types**: Avoid using `any` type, even in test files
+3. **Common fixes**:
+   - Replace `any` with `Record<string, unknown>` or appropriate types
+   - Prefix unused parameters with underscore (e.g., `_options`)
+   - Run `npm run lint` locally to catch issues before pushing
+
+**Lesson learned**: What may appear as "environment-specific" CI failures are often strict linting/type checking rules that aren't immediately obvious locally.
