@@ -1,18 +1,37 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DollarSign, TrendingUp, Calendar, Filter } from 'lucide-react'
+import RevenuePerformanceCard from '../components/RevenuePerformanceCard'
+import { fetchRevenueData, RevenueMetrics, DailyRevenue, HealthIndicators, ComparativeMetrics } from '../services/mockRevenueData'
+
+interface RevenueData {
+  dailyData: DailyRevenue[]
+  metrics: RevenueMetrics
+  healthIndicators: HealthIndicators
+  comparativeMetrics: ComparativeMetrics
+  lastUpdated: string
+}
 
 const RevenueDashboard = () => {
   const { t, i18n } = useTranslation()
   const [selectedPeriod, setSelectedPeriod] = useState('mtd') // month-to-date
   const [isLoading, setIsLoading] = useState(true)
+  const [revenueData, setRevenueData] = useState<RevenueData | null>(null)
 
   useEffect(() => {
-    // Simulate data loading
-    const timer = setTimeout(() => {
-      setIsLoading(false)
-    }, 1000)
-    return () => clearTimeout(timer)
+    const loadData = async () => {
+      setIsLoading(true)
+      try {
+        const data = await fetchRevenueData(selectedPeriod)
+        setRevenueData(data)
+      } catch (error) {
+        console.error('Failed to load revenue data:', error)
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    
+    loadData()
   }, [selectedPeriod])
 
   return (
@@ -52,20 +71,10 @@ const RevenueDashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Revenue Performance Card - Full Width */}
         <div className="lg:col-span-12">
-          {/* Revenue Performance Card will go here */}
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-semibold mb-4">
-              {t('revenue.performance.title')}
-            </h2>
-            {isLoading ? (
-              <div className="animate-pulse">
-                <div className="h-8 bg-gray-200 rounded w-1/3 mb-4"></div>
-                <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-              </div>
-            ) : (
-              <div>Revenue Performance Card Content</div>
-            )}
-          </div>
+          <RevenuePerformanceCard 
+            metrics={revenueData?.metrics || {} as RevenueMetrics} 
+            isLoading={isLoading} 
+          />
         </div>
 
         {/* Daily Revenue Chart - 8 columns */}

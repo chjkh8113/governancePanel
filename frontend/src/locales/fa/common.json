@@ -578,7 +578,10 @@
       "targetAchieved": "هدف محقق شده",
       "dailyRunRate": "نرخ روزانه",
       "projectedMonthEnd": "پیش‌بینی پایان ماه",
-      "changeFromLastMonth": "نسبت به ماه قبل"
+      "changeFromLastMonth": "نسبت به ماه قبل",
+      "onTrack": "در مسیر درست",
+      "belowTarget": "زیر هدف",
+      "monthProgress": "پیشرفت ماهانه"
     },
     "dailyChart": {
       "title": "تجمع درآمد روزانه",
