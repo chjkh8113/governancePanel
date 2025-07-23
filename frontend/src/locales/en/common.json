@@ -524,5 +524,81 @@
         "engineering": "Engineering"
       }
     }
+  },
+  "revenue": {
+    "dashboard": {
+      "title": "Revenue Dashboard",
+      "subtitle": "Real-time revenue performance and analytics"
+    },
+    "periods": {
+      "today": "Today",
+      "weekToDate": "Week to Date",
+      "monthToDate": "Month to Date",
+      "quarterToDate": "Quarter to Date", 
+      "yearToDate": "Year to Date"
+    },
+    "performance": {
+      "title": "Revenue Performance",
+      "mtdRevenue": "MTD Revenue",
+      "monthlyTarget": "Monthly Target",
+      "targetAchieved": "Target Achieved",
+      "dailyRunRate": "Daily Run Rate",
+      "projectedMonthEnd": "Projected Month End",
+      "changeFromLastMonth": "vs Last Month",
+      "onTrack": "On Track",
+      "belowTarget": "Below Target",
+      "monthProgress": "Month Progress"
+    },
+    "dailyChart": {
+      "title": "Daily Revenue Accumulation",
+      "currentMonth": "Current Month",
+      "previousMonth": "Previous Month",
+      "targetLine": "Target",
+      "today": "Today",
+      "dailyRevenue": "Daily Revenue",
+      "cumulative": "Cumulative",
+      "target": "Target",
+      "aheadOfSchedule": "Ahead of schedule by {{amount}}",
+      "behindSchedule": "Behind schedule by {{amount}}"
+    },
+    "breakdown": {
+      "title": "Revenue Breakdown",
+      "recurring": "Recurring Subscriptions",
+      "oneTime": "One-time Payments",
+      "upgrades": "Upgrades/Add-ons",
+      "services": "Professional Services",
+      "total": "Total"
+    },
+    "health": {
+      "title": "Revenue Health Indicators",
+      "collectionEfficiency": "Collection Efficiency",
+      "onTimePayments": "On-time Payments",
+      "avgDaysToPayment": "Avg Days to Payment",
+      "refundsImpact": "Refunds Impact",
+      "mrrQuality": "MRR Quality",
+      "days": "days",
+      "invoicedVsCollected": "Invoiced vs Collected",
+      "recurringStability": "Recurring Revenue Stability",
+      "currencyBreakdown": "Currency Breakdown"
+    },
+    "comparative": {
+      "title": "Comparative Performance",
+      "weekOverWeek": "Week over Week",
+      "monthToDate": "Month to Date",
+      "quarterProgress": "Quarter Progress", 
+      "yearOverYear": "Year over Year",
+      "insights": "Quick Insights",
+      "current": "Current",
+      "previous": "Previous",
+      "change": "Change",
+      "vs": "vs",
+      "bestPerforming": "Best performing: {{period}}",
+      "strongYearGrowth": "Strong year-over-year growth",
+      "weeklyDecline": "Weekly revenue declining",
+      "quarterOnTrack": "Quarter performance on track",
+      "overallTrend": "Overall Trend",
+      "outOf": "out of",
+      "periodsPositive": "periods showing growth"
+    }
   }
 }

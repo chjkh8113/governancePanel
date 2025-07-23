@@ -4,6 +4,7 @@ import MainLayout from './components/MainLayout'
 import HomePage from './pages/HomePage'
 import CurrentStatusHistoricalReports from './pages/CurrentStatusHistoricalReports'
 import CustomerAnalyticsDashboard from './pages/CustomerAnalyticsDashboard'
+import RevenueDashboard from './pages/RevenueDashboard'
 import { LanguageProvider } from './contexts/LanguageContext'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { ErrorProvider } from './contexts/ErrorContext'
@@ -54,6 +55,7 @@ function App() {
                     <Route path="/home" element={<HomePage />} />
                     <Route path="/main-menu/current-status-historical-reports" element={<CurrentStatusHistoricalReports />} />
                     <Route path="/main-menu/customers" element={<CustomerAnalyticsDashboard />} />
+                    <Route path="/main-menu/revenue" element={<RevenueDashboard />} />
                   </Routes>
                 </MainLayout>
               </Router>

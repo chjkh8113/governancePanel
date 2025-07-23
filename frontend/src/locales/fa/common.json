@@ -558,5 +558,81 @@
       "offline": "آفلاین"
     }
   }
+  },
+  "revenue": {
+    "dashboard": {
+      "title": "داشبورد درآمد",
+      "subtitle": "عملکرد و تحلیل درآمد به صورت لحظه‌ای"
+    },
+    "periods": {
+      "today": "امروز",
+      "weekToDate": "از ابتدای هفته",
+      "monthToDate": "از ابتدای ماه",
+      "quarterToDate": "از ابتدای فصل",
+      "yearToDate": "از ابتدای سال"
+    },
+    "performance": {
+      "title": "عملکرد درآمد",
+      "mtdRevenue": "درآمد از ابتدای ماه",
+      "monthlyTarget": "هدف ماهانه",
+      "targetAchieved": "هدف محقق شده",
+      "dailyRunRate": "نرخ روزانه",
+      "projectedMonthEnd": "پیش‌بینی پایان ماه",
+      "changeFromLastMonth": "نسبت به ماه قبل",
+      "onTrack": "در مسیر درست",
+      "belowTarget": "زیر هدف",
+      "monthProgress": "پیشرفت ماهانه"
+    },
+    "dailyChart": {
+      "title": "تجمع درآمد روزانه",
+      "currentMonth": "ماه جاری",
+      "previousMonth": "ماه قبل",
+      "targetLine": "هدف",
+      "today": "امروز",
+      "dailyRevenue": "درآمد روزانه",
+      "cumulative": "تجمعی",
+      "target": "هدف",
+      "aheadOfSchedule": "{{amount}} جلوتر از برنامه",
+      "behindSchedule": "{{amount}} عقب‌تر از برنامه"
+    },
+    "breakdown": {
+      "title": "تفکیک درآمد",
+      "recurring": "اشتراک‌های تکرار شونده",
+      "oneTime": "پرداخت‌های یکباره",
+      "upgrades": "ارتقاء/افزودنی‌ها",
+      "services": "خدمات حرفه‌ای",
+      "total": "جمع کل"
+    },
+    "health": {
+      "title": "شاخص‌های سلامت درآمد",
+      "collectionEfficiency": "کارایی وصول",
+      "onTimePayments": "پرداخت‌های به موقع",
+      "avgDaysToPayment": "میانگین روز تا پرداخت",
+      "refundsImpact": "تأثیر بازپرداخت‌ها",
+      "mrrQuality": "کیفیت درآمد ماهانه تکرارشونده",
+      "days": "روز",
+      "invoicedVsCollected": "صادر شده در مقابل وصول شده",
+      "recurringStability": "پایداری درآمد تکرارشونده",
+      "currencyBreakdown": "تفکیک ارزی"
+    },
+    "comparative": {
+      "title": "عملکرد مقایسه‌ای",
+      "weekOverWeek": "هفته به هفته",
+      "monthToDate": "از ابتدای ماه",
+      "quarterProgress": "پیشرفت فصلی",
+      "yearOverYear": "سال به سال",
+      "insights": "بینش‌های سریع",
+      "current": "فعلی",
+      "previous": "قبلی",
+      "change": "تغییر",
+      "vs": "در مقابل",
+      "bestPerforming": "بهترین عملکرد: {{period}}",
+      "strongYearGrowth": "رشد قوی سال به سال",
+      "weeklyDecline": "کاهش درآمد هفتگی",
+      "quarterOnTrack": "عملکرد فصلی در مسیر درست",
+      "overallTrend": "روند کلی",
+      "outOf": "از",
+      "periodsPositive": "دوره رشد مثبت"
+    }
   }
 }
