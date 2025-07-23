@@ -49,14 +49,11 @@ const ServiceTypeDistribution = ({ serviceTypes, isLoading }: ServiceTypeDistrib
     return null
   }
 
-  const CustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }: {
-    cx: number
-    cy: number
-    midAngle: number
-    innerRadius: number
-    outerRadius: number
-    percent: number
-  }) => {
+  const CustomLabel = (props: any) => {
+    const { cx, cy, midAngle, innerRadius, outerRadius, percent } = props
+    if (!cx || !cy || midAngle === undefined || !innerRadius || !outerRadius || percent === undefined) {
+      return null
+    }
     const RADIAN = Math.PI / 180
     const radius = innerRadius + (outerRadius - innerRadius) * 0.5
     const x = cx + radius * Math.cos(-midAngle * RADIAN)

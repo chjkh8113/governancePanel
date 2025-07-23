@@ -47,32 +47,39 @@ export interface ServiceTrend {
 
 export interface ResourceMetrics {
   cpu: {
-    allocated: number
-    total: number
-    percentage: number
+    used: number // cores
+    total: number // cores
+    utilization: number // percentage
   }
-  ram: {
-    allocated: number // GB
-    total: number
-    percentage: number
+  memory: {
+    used: number // GB
+    total: number // GB
+    utilization: number // percentage
   }
   storage: {
-    allocated: number // TB
-    total: number
-    percentage: number
+    used: number // TB
+    total: number // TB
+    utilization: number // percentage
   }
   bandwidth: {
-    allocated: number // TB
-    total: number
-    percentage: number
+    used: number // Gbps
+    total: number // Gbps
+    utilization: number // percentage
   }
 }
 
 export interface FinancialMetrics {
-  totalRevenue: number
-  averageServiceValue: number
-  mrrFromServices: number
-  revenuePerResource: number
+  monthlyRevenue: number
+  averageRevenuePerService: number
+  revenueByType: {
+    vps: number
+    storage: number
+    networking: number
+    backup: number
+    managed: number
+  }
+  monthlyGrowth: number
+  churnImpact: number
 }
 
 export interface ServicesData {
@@ -203,33 +210,40 @@ export const fetchServicesData = async (_period: string): Promise<ServicesData> 
   // Resource metrics
   const resources: ResourceMetrics = {
     cpu: {
-      allocated: 12850,
+      used: 12850,
       total: 16000,
-      percentage: 80.3
+      utilization: 80.3
     },
-    ram: {
-      allocated: 51200,
+    memory: {
+      used: 51200,
       total: 65536,
-      percentage: 78.1
+      utilization: 78.1
     },
     storage: {
-      allocated: 850,
+      used: 850,
       total: 1000,
-      percentage: 85.0
+      utilization: 85.0
     },
     bandwidth: {
-      allocated: 450,
+      used: 450,
       total: 500,
-      percentage: 90.0
+      utilization: 90.0
     }
   }
 
   // Financial metrics
   const financial: FinancialMetrics = {
-    totalRevenue: 8500000000, // 8.5 billion IRR
-    averageServiceValue: Math.floor(8500000000 / currentTotal),
-    mrrFromServices: 7200000000, // 7.2 billion IRR
-    revenuePerResource: 1250000 // 1.25 million IRR per resource unit
+    monthlyRevenue: 850000, // $850K monthly
+    averageRevenuePerService: Math.floor(850000 / currentTotal),
+    revenueByType: {
+      vps: 382500, // 45%
+      storage: 187000, // 22%
+      networking: 153000, // 18%
+      backup: 85000, // 10%
+      managed: 42500 // 5%
+    },
+    monthlyGrowth: 8.5,
+    churnImpact: 45000 // $45K lost to churn
   }
 
   return {

@@ -151,7 +151,7 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
         {Object.entries(showServiceTypes).map(([type, show]) => (
           <button
             key={type}
-            onClick={() => setShowServiceTypes(prev => ({ ...prev, [type]: !prev[type] }))}
+            onClick={() => setShowServiceTypes(prev => ({ ...prev, [type]: !prev[type as keyof typeof showServiceTypes] }))}
             className={`flex items-center gap-2 px-3 py-1 text-xs rounded-full transition-colors ${
               show 
                 ? 'bg-gray-100 text-gray-700' 
