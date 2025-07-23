@@ -672,6 +672,24 @@
       "within24Hours": "within 24 hours",
       "activeUsage": "active usage",
       "seasonalityNote": "Peak season detected - consider scaling resources to handle increased demand"
+    },
+    "impact": {
+      "title": "Resource & Revenue Impact",
+      "resourceUtilization": "Resource Utilization",
+      "cpu": "CPU Usage",
+      "memory": "Memory Usage",
+      "storage": "Storage Usage",
+      "bandwidth": "Bandwidth Usage",
+      "cores": "cores",
+      "total": "total",
+      "financialImpact": "Financial Impact",
+      "monthlyRevenue": "Monthly Revenue",
+      "perService": "Per service avg",
+      "revenueByType": "Revenue by Type",
+      "growthMetrics": "Growth Metrics",
+      "monthlyGrowth": "Monthly Growth",
+      "churnImpact": "Churn Impact",
+      "capacityWarning": "High resource utilization detected - consider scaling infrastructure to maintain service quality"
     }
   }
 }

@@ -6,6 +6,7 @@ import ActiveServicesSummary from '../components/ActiveServicesSummary'
 import ServiceTypeDistribution from '../components/ServiceTypeDistribution'
 import ServiceLifecycleAnalytics from '../components/ServiceLifecycleAnalytics'
 import ServicePerformanceTrends from '../components/ServicePerformanceTrends'
+import ResourceRevenueImpact from '../components/ResourceRevenueImpact'
 
 const ServicesDashboard = () => {
   const { t } = useTranslation()
@@ -110,6 +111,32 @@ const ServicesDashboard = () => {
         <div className="lg:col-span-12">
           <ServicePerformanceTrends
             trends={servicesData?.trends || []}
+            isLoading={isLoading}
+          />
+        </div>
+
+        {/* Resource & Revenue Impact - Full width */}
+        <div className="lg:col-span-12">
+          <ResourceRevenueImpact
+            resources={servicesData?.resources || {
+              cpu: { total: 0, used: 0, utilization: 0 },
+              memory: { total: 0, used: 0, utilization: 0 },
+              storage: { total: 0, used: 0, utilization: 0 },
+              bandwidth: { total: 0, used: 0, utilization: 0 }
+            }}
+            financial={servicesData?.financial || {
+              monthlyRevenue: 0,
+              averageRevenuePerService: 0,
+              revenueByType: {
+                vps: 0,
+                storage: 0,
+                networking: 0,
+                backup: 0,
+                managed: 0
+              },
+              monthlyGrowth: 0,
+              churnImpact: 0
+            }}
             isLoading={isLoading}
           />
         </div>
