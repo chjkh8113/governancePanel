@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Filter, TrendingUp, Download } from 'lucide-react'
 import { fetchSalesData, SalesData } from '../services/mockSalesData'
+import ServiceRevenueGrid from '../components/sales/ServiceRevenueGrid'
+import RevenueContributionChart from '../components/sales/RevenueContributionChart'
 
 const SalesDashboard = () => {
   const { t } = useTranslation()
@@ -176,10 +178,27 @@ const SalesDashboard = () => {
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
           </div>
         ) : (
-          <div>
-            {/* Components will be rendered here */}
-            <p className="text-gray-500">Sales dashboard components will be implemented here...</p>
-          </div>
+          <>
+            {/* Service Revenue Performance Grid */}
+            <ServiceRevenueGrid 
+              data={salesData?.serviceRevenue || []}
+              isLoading={isLoading}
+            />
+            
+            {/* Revenue Charts Row */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Revenue Contribution Chart */}
+              <RevenueContributionChart
+                data={salesData?.revenueContribution || []}
+                isLoading={isLoading}
+              />
+              
+              {/* Placeholder for next component */}
+              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <p className="text-gray-500">More components coming...</p>
+              </div>
+            </div>
+          </>
         )}
       </div>
     </div>

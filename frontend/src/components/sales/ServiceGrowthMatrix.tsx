@@ -1,0 +1,337 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { 
+  ScatterChart, 
+  Scatter, 
+  XAxis, 
+  YAxis, 
+  CartesianGrid, 
+  Tooltip, 
+  ResponsiveContainer,
+  ReferenceLine,
+  Cell
+} from 'recharts'
+import { Target, TrendingUp, Download, ZoomIn, ZoomOut } from 'lucide-react'
+import { ServiceGrowthPoint } from '../../services/mockSalesData'
+
+interface ServiceGrowthMatrixProps {
+  data: ServiceGrowthPoint[]
+  isLoading: boolean
+}
+
+const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
+  const { t, i18n } = useTranslation()
+  const isRTL = i18n.dir() === 'rtl'
+  const [selectedQuadrant, setSelectedQuadrant] = useState<string | null>(null)
+  const [zoomLevel, setZoomLevel] = useState(1)
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+      notation: 'compact'
+    }).format(amount)
+  }
+
+  const formatPercentage = (percentage: number) => {
+    return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1
+    }).format(percentage) + '%'
+  }
+
+  const quadrantColors = {
+    stars: '#10b981',       // green
+    cashCows: '#3b82f6',    // blue
+    questionMarks: '#f59e0b', // amber
+    dogs: '#ef4444'         // red
+  }
+
+  const quadrantInfo = {
+    stars: {
+      name: t('sales.matrix.stars'),
+      description: t('sales.matrix.starsDesc'),
+      icon: '⭐'
+    },
+    cashCows: {
+      name: t('sales.matrix.cashCows'),
+      description: t('sales.matrix.cashCowsDesc'),
+      icon: '💰'
+    },
+    questionMarks: {
+      name: t('sales.matrix.questionMarks'),
+      description: t('sales.matrix.questionMarksDesc'),
+      icon: '❓'
+    },
+    dogs: {
+      name: t('sales.matrix.dogs'),
+      description: t('sales.matrix.dogsDesc'),
+      icon: '🔻'
+    }
+  }
+
+  const CustomTooltip = ({ active, payload }: any) => {
+    if (active && payload && payload.length) {
+      const data = payload[0].payload
+      return (
+        <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-200">
+          <p className="text-sm font-semibold text-gray-900 mb-2">{data.name}</p>
+          <div className="space-y-1">
+            <div className="flex justify-between items-center gap-4">
+              <span className="text-sm text-gray-600">{t('sales.matrix.revenue')}:</span>
+              <span className="text-sm font-medium text-gray-900">{formatCurrency(data.revenue)}</span>
+            </div>
+            <div className="flex justify-between items-center gap-4">
+              <span className="text-sm text-gray-600">{t('sales.matrix.growth')}:</span>
+              <span className={`text-sm font-medium ${
+                data.growthRate >= 0 ? 'text-green-600' : 'text-red-600'
+              }`}>
+                {formatPercentage(data.growthRate)}
+              </span>
+            </div>
+            <div className="flex justify-between items-center gap-4">
+              <span className="text-sm text-gray-600">{t('sales.matrix.customers')}:</span>
+              <span className="text-sm font-medium text-gray-900">{data.customerCount}</span>
+            </div>
+            <div className="mt-2 pt-2 border-t border-gray-200">
+              <span className="text-xs font-medium px-2 py-1 rounded-full"
+                style={{ 
+                  backgroundColor: `${quadrantColors[data.quadrant as keyof typeof quadrantColors]}20`,
+                  color: quadrantColors[data.quadrant as keyof typeof quadrantColors]
+                }}
+              >
+                {quadrantInfo[data.quadrant as keyof typeof quadrantInfo].icon} {quadrantInfo[data.quadrant as keyof typeof quadrantInfo].name}
+              </span>
+            </div>
+          </div>
+        </div>
+      )
+    }
+    return null
+  }
+
+  const handleZoom = (direction: 'in' | 'out') => {
+    if (direction === 'in') {
+      setZoomLevel(Math.min(zoomLevel * 1.2, 3))
+    } else {
+      setZoomLevel(Math.max(zoomLevel * 0.8, 0.5))
+    }
+  }
+
+  const exportImage = () => {
+    // In a real implementation, this would export the chart as an image
+    console.log('Exporting chart as image...')
+  }
+
+  if (isLoading) {
+    return (
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div className="animate-pulse">
+          <div className="h-6 bg-gray-200 rounded w-1/2 mb-6"></div>
+          <div className="h-96 bg-gray-200 rounded"></div>
+          <div className="grid grid-cols-4 gap-3 mt-6">
+            {[1, 2, 3, 4].map(i => (
+              <div key={i} className="h-20 bg-gray-200 rounded"></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  // Filter data by selected quadrant
+  const filteredData = selectedQuadrant 
+    ? data.filter(d => d.quadrant === selectedQuadrant)
+    : data
+
+  // Calculate axis domains
+  const maxRevenue = Math.max(...data.map(d => d.revenue)) * 1.2
+  const maxGrowth = Math.max(...data.map(d => Math.abs(d.growthRate))) * 1.2
+  const avgRevenue = 500000 // Threshold for quadrants
+  const avgGrowth = 10 // 10% threshold
+
+  return (
+    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+          <Target className="text-blue-600" size={20} />
+          {t('sales.matrix.title')}
+        </h2>
+        
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => handleZoom('out')}
+            className="p-2 text-gray-600 hover:text-gray-900"
+          >
+            <ZoomOut size={16} />
+          </button>
+          <button
+            onClick={() => handleZoom('in')}
+            className="p-2 text-gray-600 hover:text-gray-900"
+          >
+            <ZoomIn size={16} />
+          </button>
+          <button
+            onClick={exportImage}
+            className="p-2 text-gray-600 hover:text-gray-900"
+          >
+            <Download size={16} />
+          </button>
+        </div>
+      </div>
+
+      {/* Quadrant Filter */}
+      <div className="flex flex-wrap gap-2 mb-4">
+        <button
+          onClick={() => setSelectedQuadrant(null)}
+          className={`px-3 py-1 text-sm rounded-full transition-colors ${
+            !selectedQuadrant 
+              ? 'bg-gray-800 text-white' 
+              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+          }`}
+        >
+          {t('sales.matrix.allQuadrants')}
+        </button>
+        {Object.entries(quadrantInfo).map(([key, info]) => (
+          <button
+            key={key}
+            onClick={() => setSelectedQuadrant(key)}
+            className={`px-3 py-1 text-sm rounded-full transition-colors ${
+              selectedQuadrant === key
+                ? 'text-white'
+                : 'text-gray-600 hover:opacity-80'
+            }`}
+            style={{
+              backgroundColor: selectedQuadrant === key 
+                ? quadrantColors[key as keyof typeof quadrantColors]
+                : `${quadrantColors[key as keyof typeof quadrantColors]}20`
+            }}
+          >
+            {info.icon} {info.name}
+          </button>
+        ))}
+      </div>
+
+      <div className="h-96 relative">
+        <ResponsiveContainer width="100%" height="100%">
+          <ScatterChart
+            margin={{ top: 20, right: 20, bottom: 60, left: 80 }}
+          >
+            <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+            
+            {/* Reference lines for quadrants */}
+            <ReferenceLine 
+              x={avgRevenue} 
+              stroke="#d1d5db" 
+              strokeDasharray="5 5"
+              label={{ value: t('sales.matrix.avgRevenue'), position: 'top' }}
+            />
+            <ReferenceLine 
+              y={avgGrowth} 
+              stroke="#d1d5db" 
+              strokeDasharray="5 5"
+              label={{ value: t('sales.matrix.avgGrowth'), position: 'right' }}
+            />
+            
+            <XAxis 
+              type="number" 
+              dataKey="revenue" 
+              name={t('sales.matrix.revenue')}
+              domain={[0, maxRevenue / zoomLevel]}
+              tickFormatter={(value) => formatCurrency(value)}
+              label={{ 
+                value: t('sales.matrix.revenueSize'), 
+                position: 'insideBottom', 
+                offset: -40 
+              }}
+            />
+            <YAxis 
+              type="number" 
+              dataKey="growthRate" 
+              name={t('sales.matrix.growth')}
+              domain={[-maxGrowth / zoomLevel, maxGrowth / zoomLevel]}
+              tickFormatter={(value) => formatPercentage(value)}
+              label={{ 
+                value: t('sales.matrix.growthRate'), 
+                angle: -90, 
+                position: 'insideLeft' 
+              }}
+            />
+            
+            <Tooltip content={<CustomTooltip />} cursor={{ strokeDasharray: '3 3' }} />
+            
+            <Scatter name="Services" data={filteredData}>
+              {filteredData.map((entry, index) => (
+                <Cell 
+                  key={`cell-${index}`} 
+                  fill={quadrantColors[entry.quadrant as keyof typeof quadrantColors]}
+                />
+              ))}
+            </Scatter>
+          </ScatterChart>
+        </ResponsiveContainer>
+
+        {/* Quadrant Labels */}
+        <div className="absolute top-8 left-20 text-xs text-gray-500 font-medium">
+          {quadrantInfo.dogs.icon} {quadrantInfo.dogs.name}
+        </div>
+        <div className="absolute top-8 right-8 text-xs text-gray-500 font-medium">
+          {quadrantInfo.questionMarks.icon} {quadrantInfo.questionMarks.name}
+        </div>
+        <div className="absolute bottom-16 left-20 text-xs text-gray-500 font-medium">
+          {quadrantInfo.cashCows.icon} {quadrantInfo.cashCows.name}
+        </div>
+        <div className="absolute bottom-16 right-8 text-xs text-gray-500 font-medium">
+          {quadrantInfo.stars.icon} {quadrantInfo.stars.name}
+        </div>
+      </div>
+
+      {/* Quadrant Summary */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+        {Object.entries(quadrantInfo).map(([key, info]) => {
+          const quadrantData = data.filter(d => d.quadrant === key)
+          const totalRevenue = quadrantData.reduce((sum, d) => sum + d.revenue, 0)
+          const avgGrowthRate = quadrantData.length > 0 
+            ? quadrantData.reduce((sum, d) => sum + d.growthRate, 0) / quadrantData.length
+            : 0
+          
+          return (
+            <div 
+              key={key}
+              className="p-3 rounded-lg border"
+              style={{
+                borderColor: quadrantColors[key as keyof typeof quadrantColors],
+                backgroundColor: `${quadrantColors[key as keyof typeof quadrantColors]}10`
+              }}
+            >
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-gray-900">{info.name}</span>
+                <span className="text-lg">{info.icon}</span>
+              </div>
+              <div className="space-y-1">
+                <div className="flex justify-between text-xs">
+                  <span className="text-gray-600">{t('sales.matrix.services')}:</span>
+                  <span className="font-medium">{quadrantData.length}</span>
+                </div>
+                <div className="flex justify-between text-xs">
+                  <span className="text-gray-600">{t('sales.matrix.totalRev')}:</span>
+                  <span className="font-medium">{formatCurrency(totalRevenue)}</span>
+                </div>
+                <div className="flex justify-between text-xs">
+                  <span className="text-gray-600">{t('sales.matrix.avgGrowthShort')}:</span>
+                  <span className={`font-medium ${avgGrowthRate >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                    {formatPercentage(avgGrowthRate)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+export default ServiceGrowthMatrix
