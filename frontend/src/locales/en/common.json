@@ -636,6 +636,28 @@
       "resources": "resources",
       "revenue": "revenue",
       "totalTypes": "{{count}} service types active"
+    },
+    "lifecycle": {
+      "title": "Service Lifecycle Analytics",
+      "monthlyMovements": "Monthly Service Movements",
+      "newProvisions": "New Provisions",
+      "upgrades": "Upgrades",
+      "downgrades": "Downgrades",
+      "cancellations": "Cancellations",
+      "netChange": "Net Change",
+      "ageDistribution": "Service Age Distribution",
+      "age": {
+        "new": "0-30 days (New)",
+        "shortTerm": "1-6 months",
+        "mediumTerm": "6-12 months",
+        "longTerm": "1+ years (Loyal)"
+      },
+      "risk": {
+        "high": "High Risk",
+        "medium": "Medium Risk",
+        "low": "Low Risk",
+        "very-low": "Very Low Risk"
+      }
     }
   }
 }

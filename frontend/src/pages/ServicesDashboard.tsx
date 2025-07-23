@@ -4,6 +4,7 @@ import { Filter, Server } from 'lucide-react'
 import { fetchServicesData, ServicesData } from '../services/mockServicesData'
 import ActiveServicesSummary from '../components/ActiveServicesSummary'
 import ServiceTypeDistribution from '../components/ServiceTypeDistribution'
+import ServiceLifecycleAnalytics from '../components/ServiceLifecycleAnalytics'
 
 const ServicesDashboard = () => {
   const { t } = useTranslation()
@@ -84,11 +85,24 @@ const ServicesDashboard = () => {
           />
         </div>
 
-        {/* Placeholder for other components */}
+        {/* Service Lifecycle Analytics - 4 columns */}
         <div className="lg:col-span-4">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <p className="text-gray-500">More components coming...</p>
-          </div>
+          <ServiceLifecycleAnalytics
+            lifecycle={servicesData?.lifecycle || {
+              newProvisions: 0,
+              upgrades: 0,
+              downgrades: 0,
+              cancellations: 0,
+              netChange: 0
+            }}
+            ageDistribution={servicesData?.ageDistribution || {
+              new: 0,
+              shortTerm: 0,
+              mediumTerm: 0,
+              longTerm: 0
+            }}
+            isLoading={isLoading}
+          />
         </div>
       </div>
     </div>

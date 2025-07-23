@@ -670,6 +670,28 @@
       "resources": "منابع",
       "revenue": "درآمد",
       "totalTypes": "{{count}} نوع خدمات فعال"
+    },
+    "lifecycle": {
+      "title": "تحلیل چرخه عمر خدمات",
+      "monthlyMovements": "جابجایی‌های ماهانه خدمات",
+      "newProvisions": "راه‌اندازی‌های جدید",
+      "upgrades": "ارتقاءها",
+      "downgrades": "تنزل‌ها",
+      "cancellations": "لغوها",
+      "netChange": "تغییر خالص",
+      "ageDistribution": "توزیع سنی خدمات",
+      "age": {
+        "new": "0-30 روز (جدید)",
+        "shortTerm": "1-6 ماه",
+        "mediumTerm": "6-12 ماه",
+        "longTerm": "1+ سال (وفادار)"
+      },
+      "risk": {
+        "high": "ریسک بالا",
+        "medium": "ریسک متوسط",
+        "low": "ریسک پایین",
+        "very-low": "ریسک بسیار پایین"
+      }
     }
   }
 }
