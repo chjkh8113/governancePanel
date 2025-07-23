@@ -45,27 +45,27 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
   const comparisonData = [
     {
       name: t('revenue.comparative.weekOverWeek'),
-      current: comparativeMetrics.weekOverWeek.current,
-      previous: comparativeMetrics.weekOverWeek.previous,
-      change: comparativeMetrics.weekOverWeek.change
+      current: comparativeMetrics.weekOverWeek?.current || 0,
+      previous: comparativeMetrics.weekOverWeek?.previous || 0,
+      change: comparativeMetrics.weekOverWeek?.change || 0
     },
     {
       name: t('revenue.comparative.monthToDate'),
-      current: comparativeMetrics.monthOverMonth.current,
-      previous: comparativeMetrics.monthOverMonth.previous,
-      change: comparativeMetrics.monthOverMonth.change
+      current: comparativeMetrics.monthOverMonth?.current || 0,
+      previous: comparativeMetrics.monthOverMonth?.previous || 0,
+      change: comparativeMetrics.monthOverMonth?.change || 0
     },
     {
       name: t('revenue.comparative.quarterProgress'),
-      current: comparativeMetrics.quarterOverQuarter.current,
-      previous: comparativeMetrics.quarterOverQuarter.previous,
-      change: comparativeMetrics.quarterOverQuarter.change
+      current: comparativeMetrics.quarterOverQuarter?.current || 0,
+      previous: comparativeMetrics.quarterOverQuarter?.previous || 0,
+      change: comparativeMetrics.quarterOverQuarter?.change || 0
     },
     {
       name: t('revenue.comparative.yearOverYear'),
-      current: comparativeMetrics.yearOverYear.current,
-      previous: comparativeMetrics.yearOverYear.previous,
-      change: comparativeMetrics.yearOverYear.change
+      current: comparativeMetrics.yearOverYear?.current || 0,
+      previous: comparativeMetrics.yearOverYear?.previous || 0,
+      change: comparativeMetrics.yearOverYear?.change || 0
     }
   ]
 
@@ -84,26 +84,27 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
     })
 
     // YoY performance
-    if (comparativeMetrics.yearOverYear.change > 30) {
+    if (comparativeMetrics.yearOverYear?.change > 30) {
       insights.push({
         text: t('revenue.comparative.strongYearGrowth'),
         type: 'positive',
-        value: formatPercentage(comparativeMetrics.yearOverYear.change)
+        value: formatPercentage(comparativeMetrics.yearOverYear?.change || 0)
       })
     }
 
     // Week trend
-    if (comparativeMetrics.weekOverWeek.change < -5) {
+    if (comparativeMetrics.weekOverWeek?.change < -5) {
       insights.push({
         text: t('revenue.comparative.weeklyDecline'),
         type: 'negative',
-        value: formatPercentage(comparativeMetrics.weekOverWeek.change)
+        value: formatPercentage(comparativeMetrics.weekOverWeek?.change || 0)
       })
     }
 
     // Quarter progress
-    const quarterProgress = (comparativeMetrics.quarterOverQuarter.current / 
-      (comparativeMetrics.quarterOverQuarter.current * 3)) * 100
+    const quarterProgress = comparativeMetrics.quarterOverQuarter?.current ? 
+      (comparativeMetrics.quarterOverQuarter.current / 
+      (comparativeMetrics.quarterOverQuarter.current * 3)) * 100 : 0
     if (quarterProgress > 35) {
       insights.push({
         text: t('revenue.comparative.quarterOnTrack'),
