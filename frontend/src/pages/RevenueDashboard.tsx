@@ -4,6 +4,7 @@ import { DollarSign, TrendingUp, Calendar, Filter } from 'lucide-react'
 import RevenuePerformanceCard from '../components/RevenuePerformanceCard'
 import DailyRevenueChart from '../components/DailyRevenueChart'
 import RevenueBreakdown from '../components/RevenueBreakdown'
+import RevenueHealthIndicators from '../components/RevenueHealthIndicators'
 import { fetchRevenueData, RevenueMetrics, DailyRevenue, HealthIndicators, ComparativeMetrics } from '../services/mockRevenueData'
 
 interface RevenueData {
@@ -98,21 +99,10 @@ const RevenueDashboard = () => {
 
         {/* Health Indicators - 6 columns */}
         <div className="lg:col-span-6">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-semibold mb-4">
-              {t('revenue.health.title')}
-            </h2>
-            {isLoading ? (
-              <div className="animate-pulse grid grid-cols-2 gap-4">
-                <div className="h-20 bg-gray-200 rounded"></div>
-                <div className="h-20 bg-gray-200 rounded"></div>
-                <div className="h-20 bg-gray-200 rounded"></div>
-                <div className="h-20 bg-gray-200 rounded"></div>
-              </div>
-            ) : (
-              <div>Health Indicators Content</div>
-            )}
-          </div>
+          <RevenueHealthIndicators
+            healthIndicators={revenueData?.healthIndicators || {} as HealthIndicators}
+            isLoading={isLoading}
+          />
         </div>
 
         {/* Comparative Performance - 6 columns */}

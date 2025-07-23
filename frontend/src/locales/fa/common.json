@@ -609,7 +609,11 @@
       "onTimePayments": "پرداخت‌های به موقع",
       "avgDaysToPayment": "میانگین روز تا پرداخت",
       "refundsImpact": "تأثیر بازپرداخت‌ها",
-      "mrrQuality": "کیفیت درآمد ماهانه تکرارشونده"
+      "mrrQuality": "کیفیت درآمد ماهانه تکرارشونده",
+      "days": "روز",
+      "invoicedVsCollected": "صادر شده در مقابل وصول شده",
+      "recurringStability": "پایداری درآمد تکرارشونده",
+      "currencyBreakdown": "تفکیک ارزی"
     },
     "comparative": {
       "title": "عملکرد مقایسه‌ای",

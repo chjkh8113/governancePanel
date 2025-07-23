@@ -575,7 +575,11 @@
       "onTimePayments": "On-time Payments",
       "avgDaysToPayment": "Avg Days to Payment",
       "refundsImpact": "Refunds Impact",
-      "mrrQuality": "MRR Quality"
+      "mrrQuality": "MRR Quality",
+      "days": "days",
+      "invoicedVsCollected": "Invoiced vs Collected",
+      "recurringStability": "Recurring Revenue Stability",
+      "currencyBreakdown": "Currency Breakdown"
     },
     "comparative": {
       "title": "Comparative Performance",
