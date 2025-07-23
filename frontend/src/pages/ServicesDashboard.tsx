@@ -13,6 +13,12 @@ const ServicesDashboard = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('current')
   const [isLoading, setIsLoading] = useState(true)
   const [servicesData, setServicesData] = useState<ServicesData | null>(null)
+  const [showFilters, setShowFilters] = useState(false)
+  const [filters, setFilters] = useState({
+    serviceType: 'all',
+    status: 'all',
+    ageGroup: 'all'
+  })
 
   useEffect(() => {
     const loadData = async () => {
@@ -57,11 +63,89 @@ const ServicesDashboard = () => {
             <option value="yearly">{t('services.periods.yearly')}</option>
           </select>
           
-          <button className="p-2 text-gray-600 hover:text-gray-900">
+          <button 
+            onClick={() => setShowFilters(!showFilters)}
+            className={`p-2 transition-colors ${
+              showFilters ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:text-gray-900'
+            }`}
+          >
             <Filter size={20} />
           </button>
         </div>
       </div>
+
+      {/* Filters Panel */}
+      {showFilters && (
+        <div className="bg-gray-50 rounded-lg p-4 mb-6 border border-gray-200">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                {t('services.filters.serviceType')}
+              </label>
+              <select
+                value={filters.serviceType}
+                onChange={(e) => setFilters({ ...filters, serviceType: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="all">{t('services.filters.allTypes')}</option>
+                <option value="vps">{t('services.distribution.types.vps')}</option>
+                <option value="storage">{t('services.distribution.types.storage')}</option>
+                <option value="networking">{t('services.distribution.types.networking')}</option>
+                <option value="backup">{t('services.distribution.types.backup')}</option>
+                <option value="managed">{t('services.distribution.types.managed')}</option>
+              </select>
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                {t('services.filters.status')}
+              </label>
+              <select
+                value={filters.status}
+                onChange={(e) => setFilters({ ...filters, status: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="all">{t('services.filters.allStatuses')}</option>
+                <option value="running">{t('services.summary.running')}</option>
+                <option value="provisioning">{t('services.summary.provisioning')}</option>
+                <option value="suspended">{t('services.summary.suspended')}</option>
+              </select>
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                {t('services.filters.ageGroup')}
+              </label>
+              <select
+                value={filters.ageGroup}
+                onChange={(e) => setFilters({ ...filters, ageGroup: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="all">{t('services.filters.allAges')}</option>
+                <option value="new">{t('services.lifecycle.age.new')}</option>
+                <option value="shortTerm">{t('services.lifecycle.age.shortTerm')}</option>
+                <option value="mediumTerm">{t('services.lifecycle.age.mediumTerm')}</option>
+                <option value="longTerm">{t('services.lifecycle.age.longTerm')}</option>
+              </select>
+            </div>
+          </div>
+          
+          <div className="flex justify-end mt-4 gap-2">
+            <button
+              onClick={() => setFilters({ serviceType: 'all', status: 'all', ageGroup: 'all' })}
+              className="px-4 py-2 text-sm text-gray-600 hover:text-gray-900"
+            >
+              {t('services.filters.clearAll')}
+            </button>
+            <button
+              onClick={() => console.log('Applying filters:', filters)}
+              className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            >
+              {t('services.filters.apply')}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

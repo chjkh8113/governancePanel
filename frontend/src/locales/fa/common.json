@@ -724,6 +724,16 @@
       "monthlyGrowth": "رشد ماهیانه",
       "churnImpact": "تاثیر ریزش",
       "capacityWarning": "مصرف بالای منابع شناسایی شد - برای حفظ کیفیت سرویس، افزایش زیرساخت را در نظر بگیرید"
+    },
+    "filters": {
+      "serviceType": "نوع خدمات",
+      "allTypes": "همه انواع",
+      "status": "وضعیت",
+      "allStatuses": "همه وضعیت‌ها",
+      "ageGroup": "گروه سنی",
+      "allAges": "همه سنین",
+      "clearAll": "پاک کردن همه",
+      "apply": "اعمال فیلترها"
     }
   }
 }

@@ -690,6 +690,16 @@
       "monthlyGrowth": "Monthly Growth",
       "churnImpact": "Churn Impact",
       "capacityWarning": "High resource utilization detected - consider scaling infrastructure to maintain service quality"
+    },
+    "filters": {
+      "serviceType": "Service Type",
+      "allTypes": "All Types",
+      "status": "Status",
+      "allStatuses": "All Statuses",
+      "ageGroup": "Age Group",
+      "allAges": "All Ages",
+      "clearAll": "Clear All",
+      "apply": "Apply Filters"
     }
   }
 }
