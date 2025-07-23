@@ -634,5 +634,17 @@
       "outOf": "از",
       "periodsPositive": "دوره رشد مثبت"
     }
+  },
+  "services": {
+    "dashboard": {
+      "title": "داشبورد خدمات",
+      "subtitle": "مدیریت و تحلیل خدمات بلادرنگ"
+    },
+    "periods": {
+      "current": "جاری",
+      "monthly": "ماهانه",
+      "quarterly": "فصلی",
+      "yearly": "سالیانه"
+    }
   }
 }

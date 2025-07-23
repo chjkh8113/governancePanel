@@ -600,5 +600,17 @@
       "outOf": "out of",
       "periodsPositive": "periods showing growth"
     }
+  },
+  "services": {
+    "dashboard": {
+      "title": "Services Dashboard",
+      "subtitle": "Real-time service management and analytics"
+    },
+    "periods": {
+      "current": "Current",
+      "monthly": "Monthly",
+      "quarterly": "Quarterly",
+      "yearly": "Yearly"
+    }
   }
 }
