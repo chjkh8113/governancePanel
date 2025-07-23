@@ -1,0 +1,355 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { 
+  ChevronDown, 
+  ChevronUp, 
+  ArrowUp, 
+  ArrowDown, 
+  Minus,
+  Search,
+  Download,
+  ChevronRight
+} from 'lucide-react'
+import { ServiceRevenue } from '../../services/mockSalesData'
+
+interface ServiceRevenueGridProps {
+  data: ServiceRevenue[]
+  isLoading: boolean
+}
+
+type SortKey = 'name' | 'currentMonth' | 'previousMonth' | 'changeAmount' | 'changePercentage'
+type SortOrder = 'asc' | 'desc'
+
+const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
+  const { t, i18n } = useTranslation()
+  const isRTL = i18n.dir() === 'rtl'
+  const [sortKey, setSortKey] = useState<SortKey>('currentMonth')
+  const [sortOrder, setSortOrder] = useState<SortOrder>('desc')
+  const [searchTerm, setSearchTerm] = useState('')
+  const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set())
+  const [currentPage, setCurrentPage] = useState(1)
+  const itemsPerPage = 10
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    }).format(amount)
+  }
+
+  const formatPercentage = (percentage: number) => {
+    const formatted = new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1
+    }).format(Math.abs(percentage))
+    
+    return `${percentage >= 0 ? '+' : '-'}${formatted}%`
+  }
+
+  const getTrendIcon = (trend: 'up' | 'down' | 'stable') => {
+    switch (trend) {
+      case 'up':
+        return <ArrowUp className="text-green-600" size={16} />
+      case 'down':
+        return <ArrowDown className="text-red-600" size={16} />
+      default:
+        return <Minus className="text-gray-400" size={16} />
+    }
+  }
+
+  const handleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')
+    } else {
+      setSortKey(key)
+      setSortOrder('desc')
+    }
+  }
+
+  const toggleRowExpansion = (id: string) => {
+    const newExpanded = new Set(expandedRows)
+    if (newExpanded.has(id)) {
+      newExpanded.delete(id)
+    } else {
+      newExpanded.add(id)
+    }
+    setExpandedRows(newExpanded)
+  }
+
+  // Filter data based on search term
+  const filteredData = data.filter(item => 
+    item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    item.type.toLowerCase().includes(searchTerm.toLowerCase())
+  )
+
+  // Sort data
+  const sortedData = [...filteredData].sort((a, b) => {
+    let aValue: any = a[sortKey]
+    let bValue: any = b[sortKey]
+    
+    if (sortKey === 'name') {
+      aValue = aValue.toLowerCase()
+      bValue = bValue.toLowerCase()
+    }
+    
+    if (sortOrder === 'asc') {
+      return aValue > bValue ? 1 : -1
+    }
+    return aValue < bValue ? 1 : -1
+  })
+
+  // Paginate data
+  const totalPages = Math.ceil(sortedData.length / itemsPerPage)
+  const paginatedData = sortedData.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  )
+
+  const exportToExcel = () => {
+    // In a real implementation, this would export to Excel
+    console.log('Exporting to Excel...', sortedData)
+  }
+
+  if (isLoading) {
+    return (
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div className="animate-pulse">
+          <div className="h-8 bg-gray-200 rounded w-1/3 mb-6"></div>
+          <div className="space-y-3">
+            {[1, 2, 3, 4, 5].map(i => (
+              <div key={i} className="h-16 bg-gray-200 rounded"></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+      <div className="p-6 border-b border-gray-200">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold text-gray-900">
+            {t('sales.grid.title')}
+          </h2>
+          <button
+            onClick={exportToExcel}
+            className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200"
+          >
+            <Download size={16} />
+            {t('sales.grid.export')}
+          </button>
+        </div>
+        
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+          <input
+            type="text"
+            placeholder={t('sales.grid.search')}
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full">
+          <thead>
+            <tr className="bg-gray-50 border-b border-gray-200">
+              <th className="px-6 py-3 text-left">
+                <button
+                  onClick={() => handleSort('name')}
+                  className="flex items-center gap-1 text-xs font-medium text-gray-700 uppercase tracking-wider hover:text-gray-900"
+                >
+                  {t('sales.grid.serviceName')}
+                  {sortKey === 'name' && (
+                    sortOrder === 'asc' ? <ChevronUp size={14} /> : <ChevronDown size={14} />
+                  )}
+                </button>
+              </th>
+              <th className="px-6 py-3 text-right">
+                <button
+                  onClick={() => handleSort('currentMonth')}
+                  className="flex items-center gap-1 text-xs font-medium text-gray-700 uppercase tracking-wider hover:text-gray-900 ml-auto"
+                >
+                  {t('sales.grid.currentMonth')}
+                  {sortKey === 'currentMonth' && (
+                    sortOrder === 'asc' ? <ChevronUp size={14} /> : <ChevronDown size={14} />
+                  )}
+                </button>
+              </th>
+              <th className="px-6 py-3 text-right">
+                <button
+                  onClick={() => handleSort('previousMonth')}
+                  className="flex items-center gap-1 text-xs font-medium text-gray-700 uppercase tracking-wider hover:text-gray-900 ml-auto"
+                >
+                  {t('sales.grid.previousMonth')}
+                  {sortKey === 'previousMonth' && (
+                    sortOrder === 'asc' ? <ChevronUp size={14} /> : <ChevronDown size={14} />
+                  )}
+                </button>
+              </th>
+              <th className="px-6 py-3 text-right">
+                <button
+                  onClick={() => handleSort('changeAmount')}
+                  className="flex items-center gap-1 text-xs font-medium text-gray-700 uppercase tracking-wider hover:text-gray-900 ml-auto"
+                >
+                  {t('sales.grid.change')}
+                  {sortKey === 'changeAmount' && (
+                    sortOrder === 'asc' ? <ChevronUp size={14} /> : <ChevronDown size={14} />
+                  )}
+                </button>
+              </th>
+              <th className="px-6 py-3 text-right">
+                <button
+                  onClick={() => handleSort('changePercentage')}
+                  className="flex items-center gap-1 text-xs font-medium text-gray-700 uppercase tracking-wider hover:text-gray-900 ml-auto"
+                >
+                  {t('sales.grid.changePercent')}
+                  {sortKey === 'changePercentage' && (
+                    sortOrder === 'asc' ? <ChevronUp size={14} /> : <ChevronDown size={14} />
+                  )}
+                </button>
+              </th>
+              <th className="px-6 py-3 text-center">
+                <span className="text-xs font-medium text-gray-700 uppercase tracking-wider">
+                  {t('sales.grid.trend')}
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody className="bg-white divide-y divide-gray-200">
+            {paginatedData.map((service) => (
+              <>
+                <tr 
+                  key={service.id}
+                  className="hover:bg-gray-50 cursor-pointer"
+                  onClick={() => service.subcategories && toggleRowExpansion(service.id)}
+                >
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="flex items-center gap-2">
+                      {service.subcategories && (
+                        <ChevronRight 
+                          className={`text-gray-400 transition-transform ${
+                            expandedRows.has(service.id) ? 'transform rotate-90' : ''
+                          }`} 
+                          size={16} 
+                        />
+                      )}
+                      <div>
+                        <div className="text-sm font-medium text-gray-900">{service.name}</div>
+                        <div className="text-xs text-gray-500">{service.customerCount} {t('sales.grid.customers')}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-right">
+                    <span className="text-sm font-semibold text-gray-900">
+                      {formatCurrency(service.currentMonth)}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-right">
+                    <span className="text-sm text-gray-600">
+                      {formatCurrency(service.previousMonth)}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-right">
+                    <span className={`text-sm font-medium ${
+                      service.changeAmount >= 0 ? 'text-green-600' : 'text-red-600'
+                    }`}>
+                      {formatCurrency(service.changeAmount)}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-right">
+                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      service.changePercentage >= 0 
+                        ? 'bg-green-100 text-green-800' 
+                        : 'bg-red-100 text-red-800'
+                    }`}>
+                      {formatPercentage(service.changePercentage)}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-center">
+                    {getTrendIcon(service.trend)}
+                  </td>
+                </tr>
+                
+                {/* Subcategories */}
+                {service.subcategories && expandedRows.has(service.id) && 
+                  service.subcategories.map(sub => (
+                    <tr key={sub.id} className="bg-gray-50">
+                      <td className="px-6 py-3 whitespace-nowrap pl-12">
+                        <div>
+                          <div className="text-sm text-gray-700">{sub.name}</div>
+                          <div className="text-xs text-gray-500">{sub.customerCount} {t('sales.grid.customers')}</div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-3 whitespace-nowrap text-right">
+                        <span className="text-sm text-gray-700">
+                          {formatCurrency(sub.currentMonth)}
+                        </span>
+                      </td>
+                      <td className="px-6 py-3 whitespace-nowrap text-right">
+                        <span className="text-sm text-gray-600">
+                          {formatCurrency(sub.previousMonth)}
+                        </span>
+                      </td>
+                      <td className="px-6 py-3 whitespace-nowrap text-right">
+                        <span className={`text-sm ${
+                          sub.changeAmount >= 0 ? 'text-green-600' : 'text-red-600'
+                        }`}>
+                          {formatCurrency(sub.changeAmount)}
+                        </span>
+                      </td>
+                      <td className="px-6 py-3 whitespace-nowrap text-right">
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs ${
+                          sub.changePercentage >= 0 
+                            ? 'bg-green-50 text-green-700' 
+                            : 'bg-red-50 text-red-700'
+                        }`}>
+                          {formatPercentage(sub.changePercentage)}
+                        </span>
+                      </td>
+                      <td className="px-6 py-3 whitespace-nowrap text-center">
+                        {getTrendIcon(sub.trend)}
+                      </td>
+                    </tr>
+                  ))
+                }
+              </>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+          <div className="text-sm text-gray-700">
+            {t('sales.grid.showing')} {((currentPage - 1) * itemsPerPage) + 1} - {Math.min(currentPage * itemsPerPage, sortedData.length)} {t('sales.grid.of')} {sortedData.length}
+          </div>
+          <div className="flex gap-2">
+            <button
+              onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+              disabled={currentPage === 1}
+              className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {t('sales.grid.previous')}
+            </button>
+            <button
+              onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+              disabled={currentPage === totalPages}
+              className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {t('sales.grid.next')}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default ServiceRevenueGrid
