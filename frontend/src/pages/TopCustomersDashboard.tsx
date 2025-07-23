@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Filter, Users, Download } from 'lucide-react'
 import { fetchTopCustomersData, TopCustomersData } from '../services/mockTopCustomersData'
+import CustomerDashboardCards from '../components/customers/CustomerDashboardCards'
 
 const TopCustomersDashboard = () => {
   const { t } = useTranslation()
   const [selectedPeriod, setSelectedPeriod] = useState<'monthly' | 'annual'>('monthly')
   const [isLoading, setIsLoading] = useState(true)
-  const [_customersData, setCustomersData] = useState<TopCustomersData | null>(null)
+  const [customersData, setCustomersData] = useState<TopCustomersData | null>(null)
   const [showFilters, setShowFilters] = useState(false)
   const [filters, setFilters] = useState({
     customerSearch: '',
@@ -249,13 +250,23 @@ const TopCustomersDashboard = () => {
           <div className="flex items-center justify-center h-64">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
           </div>
-        ) : (
+        ) : customersData ? (
           <>
-            {/* Components will be rendered here */}
-            <div className="text-center text-gray-500 py-8">
-              {t('topCustomers.dashboard.componentsPlaceholder')}
-            </div>
+            {/* Key Customer Dashboard Cards */}
+            <CustomerDashboardCards
+              customers={customersData.customers}
+              metrics={customersData.metrics}
+              health={customersData.health}
+              isLoading={isLoading}
+              displayCount={12}
+            />
+            
+            {/* More components will be added here */}
           </>
+        ) : (
+          <div className="text-center text-gray-500 py-8">
+            {t('topCustomers.dashboard.noData')}
+          </div>
         )}
       </div>
     </div>
