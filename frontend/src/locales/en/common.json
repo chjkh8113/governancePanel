@@ -611,6 +611,18 @@
       "monthly": "Monthly",
       "quarterly": "Quarterly",
       "yearly": "Yearly"
+    },
+    "summary": {
+      "title": "Active Services",
+      "subtitle": "Total active service instances",
+      "capacity": "Capacity",
+      "services": "services",
+      "running": "Running",
+      "provisioning": "Provisioning",
+      "suspended": "Suspended",
+      "capacityUtilization": "Capacity Utilization",
+      "capacityWarning": "Critical capacity threshold reached",
+      "realTime": "Real-time updates"
     }
   }
 }

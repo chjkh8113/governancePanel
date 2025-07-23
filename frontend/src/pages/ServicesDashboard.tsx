@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Filter, Server } from 'lucide-react'
 import { fetchServicesData, ServicesData } from '../services/mockServicesData'
+import ActiveServicesSummary from '../components/ActiveServicesSummary'
 
 const ServicesDashboard = () => {
   const { t } = useTranslation()
@@ -58,20 +59,28 @@ const ServicesDashboard = () => {
         </div>
       </div>
 
-      {/* Main Content - Placeholder for now */}
+      {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {isLoading ? (
-          <div className="lg:col-span-12 bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <div className="animate-pulse">
-              <div className="h-4 bg-gray-200 rounded w-1/4 mb-4"></div>
-              <div className="h-32 bg-gray-200 rounded"></div>
-            </div>
+        {/* Active Services Summary - 4 columns */}
+        <div className="lg:col-span-4">
+          <ActiveServicesSummary 
+            data={servicesData?.activeServices || {
+              total: 0,
+              monthlyChange: 0,
+              monthlyChangePercentage: 0,
+              status: { running: 0, provisioning: 0, suspended: 0, total: 0 },
+              capacityUtilization: 0
+            }}
+            isLoading={isLoading}
+          />
+        </div>
+
+        {/* Placeholder for other components */}
+        <div className="lg:col-span-8">
+          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <p className="text-gray-500">Other dashboard components will be added here</p>
           </div>
-        ) : (
-          <div className="lg:col-span-12 bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <p className="text-gray-500">Services dashboard components will be added here</p>
-          </div>
-        )}
+        </div>
       </div>
     </div>
   )

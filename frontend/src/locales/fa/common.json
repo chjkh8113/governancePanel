@@ -645,6 +645,18 @@
       "monthly": "ماهانه",
       "quarterly": "فصلی",
       "yearly": "سالیانه"
+    },
+    "summary": {
+      "title": "خدمات فعال",
+      "subtitle": "مجموع نمونه‌های خدمات فعال",
+      "capacity": "ظرفیت",
+      "services": "خدمات",
+      "running": "در حال اجرا",
+      "provisioning": "در حال راه‌اندازی",
+      "suspended": "معلق",
+      "capacityUtilization": "استفاده از ظرفیت",
+      "capacityWarning": "به آستانه بحرانی ظرفیت رسیده‌اید",
+      "realTime": "به‌روزرسانی بلادرنگ"
     }
   }
 }
