@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Filter, Users, Download } from 'lucide-react'
 import { fetchTopCustomersData, TopCustomersData } from '../services/mockTopCustomersData'
 import CustomerDashboardCards from '../components/customers/CustomerDashboardCards'
+import CustomerValueMetricsGrid from '../components/customers/CustomerValueMetricsGrid'
 
 const TopCustomersDashboard = () => {
   const { t } = useTranslation()
@@ -259,6 +260,13 @@ const TopCustomersDashboard = () => {
               health={customersData.health}
               isLoading={isLoading}
               displayCount={12}
+            />
+            
+            {/* Customer Value Metrics Grid */}
+            <CustomerValueMetricsGrid
+              customers={customersData.customers}
+              metrics={customersData.metrics}
+              isLoading={isLoading}
             />
             
             {/* More components will be added here */}
