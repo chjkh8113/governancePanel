@@ -136,7 +136,25 @@ vi.mock('react-i18next', () => ({
         'common.employeesList.departments.support': 'Support',
         'common.employeesList.departments.security': 'Security',
         'common.employeesList.departments.finance': 'Finance',
-        'common.employeesList.departments.engineering': 'Engineering'
+        'common.employeesList.departments.engineering': 'Engineering',
+        // Revenue Dashboard translations
+        'revenue.dashboard.title': 'Revenue Dashboard',
+        'revenue.dashboard.subtitle': 'Real-time revenue performance and analytics',
+        'revenue.periods.today': 'Today',
+        'revenue.periods.weekToDate': 'Week to Date',
+        'revenue.periods.monthToDate': 'Month to Date',
+        'revenue.periods.quarterToDate': 'Quarter to Date',
+        'revenue.periods.yearToDate': 'Year to Date',
+        'revenue.performance.title': 'Revenue Performance',
+        'revenue.performance.mtdRevenue': 'MTD Revenue',
+        'revenue.performance.monthlyTarget': 'Monthly Target',
+        'revenue.performance.targetAchieved': 'Target Achieved',
+        'revenue.performance.dailyRunRate': 'Daily Run Rate',
+        'revenue.performance.projectedMonthEnd': 'Projected Month End',
+        'revenue.performance.changeFromLastMonth': 'vs Last Month',
+        'revenue.performance.onTrack': 'On Track',
+        'revenue.performance.belowTarget': 'Below Target',
+        'revenue.performance.monthProgress': 'Month Progress'
       }
       
       // Handle interpolation
