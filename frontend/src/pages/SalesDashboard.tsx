@@ -9,6 +9,7 @@ import MonthlyRevenueComparison from '../components/sales/MonthlyRevenueComparis
 import ServicePerformanceHeatmap from '../components/sales/ServicePerformanceHeatmap'
 import PerformersPanel from '../components/sales/PerformersPanel'
 import ServiceRevenueTrends from '../components/sales/ServiceRevenueTrends'
+import RevenueQualityMetrics from '../components/sales/RevenueQualityMetrics'
 
 const SalesDashboard = () => {
   const { t } = useTranslation()
@@ -228,6 +229,23 @@ const SalesDashboard = () => {
             <ServiceRevenueTrends
               trendData={salesData?.revenueTrends || []}
               forecastData={salesData?.forecast || []}
+              isLoading={isLoading}
+            />
+            
+            {/* Revenue Quality Metrics */}
+            <RevenueQualityMetrics
+              metrics={salesData?.qualityMetrics || {
+                revenuePerService: 0,
+                grossMargin: 0,
+                customerAcquisitionCost: 0,
+                lifetimeValue: 0,
+                priceElasticity: 0,
+                discountImpact: 0,
+                upsellOpportunities: 0,
+                revenueAtRisk: 0,
+                predictedChurn: 0,
+                retentionROI: 0
+              }}
               isLoading={isLoading}
             />
           </>
