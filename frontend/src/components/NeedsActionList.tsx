@@ -1,11 +1,13 @@
 import { AlertTriangle, Clock, User } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 interface ActionItem {
   id: number
-  title: string
+  titleKey: string
   priority: 'high' | 'medium' | 'low'
   assignee: string
-  dueDate: string
+  dueDateKey: string
+  dueDateValue?: number
   type: string
 }
 
@@ -14,37 +16,40 @@ interface NeedsActionListProps {
 }
 
 const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
+  const { t } = useTranslation()
+  
   const actionItems: ActionItem[] = [
     {
       id: 1,
-      title: "Critical server maintenance required",
+      titleKey: "common.needsActionList.tasks.serverMaintenance",
       priority: "high",
       assignee: "John Doe",
-      dueDate: "Today",
+      dueDateKey: "common.needsActionList.dueToday",
       type: "Server"
     },
     {
       id: 2,
-      title: "Customer payment overdue",
+      titleKey: "common.needsActionList.tasks.updateBilling",
       priority: "high",
       assignee: "Jane Smith",
-      dueDate: "2 hours ago",
+      dueDateKey: "common.needsActionList.dueToday",
       type: "Billing"
     },
     {
       id: 3,
-      title: "Security compliance audit",
+      titleKey: "common.needsActionList.tasks.reviewCompliance",
       priority: "medium",
       assignee: "Mike Johnson",
-      dueDate: "Tomorrow",
+      dueDateKey: "common.needsActionList.dueTomorrow",
       type: "Security"
     },
     {
       id: 4,
-      title: "Support ticket escalation",
+      titleKey: "common.needsActionList.tasks.resolveTicket",
       priority: "high",
       assignee: "Sarah Wilson",
-      dueDate: "1 day ago",
+      dueDateKey: "common.needsActionList.dueIn",
+      dueDateValue: 2,
       type: "Support"
     }
   ]
@@ -62,20 +67,20 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
     <div className={`bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card ${className}`}>
       <h3 className="text-sm font-semibold text-text-secondary mb-3 flex items-center gap-2">
         <AlertTriangle className="icon-sm text-red-600" />
-        Needs Action List
+        {t('common.needsActionList.title')}
       </h3>
       
       <div className="space-y-2 max-h-[200px] overflow-y-auto">
         {actionItems.map(item => (
           <div key={item.id} className={`border rounded compact-list-item ${getPriorityColor(item.priority)}`}>
             <div className="flex items-start justify-between mb-2">
-              <h4 className="text-xs font-medium text-text-primary flex-1">{item.title}</h4>
+              <h4 className="text-xs font-medium text-text-primary flex-1">{t(item.titleKey)}</h4>
               <span className={`text-xs px-1 py-0.5 rounded uppercase font-semibold ${
                 item.priority === 'high' ? 'bg-red-100 text-red-700' :
                 item.priority === 'medium' ? 'bg-yellow-100 text-yellow-700' :
                 'bg-green-100 text-green-700'
               }`}>
-                {item.priority}
+                {t(`common.needsActionList.priority.${item.priority}`)}
               </span>
             </div>
             
@@ -86,7 +91,12 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
               </div>
               <div className="flex items-center gap-1">
                 <Clock className="icon-xs" />
-                <span>{item.dueDate}</span>
+                <span>
+                  {item.dueDateValue 
+                    ? t(item.dueDateKey, { count: item.dueDateValue }) + ' ' + t('common.needsActionList.days')
+                    : t(item.dueDateKey)
+                  }
+                </span>
               </div>
               <span className="text-text-tertiary">• {item.type}</span>
             </div>
@@ -95,7 +105,7 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
       </div>
       
       <button className="w-full mt-2 text-xs text-blue-600 hover:text-blue-700 font-medium compact-btn-sm">
-        View all action items →
+        {t('common.needsActionList.viewAll')} →
       </button>
     </div>
   )

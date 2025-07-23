@@ -50,12 +50,14 @@ describe('App', () => {
     render(<App />)
     expect(screen.getByText('Task Locations Map')).toBeInTheDocument()
     expect(screen.getByText('Needs Action List')).toBeInTheDocument()
-    expect(screen.getByText('Tasks Overview')).toBeInTheDocument()
+    // Use getAllByText since 'Tasks Overview' appears multiple times
+    expect(screen.getAllByText('Tasks Overview')).toHaveLength(2)
   })
 
   it('renders main content components', () => {
     render(<App />)
-    expect(screen.getByText('Employee Entry Chart')).toBeInTheDocument()
+    // Use getAllByText since 'Employee Entry Chart' appears multiple times
+    expect(screen.getAllByText('Employee Entry Chart')).toHaveLength(2)
     expect(screen.getByText('Extended Content Area')).toBeInTheDocument()
     expect(screen.getByText('Employees List')).toBeInTheDocument()
   })
@@ -75,6 +77,10 @@ describe('App', () => {
     render(<App />)
     expect(screen.getByText('Server Farm A')).toBeInTheDocument()
     expect(screen.getByText('New York')).toBeInTheDocument()
-    expect(screen.getByText('12 tasks')).toBeInTheDocument()
+    // Check for the complete text including number
+    const taskElement = screen.getByText((_content, element) => {
+      return element?.textContent === '12 tasks'
+    })
+    expect(taskElement).toBeInTheDocument()
   })
 })

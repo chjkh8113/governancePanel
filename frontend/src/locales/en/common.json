@@ -402,6 +402,127 @@
       "online": "Online",
       "offline": "Offline"
     }
-  }
+  },
+  "taskLocationsMap": {
+      "title": "Task Locations Map",
+      "subtitle": "Interactive Map View",
+      "description": "Task locations across regions",
+      "tasks": "tasks",
+      "serverFarmA": "Server Farm A",
+      "newYork": "New York",
+      "cloudRegionB": "Cloud Region B",
+      "california": "California",
+      "dataCenterC": "Data Center C",
+      "london": "London",
+      "edgeNodeD": "Edge Node D",
+      "tokyo": "Tokyo",
+      "active": "active",
+      "maintenance": "maintenance"
+    },
+    "needsActionList": {
+      "title": "Needs Action List",
+      "dueToday": "Due today",
+      "dueTomorrow": "Due tomorrow",
+      "dueIn": "Due in",
+      "days": "days",
+      "viewAll": "View all action items",
+      "priority": {
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      },
+      "tasks": {
+        "serverMaintenance": "Server maintenance for Client ABC",
+        "reviewCompliance": "Review security compliance report",
+        "updateBilling": "Update billing information for Client XYZ",
+        "resolveTicket": "Resolve critical support ticket #1234",
+        "approveResource": "Approve resource allocation request"
+      }
+    },
+    "tasksOverview": {
+      "title": "Tasks Overview",
+      "viewDetails": "View details",
+      "in_progress": "In Progress",
+      "completed": "Completed",
+      "upcoming": "Upcoming",
+      "in_progressDesc": "Active customer configurations",
+      "completedDesc": "Finished this month",
+      "upcomingDesc": "Scheduled for next week"
+    },
+    "employeeEntryChart": {
+      "title": "Employee Entry Chart",
+      "subtitle": "Team performance metrics",
+      "ticketsResolved": "Tickets Resolved",
+      "tasksCompleted": "Tasks Completed",
+      "months": {
+        "jan": "Jan",
+        "feb": "Feb",
+        "mar": "Mar",
+        "apr": "Apr",
+        "may": "May",
+        "jun": "Jun"
+      },
+      "statistics": {
+        "totalTickets": "Total Tickets",
+        "totalTasks": "Total Tasks",
+        "avgResolutionTime": "Avg Resolution Time",
+        "hours": "hours"
+      }
+    },
+    "extendedContentArea": {
+      "title": "Extended Content Area",
+      "viewDetails": "View details",
+      "documentation": "Documentation",
+      "security": "Security",
+      "performance": "Performance",
+      "compliance": "Compliance",
+      "updated": "Updated",
+      "ago": "ago",
+      "hours": "hours",
+      "days": "days",
+      "apiDocs": "API Documentation Updates",
+      "apiDocsDesc": "New endpoints added for customer management",
+      "securityPatch": "Security Patch Notes",
+      "securityPatchDesc": "Critical security updates applied to all servers",
+      "performanceReport": "Performance Optimization Report",
+      "performanceReportDesc": "Monthly performance metrics and improvements",
+      "complianceUpdate": "Compliance Update",
+      "complianceUpdateDesc": "GDPR compliance checklist completed"
+    },
+    "employeesList": {
+      "title": "Employees List",
+      "online": "online",
+      "viewAll": "View all employees",
+      "status": {
+        "online": "online",
+        "away": "away",
+        "offline": "offline"
+      },
+      "lastActivity": {
+        "minAgo": "min ago",
+        "hoursAgo": "hours ago"
+      },
+      "employees": {
+        "johnSmith": "John Smith",
+        "sarahJohnson": "Sarah Johnson",
+        "mikeChen": "Mike Chen",
+        "emilyDavis": "Emily Davis",
+        "robertWilson": "Robert Wilson"
+      },
+      "roles": {
+        "systemAdmin": "System Administrator",
+        "supportLead": "Customer Support Lead",
+        "securityAnalyst": "Security Analyst",
+        "billingSpecialist": "Billing Specialist",
+        "devopsEngineer": "DevOps Engineer"
+      },
+      "departments": {
+        "itOperations": "IT Operations",
+        "support": "Support",
+        "security": "Security",
+        "finance": "Finance",
+        "engineering": "Engineering"
+      }
+    }
   }
 }
