@@ -1,0 +1,189 @@
+import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Filter, TrendingUp, Download } from 'lucide-react'
+import { fetchSalesData, SalesData } from '../services/mockSalesData'
+
+const SalesDashboard = () => {
+  const { t } = useTranslation()
+  const [selectedPeriod, setSelectedPeriod] = useState('current')
+  const [isLoading, setIsLoading] = useState(true)
+  const [salesData, setSalesData] = useState<SalesData | null>(null)
+  const [showFilters, setShowFilters] = useState(false)
+  const [filters, setFilters] = useState({
+    serviceType: 'all',
+    revenueRange: 'all',
+    growthRate: 'all',
+    dateRange: 'last30days'
+  })
+
+  useEffect(() => {
+    const loadData = async () => {
+      setIsLoading(true)
+      try {
+        const data = await fetchSalesData(selectedPeriod, filters)
+        setSalesData(data)
+      } catch (error) {
+        console.error('Failed to load sales data:', error)
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    
+    loadData()
+  }, [selectedPeriod, filters])
+
+  return (
+    <div className="p-6 space-y-6">
+      {/* Header */}
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+            <TrendingUp className="text-blue-600" size={28} />
+            {t('sales.dashboard.title')}
+          </h1>
+          <p className="text-gray-600 mt-1">
+            {t('sales.dashboard.subtitle')}
+          </p>
+        </div>
+        
+        {/* Actions */}
+        <div className="flex items-center gap-4">
+          <select
+            value={selectedPeriod}
+            onChange={(e) => setSelectedPeriod(e.target.value)}
+            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="current">{t('sales.periods.current')}</option>
+            <option value="monthly">{t('sales.periods.monthly')}</option>
+            <option value="quarterly">{t('sales.periods.quarterly')}</option>
+            <option value="yearly">{t('sales.periods.yearly')}</option>
+          </select>
+          
+          <button 
+            onClick={() => setShowFilters(!showFilters)}
+            className={`p-2 transition-colors ${
+              showFilters ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:text-gray-900'
+            }`}
+          >
+            <Filter size={20} />
+          </button>
+
+          <button className="p-2 text-gray-600 hover:text-gray-900">
+            <Download size={20} />
+          </button>
+        </div>
+      </div>
+
+      {/* Filters Panel */}
+      {showFilters && (
+        <div className="bg-gray-50 rounded-lg p-4 mb-6 border border-gray-200">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                {t('sales.filters.serviceType')}
+              </label>
+              <select
+                value={filters.serviceType}
+                onChange={(e) => setFilters({ ...filters, serviceType: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="all">{t('sales.filters.allServices')}</option>
+                <option value="vps">{t('sales.services.vps')}</option>
+                <option value="storage">{t('sales.services.storage')}</option>
+                <option value="networking">{t('sales.services.networking')}</option>
+                <option value="backup">{t('sales.services.backup')}</option>
+                <option value="managed">{t('sales.services.managed')}</option>
+              </select>
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                {t('sales.filters.revenueRange')}
+              </label>
+              <select
+                value={filters.revenueRange}
+                onChange={(e) => setFilters({ ...filters, revenueRange: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="all">{t('sales.filters.allRanges')}</option>
+                <option value="0-100k">{t('sales.filters.range0to100k')}</option>
+                <option value="100k-500k">{t('sales.filters.range100kto500k')}</option>
+                <option value="500k-1m">{t('sales.filters.range500kto1m')}</option>
+                <option value="1m+">{t('sales.filters.range1mPlus')}</option>
+              </select>
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                {t('sales.filters.growthRate')}
+              </label>
+              <select
+                value={filters.growthRate}
+                onChange={(e) => setFilters({ ...filters, growthRate: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="all">{t('sales.filters.allGrowth')}</option>
+                <option value="negative">{t('sales.filters.declining')}</option>
+                <option value="stable">{t('sales.filters.stable')}</option>
+                <option value="growing">{t('sales.filters.growing')}</option>
+                <option value="highGrowth">{t('sales.filters.highGrowth')}</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                {t('sales.filters.dateRange')}
+              </label>
+              <select
+                value={filters.dateRange}
+                onChange={(e) => setFilters({ ...filters, dateRange: e.target.value })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="last7days">{t('sales.filters.last7days')}</option>
+                <option value="last30days">{t('sales.filters.last30days')}</option>
+                <option value="last3months">{t('sales.filters.last3months')}</option>
+                <option value="yearToDate">{t('sales.filters.yearToDate')}</option>
+              </select>
+            </div>
+          </div>
+          
+          <div className="flex justify-end mt-4 gap-2">
+            <button
+              onClick={() => setFilters({ 
+                serviceType: 'all', 
+                revenueRange: 'all', 
+                growthRate: 'all',
+                dateRange: 'last30days'
+              })}
+              className="px-4 py-2 text-sm text-gray-600 hover:text-gray-900"
+            >
+              {t('sales.filters.clearAll')}
+            </button>
+            <button
+              onClick={() => console.log('Applying filters:', filters)}
+              className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            >
+              {t('sales.filters.apply')}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Main Content - Components will be added here */}
+      <div className="space-y-6">
+        {isLoading ? (
+          <div className="flex items-center justify-center h-64">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          </div>
+        ) : (
+          <div>
+            {/* Components will be rendered here */}
+            <p className="text-gray-500">Sales dashboard components will be implemented here...</p>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default SalesDashboard
