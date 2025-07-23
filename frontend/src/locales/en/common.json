@@ -566,7 +566,8 @@
       "recurring": "Recurring Subscriptions",
       "oneTime": "One-time Payments",
       "upgrades": "Upgrades/Add-ons",
-      "services": "Professional Services"
+      "services": "Professional Services",
+      "total": "Total"
     },
     "health": {
       "title": "Revenue Health Indicators",
