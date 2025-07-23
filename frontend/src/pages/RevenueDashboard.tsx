@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { DollarSign, TrendingUp, Calendar, Filter } from 'lucide-react'
+import { Filter } from 'lucide-react'
 import RevenuePerformanceCard from '../components/RevenuePerformanceCard'
 import DailyRevenueChart from '../components/DailyRevenueChart'
 import RevenueBreakdown from '../components/RevenueBreakdown'
@@ -17,7 +17,7 @@ interface RevenueData {
 }
 
 const RevenueDashboard = () => {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const [selectedPeriod, setSelectedPeriod] = useState('mtd') // month-to-date
   const [isLoading, setIsLoading] = useState(true)
   const [revenueData, setRevenueData] = useState<RevenueData | null>(null)

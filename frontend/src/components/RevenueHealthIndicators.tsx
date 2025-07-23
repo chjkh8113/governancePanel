@@ -119,7 +119,7 @@ const RevenueHealthIndicators = ({ healthIndicators, isLoading }: RevenueHealthI
       icon: Percent,
       color: 'text-blue-600',
       trend: 2.3,
-      status: getEfficiencyStatus(healthIndicators.collectionEfficiency)
+      status: getEfficiencyStatus(healthIndicators.collectionEfficiency) as 'good' | 'warning' | 'critical'
     },
     {
       title: t('revenue.health.onTimePayments'),
@@ -127,7 +127,7 @@ const RevenueHealthIndicators = ({ healthIndicators, isLoading }: RevenueHealthI
       icon: Clock,
       color: 'text-green-600',
       trend: -1.5,
-      status: getPaymentStatus(healthIndicators.onTimePaymentRate)
+      status: getPaymentStatus(healthIndicators.onTimePaymentRate) as 'good' | 'warning' | 'critical'
     },
     {
       title: t('revenue.health.avgDaysToPayment'),
@@ -135,7 +135,7 @@ const RevenueHealthIndicators = ({ healthIndicators, isLoading }: RevenueHealthI
       icon: Activity,
       color: 'text-indigo-600',
       trend: -5.2,
-      status: getDaysStatus(healthIndicators.avgDaysToPayment)
+      status: getDaysStatus(healthIndicators.avgDaysToPayment) as 'good' | 'warning' | 'critical'
     },
     {
       title: t('revenue.health.mrrQuality'),
@@ -144,7 +144,7 @@ const RevenueHealthIndicators = ({ healthIndicators, isLoading }: RevenueHealthI
       icon: TrendingUp,
       color: 'text-purple-600',
       trend: 3.7,
-      status: getEfficiencyStatus(healthIndicators.mrrQualityScore)
+      status: getEfficiencyStatus(healthIndicators.mrrQualityScore) as 'good' | 'warning' | 'critical'
     }
   ]
 
