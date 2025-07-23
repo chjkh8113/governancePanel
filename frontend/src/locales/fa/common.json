@@ -621,7 +621,18 @@
       "monthToDate": "از ابتدای ماه",
       "quarterProgress": "پیشرفت فصلی",
       "yearOverYear": "سال به سال",
-      "insights": "بینش‌های سریع"
+      "insights": "بینش‌های سریع",
+      "current": "فعلی",
+      "previous": "قبلی",
+      "change": "تغییر",
+      "vs": "در مقابل",
+      "bestPerforming": "بهترین عملکرد: {{period}}",
+      "strongYearGrowth": "رشد قوی سال به سال",
+      "weeklyDecline": "کاهش درآمد هفتگی",
+      "quarterOnTrack": "عملکرد فصلی در مسیر درست",
+      "overallTrend": "روند کلی",
+      "outOf": "از",
+      "periodsPositive": "دوره رشد مثبت"
     }
   }
 }

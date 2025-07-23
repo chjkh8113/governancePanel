@@ -5,6 +5,7 @@ import RevenuePerformanceCard from '../components/RevenuePerformanceCard'
 import DailyRevenueChart from '../components/DailyRevenueChart'
 import RevenueBreakdown from '../components/RevenueBreakdown'
 import RevenueHealthIndicators from '../components/RevenueHealthIndicators'
+import ComparativePerformance from '../components/ComparativePerformance'
 import { fetchRevenueData, RevenueMetrics, DailyRevenue, HealthIndicators, ComparativeMetrics } from '../services/mockRevenueData'
 
 interface RevenueData {
@@ -107,20 +108,10 @@ const RevenueDashboard = () => {
 
         {/* Comparative Performance - 6 columns */}
         <div className="lg:col-span-6">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 className="text-lg font-semibold mb-4">
-              {t('revenue.comparative.title')}
-            </h2>
-            {isLoading ? (
-              <div className="animate-pulse space-y-3">
-                <div className="h-4 bg-gray-200 rounded"></div>
-                <div className="h-4 bg-gray-200 rounded"></div>
-                <div className="h-4 bg-gray-200 rounded"></div>
-              </div>
-            ) : (
-              <div>Comparative Performance Content</div>
-            )}
-          </div>
+          <ComparativePerformance
+            comparativeMetrics={revenueData?.comparativeMetrics || {} as ComparativeMetrics}
+            isLoading={isLoading}
+          />
         </div>
       </div>
     </div>

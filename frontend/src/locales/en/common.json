@@ -587,7 +587,18 @@
       "monthToDate": "Month to Date",
       "quarterProgress": "Quarter Progress", 
       "yearOverYear": "Year over Year",
-      "insights": "Quick Insights"
+      "insights": "Quick Insights",
+      "current": "Current",
+      "previous": "Previous",
+      "change": "Change",
+      "vs": "vs",
+      "bestPerforming": "Best performing: {{period}}",
+      "strongYearGrowth": "Strong year-over-year growth",
+      "weeklyDecline": "Weekly revenue declining",
+      "quarterOnTrack": "Quarter performance on track",
+      "overallTrend": "Overall Trend",
+      "outOf": "out of",
+      "periodsPositive": "periods showing growth"
     }
   }
 }
