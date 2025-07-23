@@ -78,7 +78,7 @@ describe('App', () => {
     expect(screen.getByText('Server Farm A')).toBeInTheDocument()
     expect(screen.getByText('New York')).toBeInTheDocument()
     // Check for the complete text including number
-    const taskElement = screen.getByText((content, element) => {
+    const taskElement = screen.getByText((_content, element) => {
       return element?.textContent === '12 tasks'
     })
     expect(taskElement).toBeInTheDocument()
