@@ -59,13 +59,23 @@ export interface ServicePerformer {
 }
 
 export interface TrendData {
-  month: string
-  [serviceId: string]: number | string // Dynamic service IDs
+  date: string
+  vps: number
+  storage: number
+  networking: number
+  backup: number
+  managed: number
+  total: number
 }
 
 export interface ForecastData {
-  month: string
-  forecast: number
+  date: string
+  vps: number
+  storage: number
+  networking: number
+  backup: number
+  managed: number
+  total: number
   lowerBound: number
   upperBound: number
   confidence: number
@@ -354,34 +364,53 @@ export const fetchSalesData = async (_period: string, _filters: any): Promise<Sa
   // Revenue Trends (12 months)
   const revenueTrends: TrendData[] = []
   for (let i = 11; i >= 0; i--) {
-    const month = new Date(now.getFullYear(), now.getMonth() - i, 1)
-    const monthName = month.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+    const date = new Date(now.getFullYear(), now.getMonth() - i, 15)
+    
+    const vps = 1000000 + Math.random() * 300000 + (11 - i) * 20000
+    const storage = 800000 + Math.random() * 100000 - (11 - i) * 5000
+    const networking = 500000 + Math.random() * 200000 + (11 - i) * 15000
+    const backup = 400000 + Math.random() * 50000
+    const managed = 200000 + Math.random() * 100000 + (11 - i) * 15000
     
     const trend: TrendData = {
-      month: monthName,
-      vps: 1000000 + Math.random() * 300000 + (11 - i) * 20000,
-      storage: 800000 + Math.random() * 100000 - (11 - i) * 5000,
-      networking: 500000 + Math.random() * 200000 + (11 - i) * 15000,
-      backup: 400000 + Math.random() * 50000,
-      managed: 200000 + Math.random() * 100000 + (11 - i) * 15000
+      date: date.toISOString().split('T')[0],
+      vps,
+      storage,
+      networking,
+      backup,
+      managed,
+      total: vps + storage + networking + backup + managed
     }
     
     revenueTrends.push(trend)
   }
 
-  // Forecast (next 3 months)
+  // Forecast (next 30 days)
   const forecast: ForecastData[] = []
-  for (let i = 1; i <= 3; i++) {
-    const month = new Date(now.getFullYear(), now.getMonth() + i, 1)
-    const monthName = month.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
-    const baseRevenue = total + (i * 50000)
+  const lastTrend = revenueTrends[revenueTrends.length - 1]
+  
+  for (let i = 1; i <= 30; i++) {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i)
+    const growthFactor = 1 + (0.001 * i) // 0.1% daily growth
+    
+    const vps = lastTrend.vps * growthFactor + (Math.random() - 0.5) * 50000
+    const storage = lastTrend.storage * growthFactor + (Math.random() - 0.5) * 30000
+    const networking = lastTrend.networking * growthFactor + (Math.random() - 0.5) * 40000
+    const backup = lastTrend.backup * (1 + (Math.random() - 0.5) * 0.02)
+    const managed = lastTrend.managed * growthFactor + (Math.random() - 0.5) * 20000
+    const total = vps + storage + networking + backup + managed
     
     forecast.push({
-      month: monthName,
-      forecast: baseRevenue,
-      lowerBound: baseRevenue * 0.9,
-      upperBound: baseRevenue * 1.1,
-      confidence: 85 - (i * 5)
+      date: date.toISOString().split('T')[0],
+      vps,
+      storage,
+      networking,
+      backup,
+      managed,
+      total,
+      upperBound: total * 1.1,
+      lowerBound: total * 0.9,
+      confidence: 90 - (i * 0.5)
     })
   }
 

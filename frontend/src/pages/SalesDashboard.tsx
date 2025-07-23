@@ -8,6 +8,7 @@ import ServiceGrowthMatrix from '../components/sales/ServiceGrowthMatrix'
 import MonthlyRevenueComparison from '../components/sales/MonthlyRevenueComparison'
 import ServicePerformanceHeatmap from '../components/sales/ServicePerformanceHeatmap'
 import PerformersPanel from '../components/sales/PerformersPanel'
+import ServiceRevenueTrends from '../components/sales/ServiceRevenueTrends'
 
 const SalesDashboard = () => {
   const { t } = useTranslation()
@@ -220,6 +221,13 @@ const SalesDashboard = () => {
             <PerformersPanel
               topPerformers={salesData?.topPerformers || []}
               underPerformers={salesData?.underPerformers || []}
+              isLoading={isLoading}
+            />
+            
+            {/* Service Revenue Trends & Forecasting */}
+            <ServiceRevenueTrends
+              trendData={salesData?.revenueTrends || []}
+              forecastData={salesData?.forecast || []}
               isLoading={isLoading}
             />
           </>
