@@ -71,8 +71,8 @@ const EmployeeEntryChart = ({ className = "" }: EmployeeEntryChartProps) => {
       {/* Monthly Data Summary */}
       <div className="space-y-2">
         <h4 className="text-sm font-medium text-gray-700 mb-2">{t('common.employeeEntryChart.subtitle')}</h4>
-        {monthlyData.slice(-3).reverse().map((month) => (
-          <div key={month.month} className="flex items-center justify-between text-sm border-b border-gray-100 pb-2">
+        {monthlyData.slice(-3).reverse().map((month, index) => (
+          <div key={`month-${index}`} className="flex items-center justify-between text-sm border-b border-gray-100 pb-2">
             <span className="text-gray-600">{t(month.monthKey)}</span>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1">

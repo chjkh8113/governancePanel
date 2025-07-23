@@ -75,6 +75,8 @@ describe('App', () => {
     render(<App />)
     expect(screen.getByText('Server Farm A')).toBeInTheDocument()
     expect(screen.getByText('New York')).toBeInTheDocument()
-    expect(screen.getByText('12 tasks')).toBeInTheDocument()
+    // Check for the number and text separately since they're rendered as separate elements
+    expect(screen.getByText('12')).toBeInTheDocument()
+    expect(screen.getByText('tasks')).toBeInTheDocument()
   })
 })
