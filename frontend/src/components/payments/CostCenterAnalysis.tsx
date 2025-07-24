@@ -100,7 +100,7 @@ const CostCenterAnalysis: React.FC<CostCenterAnalysisProps> = ({ data }) => {
         }
       },
       y: {
-        position: isRTL ? 'right' : 'left',
+        position: (isRTL ? 'right' : 'left') as const,
         ticks: {
           callback: (value: any) => formatCurrency(value),
           font: {

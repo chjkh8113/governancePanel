@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { format } from 'date-fns';
-import { fa, enUS } from 'date-fns/locale';
 import { mockPaymentsData } from '../services/mockPaymentsData';
 import ExpenseOverview from '../components/payments/ExpenseOverview';
 import ExpenseCategoryBreakdown from '../components/payments/ExpenseCategoryBreakdown';

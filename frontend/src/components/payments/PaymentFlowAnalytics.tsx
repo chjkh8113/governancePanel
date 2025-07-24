@@ -135,7 +135,7 @@ const PaymentFlowAnalytics: React.FC<PaymentFlowAnalyticsProps> = ({ data }) => 
         }
       },
       y: {
-        position: isRTL ? 'right' : 'left',
+        position: (isRTL ? 'right' : 'left') as const,
         stacked: true,
         ticks: {
           callback: (value: any) => formatCurrency(value),

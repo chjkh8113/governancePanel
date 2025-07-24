@@ -14,7 +14,7 @@ import { LanguageProvider } from './contexts/LanguageContext'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { ErrorProvider } from './contexts/ErrorContext'
 import { useError } from './hooks/useError'
-import { ApplicationErrorBoundary } from './components/ErrorBoundary'
+import { ApplicationErrorBoundary, PageErrorBoundary } from './components/ErrorBoundary'
 import { setGlobalErrorHandler } from './services/api'
 import './config/i18n.config'
 
@@ -57,15 +57,51 @@ function App() {
                 <MainLayout>
                   <Routes>
                     <Route path="/" element={<Navigate to="/home" replace />} />
-                    <Route path="/home" element={<HomePage />} />
-                    <Route path="/main-menu/current-status-historical-reports" element={<CurrentStatusHistoricalReports />} />
-                    <Route path="/main-menu/customers" element={<CustomerAnalyticsDashboard />} />
-                    <Route path="/main-menu/revenue" element={<RevenueDashboard />} />
-                    <Route path="/main-menu/services" element={<ServicesDashboard />} />
-                    <Route path="/main-menu/sales" element={<SalesDashboard />} />
-                    <Route path="/main-menu/top-customers" element={<TopCustomersDashboard />} />
-                    <Route path="/main-menu/total-revenue" element={<TotalRevenueDashboard />} />
-                    <Route path="/main-menu/payments" element={<PaymentsDashboard />} />
+                    <Route path="/home" element={
+                      <PageErrorBoundary>
+                        <HomePage />
+                      </PageErrorBoundary>
+                    } />
+                    <Route path="/main-menu/current-status-historical-reports" element={
+                      <PageErrorBoundary>
+                        <CurrentStatusHistoricalReports />
+                      </PageErrorBoundary>
+                    } />
+                    <Route path="/main-menu/customers" element={
+                      <PageErrorBoundary>
+                        <CustomerAnalyticsDashboard />
+                      </PageErrorBoundary>
+                    } />
+                    <Route path="/main-menu/revenue" element={
+                      <PageErrorBoundary>
+                        <RevenueDashboard />
+                      </PageErrorBoundary>
+                    } />
+                    <Route path="/main-menu/services" element={
+                      <PageErrorBoundary>
+                        <ServicesDashboard />
+                      </PageErrorBoundary>
+                    } />
+                    <Route path="/main-menu/sales" element={
+                      <PageErrorBoundary>
+                        <SalesDashboard />
+                      </PageErrorBoundary>
+                    } />
+                    <Route path="/main-menu/top-customers" element={
+                      <PageErrorBoundary>
+                        <TopCustomersDashboard />
+                      </PageErrorBoundary>
+                    } />
+                    <Route path="/main-menu/total-revenue" element={
+                      <PageErrorBoundary>
+                        <TotalRevenueDashboard />
+                      </PageErrorBoundary>
+                    } />
+                    <Route path="/main-menu/payments" element={
+                      <PageErrorBoundary>
+                        <PaymentsDashboard />
+                      </PageErrorBoundary>
+                    } />
                   </Routes>
                 </MainLayout>
               </Router>
