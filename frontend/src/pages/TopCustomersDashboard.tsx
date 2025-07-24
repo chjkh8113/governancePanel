@@ -175,6 +175,7 @@ const TopCustomersDashboard = () => {
             className={`p-2 transition-colors ${
               showFilters ? 'text-interactive-primary bg-bg-accent' : 'text-text-secondary hover:text-text-primary'
             }`}
+            title={t('topCustomers.filters.toggle')}
             aria-label="Toggle filters"
             aria-expanded={showFilters}
             aria-controls="filters-panel"
