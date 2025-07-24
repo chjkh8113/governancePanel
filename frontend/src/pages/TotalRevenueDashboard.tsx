@@ -16,6 +16,9 @@ import {
 import RevenueSummaryDashboard from '../components/revenue/RevenueSummaryDashboard'
 import RevenueStreamBreakdown from '../components/revenue/RevenueStreamBreakdown'
 import RevenueTrendAnalytics from '../components/revenue/RevenueTrendAnalytics'
+import GeographicRevenueDistribution from '../components/revenue/GeographicRevenueDistribution'
+import RevenueQualityMetrics from '../components/revenue/RevenueQualityMetrics'
+import RealtimeRevenueMonitor from '../components/revenue/RealtimeRevenueMonitor'
 
 const TotalRevenueDashboard = () => {
   const { t } = useTranslation()
@@ -256,7 +259,14 @@ const TotalRevenueDashboard = () => {
             {/* Revenue Trend Analytics */}
             <RevenueTrendAnalytics data={data.trends} period={selectedPeriod} isLoading={isLoading} />
             
-            {/* Other components will be added here */}
+            {/* Geographic Revenue Distribution */}
+            <GeographicRevenueDistribution data={data.geographic} isLoading={isLoading} />
+            
+            {/* Revenue Quality Metrics */}
+            <RevenueQualityMetrics data={data.quality} isLoading={isLoading} />
+            
+            {/* Real-time Revenue Monitor */}
+            <RealtimeRevenueMonitor transactions={data.realtimeTransactions} isLoading={isLoading} />
           </div>
         )}
       </div>

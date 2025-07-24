@@ -703,6 +703,85 @@
       "seasonalityNote": "فصل اوج شناسایی شد - برای مدیریت تقاضای افزایش یافته، افزایش منابع را در نظر بگیرید"
     }
   },
+  "totalRevenue": {
+    "geographic": {
+      "title": "توزیع جغرافیایی درآمد",
+      "legend": "شدت درآمد",
+      "high": "بالا",
+      "medium": "متوسط", 
+      "low": "پایین",
+      "selectRegion": "برای مشاهده جزئیات، یک منطقه را انتخاب کنید",
+      "revenue": "درآمد",
+      "ofTotal": "از کل",
+      "growth": "نرخ رشد",
+      "customers": "مشتریان",
+      "penetration": "نفوذ بازار",
+      "topCities": "شهرهای برتر",
+      "region": "منطقه",
+      "share": "سهم",
+      "provinces": {
+        "tehran": "تهران",
+        "isfahan": "اصفهان",
+        "fars": "فارس",
+        "khorasanRazavi": "خراسان رضوی",
+        "khuzestan": "خوزستان",
+        "azerbaijanEast": "آذربایجان شرقی",
+        "mazandaran": "مازندران",
+        "gilan": "گیلان",
+        "kerman": "کرمان",
+        "yazd": "یزد"
+      }
+    },
+    "quality": {
+      "title": "معیارهای کیفیت درآمد",
+      "revenueComposition": "ترکیب درآمد",
+      "recurring": "تکرارشونده",
+      "nonRecurring": "غیرتکراری",
+      "predictabilityScore": "امتیاز قابل پیش‌بینی بودن",
+      "customerConcentration": "تمرکز مشتری",
+      "top10": "۱۰٪ برتر",
+      "top20": "۲۰٪ برتر",
+      "others": "سایر",
+      "top10Revenue": "درآمد ۱۰٪ برتر",
+      "concentrationRisk": "ریسک تمرکز",
+      "revenuePerSegment": "درآمد به تفکیک بخش",
+      "segments": {
+        "enterprise": "سازمانی",
+        "midmarket": "بازار میانی",
+        "smb": "کسب‌وکار کوچک"
+      },
+      "retentionMetrics": "معیارهای حفظ مشتری",
+      "grossRetention": "نرخ حفظ ناخالص",
+      "netRetention": "نرخ حفظ خالص",
+      "churnImpact": "تأثیر ریزش",
+      "contractValueDistribution": "توزیع ارزش قرارداد",
+      "ofContracts": "از قراردادها",
+      "riskLevel": "سطح ریسک",
+      "low": "پایین",
+      "medium": "متوسط",
+      "high": "بالا"
+    },
+    "realtime": {
+      "title": "مانیتور درآمد لحظه‌ای",
+      "hourlyAccumulation": "مجموع ساعتی",
+      "dailyProgress": "پیشرفت روزانه",
+      "peakHour": "ساعت اوج",
+      "transactionFeed": "فید تراکنش‌ها",
+      "live": "زنده",
+      "alert": "هشدار",
+      "status": {
+        "completed": "تکمیل شده",
+        "pending": "در انتظار",
+        "failed": "ناموفق"
+      },
+      "paymentGateway": "درگاه پرداخت",
+      "apiStatus": "وضعیت API",
+      "operational": "فعال",
+      "healthy": "سالم",
+      "avgProcessingTime": "میانگین زمان پردازش",
+      "successRate": "نرخ موفقیت"
+    }
+  },
   "topCustomers": {
     "dashboard": {
       "title": "داشبورد مشتریان برتر",

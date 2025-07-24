@@ -72,12 +72,12 @@ const RevenueTrendAnalytics = ({ data, period, isLoading }: RevenueTrendAnalytic
     return Math.min(...data.map(item => item.revenue))
   }
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ color: string; name: string; value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-bg-secondary p-4 rounded-lg shadow-lg border border-border-primary">
           <p className="font-semibold text-text-primary mb-2">{label}</p>
-          {payload.map((entry: any, index: number) => (
+          {payload.map((entry, index) => (
             <div key={index} className="text-sm">
               <span style={{ color: entry.color }}>{entry.name}: </span>
               <span className="font-medium">{formatCurrency(entry.value)}</span>

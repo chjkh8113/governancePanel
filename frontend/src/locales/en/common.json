@@ -669,6 +669,85 @@
       "seasonalityNote": "Peak season detected - consider scaling resources to handle increased demand"
     }
   },
+  "totalRevenue": {
+    "geographic": {
+      "title": "Geographic Revenue Distribution",
+      "legend": "Revenue Intensity",
+      "high": "High",
+      "medium": "Medium", 
+      "low": "Low",
+      "selectRegion": "Select a region to view details",
+      "revenue": "Revenue",
+      "ofTotal": "of total",
+      "growth": "Growth Rate",
+      "customers": "Customers",
+      "penetration": "Market Penetration",
+      "topCities": "Top Cities",
+      "region": "Region",
+      "share": "Share",
+      "provinces": {
+        "tehran": "Tehran",
+        "isfahan": "Isfahan",
+        "fars": "Fars",
+        "khorasanRazavi": "Khorasan Razavi",
+        "khuzestan": "Khuzestan",
+        "azerbaijanEast": "East Azerbaijan",
+        "mazandaran": "Mazandaran",
+        "gilan": "Gilan",
+        "kerman": "Kerman",
+        "yazd": "Yazd"
+      }
+    },
+    "quality": {
+      "title": "Revenue Quality Metrics",
+      "revenueComposition": "Revenue Composition",
+      "recurring": "Recurring",
+      "nonRecurring": "Non-Recurring",
+      "predictabilityScore": "Predictability Score",
+      "customerConcentration": "Customer Concentration",
+      "top10": "Top 10%",
+      "top20": "Top 20%",
+      "others": "Others",
+      "top10Revenue": "Top 10% Revenue",
+      "concentrationRisk": "Concentration Risk",
+      "revenuePerSegment": "Revenue per Segment",
+      "segments": {
+        "enterprise": "Enterprise",
+        "midmarket": "Mid-Market",
+        "smb": "SMB"
+      },
+      "retentionMetrics": "Retention Metrics",
+      "grossRetention": "Gross Retention",
+      "netRetention": "Net Retention",
+      "churnImpact": "Churn Impact",
+      "contractValueDistribution": "Contract Value Distribution",
+      "ofContracts": "of contracts",
+      "riskLevel": "Risk Level",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "realtime": {
+      "title": "Real-time Revenue Monitor",
+      "hourlyAccumulation": "Hourly Total",
+      "dailyProgress": "Daily Progress",
+      "peakHour": "Peak Hour",
+      "transactionFeed": "Transaction Feed",
+      "live": "Live",
+      "alert": "Alert",
+      "status": {
+        "completed": "Completed",
+        "pending": "Pending",
+        "failed": "Failed"
+      },
+      "paymentGateway": "Payment Gateway",
+      "apiStatus": "API Status",
+      "operational": "Operational",
+      "healthy": "Healthy",
+      "avgProcessingTime": "Avg Processing Time",
+      "successRate": "Success Rate"
+    }
+  },
   "topCustomers": {
     "dashboard": {
       "title": "Top Customers Dashboard",
