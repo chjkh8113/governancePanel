@@ -87,12 +87,19 @@ CORS is configured to allow all origins in development.
 **Important**: If GitHub Actions fails but tests pass locally, check for:
 1. **ESLint warnings**: The CI uses `--max-warnings 0`, so ANY warning will fail the build
 2. **TypeScript strict types**: Avoid using `any` type, even in test files
-3. **Common fixes**:
+3. **Test timeouts**: Tests may hang in CI due to different environment behavior
+4. **Common fixes**:
    - Replace `any` with `Record<string, unknown>` or appropriate types
    - Prefix unused parameters with underscore (e.g., `_options`)
    - Run `npm run lint` locally to catch issues before pushing
+   - Add timeouts to CI workflow steps: `timeout-minutes: 10`
+   - Add test timeouts in vite.config.ts: `testTimeout: 30000`
+   - Add specific timeouts to waitFor calls: `waitFor(..., { timeout: 5000 })`
 
-**Lesson learned**: What may appear as "environment-specific" CI failures are often strict linting/type checking rules that aren't immediately obvious locally.
+**Lessons learned**: 
+- What may appear as "environment-specific" CI failures are often strict linting/type checking rules that aren't immediately obvious locally.
+- Tests that work locally may hang in CI due to async operations or component rendering issues. Always add appropriate timeouts.
+- Missing data-testid attributes can cause test failures. Ensure all components have proper test identifiers.
 
 ## Lessons Learned from Issue #65 Implementation
 
