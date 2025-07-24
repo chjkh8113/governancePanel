@@ -152,3 +152,29 @@ await waitFor(() => {
 **Pattern**: All user-facing strings should use translation keys.
 **Structure**: Organize translations by feature/component for maintainability.
 **Testing**: Mock i18n in tests to return keys as values for predictable assertions.
+
+## Merge Conflict Resolution Patterns
+
+### 1. Route Conflicts
+**Issue**: Multiple PRs may add routes to the same path.
+**Example**: Both PR #62 (Services Dashboard) and PR #65 (Top Customers) initially tried to use `/main-menu/services`.
+**Solution**: 
+- Analyze which component should handle the route based on feature requirements
+- Create unique paths when both features are needed
+- In this case: ServicesDashboard kept `/main-menu/services`, TopCustomersDashboard uses `/main-menu/top-customers`
+
+### 2. Translation File Conflicts
+**Pattern**: Common when multiple features add translations simultaneously.
+**Resolution Strategy**:
+- Always merge both sets of translations
+- Maintain proper JSON structure and nesting
+- Keep translations organized by feature (e.g., topCustomers, services, sales)
+- Validate JSON syntax after merge
+
+### 3. Component Version Conflicts
+**Issue**: Same component implemented differently in different branches.
+**Example**: SalesDashboard had simple version in one branch, full-featured in another.
+**Resolution**: 
+- Generally keep the more advanced/complete version
+- Ensure all imports and dependencies are available
+- Test that the chosen version works with both feature sets
