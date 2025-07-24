@@ -49,7 +49,16 @@ const ServiceTypeDistribution = ({ serviceTypes, isLoading }: ServiceTypeDistrib
     return null
   }
 
-  const CustomLabel = (props: any) => {
+  interface CustomLabelProps {
+    cx?: number
+    cy?: number
+    midAngle?: number
+    innerRadius?: number
+    outerRadius?: number
+    percent?: number
+  }
+
+  const CustomLabel = (props: CustomLabelProps) => {
     const { cx, cy, midAngle, innerRadius, outerRadius, percent } = props
     if (!cx || !cy || midAngle === undefined || !innerRadius || !outerRadius || percent === undefined) {
       return null
