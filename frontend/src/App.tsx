@@ -7,6 +7,8 @@ import CustomerAnalyticsDashboard from './pages/CustomerAnalyticsDashboard'
 import RevenueDashboard from './pages/RevenueDashboard'
 import ServicesDashboard from './pages/ServicesDashboard'
 import SalesDashboard from './pages/SalesDashboard'
+import TopCustomersDashboard from './pages/TopCustomersDashboard'
+import TotalRevenueDashboard from './pages/TotalRevenueDashboard'
 import { LanguageProvider } from './contexts/LanguageContext'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { ErrorProvider } from './contexts/ErrorContext'
@@ -60,6 +62,8 @@ function App() {
                     <Route path="/main-menu/revenue" element={<RevenueDashboard />} />
                     <Route path="/main-menu/services" element={<ServicesDashboard />} />
                     <Route path="/main-menu/sales" element={<SalesDashboard />} />
+                    <Route path="/main-menu/top-customers" element={<TopCustomersDashboard />} />
+                    <Route path="/main-menu/total-revenue" element={<TotalRevenueDashboard />} />
                   </Routes>
                 </MainLayout>
               </Router>

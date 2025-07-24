@@ -41,11 +41,11 @@ const ServicesDashboard = () => {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+          <h1 className="text-2xl font-bold text-text-primary flex items-center gap-2">
             <Server className="text-blue-600" size={28} />
             {t('services.dashboard.title')}
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-text-secondary mt-1">
             {t('services.dashboard.subtitle')}
           </p>
         </div>
@@ -55,7 +55,7 @@ const ServicesDashboard = () => {
           <select
             value={selectedPeriod}
             onChange={(e) => setSelectedPeriod(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-4 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
           >
             <option value="current">{t('services.periods.current')}</option>
             <option value="monthly">{t('services.periods.monthly')}</option>
@@ -66,7 +66,7 @@ const ServicesDashboard = () => {
           <button 
             onClick={() => setShowFilters(!showFilters)}
             className={`p-2 transition-colors ${
-              showFilters ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:text-gray-900'
+              showFilters ? 'text-interactive-primary bg-bg-accent' : 'text-text-secondary hover:text-text-primary'
             }`}
           >
             <Filter size={20} />
@@ -76,16 +76,16 @@ const ServicesDashboard = () => {
 
       {/* Filters Panel */}
       {showFilters && (
-        <div className="bg-gray-50 rounded-lg p-4 mb-6 border border-gray-200">
+        <div className="bg-bg-secondary rounded-lg p-4 mb-6 border border-border-primary">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('services.filters.serviceType')}
               </label>
               <select
                 value={filters.serviceType}
                 onChange={(e) => setFilters({ ...filters, serviceType: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               >
                 <option value="all">{t('services.filters.allTypes')}</option>
                 <option value="vps">{t('services.distribution.types.vps')}</option>
@@ -97,13 +97,13 @@ const ServicesDashboard = () => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('services.filters.status')}
               </label>
               <select
                 value={filters.status}
                 onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               >
                 <option value="all">{t('services.filters.allStatuses')}</option>
                 <option value="running">{t('services.summary.running')}</option>
@@ -113,13 +113,13 @@ const ServicesDashboard = () => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('services.filters.ageGroup')}
               </label>
               <select
                 value={filters.ageGroup}
                 onChange={(e) => setFilters({ ...filters, ageGroup: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               >
                 <option value="all">{t('services.filters.allAges')}</option>
                 <option value="new">{t('services.lifecycle.age.new')}</option>

@@ -45,11 +45,11 @@ const SalesDashboard = () => {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+          <h1 className="text-2xl font-bold text-text-primary flex items-center gap-2">
             <TrendingUp className="text-blue-600" size={28} />
             {t('sales.dashboard.title')}
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-text-secondary mt-1">
             {t('sales.dashboard.subtitle')}
           </p>
         </div>
@@ -59,7 +59,7 @@ const SalesDashboard = () => {
           <select
             value={selectedPeriod}
             onChange={(e) => setSelectedPeriod(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-4 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
           >
             <option value="current">{t('sales.periods.current')}</option>
             <option value="monthly">{t('sales.periods.monthly')}</option>
@@ -70,13 +70,13 @@ const SalesDashboard = () => {
           <button 
             onClick={() => setShowFilters(!showFilters)}
             className={`p-2 transition-colors ${
-              showFilters ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:text-gray-900'
+              showFilters ? 'text-interactive-primary bg-bg-accent' : 'text-text-secondary hover:text-text-primary'
             }`}
           >
             <Filter size={20} />
           </button>
 
-          <button className="p-2 text-gray-600 hover:text-gray-900">
+          <button className="p-2 text-text-secondary hover:text-text-primary">
             <Download size={20} />
           </button>
         </div>
@@ -84,16 +84,16 @@ const SalesDashboard = () => {
 
       {/* Filters Panel */}
       {showFilters && (
-        <div className="bg-gray-50 rounded-lg p-4 mb-6 border border-gray-200">
+        <div className="bg-bg-secondary rounded-lg p-4 mb-6 border border-border-primary">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('sales.filters.serviceType')}
               </label>
               <select
                 value={filters.serviceType}
                 onChange={(e) => setFilters({ ...filters, serviceType: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               >
                 <option value="all">{t('sales.filters.allServices')}</option>
                 <option value="vps">{t('sales.services.vps')}</option>
@@ -105,13 +105,13 @@ const SalesDashboard = () => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('sales.filters.revenueRange')}
               </label>
               <select
                 value={filters.revenueRange}
                 onChange={(e) => setFilters({ ...filters, revenueRange: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               >
                 <option value="all">{t('sales.filters.allRanges')}</option>
                 <option value="0-100k">{t('sales.filters.range0to100k')}</option>
@@ -122,13 +122,13 @@ const SalesDashboard = () => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('sales.filters.growthRate')}
               </label>
               <select
                 value={filters.growthRate}
                 onChange={(e) => setFilters({ ...filters, growthRate: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               >
                 <option value="all">{t('sales.filters.allGrowth')}</option>
                 <option value="negative">{t('sales.filters.declining')}</option>
@@ -139,13 +139,13 @@ const SalesDashboard = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('sales.filters.dateRange')}
               </label>
               <select
                 value={filters.dateRange}
                 onChange={(e) => setFilters({ ...filters, dateRange: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               >
                 <option value="last7days">{t('sales.filters.last7days')}</option>
                 <option value="last30days">{t('sales.filters.last30days')}</option>

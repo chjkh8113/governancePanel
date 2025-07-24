@@ -45,12 +45,12 @@ const RevenueQualityMetrics = ({ metrics, isLoading }: RevenueQualityMetricsProp
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-200 rounded w-1/2 mb-6"></div>
+          <div className="h-6 bg-bg-tertiary rounded w-1/2 mb-6"></div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[...Array(9)].map((_, i) => (
-              <div key={i} className="h-32 bg-gray-200 rounded-lg"></div>
+              <div key={i} className="h-32 bg-bg-tertiary rounded-lg"></div>
             ))}
           </div>
         </div>
@@ -179,16 +179,16 @@ const RevenueQualityMetrics = ({ metrics, isLoading }: RevenueQualityMetricsProp
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+        <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
           <ShieldCheck className="text-blue-600" size={20} />
           {t('sales.quality.title')}
         </h2>
         
         {/* Overall Health Score */}
         <div className="flex items-center gap-3">
-          <span className="text-sm text-gray-600">{t('sales.quality.healthScore')}:</span>
+          <span className="text-sm text-text-secondary">{t('sales.quality.healthScore')}:</span>
           <div className="flex items-center gap-2">
             <div className="relative w-16 h-16">
               <svg className="w-16 h-16 transform -rotate-90">
@@ -234,7 +234,7 @@ const RevenueQualityMetrics = ({ metrics, isLoading }: RevenueQualityMetricsProp
               <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <Icon className={metric.textColor} size={20} />
-                  <h3 className="text-sm font-medium text-gray-900">
+                  <h3 className="text-sm font-medium text-text-primary">
                     {metric.label}
                   </h3>
                 </div>
@@ -265,10 +265,10 @@ const RevenueQualityMetrics = ({ metrics, isLoading }: RevenueQualityMetricsProp
               </p>
               
               {metric.ratio && (
-                <p className="text-xs text-gray-600 mb-2">{metric.ratio}</p>
+                <p className="text-xs text-text-secondary mb-2">{metric.ratio}</p>
               )}
               
-              <p className="text-xs text-gray-600">
+              <p className="text-xs text-text-secondary">
                 {metric.description}
               </p>
             </div>
@@ -277,8 +277,8 @@ const RevenueQualityMetrics = ({ metrics, isLoading }: RevenueQualityMetricsProp
       </div>
 
       {/* Key Insights */}
-      <div className="border-t border-gray-200 pt-6">
-        <h3 className="text-sm font-medium text-gray-900 mb-4">
+      <div className="border-t border-border-primary pt-6">
+        <h3 className="text-sm font-medium text-text-primary mb-4">
           {t('sales.quality.keyInsights')}
         </h3>
         

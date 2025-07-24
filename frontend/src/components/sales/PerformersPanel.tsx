@@ -93,12 +93,12 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
     return (
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {[1, 2].map(i => (
-          <div key={i} className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+          <div key={i} className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
             <div className="animate-pulse">
-              <div className="h-6 bg-gray-200 rounded w-1/2 mb-4"></div>
+              <div className="h-6 bg-bg-tertiary rounded w-1/2 mb-4"></div>
               <div className="space-y-3">
                 {[1, 2, 3, 4, 5].map(j => (
-                  <div key={j} className="h-16 bg-gray-200 rounded"></div>
+                  <div key={j} className="h-16 bg-bg-tertiary rounded"></div>
                 ))}
               </div>
             </div>
@@ -126,8 +126,8 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
             {rank}
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-gray-900">{performer.name}</h4>
-            <p className="text-xs text-gray-600">
+            <h4 className="text-sm font-semibold text-text-primary">{performer.name}</h4>
+            <p className="text-xs text-text-secondary">
               {t(`sales.performers.${performer.metricType}`)}
             </p>
           </div>
@@ -143,14 +143,14 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
             {formatMetric(performer)}
           </p>
           {performer.change !== 0 && (
-            <p className="text-xs text-gray-600 mt-1">
+            <p className="text-xs text-text-secondary mt-1">
               {t('sales.performers.change')}: {getChangeIndicator(performer.change, performer.metricType)}
             </p>
           )}
         </div>
         {performer.metricType === 'revenueAmount' && (
           <div className="text-right">
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-text-secondary">
               {t('sales.performers.impact')}
             </p>
             <p className={`text-sm font-medium ${performer.change > 0 ? 'text-green-600' : 'text-red-600'}`}>
@@ -171,10 +171,10 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Top Performers */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
         <div className="flex items-center gap-2 mb-6">
           <Trophy className="text-yellow-500" size={24} />
-          <h3 className="text-lg font-semibold text-gray-900">
+          <h3 className="text-lg font-semibold text-text-primary">
             {t('sales.performers.topPerformers')}
           </h3>
         </div>
@@ -201,10 +201,10 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
       </div>
 
       {/* Under Performers */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
         <div className="flex items-center gap-2 mb-6">
           <AlertTriangle className="text-red-500" size={24} />
-          <h3 className="text-lg font-semibold text-gray-900">
+          <h3 className="text-lg font-semibold text-text-primary">
             {t('sales.performers.underPerformers')}
           </h3>
         </div>

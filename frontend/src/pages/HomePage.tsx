@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { apiService } from '../services/api'
+import { dataAttrs } from '../utils/dataAttributes'
 import TaskLocationsMap from '../components/TaskLocationsMap'
 import NeedsActionList from '../components/NeedsActionList'
 import TasksOverview from '../components/TasksOverview'
@@ -48,7 +49,7 @@ function HomePage() {
 
 
   return (
-    <div className={`space-y-4 ${isRTL ? 'rtl' : 'ltr'}`}>
+    <div className={`space-y-4 ${isRTL ? 'rtl' : 'ltr'}`} {...dataAttrs({ page: 'home' })}>
       {/* Header Section */}
       <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-4 lg:p-6">
         <div className={`flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6 ${

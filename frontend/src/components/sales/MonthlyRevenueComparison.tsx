@@ -49,20 +49,20 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (
-        <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-200">
-          <p className="text-sm font-semibold text-gray-900 mb-2">{label}</p>
+        <div className="bg-white p-4 rounded-lg shadow-lg border border-border-primary">
+          <p className="text-sm font-semibold text-text-primary mb-2">{label}</p>
           <div className="space-y-2">
             <div className="flex justify-between items-center gap-4">
-              <span className="text-sm text-gray-600">{t('sales.comparison.current')}:</span>
-              <span className="text-sm font-medium text-gray-900">{formatCurrency(data.currentMonth)}</span>
+              <span className="text-sm text-text-secondary">{t('sales.comparison.current')}:</span>
+              <span className="text-sm font-medium text-text-primary">{formatCurrency(data.currentMonth)}</span>
             </div>
             <div className="flex justify-between items-center gap-4">
-              <span className="text-sm text-gray-600">{t('sales.comparison.previous')}:</span>
-              <span className="text-sm font-medium text-gray-900">{formatCurrency(data.previousMonth)}</span>
+              <span className="text-sm text-text-secondary">{t('sales.comparison.previous')}:</span>
+              <span className="text-sm font-medium text-text-primary">{formatCurrency(data.previousMonth)}</span>
             </div>
-            <div className="pt-2 border-t border-gray-200 space-y-1">
+            <div className="pt-2 border-t border-border-primary space-y-1">
               <div className="flex justify-between items-center gap-4">
-                <span className="text-sm text-gray-600">{t('sales.comparison.variance')}:</span>
+                <span className="text-sm text-text-secondary">{t('sales.comparison.variance')}:</span>
                 <span className={`text-sm font-medium ${
                   data.variance >= 0 ? 'text-green-600' : 'text-red-600'
                 }`}>
@@ -70,7 +70,7 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
                 </span>
               </div>
               <div className="flex justify-between items-center gap-4">
-                <span className="text-sm text-gray-600">{t('sales.comparison.change')}:</span>
+                <span className="text-sm text-text-secondary">{t('sales.comparison.change')}:</span>
                 <span className={`text-sm font-medium ${
                   data.variancePercentage >= 0 ? 'text-green-600' : 'text-red-600'
                 }`}>
@@ -78,7 +78,7 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
                 </span>
               </div>
               <div className="flex justify-between items-center gap-4">
-                <span className="text-sm text-gray-600">{t('sales.comparison.contribution')}:</span>
+                <span className="text-sm text-text-secondary">{t('sales.comparison.contribution')}:</span>
                 <span className="text-sm font-medium text-blue-600">
                   {Math.abs(data.contribution).toFixed(1)}%
                 </span>
@@ -100,13 +100,13 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-200 rounded w-1/2 mb-6"></div>
-          <div className="h-80 bg-gray-200 rounded"></div>
+          <div className="h-6 bg-bg-tertiary rounded w-1/2 mb-6"></div>
+          <div className="h-80 bg-bg-tertiary rounded"></div>
           <div className="grid grid-cols-3 gap-4 mt-6">
             {[1, 2, 3].map(i => (
-              <div key={i} className="h-20 bg-gray-200 rounded"></div>
+              <div key={i} className="h-20 bg-bg-tertiary rounded"></div>
             ))}
           </div>
         </div>
@@ -132,9 +132,9 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
   const significantChanges = data.filter(item => Math.abs(item.variancePercentage) > 10)
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+        <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
           <BarChart3 className="text-blue-600" size={20} />
           {t('sales.comparison.title')}
         </h2>
@@ -145,7 +145,7 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
             className={`px-3 py-1 text-sm rounded ${
               viewMode === 'absolute' 
                 ? 'bg-blue-600 text-white' 
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                : 'bg-bg-tertiary text-text-secondary hover:bg-bg-tertiary'
             }`}
           >
             {t('sales.comparison.absolute')}
@@ -155,7 +155,7 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
             className={`px-3 py-1 text-sm rounded ${
               viewMode === 'percentage' 
                 ? 'bg-blue-600 text-white' 
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                : 'bg-bg-tertiary text-text-secondary hover:bg-bg-tertiary'
             }`}
           >
             {t('sales.comparison.percentage')}
@@ -165,16 +165,16 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
 
       {/* Summary Cards */}
       <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-gray-50 rounded-lg p-4">
-          <p className="text-sm text-gray-600 mb-1">{t('sales.comparison.currentTotal')}</p>
-          <p className="text-xl font-bold text-gray-900">{formatCurrency(totalCurrent)}</p>
+        <div className="bg-bg-secondary rounded-lg p-4">
+          <p className="text-sm text-text-secondary mb-1">{t('sales.comparison.currentTotal')}</p>
+          <p className="text-xl font-bold text-text-primary">{formatCurrency(totalCurrent)}</p>
         </div>
-        <div className="bg-gray-50 rounded-lg p-4">
-          <p className="text-sm text-gray-600 mb-1">{t('sales.comparison.previousTotal')}</p>
-          <p className="text-xl font-bold text-gray-900">{formatCurrency(totalPrevious)}</p>
+        <div className="bg-bg-secondary rounded-lg p-4">
+          <p className="text-sm text-text-secondary mb-1">{t('sales.comparison.previousTotal')}</p>
+          <p className="text-xl font-bold text-text-primary">{formatCurrency(totalPrevious)}</p>
         </div>
         <div className={`rounded-lg p-4 ${totalVariance >= 0 ? 'bg-green-50' : 'bg-red-50'}`}>
-          <p className="text-sm text-gray-600 mb-1">{t('sales.comparison.totalVariance')}</p>
+          <p className="text-sm text-text-secondary mb-1">{t('sales.comparison.totalVariance')}</p>
           <p className={`text-xl font-bold ${totalVariance >= 0 ? 'text-green-600' : 'text-red-600'}`}>
             {formatCurrency(totalVariance)}
           </p>
@@ -231,8 +231,8 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
       </div>
 
       {/* Variance Analysis */}
-      <div className="border-t border-gray-200 pt-6">
-        <h3 className="text-sm font-medium text-gray-900 mb-4 flex items-center gap-2">
+      <div className="border-t border-border-primary pt-6">
+        <h3 className="text-sm font-medium text-text-primary mb-4 flex items-center gap-2">
           <Filter size={16} />
           {t('sales.comparison.varianceAnalysis')}
         </h3>
@@ -242,14 +242,14 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
             .sort((a, b) => Math.abs(b.variance) - Math.abs(a.variance))
             .slice(0, 5)
             .map((item) => (
-              <div key={item.category} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+              <div key={item.category} className="flex items-center justify-between p-3 bg-bg-secondary rounded-lg">
                 <div className="flex items-center gap-3">
                   {item.variance >= 0 ? (
                     <TrendingUp className="text-green-600" size={16} />
                   ) : (
                     <TrendingDown className="text-red-600" size={16} />
                   )}
-                  <span className="text-sm font-medium text-gray-900">{item.category}</span>
+                  <span className="text-sm font-medium text-text-primary">{item.category}</span>
                 </div>
                 <div className="text-right">
                   <p className={`text-sm font-semibold ${
@@ -257,7 +257,7 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
                   }`}>
                     {formatCurrency(item.variance)}
                   </p>
-                  <p className="text-xs text-gray-600">
+                  <p className="text-xs text-text-secondary">
                     {t('sales.comparison.contributionTo')}: {Math.abs(item.contribution).toFixed(1)}%
                   </p>
                 </div>

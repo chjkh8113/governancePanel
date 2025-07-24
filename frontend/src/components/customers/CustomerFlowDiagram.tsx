@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Users, UserPlus, UserMinus, TrendingUp } from 'lucide-react';
 
@@ -52,7 +52,7 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
       case 'Upgraded': return 'bg-purple-100 text-purple-700 border-purple-200';
       case 'Suspended': return 'bg-orange-100 text-orange-700 border-orange-200';
       case 'Churned': return 'bg-red-100 text-red-700 border-red-200';
-      default: return 'bg-gray-100 text-gray-700 border-gray-200';
+      default: return 'bg-bg-secondary text-text-secondary border-border-primary';
     }
   };
 

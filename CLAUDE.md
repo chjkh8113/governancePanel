@@ -87,9 +87,101 @@ CORS is configured to allow all origins in development.
 **Important**: If GitHub Actions fails but tests pass locally, check for:
 1. **ESLint warnings**: The CI uses `--max-warnings 0`, so ANY warning will fail the build
 2. **TypeScript strict types**: Avoid using `any` type, even in test files
-3. **Common fixes**:
+3. **Test timeouts**: Tests may hang in CI due to different environment behavior
+4. **Common fixes**:
    - Replace `any` with `Record<string, unknown>` or appropriate types
    - Prefix unused parameters with underscore (e.g., `_options`)
    - Run `npm run lint` locally to catch issues before pushing
+   - Add timeouts to CI workflow steps: `timeout-minutes: 10`
+   - Add test timeouts in vite.config.ts: `testTimeout: 30000`
+   - Add specific timeouts to waitFor calls: `waitFor(..., { timeout: 5000 })`
 
-**Lesson learned**: What may appear as "environment-specific" CI failures are often strict linting/type checking rules that aren't immediately obvious locally.
+**Lessons learned**: 
+- What may appear as "environment-specific" CI failures are often strict linting/type checking rules that aren't immediately obvious locally.
+- Tests that work locally may hang in CI due to async operations or component rendering issues. Always add appropriate timeouts.
+- Missing data-testid attributes can cause test failures. Ensure all components have proper test identifiers.
+
+## Lessons Learned from Issue #65 Implementation
+
+### 1. Missing Routes and Components
+**Issue**: `/main-menu/services` page was not loading despite being referenced in navigation.
+**Root Cause**: Route was defined in sidebar navigation but missing from App.tsx routing configuration.
+**Solution**: Always verify that new routes are:
+- Created as components in `src/pages/`
+- Imported in App.tsx
+- Added to the Routes configuration
+**Prevention**: When adding navigation items, immediately create the corresponding route and component.
+
+### 2. TypeScript Type Mismatches
+**Issue**: Multiple TypeScript errors with undefined property access and type mismatches.
+**Common Problems**:
+- Properties marked as optional in interfaces but accessed without null checks
+- Test data not matching interface definitions (e.g., CustomerValueMetric vs CustomerMetrics)
+- Mixed string/number types in sorting logic
+**Solutions**:
+- Always use optional chaining (`?.`) for optional properties
+- Use nullish coalescing (`??`) to provide fallback values
+- Type assertions when TypeScript can't infer the correct type
+- Keep test data synchronized with interface changes
+
+### 3. React Import Optimization
+**Issue**: Unused React imports causing ESLint errors.
+**Pattern**: Modern React (17+) doesn't require explicit React import for JSX.
+**Solution**: Remove `import React from 'react'` unless using React.FC, React.Fragment, etc.
+**Check**: Use grep to find components still using React directly before removing imports.
+
+### 4. Test Async Handling
+**Issue**: Tests failing due to not waiting for async data loading.
+**Solution**: Always wait for data to appear in DOM before testing functionality:
+```typescript
+await waitFor(() => {
+  expect(screen.getByText('Expected Data')).toBeInTheDocument()
+})
+```
+**Best Practice**: Separate data loading waits from functionality tests for clarity.
+
+### 5. ESLint Strictness in CI
+**Issue**: CI pipeline failing on warnings that don't fail locally.
+**Key Points**:
+- CI uses `--max-warnings 0` - ANY warning fails the build
+- Unused parameters must be prefixed with underscore
+- No `any` types allowed, even in tests
+**Prevention**: Always run `npm run lint` locally before committing.
+
+### 6. Component Composition Pattern
+**Success**: Breaking down the Top Customers Dashboard into 8 focused components made it:
+- Easier to test each piece independently
+- More maintainable and reusable
+- Better for performance (can optimize individual components)
+**Pattern**: Large dashboards should be composed of smaller, focused components.
+
+### 7. i18n Implementation
+**Pattern**: All user-facing strings should use translation keys.
+**Structure**: Organize translations by feature/component for maintainability.
+**Testing**: Mock i18n in tests to return keys as values for predictable assertions.
+
+## Merge Conflict Resolution Patterns
+
+### 1. Route Conflicts
+**Issue**: Multiple PRs may add routes to the same path.
+**Example**: Both PR #62 (Services Dashboard) and PR #65 (Top Customers) initially tried to use `/main-menu/services`.
+**Solution**: 
+- Analyze which component should handle the route based on feature requirements
+- Create unique paths when both features are needed
+- In this case: ServicesDashboard kept `/main-menu/services`, TopCustomersDashboard uses `/main-menu/top-customers`
+
+### 2. Translation File Conflicts
+**Pattern**: Common when multiple features add translations simultaneously.
+**Resolution Strategy**:
+- Always merge both sets of translations
+- Maintain proper JSON structure and nesting
+- Keep translations organized by feature (e.g., topCustomers, services, sales)
+- Validate JSON syntax after merge
+
+### 3. Component Version Conflicts
+**Issue**: Same component implemented differently in different branches.
+**Example**: SalesDashboard had simple version in one branch, full-featured in another.
+**Resolution**: 
+- Generally keep the more advanced/complete version
+- Ensure all imports and dependencies are available
+- Test that the chosen version works with both feature sets
