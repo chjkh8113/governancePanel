@@ -36,6 +36,8 @@ const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps
 
   // Convert data to treemap format
   const transformToTreemapData = (streams: RevenueStream[]): TreemapData[] => {
+    if (!streams || !Array.isArray(streams)) return []
+    
     return streams.map((stream) => ({
       name: isRTL ? stream.name : stream.nameEn,
       value: stream.amount,
@@ -130,6 +132,8 @@ const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps
   }
 
   const handleExport = () => {
+    if (!data || !Array.isArray(data)) return
+    
     const csvContent = [
       ['Revenue Stream', 'Amount', 'Percentage', 'Growth'],
       ...data.map(stream => [
@@ -204,7 +208,7 @@ const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps
         </div>
       ) : (
         <div className="space-y-3">
-          {data.map((stream) => (
+          {data && Array.isArray(data) && data.map((stream) => (
             <div key={stream.id} className="border border-border-primary rounded-lg overflow-hidden">
               <div
                 className="p-4 bg-bg-primary hover:bg-bg-tertiary transition-colors cursor-pointer"
@@ -242,7 +246,7 @@ const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps
               
               {selectedStream === stream.id && stream.children && (
                 <div className="bg-bg-secondary p-4 space-y-2">
-                  {stream.children.map((child) => (
+                  {stream.children && Array.isArray(stream.children) && stream.children.map((child) => (
                     <div key={child.id} className="flex items-center justify-between py-2">
                       <div className="flex items-center gap-3">
                         <div className="w-3 h-3 rounded-full bg-bg-tertiary" />
@@ -271,24 +275,24 @@ const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
         <div className="text-center">
           <p className="text-sm text-text-secondary">{t('revenue.streams.totalStreams')}</p>
-          <p className="text-lg font-semibold text-text-primary">{data.length}</p>
+          <p className="text-lg font-semibold text-text-primary">{data?.length || 0}</p>
         </div>
         <div className="text-center">
           <p className="text-sm text-text-secondary">{t('revenue.streams.recurringRatio')}</p>
           <p className="text-lg font-semibold text-text-primary">
-            {data.find(s => s.id === 'recurring')?.percentage || 0}%
+            {data?.find(s => s.id === 'recurring')?.percentage || 0}%
           </p>
         </div>
         <div className="text-center">
           <p className="text-sm text-text-secondary">{t('revenue.streams.growingStreams')}</p>
           <p className="text-lg font-semibold text-green-600">
-            {data.filter(s => s.growth > 0).length}
+            {data?.filter(s => s.growth > 0).length || 0}
           </p>
         </div>
         <div className="text-center">
           <p className="text-sm text-text-secondary">{t('revenue.streams.decliningStreams')}</p>
           <p className="text-lg font-semibold text-red-600">
-            {data.filter(s => s.growth < 0).length}
+            {data?.filter(s => s.growth < 0).length || 0}
           </p>
         </div>
       </div>
