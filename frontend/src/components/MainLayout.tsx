@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import Header from './Header'
-import Sidebar from './Sidebar'
+import HierarchicalSidebar from './HierarchicalSidebar'
+import Breadcrumb from './Breadcrumb'
+import RouteCompatibility from './RouteCompatibility'
 import { SectionErrorBoundary, PageErrorBoundary } from './ErrorBoundary'
 
 interface MainLayoutProps {
@@ -20,6 +22,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
 
   return (
     <div className="min-h-screen bg-bg-secondary compact-ui">
+      <RouteCompatibility />
       <SectionErrorBoundary
         onError={(error) => console.error('Header Error:', error)}
         showNavigation={false}
@@ -44,7 +47,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
             </div>
           }
         >
-          <Sidebar 
+          <HierarchicalSidebar 
             isOpen={isSidebarOpen} 
             onClose={closeSidebar}
           />
@@ -58,6 +61,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
                 showNavigation={true}
                 showRetry={true}
               >
+                <Breadcrumb />
                 {children}
               </PageErrorBoundary>
             </div>

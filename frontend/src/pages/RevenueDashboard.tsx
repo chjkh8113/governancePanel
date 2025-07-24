@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Filter } from 'lucide-react'
+import { dataAttrs } from '../utils/dataAttributes'
 import RevenuePerformanceCard from '../components/RevenuePerformanceCard'
 import DailyRevenueChart from '../components/DailyRevenueChart'
 import RevenueBreakdown from '../components/RevenueBreakdown'
@@ -39,7 +40,7 @@ const RevenueDashboard = () => {
   }, [selectedPeriod])
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-6 space-y-6" {...dataAttrs({ page: 'revenue-dashboard' })}>
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>

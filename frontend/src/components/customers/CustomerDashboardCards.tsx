@@ -12,6 +12,7 @@ import {
   Calendar
 } from 'lucide-react'
 import { Customer, CustomerMetrics, CustomerHealth } from '../../services/mockTopCustomersData'
+import { dataAttrs } from '../../utils/dataAttributes'
 
 interface CustomerDashboardCardsProps {
   customers: Customer[]
@@ -138,7 +139,7 @@ const CustomerDashboardCards = ({
   }
 
   return (
-    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6" {...dataAttrs({ component: 'customer-dashboard-cards', section: 'customer-cards' })}>
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
@@ -150,6 +151,7 @@ const CustomerDashboardCards = ({
         <div className="flex items-center gap-2">
           <label className="text-sm text-text-secondary">{t('topCustomers.cards.sortBy')}:</label>
           <select
+            {...dataAttrs({ element: 'sort-select', field: 'customer-sort' })}
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
             className="px-3 py-1 text-sm border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
@@ -163,9 +165,15 @@ const CustomerDashboardCards = ({
       </div>
 
       {/* Customer Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        {displayData.map(({ customer, metric, health: customerHealth }) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" {...dataAttrs({ list: 'customer-cards' })}>
+        {displayData.map(({ customer, metric, health: customerHealth }, index) => (
           <div
+            {...dataAttrs({ 
+              listId: index.toString(), 
+              component: 'customer-card',
+              customerId: customer.id,
+              state: hoveredCard === customer.id ? 'hovered' : 'default'
+            })}
             key={customer.id}
             className="bg-bg-primary border border-border-primary rounded-lg p-4 hover:shadow-lg transition-all cursor-pointer"
             data-testid="customer-card"
@@ -182,7 +190,7 @@ const CustomerDashboardCards = ({
                   loading="lazy"
                 />
                 <div>
-                  <h3 className="text-sm font-semibold text-text-primary line-clamp-1">
+                  <h3 className="text-sm font-semibold text-text-primary line-clamp-1" {...dataAttrs({ element: 'customer-name' })}>
                     {customer.name}
                   </h3>
                   <p className="text-xs text-text-secondary">
@@ -259,6 +267,7 @@ const CustomerDashboardCards = ({
                 {/* Quick Actions */}
                 <div className="flex items-center gap-2">
                   <button
+                    {...dataAttrs({ element: 'call-button', action: 'call-customer' })}
                     onClick={(e) => {
                       e.stopPropagation()
                       window.location.href = `tel:${customer.primaryContact.phone}`
@@ -269,6 +278,7 @@ const CustomerDashboardCards = ({
                     {t('topCustomers.cards.call')}
                   </button>
                   <button
+                    {...dataAttrs({ element: 'email-button', action: 'email-customer' })}
                     onClick={(e) => {
                       e.stopPropagation()
                       window.location.href = `mailto:${customer.primaryContact.email}`
@@ -279,6 +289,7 @@ const CustomerDashboardCards = ({
                     {t('topCustomers.cards.email')}
                   </button>
                   <button
+                    {...dataAttrs({ element: 'view-button', action: 'view-details' })}
                     onClick={(e) => {
                       e.stopPropagation()
                       console.log('View details:', customer.id)

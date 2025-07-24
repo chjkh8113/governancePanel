@@ -16,6 +16,7 @@ interface TreemapData {
   growth: number
   color: string
   children?: TreemapData[]
+  [key: string]: string | number | TreemapData[] | undefined // Index signature for Recharts compatibility
 }
 
 const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps) => {
@@ -79,7 +80,7 @@ const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps
     return null
   }
 
-  const CustomTreemapContent = (props: { x: number; y: number; width: number; height: number; name: string; value: number; percentage: number }) => {
+  const CustomTreemapContent = (props: { x: number; y: number; width: number; height: number; name: string; value: number; percentage: number; color: string }) => {
     const { x, y, width, height, name, percentage } = props
     
     // Don't render if too small
@@ -196,7 +197,6 @@ const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps
               aspectRatio={4 / 3}
               stroke="#fff"
               fill="#8884d8"
-              content={<CustomTreemapContent />}
             >
               <Tooltip content={<CustomTooltip />} />
             </Treemap>
