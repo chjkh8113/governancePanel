@@ -11,6 +11,7 @@ import {
   Minus
 } from 'lucide-react'
 import { Customer, CustomerMetrics } from '../../services/mockTopCustomersData'
+import { dataAttrs } from '../../utils/dataAttributes'
 
 interface CustomerValueMetricsGridProps {
   customers: Customer[]
@@ -216,9 +217,9 @@ const CustomerValueMetricsGrid = ({ customers, metrics, isLoading }: CustomerVal
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6" {...dataAttrs({ component: 'customer-value-metrics-grid', section: 'metrics-grid' })}>
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between mb-6" {...dataAttrs({ subsection: 'header' })}>
         <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
           <DollarSign className="text-blue-600" size={20} />
           {t('topCustomers.metrics.title')}
@@ -227,6 +228,7 @@ const CustomerValueMetricsGrid = ({ customers, metrics, isLoading }: CustomerVal
         <div className="flex items-center gap-4">
           {/* Search */}
           <input
+            {...dataAttrs({ element: 'search-input', field: 'customer-search' })}
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -236,6 +238,7 @@ const CustomerValueMetricsGrid = ({ customers, metrics, isLoading }: CustomerVal
           
           {/* Export */}
           <button
+            {...dataAttrs({ element: 'export-button', action: 'export-excel' })}
             onClick={exportToExcel}
             className="px-3 py-1.5 text-sm bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 flex items-center gap-1"
           >
@@ -246,8 +249,8 @@ const CustomerValueMetricsGrid = ({ customers, metrics, isLoading }: CustomerVal
       </div>
 
       {/* Grid */}
-      <div className="overflow-x-auto">
-        <table className="w-full">
+      <div className="overflow-x-auto" {...dataAttrs({ subsection: 'table-container' })}>
+        <table className="w-full" {...dataAttrs({ list: 'customer-metrics' })}>
           <thead>
             <tr className="border-b border-gray-200">
               <th className="px-4 py-3 text-left">
@@ -337,9 +340,15 @@ const CustomerValueMetricsGrid = ({ customers, metrics, isLoading }: CustomerVal
             </tr>
           </thead>
           <tbody>
-            {sortedData.map(({ customer, metric }) => (
+            {sortedData.map(({ customer, metric }, index) => (
               <React.Fragment key={customer.id}>
                 <tr 
+                  {...dataAttrs({ 
+                    listId: index.toString(), 
+                    component: 'customer-row',
+                    customerId: customer.id,
+                    state: expandedRows.has(customer.id) ? 'expanded' : 'collapsed'
+                  })}
                   className="border-b border-gray-100 hover:bg-gray-50 cursor-pointer"
                   onClick={() => toggleRowExpansion(customer.id)}
                 >
@@ -351,18 +360,18 @@ const CustomerValueMetricsGrid = ({ customers, metrics, isLoading }: CustomerVal
                         className="w-8 h-8 rounded-lg object-cover"
                       />
                       <div>
-                        <p className="text-sm font-medium text-gray-900">{customer.name}</p>
-                        <p className="text-xs text-gray-600">{t(`topCustomers.segments.${customer.segment}`)}</p>
+                        <p className="text-sm font-medium text-gray-900" {...dataAttrs({ element: 'customer-name' })}>{customer.name}</p>
+                        <p className="text-xs text-gray-600" {...dataAttrs({ element: 'customer-segment' })}>{t(`topCustomers.segments.${customer.segment}`)}</p>
                       </div>
                     </div>
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <p className="text-sm font-semibold text-gray-900">
+                    <p className="text-sm font-semibold text-gray-900" {...dataAttrs({ element: 'mrr-value' })}>
                       {metric ? formatCurrency(metric.monthlyRecurringRevenue) : '-'}
                     </p>
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <p className="text-sm text-gray-900">
+                    <p className="text-sm text-gray-900" {...dataAttrs({ element: 'ltv-value' })}>
                       {metric ? formatCurrency(metric.lifetimeValue) : '-'}
                     </p>
                   </td>
@@ -417,6 +426,10 @@ const CustomerValueMetricsGrid = ({ customers, metrics, isLoading }: CustomerVal
                   </td>
                   <td className="px-4 py-3">
                     <button
+                      {...dataAttrs({ 
+                        element: 'expand-toggle', 
+                        action: expandedRows.has(customer.id) ? 'collapse' : 'expand' 
+                      })}
                       onClick={(e) => {
                         e.stopPropagation()
                         toggleRowExpansion(customer.id)

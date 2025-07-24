@@ -42,7 +42,7 @@ describe('dataAttributes', () => {
       const attrs = dataAttrs({
         page: 'home',
         section: undefined,
-        element: null as any
+        element: null as unknown as string
       })
       
       expect(attrs).toEqual({

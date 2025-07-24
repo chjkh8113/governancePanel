@@ -75,8 +75,9 @@ export const memoizedDataAttrs = (() => {
   const cache = new WeakMap<DataAttributeConfig, Record<string, string>>()
   
   return (attrs: DataAttributeConfig): Record<string, string> => {
-    if (cache.has(attrs)) {
-      return cache.get(attrs)!
+    const cached = cache.get(attrs)
+    if (cached) {
+      return cached
     }
     
     const result = dataAttrs(attrs)
@@ -93,71 +94,4 @@ export function mergeDataAttrs(
   ...attrObjects: Array<Record<string, string> | undefined>
 ): Record<string, string> {
   return Object.assign({}, ...attrObjects.filter(Boolean))
-}
-
-/**
- * React Context for inheriting parent data attributes
- */
-import { createContext, useContext } from 'react'
-
-export interface DataAttributeContextValue {
-  parentAttrs?: DataAttributeConfig
-  depth: number
-}
-
-export const DataAttributeContext = createContext<DataAttributeContextValue>({
-  depth: 0
-})
-
-export const useDataAttributeContext = () => useContext(DataAttributeContext)
-
-/**
- * Hook to generate data attributes with context inheritance
- */
-export function useDataAttrs(attrs: DataAttributeConfig): Record<string, string> {
-  const context = useDataAttributeContext()
-  
-  // Inherit certain attributes from parent context
-  const inheritedAttrs: DataAttributeConfig = {}
-  
-  if (context.parentAttrs) {
-    // Inherit page, section, and subsection from parent
-    if (context.parentAttrs.page && !attrs.page) {
-      inheritedAttrs.page = context.parentAttrs.page
-    }
-    if (context.parentAttrs.section && !attrs.section) {
-      inheritedAttrs.section = context.parentAttrs.section
-    }
-    if (context.parentAttrs.subsection && !attrs.subsection) {
-      inheritedAttrs.subsection = context.parentAttrs.subsection
-    }
-  }
-  
-  // Add depth information
-  inheritedAttrs['data-depth'] = context.depth
-  
-  return dataAttrs({ ...inheritedAttrs, ...attrs })
-}
-
-/**
- * Provider component for data attribute context
- */
-export interface DataAttributeProviderProps {
-  children: React.ReactNode
-  attrs: DataAttributeConfig
-}
-
-export function DataAttributeProvider({ children, attrs }: DataAttributeProviderProps) {
-  const parentContext = useDataAttributeContext()
-  
-  const value: DataAttributeContextValue = {
-    parentAttrs: { ...parentContext.parentAttrs, ...attrs },
-    depth: parentContext.depth + 1
-  }
-  
-  return (
-    <DataAttributeContext.Provider value={value}>
-      {children}
-    </DataAttributeContext.Provider>
-  )
 }

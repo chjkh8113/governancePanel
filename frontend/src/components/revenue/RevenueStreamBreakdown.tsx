@@ -58,7 +58,19 @@ const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps
     }).format(value)
   }
 
-  const CustomTooltip = ({ active, payload }: any) => {
+  interface TooltipProps {
+    active?: boolean
+    payload?: Array<{
+      payload: {
+        name: string
+        value: number
+        percentage: number
+        growth: number
+      }
+    }>
+  }
+
+  const CustomTooltip = ({ active, payload }: TooltipProps) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (
@@ -79,8 +91,19 @@ const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps
     return null
   }
 
-  const CustomTreemapContent = (props: any) => {
-    const { x, y, width, height, name, value, percentage } = props
+  interface TreemapContentProps {
+    x: number
+    y: number
+    width: number
+    height: number
+    name: string
+    value: number
+    percentage: number
+    color: string
+  }
+
+  const CustomTreemapContent = (props: TreemapContentProps) => {
+    const { x, y, width, height, name, percentage } = props
     
     // Don't render if too small
     if (width < 50 || height < 30) return null
