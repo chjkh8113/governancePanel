@@ -63,8 +63,8 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
       const today = new Date()
       const isForecast = dataDate > today
       return (
-        <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-200">
-          <p className="text-sm font-semibold text-gray-900 mb-2">
+        <div className="bg-white p-4 rounded-lg shadow-lg border border-border-primary">
+          <p className="text-sm font-semibold text-text-primary mb-2">
             {label} {isForecast && `(${t('sales.trends.forecast')})`}
           </p>
           <div className="space-y-2">
@@ -76,18 +76,18 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
                     className="w-3 h-3 rounded-full" 
                     style={{ backgroundColor: entry.color }}
                   />
-                  <span className="text-sm text-gray-600">
+                  <span className="text-sm text-text-secondary">
                     {t(`sales.services.${entry.dataKey}`)}:
                   </span>
                 </div>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-sm font-medium text-text-primary">
                   {formatCurrency(entry.value)}
                 </span>
               </div>
             ))}
           </div>
           {isForecast && (
-            <div className="mt-2 pt-2 border-t border-gray-200">
+            <div className="mt-2 pt-2 border-t border-border-primary">
               <p className="text-xs text-amber-600">
                 {t('sales.trends.confidenceInterval')}: ±{payload[0].payload.confidence}%
               </p>
@@ -101,13 +101,13 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-200 rounded w-1/2 mb-6"></div>
-          <div className="h-96 bg-gray-200 rounded"></div>
+          <div className="h-6 bg-bg-tertiary rounded w-1/2 mb-6"></div>
+          <div className="h-96 bg-bg-tertiary rounded"></div>
           <div className="grid grid-cols-4 gap-4 mt-6">
             {[1, 2, 3, 4].map(i => (
-              <div key={i} className="h-20 bg-gray-200 rounded"></div>
+              <div key={i} className="h-20 bg-bg-tertiary rounded"></div>
             ))}
           </div>
         </div>
@@ -170,24 +170,24 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
   }).sort((a, b) => b.growth - a.growth)
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+        <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
           <TrendingUp className="text-blue-600" size={20} />
           {t('sales.trends.title')}
         </h2>
         
         <div className="flex items-center gap-2">
           {/* Time Range Selector */}
-          <div className="flex bg-gray-100 rounded-lg p-1">
+          <div className="flex bg-bg-tertiary rounded-lg p-1">
             {(['1M', '3M', '6M', '1Y'] as const).map(range => (
               <button
                 key={range}
                 onClick={() => setTimeRange(range)}
                 className={`px-3 py-1 text-sm rounded transition-colors ${
                   timeRange === range 
-                    ? 'bg-white text-gray-900 shadow-sm' 
-                    : 'text-gray-600 hover:text-gray-900'
+                    ? 'bg-white text-text-primary shadow-sm' 
+                    : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 {range}
@@ -199,7 +199,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
           <select
             value={selectedService}
             onChange={(e) => setSelectedService(e.target.value)}
-            className="px-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-3 py-1.5 text-sm border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="all">{t('sales.trends.allServices')}</option>
             {services.map(service => (
@@ -215,7 +215,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
             className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
               showForecast 
                 ? 'bg-blue-600 text-white' 
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                : 'bg-bg-tertiary text-text-secondary hover:bg-bg-tertiary'
             }`}
           >
             <Target size={16} className="inline mr-1" />
@@ -226,9 +226,9 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
 
       {/* Summary Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div className="bg-gray-50 rounded-lg p-3">
-          <p className="text-xs text-gray-600">{t('sales.trends.currentRevenue')}</p>
-          <p className="text-lg font-semibold text-gray-900">{formatCurrency(latestData.total)}</p>
+        <div className="bg-bg-secondary rounded-lg p-3">
+          <p className="text-xs text-text-secondary">{t('sales.trends.currentRevenue')}</p>
+          <p className="text-lg font-semibold text-text-primary">{formatCurrency(latestData.total)}</p>
           <p className={`text-xs ${totalGrowth >= 0 ? 'text-green-600' : 'text-red-600'}`}>
             {formatPercentage(totalGrowth)} {t('sales.trends.periodGrowth')}
           </p>
@@ -236,7 +236,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
         
         {showForecast && (
           <div className="bg-blue-50 rounded-lg p-3">
-            <p className="text-xs text-gray-600">{t('sales.trends.projectedRevenue')}</p>
+            <p className="text-xs text-text-secondary">{t('sales.trends.projectedRevenue')}</p>
             <p className="text-lg font-semibold text-blue-600">
               {formatCurrency(forecastData[forecastData.length - 1].total)}
             </p>
@@ -247,7 +247,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
         )}
         
         <div className="bg-green-50 rounded-lg p-3">
-          <p className="text-xs text-gray-600">{t('sales.trends.topGrowth')}</p>
+          <p className="text-xs text-text-secondary">{t('sales.trends.topGrowth')}</p>
           <p className="text-lg font-semibold text-green-600">
             {t(`sales.services.${serviceGrowth[0].service}`)}
           </p>
@@ -258,7 +258,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
         
         {serviceGrowth[serviceGrowth.length - 1].growth < 0 && (
           <div className="bg-red-50 rounded-lg p-3">
-            <p className="text-xs text-gray-600">{t('sales.trends.declining')}</p>
+            <p className="text-xs text-text-secondary">{t('sales.trends.declining')}</p>
             <p className="text-lg font-semibold text-red-600">
               {t(`sales.services.${serviceGrowth[serviceGrowth.length - 1].service}`)}
             </p>
@@ -341,8 +341,8 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
       </div>
 
       {/* Service Performance Grid */}
-      <div className="border-t border-gray-200 pt-6">
-        <h3 className="text-sm font-medium text-gray-900 mb-4 flex items-center gap-2">
+      <div className="border-t border-border-primary pt-6">
+        <h3 className="text-sm font-medium text-text-primary mb-4 flex items-center gap-2">
           <Calendar size={16} />
           {t('sales.trends.servicePerformance')}
         </h3>
@@ -354,7 +354,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
               className={`p-3 rounded-lg border ${
                 trend === 'up' ? 'border-green-200 bg-green-50' :
                 trend === 'down' ? 'border-red-200 bg-red-50' :
-                'border-gray-200 bg-gray-50'
+                'border-border-primary bg-bg-secondary'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -363,7 +363,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
                     className="w-3 h-3 rounded-full" 
                     style={{ backgroundColor: serviceColors[service as keyof typeof serviceColors] }}
                   />
-                  <span className="text-sm font-medium text-gray-900">
+                  <span className="text-sm font-medium text-text-primary">
                     {t(`sales.services.${service}`)}
                   </span>
                 </div>
@@ -371,13 +371,13 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
                   className={`${
                     trend === 'up' ? 'text-green-600' :
                     trend === 'down' ? 'text-red-600 rotate-180' :
-                    'text-gray-600'
+                    'text-text-secondary'
                   }`} 
                   size={16} 
                 />
               </div>
               <div className="mt-2 flex items-end justify-between">
-                <p className="text-lg font-semibold text-gray-900">
+                <p className="text-lg font-semibold text-text-primary">
                   {formatCurrency(latest)}
                 </p>
                 <p className={`text-sm font-medium ${

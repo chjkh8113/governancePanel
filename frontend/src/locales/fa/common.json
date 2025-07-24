@@ -635,7 +635,6 @@
       "periodsPositive": "دوره رشد مثبت"
     }
   },
-<<<<<<< HEAD
   "topCustomers": {
     "dashboard": {
       "title": "داشبورد مشتریان برتر",
@@ -1047,7 +1046,8 @@
       "onTrack": "در مسیر",
       "overdueActions": "{{count}} اقدام سررسید گذشته",
       "requiresImmediate": "نیاز به توجه فوری"
-=======
+    }
+  },
   "services": {
     "dashboard": {
       "title": "داشبورد خدمات",
@@ -1358,7 +1358,6 @@
         "significantUpsell": "پتانسیل قابل توجه فروش بیشتر",
         "upsellPotential": "{{amount}} فرصت فروش بیشتر شناسایی شده"
       }
->>>>>>> main
     }
   }
 }

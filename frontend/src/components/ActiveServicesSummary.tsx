@@ -65,13 +65,13 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-200 rounded w-1/3 mb-4"></div>
-          <div className="h-12 bg-gray-200 rounded w-1/2 mb-4"></div>
+          <div className="h-6 bg-bg-tertiary rounded w-1/3 mb-4"></div>
+          <div className="h-12 bg-bg-tertiary rounded w-1/2 mb-4"></div>
           <div className="space-y-3">
             {[1, 2, 3].map(i => (
-              <div key={i} className="h-4 bg-gray-200 rounded w-full"></div>
+              <div key={i} className="h-4 bg-bg-tertiary rounded w-full"></div>
             ))}
           </div>
         </div>
@@ -83,11 +83,11 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
       <div className="flex items-start justify-between mb-6">
         <div>
-          <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+          <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
             <Server className="text-blue-600" size={20} />
             {t('services.summary.title')}
           </h2>
-          <p className="text-sm text-gray-500 mt-1">{t('services.summary.subtitle')}</p>
+          <p className="text-sm text-text-tertiary mt-1">{t('services.summary.subtitle')}</p>
         </div>
         
         {/* Capacity Alert */}
@@ -103,7 +103,7 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
 
       {/* Main Counter */}
       <div className="mb-6">
-        <div className="text-4xl font-bold text-gray-900 mb-2">
+        <div className="text-4xl font-bold text-text-primary mb-2">
           {formatNumber(displayCount)}
         </div>
         <div className="flex items-center gap-2 text-sm">
@@ -115,7 +115,7 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
           <span className={`font-medium ${data.monthlyChange > 0 ? 'text-green-600' : 'text-red-600'}`}>
             {data.monthlyChange > 0 ? '+' : ''}{formatNumber(data.monthlyChange)} {t('services.summary.services')}
           </span>
-          <span className="text-gray-500">
+          <span className="text-text-tertiary">
             ({data.monthlyChangePercentage > 0 ? '+' : ''}{data.monthlyChangePercentage.toFixed(1)}%)
           </span>
         </div>
@@ -126,39 +126,39 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-gray-700">{t('services.summary.running')}</span>
+            <span className="text-sm text-text-secondary">{t('services.summary.running')}</span>
           </div>
-          <span className="text-sm font-medium text-gray-900">{formatNumber(data.status.running)}</span>
+          <span className="text-sm font-medium text-text-primary">{formatNumber(data.status.running)}</span>
         </div>
         
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-            <span className="text-sm text-gray-700">{t('services.summary.provisioning')}</span>
+            <span className="text-sm text-text-secondary">{t('services.summary.provisioning')}</span>
           </div>
-          <span className="text-sm font-medium text-gray-900">{formatNumber(data.status.provisioning)}</span>
+          <span className="text-sm font-medium text-text-primary">{formatNumber(data.status.provisioning)}</span>
         </div>
         
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
-            <span className="text-sm text-gray-700">{t('services.summary.suspended')}</span>
+            <span className="text-sm text-text-secondary">{t('services.summary.suspended')}</span>
           </div>
-          <span className="text-sm font-medium text-gray-900">{formatNumber(data.status.suspended)}</span>
+          <span className="text-sm font-medium text-text-primary">{formatNumber(data.status.suspended)}</span>
         </div>
       </div>
 
       {/* Capacity Utilization */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-medium text-gray-700">
+          <span className="text-sm font-medium text-text-secondary">
             {t('services.summary.capacityUtilization')}
           </span>
-          <span className="text-sm font-semibold text-gray-900">
+          <span className="text-sm font-semibold text-text-primary">
             {formatNumber(data.capacityUtilization)}%
           </span>
         </div>
-        <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+        <div className="w-full bg-bg-tertiary rounded-full h-3 overflow-hidden">
           <div
             className={`h-full transition-all duration-1000 ${getCapacityBgColor(data.capacityUtilization)}`}
             style={{ width: `${data.capacityUtilization}%` }}
@@ -174,7 +174,7 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
 
       {/* Real-time indicator */}
       <div className="mt-4 flex items-center justify-center">
-        <div className="flex items-center gap-2 text-xs text-gray-500">
+        <div className="flex items-center gap-2 text-xs text-text-tertiary">
           <Activity className="animate-pulse" size={12} />
           {t('services.summary.realTime')}
         </div>

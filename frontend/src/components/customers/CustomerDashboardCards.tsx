@@ -124,7 +124,7 @@ const CustomerDashboardCards = ({
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
           <div className="h-6 bg-gray-200 rounded w-1/3 mb-6"></div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -138,21 +138,21 @@ const CustomerDashboardCards = ({
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+        <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
           <Briefcase className="text-blue-600" size={20} />
           {t('topCustomers.cards.title')}
         </h2>
         
         {/* Sort Options */}
         <div className="flex items-center gap-2">
-          <label className="text-sm text-gray-600">{t('topCustomers.cards.sortBy')}:</label>
+          <label className="text-sm text-text-secondary">{t('topCustomers.cards.sortBy')}:</label>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
-            className="px-3 py-1 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-3 py-1 text-sm border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
           >
             <option value="revenue">{t('topCustomers.cards.sortRevenue')}</option>
             <option value="services">{t('topCustomers.cards.sortServices')}</option>
@@ -167,7 +167,7 @@ const CustomerDashboardCards = ({
         {displayData.map(({ customer, metric, health: customerHealth }) => (
           <div
             key={customer.id}
-            className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-lg transition-all cursor-pointer"
+            className="bg-bg-primary border border-border-primary rounded-lg p-4 hover:shadow-lg transition-all cursor-pointer"
             onMouseEnter={() => setHoveredCard(customer.id)}
             onMouseLeave={() => setHoveredCard(null)}
           >
@@ -181,10 +181,10 @@ const CustomerDashboardCards = ({
                   loading="lazy"
                 />
                 <div>
-                  <h3 className="text-sm font-semibold text-gray-900 line-clamp-1">
+                  <h3 className="text-sm font-semibold text-text-primary line-clamp-1">
                     {customer.name}
                   </h3>
-                  <p className="text-xs text-gray-600">
+                  <p className="text-xs text-text-secondary">
                     {t(`topCustomers.segments.${customer.segment}`)}
                   </p>
                 </div>
@@ -206,9 +206,9 @@ const CustomerDashboardCards = ({
             {/* Revenue and Metrics */}
             <div className="space-y-2 mb-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-600">{t('topCustomers.cards.revenue')}:</span>
+                <span className="text-xs text-text-secondary">{t('topCustomers.cards.revenue')}:</span>
                 <div className="flex items-center gap-1">
-                  <span className="text-sm font-semibold text-gray-900">
+                  <span className="text-sm font-semibold text-text-primary">
                     {metric ? formatCurrency(metric.monthlyRecurringRevenue) : '-'}
                   </span>
                   {metric && metric.growthRate3Months !== 0 && (
@@ -222,17 +222,17 @@ const CustomerDashboardCards = ({
               </div>
               
               <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-600">{t('topCustomers.cards.services')}:</span>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-xs text-text-secondary">{t('topCustomers.cards.services')}:</span>
+                <span className="text-sm font-medium text-text-primary">
                   {3 + Math.floor(Math.random() * 5)}
                 </span>
               </div>
               
               <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-600">{t('topCustomers.cards.tenure')}:</span>
+                <span className="text-xs text-text-secondary">{t('topCustomers.cards.tenure')}:</span>
                 <div className="flex items-center gap-1">
-                  <Clock size={12} className="text-gray-400" />
-                  <span className="text-sm text-gray-900">
+                  <Clock size={12} className="text-text-tertiary" />
+                  <span className="text-sm text-text-primary">
                     {formatTenure(customer.accountAge)}
                   </span>
                 </div>
@@ -241,7 +241,7 @@ const CustomerDashboardCards = ({
 
             {/* Contract Status */}
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs text-gray-600">{t('topCustomers.cards.contract')}:</span>
+              <span className="text-xs text-text-secondary">{t('topCustomers.cards.contract')}:</span>
               <span className={`text-xs px-2 py-1 rounded-full ${getContractStatusColor(customer.contractStatus)}`}>
                 {t(`topCustomers.contractStatus.${customer.contractStatus}`)}
               </span>
@@ -249,9 +249,9 @@ const CustomerDashboardCards = ({
 
             {/* Contact Info (shown on hover) */}
             {hoveredCard === customer.id && (
-              <div className="border-t border-gray-200 pt-3 mt-3 space-y-2">
-                <div className="text-xs text-gray-600">
-                  <p className="font-medium text-gray-900">{customer.primaryContact.name}</p>
+              <div className="border-t border-border-primary pt-3 mt-3 space-y-2">
+                <div className="text-xs text-text-secondary">
+                  <p className="font-medium text-text-primary">{customer.primaryContact.name}</p>
                   <p>{customer.primaryContact.position}</p>
                 </div>
                 
@@ -282,7 +282,7 @@ const CustomerDashboardCards = ({
                       e.stopPropagation()
                       console.log('View details:', customer.id)
                     }}
-                    className="flex-1 px-2 py-1 text-xs bg-gray-50 text-gray-600 rounded hover:bg-gray-100 flex items-center justify-center gap-1"
+                    className="flex-1 px-2 py-1 text-xs bg-bg-secondary text-text-secondary rounded hover:bg-bg-tertiary flex items-center justify-center gap-1"
                     aria-label={`View details for ${customer.name}`}
                   >
                     <Eye size={12} />
@@ -310,7 +310,7 @@ const CustomerDashboardCards = ({
         <div className="mt-6 text-center">
           <button
             onClick={() => setCardsToShow(prev => Math.min(prev + displayCount, sortedData.length))}
-            className="px-6 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            className="px-6 py-2 text-sm bg-interactive-primary text-white rounded-lg hover:bg-interactive-hover"
           >
             {t('topCustomers.cards.loadMore', { 
               showing: cardsToShow, 
@@ -321,30 +321,30 @@ const CustomerDashboardCards = ({
       )}
 
       {/* Summary Stats */}
-      <div className="mt-6 pt-6 border-t border-gray-200 grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="mt-6 pt-6 border-t border-border-primary grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="text-center">
-          <p className="text-2xl font-bold text-gray-900">
+          <p className="text-2xl font-bold text-text-primary">
             {sortedData.filter(d => d.health?.scoreCategory === 'excellent').length}
           </p>
-          <p className="text-sm text-gray-600">{t('topCustomers.cards.excellentHealth')}</p>
+          <p className="text-sm text-text-secondary">{t('topCustomers.cards.excellentHealth')}</p>
         </div>
         <div className="text-center">
           <p className="text-2xl font-bold text-amber-600">
             {sortedData.filter(d => d.customer.contractStatus === 'expiring').length}
           </p>
-          <p className="text-sm text-gray-600">{t('topCustomers.cards.expiringContracts')}</p>
+          <p className="text-sm text-text-secondary">{t('topCustomers.cards.expiringContracts')}</p>
         </div>
         <div className="text-center">
           <p className="text-2xl font-bold text-green-600">
             {sortedData.filter(d => (d.metric?.growthRate3Months || 0) > 10).length}
           </p>
-          <p className="text-sm text-gray-600">{t('topCustomers.cards.highGrowth')}</p>
+          <p className="text-sm text-text-secondary">{t('topCustomers.cards.highGrowth')}</p>
         </div>
         <div className="text-center">
           <p className="text-2xl font-bold text-blue-600">
             {formatCurrency(sortedData.reduce((sum, d) => sum + (d.metric?.monthlyRecurringRevenue || 0), 0))}
           </p>
-          <p className="text-sm text-gray-600">{t('topCustomers.cards.totalRevenue')}</p>
+          <p className="text-sm text-text-secondary">{t('topCustomers.cards.totalRevenue')}</p>
         </div>
       </div>
     </div>
