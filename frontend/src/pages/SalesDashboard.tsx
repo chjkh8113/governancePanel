@@ -1,198 +1,255 @@
-import { useState } from 'react'
-import { TrendingUp, DollarSign, ShoppingCart, Calendar } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Filter, TrendingUp, Download } from 'lucide-react'
+import { fetchSalesData, SalesData } from '../services/mockSalesData'
+import ServiceRevenueGrid from '../components/sales/ServiceRevenueGrid'
+import RevenueContributionChart from '../components/sales/RevenueContributionChart'
+import ServiceGrowthMatrix from '../components/sales/ServiceGrowthMatrix'
+import MonthlyRevenueComparison from '../components/sales/MonthlyRevenueComparison'
+import ServicePerformanceHeatmap from '../components/sales/ServicePerformanceHeatmap'
+import PerformersPanel from '../components/sales/PerformersPanel'
+import ServiceRevenueTrends from '../components/sales/ServiceRevenueTrends'
+import RevenueQualityMetrics from '../components/sales/RevenueQualityMetrics'
 
 const SalesDashboard = () => {
-  const [selectedPeriod, setSelectedPeriod] = useState<'daily' | 'weekly' | 'monthly' | 'yearly'>('monthly')
+  const { t } = useTranslation()
+  const [selectedPeriod, setSelectedPeriod] = useState('current')
+  const [isLoading, setIsLoading] = useState(true)
+  const [salesData, setSalesData] = useState<SalesData | null>(null)
+  const [showFilters, setShowFilters] = useState(false)
+  const [filters, setFilters] = useState({
+    serviceType: 'all',
+    revenueRange: 'all',
+    growthRate: 'all',
+    dateRange: 'last30days'
+  })
 
-  // Mock data for sales metrics
-  const salesData = {
-    totalSales: 2456789,
-    totalOrders: 1234,
-    averageOrderValue: 1992,
-    conversionRate: 3.2,
-    salesGrowth: 12.5,
-    topProducts: [
-      { name: 'VPS Premium', sales: 450, revenue: 225000 },
-      { name: 'Storage Plus', sales: 320, revenue: 96000 },
-      { name: 'Managed Hosting', sales: 280, revenue: 140000 },
-      { name: 'Backup Service', sales: 180, revenue: 36000 }
-    ],
-    salesByChannel: [
-      { channel: 'Direct Sales', percentage: 45 },
-      { channel: 'Partner Network', percentage: 30 },
-      { channel: 'Online Self-Service', percentage: 20 },
-      { channel: 'Resellers', percentage: 5 }
-    ]
-  }
-
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0
-    }).format(amount)
-  }
+  useEffect(() => {
+    const loadData = async () => {
+      setIsLoading(true)
+      try {
+        const data = await fetchSalesData(selectedPeriod, filters)
+        setSalesData(data)
+      } catch (error) {
+        console.error('Failed to load sales data:', error)
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    
+    loadData()
+  }, [selectedPeriod, filters])
 
   return (
     <div className="p-6 space-y-6">
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            <ShoppingCart className="text-blue-600" size={28} aria-hidden="true" />
-            Sales Dashboard
+          <h1 className="text-2xl font-bold text-text-primary flex items-center gap-2">
+            <TrendingUp className="text-blue-600" size={28} />
+            {t('sales.dashboard.title')}
           </h1>
-          <p className="text-gray-600 mt-1">
-            Monitor sales performance and trends
+          <p className="text-text-secondary mt-1">
+            {t('sales.dashboard.subtitle')}
           </p>
         </div>
         
-        {/* Period Selector */}
-        <div className="flex items-center gap-2">
-          <Calendar className="text-gray-400" size={20} aria-hidden="true" />
+        {/* Actions */}
+        <div className="flex items-center gap-4">
           <select
             value={selectedPeriod}
-            onChange={(e) => setSelectedPeriod(e.target.value as 'daily' | 'weekly' | 'monthly' | 'yearly')}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            aria-label="Select time period"
+            onChange={(e) => setSelectedPeriod(e.target.value)}
+            className="px-4 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
           >
-            <option value="daily">Daily</option>
-            <option value="weekly">Weekly</option>
-            <option value="monthly">Monthly</option>
-            <option value="yearly">Yearly</option>
+            <option value="current">{t('sales.periods.current')}</option>
+            <option value="monthly">{t('sales.periods.monthly')}</option>
+            <option value="quarterly">{t('sales.periods.quarterly')}</option>
+            <option value="yearly">{t('sales.periods.yearly')}</option>
           </select>
+          
+          <button 
+            onClick={() => setShowFilters(!showFilters)}
+            className={`p-2 transition-colors ${
+              showFilters ? 'text-interactive-primary bg-bg-accent' : 'text-text-secondary hover:text-text-primary'
+            }`}
+          >
+            <Filter size={20} />
+          </button>
+
+          <button className="p-2 text-text-secondary hover:text-text-primary">
+            <Download size={20} />
+          </button>
         </div>
       </div>
 
-      {/* Key Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {/* Total Sales */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between">
+      {/* Filters Panel */}
+      {showFilters && (
+        <div className="bg-bg-secondary rounded-lg p-4 mb-6 border border-border-primary">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
-              <p className="text-sm text-gray-600">Total Sales</p>
-              <p className="text-2xl font-bold text-gray-900 mt-1">
-                {formatCurrency(salesData.totalSales)}
-              </p>
-              <p className="text-sm text-green-600 mt-2 flex items-center gap-1">
-                <TrendingUp size={16} />
-                {salesData.salesGrowth}% from last period
-              </p>
+              <label className="block text-sm font-medium text-text-primary mb-1">
+                {t('sales.filters.serviceType')}
+              </label>
+              <select
+                value={filters.serviceType}
+                onChange={(e) => setFilters({ ...filters, serviceType: e.target.value })}
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
+              >
+                <option value="all">{t('sales.filters.allServices')}</option>
+                <option value="vps">{t('sales.services.vps')}</option>
+                <option value="storage">{t('sales.services.storage')}</option>
+                <option value="networking">{t('sales.services.networking')}</option>
+                <option value="backup">{t('sales.services.backup')}</option>
+                <option value="managed">{t('sales.services.managed')}</option>
+              </select>
             </div>
-            <DollarSign className="text-green-600" size={40} />
-          </div>
-        </div>
-
-        {/* Total Orders */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between">
+            
             <div>
-              <p className="text-sm text-gray-600">Total Orders</p>
-              <p className="text-2xl font-bold text-gray-900 mt-1">
-                {salesData.totalOrders.toLocaleString()}
-              </p>
-              <p className="text-sm text-gray-500 mt-2">
-                This {selectedPeriod}
-              </p>
+              <label className="block text-sm font-medium text-text-primary mb-1">
+                {t('sales.filters.revenueRange')}
+              </label>
+              <select
+                value={filters.revenueRange}
+                onChange={(e) => setFilters({ ...filters, revenueRange: e.target.value })}
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
+              >
+                <option value="all">{t('sales.filters.allRanges')}</option>
+                <option value="0-100k">{t('sales.filters.range0to100k')}</option>
+                <option value="100k-500k">{t('sales.filters.range100kto500k')}</option>
+                <option value="500k-1m">{t('sales.filters.range500kto1m')}</option>
+                <option value="1m+">{t('sales.filters.range1mPlus')}</option>
+              </select>
             </div>
-            <ShoppingCart className="text-blue-600" size={40} />
-          </div>
-        </div>
-
-        {/* Average Order Value */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between">
+            
             <div>
-              <p className="text-sm text-gray-600">Average Order Value</p>
-              <p className="text-2xl font-bold text-gray-900 mt-1">
-                {formatCurrency(salesData.averageOrderValue)}
-              </p>
-              <p className="text-sm text-gray-500 mt-2">
-                Per transaction
-              </p>
+              <label className="block text-sm font-medium text-text-primary mb-1">
+                {t('sales.filters.growthRate')}
+              </label>
+              <select
+                value={filters.growthRate}
+                onChange={(e) => setFilters({ ...filters, growthRate: e.target.value })}
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
+              >
+                <option value="all">{t('sales.filters.allGrowth')}</option>
+                <option value="negative">{t('sales.filters.declining')}</option>
+                <option value="stable">{t('sales.filters.stable')}</option>
+                <option value="growing">{t('sales.filters.growing')}</option>
+                <option value="highGrowth">{t('sales.filters.highGrowth')}</option>
+              </select>
             </div>
-            <div className="text-purple-600 text-3xl font-bold">AOV</div>
-          </div>
-        </div>
 
-        {/* Conversion Rate */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Conversion Rate</p>
-              <p className="text-2xl font-bold text-gray-900 mt-1">
-                {salesData.conversionRate}%
-              </p>
-              <p className="text-sm text-gray-500 mt-2">
-                Visitors to customers
-              </p>
+              <label className="block text-sm font-medium text-text-primary mb-1">
+                {t('sales.filters.dateRange')}
+              </label>
+              <select
+                value={filters.dateRange}
+                onChange={(e) => setFilters({ ...filters, dateRange: e.target.value })}
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
+              >
+                <option value="last7days">{t('sales.filters.last7days')}</option>
+                <option value="last30days">{t('sales.filters.last30days')}</option>
+                <option value="last3months">{t('sales.filters.last3months')}</option>
+                <option value="yearToDate">{t('sales.filters.yearToDate')}</option>
+              </select>
             </div>
-            <div className="text-orange-600 text-3xl font-bold">CR</div>
+          </div>
+          
+          <div className="flex justify-end mt-4 gap-2">
+            <button
+              onClick={() => setFilters({ 
+                serviceType: 'all', 
+                revenueRange: 'all', 
+                growthRate: 'all',
+                dateRange: 'last30days'
+              })}
+              className="px-4 py-2 text-sm text-gray-600 hover:text-gray-900"
+            >
+              {t('sales.filters.clearAll')}
+            </button>
+            <button
+              onClick={() => console.log('Applying filters:', filters)}
+              className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            >
+              {t('sales.filters.apply')}
+            </button>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Charts Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Top Products */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Top Products</h2>
-          <div className="space-y-4">
-            {salesData.topProducts.map((product, index) => (
-              <div key={index} className="flex items-center justify-between">
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-medium text-gray-900">{product.name}</span>
-                    <span className="text-sm text-gray-600">{product.sales} sales</span>
-                  </div>
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div 
-                      className="bg-blue-600 h-2 rounded-full"
-                      style={{ width: `${(product.revenue / salesData.topProducts[0].revenue) * 100}%` }}
-                    />
-                  </div>
-                </div>
-                <div className="ml-4 text-right">
-                  <p className="text-sm font-semibold text-gray-900">
-                    {formatCurrency(product.revenue)}
-                  </p>
-                </div>
-              </div>
-            ))}
+      {/* Main Content - Components will be added here */}
+      <div className="space-y-6">
+        {isLoading ? (
+          <div className="flex items-center justify-center h-64">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
           </div>
-        </div>
-
-        {/* Sales by Channel */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Sales by Channel</h2>
-          <div className="space-y-4">
-            {salesData.salesByChannel.map((channel, index) => (
-              <div key={index} className="flex items-center justify-between">
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-medium text-gray-900">{channel.channel}</span>
-                    <span className="text-sm text-gray-600">{channel.percentage}%</span>
-                  </div>
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div 
-                      className="bg-green-600 h-2 rounded-full"
-                      style={{ width: `${channel.percentage}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Summary Message */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-blue-800">
-          <strong>Sales Performance:</strong> Your sales are up {salesData.salesGrowth}% compared to the previous {selectedPeriod}. 
-          Keep focusing on your top-performing products and channels to maintain this growth trajectory.
-        </p>
+        ) : (
+          <>
+            {/* Service Revenue Performance Grid */}
+            <ServiceRevenueGrid 
+              data={salesData?.serviceRevenue || []}
+              isLoading={isLoading}
+            />
+            
+            {/* Revenue Charts Row */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Revenue Contribution Chart */}
+              <RevenueContributionChart
+                data={salesData?.revenueContribution || []}
+                isLoading={isLoading}
+              />
+              
+              {/* Service Growth Matrix */}
+              <ServiceGrowthMatrix
+                data={salesData?.growthMatrix || []}
+                isLoading={isLoading}
+              />
+            </div>
+            
+            {/* Monthly Revenue Comparison */}
+            <MonthlyRevenueComparison
+              data={salesData?.monthlyComparison || []}
+              isLoading={isLoading}
+            />
+            
+            {/* Service Performance Heatmap */}
+            <ServicePerformanceHeatmap
+              data={salesData?.performanceHeatmap || []}
+              isLoading={isLoading}
+            />
+            
+            {/* Top Performers & Underperformers */}
+            <PerformersPanel
+              topPerformers={salesData?.topPerformers || []}
+              underPerformers={salesData?.underPerformers || []}
+              isLoading={isLoading}
+            />
+            
+            {/* Service Revenue Trends & Forecasting */}
+            <ServiceRevenueTrends
+              trendData={salesData?.revenueTrends || []}
+              forecastData={salesData?.forecast || []}
+              isLoading={isLoading}
+            />
+            
+            {/* Revenue Quality Metrics */}
+            <RevenueQualityMetrics
+              metrics={salesData?.qualityMetrics || {
+                revenuePerService: 0,
+                grossMargin: 0,
+                customerAcquisitionCost: 0,
+                lifetimeValue: 0,
+                priceElasticity: 0,
+                discountImpact: 0,
+                upsellOpportunities: 0,
+                revenueAtRisk: 0,
+                predictedChurn: 0,
+                retentionROI: 0
+              }}
+              isLoading={isLoading}
+            />
+          </>
+        )}
       </div>
     </div>
   )

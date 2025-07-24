@@ -171,11 +171,11 @@ const ServicesPage = () => {
 
       {/* Key Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Total Active Services</p>
-              <p className="text-2xl font-bold text-gray-900 mt-1">{totalActiveServices}</p>
+              <p className="text-sm text-text-secondary">Total Active Services</p>
+              <p className="text-2xl font-bold text-text-primary mt-1">{totalActiveServices}</p>
               <p className="text-sm text-green-600 mt-2 flex items-center gap-1">
                 <TrendingUp size={16} />
                 +5% from last month
@@ -185,12 +185,12 @@ const ServicesPage = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Monthly Revenue</p>
-              <p className="text-2xl font-bold text-gray-900 mt-1">{formatCurrency(totalRevenue)}</p>
-              <p className="text-sm text-gray-500 mt-2">From active services</p>
+              <p className="text-sm text-text-secondary">Monthly Revenue</p>
+              <p className="text-2xl font-bold text-text-primary mt-1">{formatCurrency(totalRevenue)}</p>
+              <p className="text-sm text-text-tertiary mt-2">From active services</p>
             </div>
             <svg className="text-blue-600 w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -198,12 +198,12 @@ const ServicesPage = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600">Average Uptime</p>
-              <p className="text-2xl font-bold text-gray-900 mt-1">{averageUptime.toFixed(2)}%</p>
-              <p className="text-sm text-gray-500 mt-2">Last 30 days</p>
+              <p className="text-sm text-text-secondary">Average Uptime</p>
+              <p className="text-2xl font-bold text-text-primary mt-1">{averageUptime.toFixed(2)}%</p>
+              <p className="text-sm text-text-tertiary mt-2">Last 30 days</p>
             </div>
             <Activity className="text-purple-600" size={40} />
           </div>
@@ -211,17 +211,17 @@ const ServicesPage = () => {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-4">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <label htmlFor="status-filter" className="text-sm font-medium text-gray-700">
+            <label htmlFor="status-filter" className="text-sm font-medium text-text-primary">
               Status:
             </label>
             <select
               id="status-filter"
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value as 'all' | 'active' | 'suspended' | 'pending' | 'terminated')}
-              className="px-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-3 py-1.5 text-sm border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
             >
               <option value="all">All Status</option>
               <option value="active">Active</option>
@@ -232,14 +232,14 @@ const ServicesPage = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="type-filter" className="text-sm font-medium text-gray-700">
+            <label htmlFor="type-filter" className="text-sm font-medium text-text-primary">
               Type:
             </label>
             <select
               id="type-filter"
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value as 'all' | 'vps' | 'storage' | 'networking' | 'backup' | 'managed')}
-              className="px-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-3 py-1.5 text-sm border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
             >
               <option value="all">All Types</option>
               <option value="vps">VPS</option>
@@ -257,44 +257,44 @@ const ServicesPage = () => {
       </div>
 
       {/* Services Table */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
+            <thead className="bg-bg-secondary border-b border-border-primary">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
                   Service
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
                   Customer
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
                   Type
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
                   Usage
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
                   Performance
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
                   Revenue
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-bg-primary divide-y divide-border-primary">
               {filteredServices.map((service) => (
-                <tr key={service.id} className="hover:bg-gray-50">
+                <tr key={service.id} className="hover:bg-bg-secondary">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div>
-                      <div className="text-sm font-medium text-gray-900">{service.name}</div>
-                      <div className="text-sm text-gray-500">{service.id}</div>
+                      <div className="text-sm font-medium text-text-primary">{service.name}</div>
+                      <div className="text-sm text-text-tertiary">{service.id}</div>
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">

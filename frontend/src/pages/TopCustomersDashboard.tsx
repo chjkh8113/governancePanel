@@ -131,11 +131,11 @@ const TopCustomersDashboard = () => {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+          <h1 className="text-2xl font-bold text-text-primary flex items-center gap-2">
             <Users className="text-blue-600" size={28} aria-hidden="true" />
             {t('topCustomers.dashboard.title')}
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-text-secondary mt-1">
             {t('topCustomers.dashboard.subtitle')}
           </p>
         </div>
@@ -143,13 +143,13 @@ const TopCustomersDashboard = () => {
         {/* Actions */}
         <div className="flex items-center gap-4">
           {/* Period Toggle */}
-          <div className="flex bg-gray-100 rounded-lg p-1" role="group" aria-label="Period selection">
+          <div className="flex bg-bg-tertiary rounded-lg p-1" role="group" aria-label="Period selection">
             <button
               onClick={() => setSelectedPeriod('monthly')}
               className={`px-4 py-2 text-sm rounded transition-colors ${
                 selectedPeriod === 'monthly' 
-                  ? 'bg-white text-gray-900 shadow-sm' 
-                  : 'text-gray-600 hover:text-gray-900'
+                  ? 'bg-bg-primary text-text-primary shadow-sm' 
+                  : 'text-text-secondary hover:text-text-primary'
               }`}
               aria-pressed={selectedPeriod === 'monthly'}
               aria-label="Show monthly data"
@@ -160,8 +160,8 @@ const TopCustomersDashboard = () => {
               onClick={() => setSelectedPeriod('annual')}
               className={`px-4 py-2 text-sm rounded transition-colors ${
                 selectedPeriod === 'annual' 
-                  ? 'bg-white text-gray-900 shadow-sm' 
-                  : 'text-gray-600 hover:text-gray-900'
+                  ? 'bg-bg-primary text-text-primary shadow-sm' 
+                  : 'text-text-secondary hover:text-text-primary'
               }`}
               aria-pressed={selectedPeriod === 'annual'}
               aria-label="Show annual data"
@@ -173,7 +173,7 @@ const TopCustomersDashboard = () => {
           <button 
             onClick={() => setShowFilters(!showFilters)}
             className={`p-2 transition-colors ${
-              showFilters ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:text-gray-900'
+              showFilters ? 'text-interactive-primary bg-bg-accent' : 'text-text-secondary hover:text-text-primary'
             }`}
             aria-label="Toggle filters"
             aria-expanded={showFilters}
@@ -184,7 +184,7 @@ const TopCustomersDashboard = () => {
 
           <button 
             onClick={handleExport}
-            className="p-2 text-gray-600 hover:text-gray-900"
+            className="p-2 text-text-secondary hover:text-text-primary"
             title="Export dashboard data"
             aria-label="Export dashboard data as CSV and JSON"
           >
@@ -195,11 +195,11 @@ const TopCustomersDashboard = () => {
 
       {/* Filters Panel */}
       {showFilters && (
-        <div id="filters-panel" className="bg-gray-50 rounded-lg p-4 mb-6 border border-gray-200" role="region" aria-label="Dashboard filters">
+        <div id="filters-panel" className="bg-bg-secondary rounded-lg p-4 mb-6 border border-border-primary" role="region" aria-label="Dashboard filters">
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {/* Customer Search */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('topCustomers.filters.customerSearch')}
               </label>
               <input
@@ -207,19 +207,19 @@ const TopCustomersDashboard = () => {
                 value={filters.customerSearch}
                 onChange={(e) => setFilters({ ...filters, customerSearch: e.target.value })}
                 placeholder={t('topCustomers.filters.searchPlaceholder')}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               />
             </div>
             
             {/* Revenue Range */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('topCustomers.filters.revenueRange')}
               </label>
               <select
                 value={filters.revenueRange}
                 onChange={(e) => setFilters({ ...filters, revenueRange: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               >
                 <option value="all">{t('topCustomers.filters.allRanges')}</option>
                 <option value="0-10k">{t('topCustomers.filters.range0to10k')}</option>
@@ -232,13 +232,13 @@ const TopCustomersDashboard = () => {
             
             {/* Service Type */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('topCustomers.filters.serviceType')}
               </label>
               <select
                 value={filters.serviceType}
                 onChange={(e) => setFilters({ ...filters, serviceType: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               >
                 <option value="all">{t('topCustomers.filters.allServices')}</option>
                 <option value="vps">{t('topCustomers.services.vps')}</option>
@@ -251,13 +251,13 @@ const TopCustomersDashboard = () => {
             
             {/* Health Score */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('topCustomers.filters.healthScore')}
               </label>
               <select
                 value={filters.healthScore}
                 onChange={(e) => setFilters({ ...filters, healthScore: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               >
                 <option value="all">{t('topCustomers.filters.allHealth')}</option>
                 <option value="excellent">{t('topCustomers.filters.excellent')}</option>
@@ -269,13 +269,13 @@ const TopCustomersDashboard = () => {
             
             {/* Industry Segment */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('topCustomers.filters.segment')}
               </label>
               <select
                 value={filters.segment}
                 onChange={(e) => setFilters({ ...filters, segment: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               >
                 <option value="all">{t('topCustomers.filters.allSegments')}</option>
                 <option value="technology">{t('topCustomers.filters.technology')}</option>
@@ -288,13 +288,13 @@ const TopCustomersDashboard = () => {
             
             {/* Contract Status */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('topCustomers.filters.contractStatus')}
               </label>
               <select
                 value={filters.contractStatus}
                 onChange={(e) => setFilters({ ...filters, contractStatus: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               >
                 <option value="all">{t('topCustomers.filters.allStatuses')}</option>
                 <option value="active">{t('topCustomers.filters.active')}</option>
@@ -305,13 +305,13 @@ const TopCustomersDashboard = () => {
             
             {/* Date Range */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('topCustomers.filters.dateRange')}
               </label>
               <select
                 value={filters.dateRange}
                 onChange={(e) => setFilters({ ...filters, dateRange: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
               >
                 <option value="last30days">{t('topCustomers.filters.last30days')}</option>
                 <option value="last3months">{t('topCustomers.filters.last3months')}</option>

@@ -1,0 +1,221 @@
+name: CI/CD Pipeline (Self-Hosted)
+
+# This workflow is for repositories using self-hosted runners
+# It's a copy of ci-cd.yml but configured for self-hosted runners
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  validate-docker-compose:
+    runs-on: [self-hosted, Linux]
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Validate Docker Compose syntax
+      run: docker compose config
+
+    - name: Validate Docker Compose configuration
+      run: |
+        echo "🔍 Validating Docker Compose configuration..."
+        
+        # Basic syntax validation
+        docker compose config > /dev/null
+        echo "✅ YAML syntax is valid"
+        
+        # Check services exist
+        services=$(docker compose config --services)
+        echo "✅ Found services: $services"
+        
+        # Verify required services
+        for service in frontend backend postgres; do
+          if echo "$services" | grep -q "^${service}$"; then
+            echo "✅ Required service '$service' found"
+          else
+            echo "❌ Required service '$service' missing"
+            exit 1
+          fi
+        done
+        
+        echo "🎉 Docker Compose validation passed!"
+
+  test-frontend:
+    runs-on: [self-hosted, Linux]
+    defaults:
+      run:
+        working-directory: ./frontend
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: frontend/package-lock.json
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Run linter
+      run: npm run lint
+
+    - name: Build project
+      run: npm run build
+
+    - name: Run tests
+      run: npm run test:coverage
+
+    - name: Test Services Dashboard
+      run: |
+        echo "Testing Services Dashboard functionality..."
+        
+        # Check if Services Dashboard page exists
+        if [ -f "src/pages/ServicesDashboard.tsx" ]; then
+          echo "✅ Services Dashboard page exists"
+        else
+          echo "❌ Services Dashboard page missing"
+          exit 1
+        fi
+        
+        # Check if Services components exist
+        services_components=("ActiveServicesSummary" "ServiceTypeDistribution" "ServiceLifecycleAnalytics" "ServicePerformanceTrends" "ResourceRevenueImpact")
+        for component in "${services_components[@]}"; do
+          if [ -f "src/components/${component}.tsx" ]; then
+            echo "✅ Component $component exists"
+          else
+            echo "❌ Component $component missing"
+            exit 1
+          fi
+        done
+        
+        # Check if mock services data exists
+        if [ -f "src/services/mockServicesData.ts" ]; then
+          echo "✅ Mock services data exists"
+        else
+          echo "❌ Mock services data missing"
+          exit 1
+        fi
+        
+        # Check if services translations exist
+        if grep -q '"services"' src/locales/en/common.json && grep -q '"services"' src/locales/fa/common.json; then
+          echo "✅ Services translations found in both languages"
+        else
+          echo "❌ Services translations missing"
+          exit 1
+        fi
+        
+        echo "🎉 Services Dashboard validation passed!"
+
+  test-backend:
+    runs-on: [self-hosted, Linux]
+    defaults:
+      run:
+        working-directory: ./backend
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_PASSWORD: testpassword
+          POSTGRES_USER: testuser
+          POSTGRES_DB: testdb
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Go
+      uses: actions/setup-go@v4
+      with:
+        go-version: '1.23'
+        cache-dependency-path: backend/go.sum
+
+    - name: Install dependencies
+      run: go mod download
+
+    - name: Run tests
+      run: go test -v -race -coverprofile=coverage.out ./...
+      env:
+        DATABASE_URL: postgres://testuser:testpassword@localhost:5432/testdb?sslmode=disable
+
+  build-and-push:
+    needs: [validate-docker-compose, test-frontend, test-backend]
+    runs-on: [self-hosted, Linux]
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Log in to Container Registry
+      uses: docker/login-action@v3
+      with:
+        registry: ${{ env.REGISTRY }}
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Extract metadata for backend
+      id: meta-backend
+      uses: docker/metadata-action@v5
+      with:
+        images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-backend
+        tags: |
+          type=ref,event=branch
+          type=ref,event=pr
+          type=raw,value=latest,enable={{is_default_branch}}
+
+    - name: Extract metadata for frontend
+      id: meta-frontend
+      uses: docker/metadata-action@v5
+      with:
+        images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-frontend
+        tags: |
+          type=ref,event=branch
+          type=ref,event=pr
+          type=raw,value=latest,enable={{is_default_branch}}
+
+    - name: Build and push backend image
+      uses: docker/build-push-action@v5
+      with:
+        context: ./backend
+        push: true
+        tags: ${{ steps.meta-backend.outputs.tags }}
+        labels: ${{ steps.meta-backend.outputs.labels }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+
+    - name: Build and push frontend image
+      uses: docker/build-push-action@v5
+      with:
+        context: ./frontend
+        push: true
+        tags: ${{ steps.meta-frontend.outputs.tags }}
+        labels: ${{ steps.meta-frontend.outputs.labels }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
