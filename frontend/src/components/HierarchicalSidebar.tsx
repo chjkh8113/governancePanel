@@ -6,7 +6,6 @@ import { useLanguage } from '../hooks/useLanguage';
 import { menuConfig } from '../config/menuConfig';
 import { MenuItem, MenuConfig } from '../types/menu';
 import { 
-  buildMenuHierarchy, 
   getAncestorIds, 
   isDescendant,
   routeToMenuId 

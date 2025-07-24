@@ -1,37 +1,4 @@
 import { MenuConfig } from '../types/menu';
-import { 
-  LayoutDashboard, 
-  Users, 
-  DollarSign, 
-  Server, 
-  HelpCircle, 
-  BarChart3, 
-  Shield, 
-  Settings,
-  Database,
-  Lock,
-  Receipt,
-  FileText,
-  MessageCircle,
-  Activity,
-  Cog,
-  TrendingUp,
-  Building,
-  HardDrive,
-  Network,
-  Gauge,
-  Globe,
-  Eye,
-  Key,
-  UserPlus,
-  CreditCard,
-  PieChart,
-  Mail,
-  Smartphone,
-  Clock,
-  Star,
-  Bell
-} from 'lucide-react';
 
 /**
  * Hierarchical menu configuration using dot notation IDs
