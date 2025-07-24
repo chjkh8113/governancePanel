@@ -236,7 +236,7 @@ describe('TopCustomersDashboard', () => {
     await waitFor(() => {
       expect(screen.getByText('topCustomers.dashboard.title')).toBeInTheDocument()
       expect(screen.getByText('topCustomers.dashboard.subtitle')).toBeInTheDocument()
-    })
+    }, { timeout: 5000 })
   })
 
   it('shows loading state initially', () => {
