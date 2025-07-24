@@ -15,6 +15,7 @@ import {
 } from '../services/mockTotalRevenueData'
 import RevenueSummaryDashboard from '../components/revenue/RevenueSummaryDashboard'
 import RevenueStreamBreakdown from '../components/revenue/RevenueStreamBreakdown'
+import RevenueTrendAnalytics from '../components/revenue/RevenueTrendAnalytics'
 
 const TotalRevenueDashboard = () => {
   const { t } = useTranslation()
@@ -252,7 +253,9 @@ const TotalRevenueDashboard = () => {
             {/* Revenue Stream Breakdown */}
             <RevenueStreamBreakdown data={data.streams} isLoading={isLoading} />
             
-            {/* Revenue Trend Analytics will be added here */}
+            {/* Revenue Trend Analytics */}
+            <RevenueTrendAnalytics data={data.trends} period={selectedPeriod} isLoading={isLoading} />
+            
             {/* Other components will be added here */}
           </div>
         )}

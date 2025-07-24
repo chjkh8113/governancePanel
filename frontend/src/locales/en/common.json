@@ -651,6 +651,22 @@
       "recurringRatio": "Recurring Ratio",
       "growingStreams": "Growing",
       "decliningStreams": "Declining"
+    },
+    "trends": {
+      "title": "Revenue Trend Analytics",
+      "subtitle": "Multi-period trend charts with advanced analytics",
+      "revenue": "Revenue",
+      "movingAverage": "Moving Average",
+      "forecast": "Forecast",
+      "seasonality": "Seasonality",
+      "seasonalIndex": "Seasonal Index",
+      "lineChart": "Line Chart",
+      "areaChart": "Area Chart",
+      "average": "Average",
+      "growthRate": "Growth Rate",
+      "peak": "Peak Revenue",
+      "low": "Lowest Revenue",
+      "seasonalityNote": "Peak season detected - consider scaling resources to handle increased demand"
     }
   },
   "topCustomers": {

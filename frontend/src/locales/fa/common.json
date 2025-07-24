@@ -685,6 +685,22 @@
       "recurringRatio": "نسبت تکرارشونده",
       "growingStreams": "در حال رشد",
       "decliningStreams": "در حال کاهش"
+    },
+    "trends": {
+      "title": "تحلیل روند درآمد",
+      "subtitle": "نمودارهای روند چند دوره‌ای با تحلیل‌های پیشرفته",
+      "revenue": "درآمد",
+      "movingAverage": "میانگین متحرک",
+      "forecast": "پیش‌بینی",
+      "seasonality": "فصلی بودن",
+      "seasonalIndex": "شاخص فصلی",
+      "lineChart": "نمودار خطی",
+      "areaChart": "نمودار ناحیه‌ای",
+      "average": "میانگین",
+      "growthRate": "نرخ رشد",
+      "peak": "اوج درآمد",
+      "low": "کمترین درآمد",
+      "seasonalityNote": "فصل اوج شناسایی شد - برای مدیریت تقاضای افزایش یافته، افزایش منابع را در نظر بگیرید"
     }
   },
   "topCustomers": {
