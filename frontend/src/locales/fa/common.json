@@ -672,6 +672,19 @@
       "ofTarget": "از هدف",
       "ofForecast": "از پیش‌بینی",
       "previousPeriod": "دوره قبلی"
+    },
+    "streams": {
+      "title": "تفکیک جریان‌های درآمد",
+      "subtitle": "تحلیل ترکیب درآمد چندسطحی",
+      "amount": "مبلغ",
+      "percentage": "سهم",
+      "growth": "رشد",
+      "listView": "نمای لیست",
+      "treemapView": "نمای نقشه درختی",
+      "totalStreams": "کل جریان‌ها",
+      "recurringRatio": "نسبت تکرارشونده",
+      "growingStreams": "در حال رشد",
+      "decliningStreams": "در حال کاهش"
     }
   },
   "topCustomers": {

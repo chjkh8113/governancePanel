@@ -638,6 +638,19 @@
       "ofTarget": "of target",
       "ofForecast": "of forecast",
       "previousPeriod": "Previous Period"
+    },
+    "streams": {
+      "title": "Revenue Stream Breakdown",
+      "subtitle": "Multi-level revenue composition analysis",
+      "amount": "Amount",
+      "percentage": "Share",
+      "growth": "Growth",
+      "listView": "List View",
+      "treemapView": "Treemap View",
+      "totalStreams": "Total Streams",
+      "recurringRatio": "Recurring Ratio",
+      "growingStreams": "Growing",
+      "decliningStreams": "Declining"
     }
   },
   "topCustomers": {

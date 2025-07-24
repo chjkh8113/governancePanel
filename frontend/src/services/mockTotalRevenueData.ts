@@ -166,7 +166,7 @@ const randomBetween = (min: number, max: number) => Math.floor(Math.random() * (
 // Generate mock revenue data based on period and filters
 export const fetchTotalRevenueData = async (
   period: RevenuePeriod,
-  filters: RevenueFilters
+  _filters: RevenueFilters
 ): Promise<TotalRevenueData> => {
   // Simulate API delay
   await new Promise(resolve => setTimeout(resolve, 800))
