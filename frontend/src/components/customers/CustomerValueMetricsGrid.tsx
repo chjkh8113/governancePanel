@@ -63,7 +63,7 @@ const CustomerValueMetricsGrid = ({ customers, metrics, isLoading }: CustomerVal
     return 'text-red-600'
   }
 
-  const getMarginColor = (margin: number, vsAverage: number) => {
+  const getMarginColor = (_margin: number, vsAverage: number) => {
     if (vsAverage > 5) return 'text-green-600 bg-green-50'
     if (vsAverage > 0) return 'text-blue-600 bg-blue-50'
     if (vsAverage > -5) return 'text-gray-600 bg-gray-50'
@@ -165,11 +165,11 @@ const CustomerValueMetricsGrid = ({ customers, metrics, isLoading }: CustomerVal
 
       if (sortColumn === 'name') {
         return sortDirection === 'asc' 
-          ? aValue.localeCompare(bValue)
-          : bValue.localeCompare(aValue)
+          ? (aValue as string).localeCompare(bValue as string)
+          : (bValue as string).localeCompare(aValue as string)
       }
 
-      return sortDirection === 'asc' ? aValue - bValue : bValue - aValue
+      return sortDirection === 'asc' ? (aValue as number) - (bValue as number) : (bValue as number) - (aValue as number)
     })
   }, [combinedData, sortColumn, sortDirection])
 

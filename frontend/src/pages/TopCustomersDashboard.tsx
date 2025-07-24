@@ -4,6 +4,12 @@ import { Filter, Users, Download } from 'lucide-react'
 import { fetchTopCustomersData, TopCustomersData } from '../services/mockTopCustomersData'
 import CustomerDashboardCards from '../components/customers/CustomerDashboardCards'
 import CustomerValueMetricsGrid from '../components/customers/CustomerValueMetricsGrid'
+import RevenueContributionAnalysis from '../components/customers/RevenueContributionAnalysis'
+import CustomerHealthMonitoring from '../components/customers/CustomerHealthMonitoring'
+import EngagementActivityTimeline from '../components/customers/EngagementActivityTimeline'
+import ServicePortfolioOverview from '../components/customers/ServicePortfolioOverview'
+import FinancialPerformanceDeepDive from '../components/customers/FinancialPerformanceDeepDive'
+import StrategicAccountManagement from '../components/customers/StrategicAccountManagement'
 
 const TopCustomersDashboard = () => {
   const { t } = useTranslation()
@@ -37,13 +43,96 @@ const TopCustomersDashboard = () => {
     loadData()
   }, [selectedPeriod, filters])
 
+  const handleExport = () => {
+    if (!customersData) return
+
+    // Prepare export data
+    const exportData = {
+      summary: {
+        period: selectedPeriod,
+        totalCustomers: customersData.summary.totalCustomers,
+        totalRevenue: customersData.summary.totalRevenue,
+        avgCustomerValue: customersData.summary.avgCustomerValue,
+        top20PercentRevenue: customersData.summary.top20PercentRevenue,
+        overallHealthScore: customersData.summary.overallHealthScore,
+        exportDate: new Date().toISOString()
+      },
+      customers: customersData.customers.map(customer => {
+        const metrics = customersData.metrics.find(m => m.customerId === customer.id)
+        const health = customersData.health.find(h => h.customerId === customer.id)
+        const contribution = customersData.revenueContribution.find(c => c.customerId === customer.id)
+        
+        return {
+          id: customer.id,
+          name: customer.name,
+          segment: customer.segment,
+          contractStatus: customer.contractStatus,
+          monthlyRecurringRevenue: metrics?.monthlyRecurringRevenue || 0,
+          annualRecurringRevenue: metrics?.annualRecurringRevenue || 0,
+          lifetimeValue: metrics?.lifetimeValue || 0,
+          healthScore: health?.overallScore || 0,
+          healthCategory: health?.scoreCategory || 'unknown',
+          revenueContribution: contribution?.percentage || 0,
+          growthRate: metrics?.growthRate12Months || 0,
+          profitMargin: metrics?.profitMargin || 0
+        }
+      })
+    }
+
+    // Create CSV content
+    const csvHeaders = [
+      'Customer ID', 'Customer Name', 'Segment', 'Contract Status',
+      'Monthly Revenue', 'Annual Revenue', 'Lifetime Value',
+      'Health Score', 'Health Category', 'Revenue Contribution %',
+      'Growth Rate %', 'Profit Margin %'
+    ]
+    
+    const csvRows = exportData.customers.map(customer => [
+      customer.id,
+      customer.name,
+      customer.segment,
+      customer.contractStatus,
+      customer.monthlyRecurringRevenue,
+      customer.annualRecurringRevenue,
+      customer.lifetimeValue,
+      customer.healthScore,
+      customer.healthCategory,
+      customer.revenueContribution,
+      customer.growthRate,
+      customer.profitMargin
+    ])
+
+    const csvContent = [
+      csvHeaders.join(','),
+      ...csvRows.map(row => row.join(','))
+    ].join('\n')
+
+    // Download CSV
+    const csvBlob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+    const csvUrl = URL.createObjectURL(csvBlob)
+    const csvLink = document.createElement('a')
+    csvLink.href = csvUrl
+    csvLink.download = `top-customers-${selectedPeriod}-${new Date().toISOString().split('T')[0]}.csv`
+    csvLink.click()
+    URL.revokeObjectURL(csvUrl)
+
+    // Also download JSON for complete data
+    const jsonBlob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' })
+    const jsonUrl = URL.createObjectURL(jsonBlob)
+    const jsonLink = document.createElement('a')
+    jsonLink.href = jsonUrl
+    jsonLink.download = `top-customers-${selectedPeriod}-${new Date().toISOString().split('T')[0]}.json`
+    jsonLink.click()
+    URL.revokeObjectURL(jsonUrl)
+  }
+
   return (
     <div className="p-6 space-y-6">
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-            <Users className="text-blue-600" size={28} />
+            <Users className="text-blue-600" size={28} aria-hidden="true" />
             {t('topCustomers.dashboard.title')}
           </h1>
           <p className="text-gray-600 mt-1">
@@ -54,7 +143,7 @@ const TopCustomersDashboard = () => {
         {/* Actions */}
         <div className="flex items-center gap-4">
           {/* Period Toggle */}
-          <div className="flex bg-gray-100 rounded-lg p-1">
+          <div className="flex bg-gray-100 rounded-lg p-1" role="group" aria-label="Period selection">
             <button
               onClick={() => setSelectedPeriod('monthly')}
               className={`px-4 py-2 text-sm rounded transition-colors ${
@@ -62,6 +151,8 @@ const TopCustomersDashboard = () => {
                   ? 'bg-white text-gray-900 shadow-sm' 
                   : 'text-gray-600 hover:text-gray-900'
               }`}
+              aria-pressed={selectedPeriod === 'monthly'}
+              aria-label="Show monthly data"
             >
               {t('topCustomers.periods.monthly')}
             </button>
@@ -72,6 +163,8 @@ const TopCustomersDashboard = () => {
                   ? 'bg-white text-gray-900 shadow-sm' 
                   : 'text-gray-600 hover:text-gray-900'
               }`}
+              aria-pressed={selectedPeriod === 'annual'}
+              aria-label="Show annual data"
             >
               {t('topCustomers.periods.annual')}
             </button>
@@ -82,19 +175,27 @@ const TopCustomersDashboard = () => {
             className={`p-2 transition-colors ${
               showFilters ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:text-gray-900'
             }`}
+            aria-label="Toggle filters"
+            aria-expanded={showFilters}
+            aria-controls="filters-panel"
           >
-            <Filter size={20} />
+            <Filter size={20} aria-hidden="true" />
           </button>
 
-          <button className="p-2 text-gray-600 hover:text-gray-900">
-            <Download size={20} />
+          <button 
+            onClick={handleExport}
+            className="p-2 text-gray-600 hover:text-gray-900"
+            title="Export dashboard data"
+            aria-label="Export dashboard data as CSV and JSON"
+          >
+            <Download size={20} aria-hidden="true" />
           </button>
         </div>
       </div>
 
       {/* Filters Panel */}
       {showFilters && (
-        <div className="bg-gray-50 rounded-lg p-4 mb-6 border border-gray-200">
+        <div id="filters-panel" className="bg-gray-50 rounded-lg p-4 mb-6 border border-gray-200" role="region" aria-label="Dashboard filters">
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {/* Customer Search */}
             <div>
@@ -269,7 +370,51 @@ const TopCustomersDashboard = () => {
               isLoading={isLoading}
             />
             
-            {/* More components will be added here */}
+            {/* Revenue Contribution Analysis */}
+            <RevenueContributionAnalysis
+              customers={customersData.customers}
+              contributions={customersData.revenueContribution}
+              isLoading={isLoading}
+            />
+            
+            {/* Customer Health Monitoring */}
+            <CustomerHealthMonitoring
+              customers={customersData.customers}
+              health={customersData.health}
+              isLoading={isLoading}
+            />
+            
+            {/* Engagement & Activity Timeline */}
+            <EngagementActivityTimeline
+              customers={customersData.customers}
+              engagement={customersData.engagement}
+              activities={customersData.activities}
+              isLoading={isLoading}
+            />
+            
+            {/* Service Portfolio Overview */}
+            <ServicePortfolioOverview
+              customers={customersData.customers}
+              services={customersData.services}
+              isLoading={isLoading}
+            />
+            
+            {/* Financial Performance Deep Dive */}
+            <FinancialPerformanceDeepDive
+              customers={customersData.customers}
+              financial={customersData.financial}
+              metrics={customersData.metrics}
+              isLoading={isLoading}
+            />
+            
+            {/* Strategic Account Management */}
+            <StrategicAccountManagement
+              customers={customersData.customers}
+              strategic={customersData.strategic}
+              metrics={customersData.metrics}
+              health={customersData.health}
+              isLoading={isLoading}
+            />
           </>
         ) : (
           <div className="text-center text-gray-500 py-8">

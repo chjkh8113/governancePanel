@@ -37,22 +37,30 @@ export interface CustomerMetrics {
 export interface CustomerHealth {
   customerId: string
   overallScore: number // 0-100
-  scoreCategory: 'excellent' | 'good' | 'warning' | 'critical'
-  components: {
+  scoreCategory?: 'excellent' | 'good' | 'warning' | 'critical'
+  components?: {
     paymentHistory: number // On-time payment rate
     serviceUtilization: number // Average utilization across services
     supportSatisfaction: number // CSAT score
     portalEngagement: number // Login frequency score
     contractRenewalProbability: number
   }
-  riskIndicators: {
+  dimensions?: {
+    engagement: number
+    satisfaction: number
+    growth: number
+    retention: number
+    financial: number
+  }
+  riskIndicators?: {
     hasLatePayments: boolean
     decreasedUsage: boolean
     highSupportTickets: boolean
     lowEngagement: boolean
     contractExpiringSoon: boolean
   }
-  churnPredictionScore: number
+  riskFactors?: string[]
+  churnPredictionScore?: number
   alerts: string[]
 }
 
@@ -487,7 +495,7 @@ export const fetchTopCustomersData = async (period: 'monthly' | 'annual', _filte
     totalRevenue,
     avgCustomerValue: totalRevenue / numCustomers,
     top20PercentRevenue: (top20PercentRevenue / totalRevenue) * 100,
-    concentrationRisk: revenueContribution[0].percentage > 20 ? 'high' : revenueContribution[0].percentage > 10 ? 'medium' : 'low',
+    concentrationRisk: revenueContribution[0].percentage,
     overallHealthScore: health.reduce((sum, h) => sum + h.overallScore, 0) / health.length
   }
 

@@ -283,6 +283,7 @@ const CustomerDashboardCards = ({
                       console.log('View details:', customer.id)
                     }}
                     className="flex-1 px-2 py-1 text-xs bg-gray-50 text-gray-600 rounded hover:bg-gray-100 flex items-center justify-center gap-1"
+                    aria-label={`View details for ${customer.name}`}
                   >
                     <Eye size={12} />
                     {t('topCustomers.cards.view')}

@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Users, UserPlus, UserMinus, TrendingUp } from 'lucide-react';
 
