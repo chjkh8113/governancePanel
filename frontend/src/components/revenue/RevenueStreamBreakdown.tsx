@@ -59,19 +59,7 @@ const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps
     }).format(value)
   }
 
-  interface TooltipProps {
-    active?: boolean
-    payload?: Array<{
-      payload: {
-        name: string
-        value: number
-        percentage: number
-        growth: number
-      }
-    }>
-  }
-
-  const CustomTooltip = ({ active, payload }: TooltipProps) => {
+  const CustomTooltip = ({ active, payload }: { active?: boolean; payload?: Array<{ payload: TreemapData }> }) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (
@@ -92,6 +80,54 @@ const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps
     return null
   }
 
+  const CustomTreemapContent = (props: { x: number; y: number; width: number; height: number; name: string; value: number; percentage: number; color: string }) => {
+    const { x, y, width, height, name, percentage } = props
+    
+    // Don't render if too small
+    if (width < 50 || height < 30) return null
+
+    return (
+      <g>
+        <rect
+          x={x}
+          y={y}
+          width={width}
+          height={height}
+          style={{
+            fill: props.color,
+            stroke: '#fff',
+            strokeWidth: 2,
+            strokeOpacity: 1
+          }}
+          className="cursor-pointer hover:opacity-80 transition-opacity"
+          onClick={() => setSelectedStream(props.name)}
+        />
+        {width > 80 && height > 50 && (
+          <>
+            <text
+              x={x + width / 2}
+              y={y + height / 2 - 10}
+              textAnchor="middle"
+              fill="#fff"
+              fontSize={14}
+              fontWeight="bold"
+            >
+              {name}
+            </text>
+            <text
+              x={x + width / 2}
+              y={y + height / 2 + 10}
+              textAnchor="middle"
+              fill="#fff"
+              fontSize={12}
+            >
+              {percentage}%
+            </text>
+          </>
+        )}
+      </g>
+    )
+  }
 
   const handleExport = () => {
     const csvContent = [
