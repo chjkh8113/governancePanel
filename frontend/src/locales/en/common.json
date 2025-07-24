@@ -599,6 +599,31 @@
       "overallTrend": "Overall Trend",
       "outOf": "out of",
       "periodsPositive": "periods showing growth"
+    },
+    "periods": {
+      "today": "Today",
+      "mtd": "Month to Date",
+      "qtd": "Quarter to Date",
+      "ytd": "Year to Date",
+      "lastMonth": "Last Month",
+      "lastQuarter": "Last Quarter",
+      "lastYear": "Last Year"
+    },
+    "filters": {
+      "title": "Revenue Filters",
+      "dateRange": "Date Range",
+      "amountRange": "Amount Range",
+      "min": "Min",
+      "max": "Max",
+      "comparisonPeriod": "Comparison Period",
+      "previousPeriod": "Previous Period",
+      "budget": "Budget",
+      "forecast": "Forecast"
+    },
+    "dashboard": {
+      "title": "Total Revenue Dashboard",
+      "subtitle": "Comprehensive revenue analytics and real-time monitoring",
+      "noData": "No revenue data available"
     }
   },
   "topCustomers": {

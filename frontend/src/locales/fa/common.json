@@ -633,6 +633,31 @@
       "overallTrend": "روند کلی",
       "outOf": "از",
       "periodsPositive": "دوره رشد مثبت"
+    },
+    "periods": {
+      "today": "امروز",
+      "mtd": "از ابتدای ماه",
+      "qtd": "از ابتدای فصل",
+      "ytd": "از ابتدای سال",
+      "lastMonth": "ماه گذشته",
+      "lastQuarter": "فصل گذشته",
+      "lastYear": "سال گذشته"
+    },
+    "filters": {
+      "title": "فیلترهای درآمد",
+      "dateRange": "بازه زمانی",
+      "amountRange": "محدوده مبلغ",
+      "min": "حداقل",
+      "max": "حداکثر",
+      "comparisonPeriod": "دوره مقایسه",
+      "previousPeriod": "دوره قبلی",
+      "budget": "بودجه",
+      "forecast": "پیش‌بینی"
+    },
+    "dashboard": {
+      "title": "داشبورد درآمد کل",
+      "subtitle": "تحلیل جامع درآمد و نظارت لحظه‌ای",
+      "noData": "داده درآمدی موجود نیست"
     }
   },
   "topCustomers": {

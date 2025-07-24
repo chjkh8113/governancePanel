@@ -200,7 +200,7 @@ const CustomerValueMetricsGrid = ({ customers, metrics, isLoading }: CustomerVal
   if (isLoading) {
     return (
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-        <div className="animate-pulse">
+        <div className="animate-pulse" data-testid="loading-spinner">
           <div className="h-6 bg-gray-200 rounded w-1/3 mb-6"></div>
           <div className="h-96 bg-gray-200 rounded"></div>
         </div>
