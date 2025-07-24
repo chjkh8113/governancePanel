@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Filter, Users, Download } from 'lucide-react'
 import { fetchTopCustomersData, TopCustomersData } from '../services/mockTopCustomersData'
+import { dataAttrs } from '../utils/dataAttributes'
 import CustomerDashboardCards from '../components/customers/CustomerDashboardCards'
 import CustomerValueMetricsGrid from '../components/customers/CustomerValueMetricsGrid'
 import RevenueContributionAnalysis from '../components/customers/RevenueContributionAnalysis'
@@ -127,9 +128,9 @@ const TopCustomersDashboard = () => {
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-6 space-y-6" {...dataAttrs({ page: 'top-customers' })}>
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center" {...dataAttrs({ section: 'header' })}>
         <div>
           <h1 className="text-2xl font-bold text-text-primary flex items-center gap-2">
             <Users className="text-blue-600" size={28} aria-hidden="true" />
@@ -141,10 +142,11 @@ const TopCustomersDashboard = () => {
         </div>
         
         {/* Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4" {...dataAttrs({ subsection: 'actions' })}>
           {/* Period Toggle */}
-          <div className="flex bg-bg-tertiary rounded-lg p-1" role="group" aria-label="Period selection">
+          <div className="flex bg-bg-tertiary rounded-lg p-1" role="group" aria-label="Period selection" {...dataAttrs({ element: 'period-toggle' })}>
             <button
+              {...dataAttrs({ action: 'select-period', state: 'monthly' })}
               onClick={() => setSelectedPeriod('monthly')}
               className={`px-4 py-2 text-sm rounded transition-colors ${
                 selectedPeriod === 'monthly' 
@@ -157,6 +159,7 @@ const TopCustomersDashboard = () => {
               {t('topCustomers.periods.monthly')}
             </button>
             <button
+              {...dataAttrs({ action: 'select-period', state: 'annual' })}
               onClick={() => setSelectedPeriod('annual')}
               className={`px-4 py-2 text-sm rounded transition-colors ${
                 selectedPeriod === 'annual' 
@@ -171,6 +174,7 @@ const TopCustomersDashboard = () => {
           </div>
           
           <button 
+            {...dataAttrs({ element: 'filter-toggle', action: 'toggle-filters' })}
             onClick={() => setShowFilters(!showFilters)}
             className={`p-2 transition-colors ${
               showFilters ? 'text-interactive-primary bg-bg-accent' : 'text-text-secondary hover:text-text-primary'
@@ -184,6 +188,7 @@ const TopCustomersDashboard = () => {
           </button>
 
           <button 
+            {...dataAttrs({ element: 'export-button', action: 'export-data' })}
             onClick={handleExport}
             className="p-2 text-text-secondary hover:text-text-primary"
             title="Export dashboard data"
@@ -196,7 +201,7 @@ const TopCustomersDashboard = () => {
 
       {/* Filters Panel */}
       {showFilters && (
-        <div id="filters-panel" className="bg-bg-secondary rounded-lg p-4 mb-6 border border-border-primary" role="region" aria-label="Dashboard filters">
+        <div id="filters-panel" className="bg-bg-secondary rounded-lg p-4 mb-6 border border-border-primary" role="region" aria-label="Dashboard filters" {...dataAttrs({ section: 'filters-panel' })}>
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {/* Customer Search */}
             <div>
@@ -204,6 +209,7 @@ const TopCustomersDashboard = () => {
                 {t('topCustomers.filters.customerSearch')}
               </label>
               <input
+                {...dataAttrs({ field: 'customer-search', element: 'input' })}
                 type="text"
                 value={filters.customerSearch}
                 onChange={(e) => setFilters({ ...filters, customerSearch: e.target.value })}
@@ -218,6 +224,7 @@ const TopCustomersDashboard = () => {
                 {t('topCustomers.filters.revenueRange')}
               </label>
               <select
+                {...dataAttrs({ field: 'revenue-range', element: 'select' })}
                 value={filters.revenueRange}
                 onChange={(e) => setFilters({ ...filters, revenueRange: e.target.value })}
                 className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
@@ -237,6 +244,7 @@ const TopCustomersDashboard = () => {
                 {t('topCustomers.filters.serviceType')}
               </label>
               <select
+                {...dataAttrs({ field: 'service-type', element: 'select' })}
                 value={filters.serviceType}
                 onChange={(e) => setFilters({ ...filters, serviceType: e.target.value })}
                 className="w-full px-3 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
@@ -348,7 +356,7 @@ const TopCustomersDashboard = () => {
       )}
 
       {/* Main Content - Components will be added here */}
-      <div className="space-y-6">
+      <div className="space-y-6" {...dataAttrs({ section: 'main-content' })}>
         {isLoading ? (
           <div className="flex items-center justify-center h-64">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
