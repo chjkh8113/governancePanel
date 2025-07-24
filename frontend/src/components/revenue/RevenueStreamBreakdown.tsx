@@ -16,6 +16,7 @@ interface TreemapData {
   growth: number
   color: string
   children?: TreemapData[]
+  [key: string]: string | number | TreemapData[] | undefined // Index signature for Recharts compatibility
 }
 
 const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps) => {
