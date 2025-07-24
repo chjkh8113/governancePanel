@@ -53,7 +53,7 @@ const HierarchicalSidebar = ({ isOpen, onClose }: HierarchicalSidebarProps) => {
 
   const getIcon = (iconName?: string) => {
     if (!iconName) return null;
-    const IconComponent = Icons[iconName as keyof typeof Icons];
+    const IconComponent = Icons[iconName as keyof typeof Icons] as React.FC<{ className?: string }> | undefined;
     return IconComponent ? <IconComponent className="icon-sm" /> : null;
   };
 
