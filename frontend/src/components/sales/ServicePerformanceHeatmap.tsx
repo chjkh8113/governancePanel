@@ -50,17 +50,17 @@ const ServicePerformanceHeatmap = ({ data, isLoading }: ServicePerformanceHeatma
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-200 rounded w-1/2 mb-6"></div>
+          <div className="h-6 bg-bg-tertiary rounded w-1/2 mb-6"></div>
           <div className="grid grid-cols-7 gap-2 mb-4">
             {[...Array(7)].map((_, i) => (
-              <div key={i} className="h-6 bg-gray-200 rounded"></div>
+              <div key={i} className="h-6 bg-bg-tertiary rounded"></div>
             ))}
           </div>
           <div className="grid grid-cols-7 gap-2">
             {[...Array(35)].map((_, i) => (
-              <div key={i} className="h-12 bg-gray-200 rounded"></div>
+              <div key={i} className="h-12 bg-bg-tertiary rounded"></div>
             ))}
           </div>
         </div>
@@ -143,9 +143,9 @@ const ServicePerformanceHeatmap = ({ data, isLoading }: ServicePerformanceHeatma
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+        <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
           <Calendar className="text-blue-600" size={20} />
           {t('sales.heatmap.title')}
         </h2>
@@ -154,7 +154,7 @@ const ServicePerformanceHeatmap = ({ data, isLoading }: ServicePerformanceHeatma
           <select
             value={selectedPeriod}
             onChange={(e) => setSelectedPeriod(e.target.value as '30days' | '3months' | 'year')}
-            className="px-3 py-1 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-3 py-1 text-sm border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="30days">{t('sales.heatmap.last30days')}</option>
             <option value="3months">{t('sales.heatmap.last3months')}</option>
@@ -166,7 +166,7 @@ const ServicePerformanceHeatmap = ({ data, isLoading }: ServicePerformanceHeatma
             className={`px-3 py-1 text-sm rounded-lg transition-colors ${
               comparisonMode 
                 ? 'bg-blue-600 text-white' 
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                : 'bg-bg-tertiary text-text-secondary hover:bg-bg-tertiary'
             }`}
           >
             {t('sales.heatmap.compare')}
@@ -174,7 +174,7 @@ const ServicePerformanceHeatmap = ({ data, isLoading }: ServicePerformanceHeatma
           
           <button
             onClick={exportData}
-            className="p-2 text-gray-600 hover:text-gray-900"
+            className="p-2 text-text-secondary hover:text-text-primary"
           >
             <Download size={16} />
           </button>
@@ -184,7 +184,7 @@ const ServicePerformanceHeatmap = ({ data, isLoading }: ServicePerformanceHeatma
       {/* Day headers */}
       <div className="grid grid-cols-7 gap-2 mb-2">
         {[0, 1, 2, 3, 4, 5, 6].map(day => (
-          <div key={day} className="text-center text-xs font-medium text-gray-600">
+          <div key={day} className="text-center text-xs font-medium text-text-secondary">
             {getDayName(day)}
           </div>
         ))}
@@ -200,7 +200,7 @@ const ServicePerformanceHeatmap = ({ data, isLoading }: ServicePerformanceHeatma
                 onClick={() => day.date && setSelectedDate(day.date)}
                 className={`
                   relative h-12 rounded cursor-pointer transition-all
-                  ${day.date ? getIntensityColor(day.intensity) : 'bg-gray-100'}
+                  ${day.date ? getIntensityColor(day.intensity) : 'bg-bg-tertiary'}
                   ${selectedDate === day.date ? 'ring-2 ring-blue-600 ring-offset-2' : ''}
                   ${day.date ? 'hover:opacity-80' : ''}
                 `}
@@ -227,7 +227,7 @@ const ServicePerformanceHeatmap = ({ data, isLoading }: ServicePerformanceHeatma
       {/* Legend */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">
-          <span className="text-sm text-gray-600">{t('sales.heatmap.less')}</span>
+          <span className="text-sm text-text-secondary">{t('sales.heatmap.less')}</span>
           <div className="flex gap-1">
             {[20, 40, 60, 80, 100].map(intensity => (
               <div
@@ -236,28 +236,28 @@ const ServicePerformanceHeatmap = ({ data, isLoading }: ServicePerformanceHeatma
               />
             ))}
           </div>
-          <span className="text-sm text-gray-600">{t('sales.heatmap.more')}</span>
+          <span className="text-sm text-text-secondary">{t('sales.heatmap.more')}</span>
         </div>
       </div>
 
       {/* Statistics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div className="bg-gray-50 rounded-lg p-3">
-          <p className="text-xs text-gray-600">{t('sales.heatmap.avgDaily')}</p>
-          <p className="text-lg font-semibold text-gray-900">{formatCurrency(avgRevenue)}</p>
+        <div className="bg-bg-secondary rounded-lg p-3">
+          <p className="text-xs text-text-secondary">{t('sales.heatmap.avgDaily')}</p>
+          <p className="text-lg font-semibold text-text-primary">{formatCurrency(avgRevenue)}</p>
         </div>
         <div className="bg-green-50 rounded-lg p-3">
-          <p className="text-xs text-gray-600">{t('sales.heatmap.peakDay')}</p>
+          <p className="text-xs text-text-secondary">{t('sales.heatmap.peakDay')}</p>
           <p className="text-lg font-semibold text-green-600">{formatCurrency(peakDay.revenue)}</p>
-          <p className="text-xs text-gray-500">{formatDate(peakDay.date)}</p>
+          <p className="text-xs text-text-tertiary">{formatDate(peakDay.date)}</p>
         </div>
         <div className="bg-red-50 rounded-lg p-3">
-          <p className="text-xs text-gray-600">{t('sales.heatmap.lowDay')}</p>
+          <p className="text-xs text-text-secondary">{t('sales.heatmap.lowDay')}</p>
           <p className="text-lg font-semibold text-red-600">{formatCurrency(lowDay.revenue)}</p>
-          <p className="text-xs text-gray-500">{formatDate(lowDay.date)}</p>
+          <p className="text-xs text-text-tertiary">{formatDate(lowDay.date)}</p>
         </div>
         <div className="bg-blue-50 rounded-lg p-3">
-          <p className="text-xs text-gray-600">{t('sales.heatmap.totalPeriod')}</p>
+          <p className="text-xs text-text-secondary">{t('sales.heatmap.totalPeriod')}</p>
           <p className="text-lg font-semibold text-blue-600">{formatCurrency(totalRevenue)}</p>
         </div>
       </div>
