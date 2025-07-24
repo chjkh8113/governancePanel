@@ -19,6 +19,9 @@
     "auto-off": "خودکار خاموش",
     "advanced-filters": "فیلترهای پیشرفته"
   },
+  "filters": "فیلترها",
+  "refresh": "تازه‌سازی",
+  "export": "خروجی",
   "navigation": {
     "home": "خانه",
     "main-menu": "منوی اصلی",
@@ -658,6 +661,17 @@
       "title": "داشبورد درآمد کل",
       "subtitle": "تحلیل جامع درآمد و نظارت لحظه‌ای",
       "noData": "داده درآمدی موجود نیست"
+    },
+    "summary": {
+      "title": "خلاصه درآمد",
+      "totalRevenue": "کل درآمد",
+      "vsPrevious": "نسبت به دوره قبل",
+      "budget": "هدف بودجه",
+      "achievement": "دستیابی",
+      "forecast": "دقت پیش‌بینی",
+      "ofTarget": "از هدف",
+      "ofForecast": "از پیش‌بینی",
+      "previousPeriod": "دوره قبلی"
     }
   },
   "topCustomers": {

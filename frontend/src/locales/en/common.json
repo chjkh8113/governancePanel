@@ -19,6 +19,9 @@
     "auto-off": "Auto OFF",
     "advanced-filters": "Advanced Filters"
   },
+  "filters": "Filters",
+  "refresh": "Refresh",
+  "export": "Export",
   "navigation": {
     "home": "Home",
     "main-menu": "Main Menu",
@@ -624,6 +627,17 @@
       "title": "Total Revenue Dashboard",
       "subtitle": "Comprehensive revenue analytics and real-time monitoring",
       "noData": "No revenue data available"
+    },
+    "summary": {
+      "title": "Revenue Summary",
+      "totalRevenue": "Total Revenue",
+      "vsPrevious": "vs Previous Period",
+      "budget": "Budget Target",
+      "achievement": "Achievement",
+      "forecast": "Forecast Accuracy",
+      "ofTarget": "of target",
+      "ofForecast": "of forecast",
+      "previousPeriod": "Previous Period"
     }
   },
   "topCustomers": {

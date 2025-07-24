@@ -2,20 +2,10 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   Filter,
-  TrendingUp,
-  Calendar,
   Download,
   RefreshCw,
   DollarSign,
-  Target,
-  Activity,
-  Globe,
-  PieChart,
-  AlertCircle,
-  BarChart3,
-  LineChart,
-  Map,
-  Zap
+  AlertCircle
 } from 'lucide-react'
 import {
   fetchTotalRevenueData,
@@ -23,6 +13,7 @@ import {
   RevenuePeriod,
   RevenueFilters
 } from '../services/mockTotalRevenueData'
+import RevenueSummaryDashboard from '../components/revenue/RevenueSummaryDashboard'
 
 const TotalRevenueDashboard = () => {
   const { t } = useTranslation()
@@ -254,7 +245,9 @@ const TotalRevenueDashboard = () => {
         {/* Main Content */}
         {!isLoading && data && (
           <div className="space-y-6">
-            {/* Revenue Summary will be added here */}
+            {/* Revenue Summary Dashboard */}
+            <RevenueSummaryDashboard data={data.summary} isLoading={isLoading} />
+            
             {/* Revenue Stream Breakdown will be added here */}
             {/* Revenue Trend Analytics will be added here */}
             {/* Other components will be added here */}
