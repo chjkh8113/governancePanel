@@ -214,12 +214,12 @@ const RevenueStreamBreakdown = ({ data, isLoading }: RevenueStreamBreakdownProps
         <div className="h-96">
           <ResponsiveContainer width="100%" height="100%">
             <Treemap
-              data={treemapData}
+              data={treemapData as any}
               dataKey="value"
               aspectRatio={4 / 3}
               stroke="#fff"
               fill="#8884d8"
-              content={<CustomTreemapContent />}
+              content={(props: any) => <CustomTreemapContent {...props} />}
             >
               <Tooltip content={<CustomTooltip />} />
             </Treemap>
