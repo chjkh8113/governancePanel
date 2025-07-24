@@ -8,9 +8,7 @@ import {
   AlertTriangle,
   Lightbulb,
   BarChart3,
-  Calculator,
   Bell,
-  DollarSign,
   Activity,
   Zap
 } from 'lucide-react';

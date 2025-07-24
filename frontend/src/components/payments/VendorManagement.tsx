@@ -7,7 +7,6 @@ import {
   CheckCircle2, 
   Clock,
   Search,
-  Filter,
   Download
 } from 'lucide-react';
 import type { Vendor } from '../../services/mockPaymentsData';

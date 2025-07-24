@@ -2,10 +2,8 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { 
   TrendingUp, 
-  TrendingDown, 
-  DollarSign,
+  TrendingDown,
   Repeat,
-  Clock,
   Shield,
   ShoppingBag,
   BarChart3
@@ -22,7 +20,7 @@ const OperationalExpenseTrends: React.FC<OperationalExpenseTrendsProps> = ({ dat
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'fa';
   const [viewMode, setViewMode] = useState<'trend' | 'composition' | 'drivers'>('trend');
-  const [selectedMetric, setSelectedMetric] = useState<'all' | 'fixed' | 'variable' | 'essential'>('all');
+  // const [selectedMetric, setSelectedMetric] = useState<'all' | 'fixed' | 'variable' | 'essential'>('all');
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {

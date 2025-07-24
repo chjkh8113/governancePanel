@@ -21,7 +21,7 @@ const PaymentFlowAnalytics: React.FC<PaymentFlowAnalyticsProps> = ({ data }) => 
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'fa';
   const [viewMode, setViewMode] = useState<'daily' | 'weekly' | 'monthly'>('daily');
-  const [selectedMethod, setSelectedMethod] = useState<'all' | 'bankTransfer' | 'creditCard' | 'automated' | 'manual'>('all');
+  // const [selectedMethod, setSelectedMethod] = useState<'all' | 'bankTransfer' | 'creditCard' | 'automated' | 'manual'>('all');
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {

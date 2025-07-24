@@ -77,10 +77,10 @@ const PaymentsDashboard: React.FC = () => {
     setFilters(prev => ({ ...prev, ...newFilters }));
   };
 
-  const formatDate = (date: Date) => {
-    const locale = isRTL ? fa : enUS;
-    return format(date, 'dd MMMM yyyy', { locale });
-  };
+  // const formatDate = (date: Date) => {
+  //   const locale = isRTL ? fa : enUS;
+  //   return format(date, 'dd MMMM yyyy', { locale });
+  // };
 
   if (loading) {
     return (

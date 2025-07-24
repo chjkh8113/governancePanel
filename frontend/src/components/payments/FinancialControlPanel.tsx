@@ -3,8 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { 
   AlertCircle, 
   CheckCircle, 
-  Clock, 
-  XCircle,
+  Clock,
   FileCheck,
   AlertTriangle,
   Bell,

@@ -40,13 +40,13 @@ const CostCenterAnalysis: React.FC<CostCenterAnalysisProps> = ({ data }) => {
     }).format(amount);
   };
 
-  const formatPercentage = (value: number) => {
-    return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {
-      style: 'percent',
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1
-    }).format(value / 100);
-  };
+  // const formatPercentage = (value: number) => {
+  //   return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {
+  //     style: 'percent',
+  //     minimumFractionDigits: 1,
+  //     maximumFractionDigits: 1
+  //   }).format(value / 100);
+  // };
 
   const chartData = {
     labels: data.map(cc => t(`payments.costCenters.${cc.name.toLowerCase().replace(/[\/\s]+/g, '')}`)),
@@ -163,7 +163,7 @@ const CostCenterAnalysis: React.FC<CostCenterAnalysisProps> = ({ data }) => {
             </tr>
           </thead>
           <tbody>
-            {data.map((center, index) => (
+            {data.map((center) => (
               <tr key={center.id} className="border-b border-border-tertiary hover:bg-bg-secondary transition-colors">
                 <td className="py-3 px-2">
                   <div className="flex items-center">

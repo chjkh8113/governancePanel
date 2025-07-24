@@ -76,7 +76,7 @@ const ExpenseCategoryBreakdown: React.FC<ExpenseCategoryBreakdownProps> = ({ dat
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: (isRTL ? 'left' : 'right') as const,
+        position: isRTL ? ('left' as const) : ('right' as const),
         rtl: isRTL,
         labels: {
           font: {
