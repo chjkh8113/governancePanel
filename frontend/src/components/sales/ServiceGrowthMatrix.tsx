@@ -77,15 +77,15 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (
-        <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-200">
-          <p className="text-sm font-semibold text-gray-900 mb-2">{data.name}</p>
+        <div className="bg-white p-4 rounded-lg shadow-lg border border-border-primary">
+          <p className="text-sm font-semibold text-text-primary mb-2">{data.name}</p>
           <div className="space-y-1">
             <div className="flex justify-between items-center gap-4">
-              <span className="text-sm text-gray-600">{t('sales.matrix.revenue')}:</span>
-              <span className="text-sm font-medium text-gray-900">{formatCurrency(data.revenue)}</span>
+              <span className="text-sm text-text-secondary">{t('sales.matrix.revenue')}:</span>
+              <span className="text-sm font-medium text-text-primary">{formatCurrency(data.revenue)}</span>
             </div>
             <div className="flex justify-between items-center gap-4">
-              <span className="text-sm text-gray-600">{t('sales.matrix.growth')}:</span>
+              <span className="text-sm text-text-secondary">{t('sales.matrix.growth')}:</span>
               <span className={`text-sm font-medium ${
                 data.growthRate >= 0 ? 'text-green-600' : 'text-red-600'
               }`}>
@@ -93,10 +93,10 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
               </span>
             </div>
             <div className="flex justify-between items-center gap-4">
-              <span className="text-sm text-gray-600">{t('sales.matrix.customers')}:</span>
-              <span className="text-sm font-medium text-gray-900">{data.customerCount}</span>
+              <span className="text-sm text-text-secondary">{t('sales.matrix.customers')}:</span>
+              <span className="text-sm font-medium text-text-primary">{data.customerCount}</span>
             </div>
-            <div className="mt-2 pt-2 border-t border-gray-200">
+            <div className="mt-2 pt-2 border-t border-border-primary">
               <span className="text-xs font-medium px-2 py-1 rounded-full"
                 style={{ 
                   backgroundColor: `${quadrantColors[data.quadrant as keyof typeof quadrantColors]}20`,
@@ -128,13 +128,13 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-200 rounded w-1/2 mb-6"></div>
-          <div className="h-96 bg-gray-200 rounded"></div>
+          <div className="h-6 bg-bg-tertiary rounded w-1/2 mb-6"></div>
+          <div className="h-96 bg-bg-tertiary rounded"></div>
           <div className="grid grid-cols-4 gap-3 mt-6">
             {[1, 2, 3, 4].map(i => (
-              <div key={i} className="h-20 bg-gray-200 rounded"></div>
+              <div key={i} className="h-20 bg-bg-tertiary rounded"></div>
             ))}
           </div>
         </div>
@@ -154,9 +154,9 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
   const avgGrowth = 10 // 10% threshold
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+        <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
           <Target className="text-blue-600" size={20} />
           {t('sales.matrix.title')}
         </h2>
@@ -164,19 +164,19 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => handleZoom('out')}
-            className="p-2 text-gray-600 hover:text-gray-900"
+            className="p-2 text-text-secondary hover:text-text-primary"
           >
             <ZoomOut size={16} />
           </button>
           <button
             onClick={() => handleZoom('in')}
-            className="p-2 text-gray-600 hover:text-gray-900"
+            className="p-2 text-text-secondary hover:text-text-primary"
           >
             <ZoomIn size={16} />
           </button>
           <button
             onClick={exportImage}
-            className="p-2 text-gray-600 hover:text-gray-900"
+            className="p-2 text-text-secondary hover:text-text-primary"
           >
             <Download size={16} />
           </button>
@@ -190,7 +190,7 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
           className={`px-3 py-1 text-sm rounded-full transition-colors ${
             !selectedQuadrant 
               ? 'bg-gray-800 text-white' 
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              : 'bg-bg-tertiary text-text-secondary hover:bg-bg-tertiary'
           }`}
         >
           {t('sales.matrix.allQuadrants')}
@@ -202,7 +202,7 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
             className={`px-3 py-1 text-sm rounded-full transition-colors ${
               selectedQuadrant === key
                 ? 'text-white'
-                : 'text-gray-600 hover:opacity-80'
+                : 'text-text-secondary hover:opacity-80'
             }`}
             style={{
               backgroundColor: selectedQuadrant === key 
@@ -275,16 +275,16 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
         </ResponsiveContainer>
 
         {/* Quadrant Labels */}
-        <div className="absolute top-8 left-20 text-xs text-gray-500 font-medium">
+        <div className="absolute top-8 left-20 text-xs text-text-tertiary font-medium">
           {quadrantInfo.dogs.icon} {quadrantInfo.dogs.name}
         </div>
-        <div className="absolute top-8 right-8 text-xs text-gray-500 font-medium">
+        <div className="absolute top-8 right-8 text-xs text-text-tertiary font-medium">
           {quadrantInfo.questionMarks.icon} {quadrantInfo.questionMarks.name}
         </div>
-        <div className="absolute bottom-16 left-20 text-xs text-gray-500 font-medium">
+        <div className="absolute bottom-16 left-20 text-xs text-text-tertiary font-medium">
           {quadrantInfo.cashCows.icon} {quadrantInfo.cashCows.name}
         </div>
-        <div className="absolute bottom-16 right-8 text-xs text-gray-500 font-medium">
+        <div className="absolute bottom-16 right-8 text-xs text-text-tertiary font-medium">
           {quadrantInfo.stars.icon} {quadrantInfo.stars.name}
         </div>
       </div>
@@ -308,20 +308,20 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
               }}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium text-gray-900">{info.name}</span>
+                <span className="text-sm font-medium text-text-primary">{info.name}</span>
                 <span className="text-lg">{info.icon}</span>
               </div>
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="text-gray-600">{t('sales.matrix.services')}:</span>
+                  <span className="text-text-secondary">{t('sales.matrix.services')}:</span>
                   <span className="font-medium">{quadrantData.length}</span>
                 </div>
                 <div className="flex justify-between text-xs">
-                  <span className="text-gray-600">{t('sales.matrix.totalRev')}:</span>
+                  <span className="text-text-secondary">{t('sales.matrix.totalRev')}:</span>
                   <span className="font-medium">{formatCurrency(totalRevenue)}</span>
                 </div>
                 <div className="flex justify-between text-xs">
-                  <span className="text-gray-600">{t('sales.matrix.avgGrowthShort')}:</span>
+                  <span className="text-text-secondary">{t('sales.matrix.avgGrowthShort')}:</span>
                   <span className={`font-medium ${avgGrowthRate >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                     {formatPercentage(avgGrowthRate)}
                   </span>

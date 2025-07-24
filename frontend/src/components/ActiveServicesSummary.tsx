@@ -80,7 +80,7 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
       <div className="flex items-start justify-between mb-6">
         <div>
           <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
