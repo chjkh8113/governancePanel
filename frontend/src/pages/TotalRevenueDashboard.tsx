@@ -19,6 +19,10 @@ import RevenueTrendAnalytics from '../components/revenue/RevenueTrendAnalytics'
 import GeographicRevenueDistribution from '../components/revenue/GeographicRevenueDistribution'
 import RevenueQualityMetrics from '../components/revenue/RevenueQualityMetrics'
 import RealtimeRevenueMonitor from '../components/revenue/RealtimeRevenueMonitor'
+import ComparativePerformanceAnalysis from '../components/revenue/ComparativePerformanceAnalysis'
+import RevenueForecastingProjections from '../components/revenue/RevenueForecastingProjections'
+import RevenueLeakageAnalysis from '../components/revenue/RevenueLeakageAnalysis'
+import ExecutiveRevenueIntelligence from '../components/revenue/ExecutiveRevenueIntelligence'
 
 const TotalRevenueDashboard = () => {
   const { t } = useTranslation()
@@ -267,6 +271,18 @@ const TotalRevenueDashboard = () => {
             
             {/* Real-time Revenue Monitor */}
             <RealtimeRevenueMonitor transactions={data.realtimeTransactions} isLoading={isLoading} />
+            
+            {/* Comparative Performance Analysis */}
+            <ComparativePerformanceAnalysis data={data.comparative} isLoading={isLoading} />
+            
+            {/* Revenue Forecasting & Projections */}
+            <RevenueForecastingProjections data={data.forecast} isLoading={isLoading} />
+            
+            {/* Revenue Leakage Analysis */}
+            <RevenueLeakageAnalysis data={data.leakage} isLoading={isLoading} />
+            
+            {/* Executive Revenue Intelligence */}
+            <ExecutiveRevenueIntelligence data={data.insights} isLoading={isLoading} />
           </div>
         )}
       </div>
