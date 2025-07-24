@@ -92,6 +92,7 @@ jobs:
 
     - name: Run tests
       run: npm run test:coverage
+      timeout-minutes: 10
 
     - name: Test main menu functionality
       run: |
