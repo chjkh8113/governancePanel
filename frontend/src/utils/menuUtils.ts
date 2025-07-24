@@ -25,26 +25,8 @@ export function parseMenuId(id: string): MenuId {
  * Get menu item by hierarchical ID
  */
 export function getMenuItem(id: string, config: MenuConfig): MenuItem | null {
-  const menuId = parseMenuId(id);
-  let current: MenuItem | MenuConfig = config;
-  
-  for (const segment of menuId.segments) {
-    if (!current || typeof current === 'string') {
-      return null;
-    }
-    
-    if ('children' in current && current.children) {
-      current = current.children[id];
-    } else {
-      current = (current as MenuConfig)[id];
-    }
-    
-    if (!current) {
-      return null;
-    }
-  }
-  
-  return current as MenuItem;
+  const hierarchy = buildMenuHierarchy(config);
+  return hierarchy.flatMap.get(id) || null;
 }
 
 /**
