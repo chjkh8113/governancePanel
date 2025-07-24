@@ -1,0 +1,11 @@
+{
+  "name": "governance-panel",
+  "version": "1.0.0",
+  "description": "Governance Panel Application",
+  "scripts": {
+    "scan:data-attrs": "node scripts/scan-data-attributes.js"
+  },
+  "devDependencies": {
+    "glob": "^11.0.3"
+  }
+}
