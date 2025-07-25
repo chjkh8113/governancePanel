@@ -77,7 +77,7 @@ const ServerMonitoring = ({ servers }: Props) => {
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: 'bottom',
+        position: 'bottom' as const,
         labels: {
           color: theme === 'dark' ? '#fff' : '#000',
           font: { family: isRTL ? 'Vazir' : 'inherit' }

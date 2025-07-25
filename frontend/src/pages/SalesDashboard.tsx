@@ -41,25 +41,25 @@ const SalesDashboard = () => {
   }, [selectedPeriod, filters])
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 sm:p-6 space-y-4 sm:space-y-6 min-h-screen">
       {/* Header */}
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-2xl font-bold text-text-primary flex items-center gap-2">
-            <TrendingUp className="text-blue-600" size={28} />
-            {t('sales.dashboard.title')}
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-xl sm:text-2xl font-bold text-text-primary flex items-center gap-2">
+            <TrendingUp className="text-blue-600 flex-shrink-0" size={24} />
+            <span className="truncate">{t('sales.dashboard.title')}</span>
           </h1>
-          <p className="text-text-secondary mt-1">
+          <p className="text-text-secondary mt-1 text-sm sm:text-base">
             {t('sales.dashboard.subtitle')}
           </p>
         </div>
         
         {/* Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4 flex-wrap">
           <select
             value={selectedPeriod}
             onChange={(e) => setSelectedPeriod(e.target.value)}
-            className="px-4 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
+            className="px-3 sm:px-4 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary text-sm sm:text-base min-w-0 flex-shrink-0"
           >
             <option value="current">{t('sales.periods.current')}</option>
             <option value="monthly">{t('sales.periods.monthly')}</option>
@@ -69,14 +69,18 @@ const SalesDashboard = () => {
           
           <button 
             onClick={() => setShowFilters(!showFilters)}
-            className={`p-2 transition-colors ${
-              showFilters ? 'text-interactive-primary bg-bg-accent' : 'text-text-secondary hover:text-text-primary'
+            className={`p-2 transition-colors rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center ${
+              showFilters ? 'text-interactive-primary bg-bg-accent' : 'text-text-secondary hover:text-text-primary hover:bg-bg-secondary'
             }`}
+            aria-label={showFilters ? 'Hide filters' : 'Show filters'}
           >
             <Filter size={20} />
           </button>
 
-          <button className="p-2 text-text-secondary hover:text-text-primary">
+          <button 
+            className="p-2 text-text-secondary hover:text-text-primary hover:bg-bg-secondary rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center"
+            aria-label="Download data"
+          >
             <Download size={20} />
           </button>
         </div>
@@ -84,8 +88,8 @@ const SalesDashboard = () => {
 
       {/* Filters Panel */}
       {showFilters && (
-        <div className="bg-bg-secondary rounded-lg p-4 mb-6 border border-border-primary">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="bg-bg-secondary rounded-lg p-4 border border-border-primary">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <label className="block text-sm font-medium text-text-primary mb-1">
                 {t('sales.filters.serviceType')}
@@ -155,7 +159,7 @@ const SalesDashboard = () => {
             </div>
           </div>
           
-          <div className="flex justify-end mt-4 gap-2">
+          <div className="flex flex-col sm:flex-row justify-end mt-4 gap-2">
             <button
               onClick={() => setFilters({ 
                 serviceType: 'all', 
@@ -163,13 +167,13 @@ const SalesDashboard = () => {
                 growthRate: 'all',
                 dateRange: 'last30days'
               })}
-              className="px-4 py-2 text-sm text-gray-600 hover:text-gray-900"
+              className="px-4 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors min-h-[44px] flex items-center justify-center"
             >
               {t('sales.filters.clearAll')}
             </button>
             <button
               onClick={() => console.log('Applying filters:', filters)}
-              className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+              className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors min-h-[44px] flex items-center justify-center"
             >
               {t('sales.filters.apply')}
             </button>
@@ -177,11 +181,11 @@ const SalesDashboard = () => {
         </div>
       )}
 
-      {/* Main Content - Components will be added here */}
-      <div className="space-y-6">
+      {/* Main Content */}
+      <div className="space-y-4 sm:space-y-6">
         {isLoading ? (
-          <div className="flex items-center justify-center h-64">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+          <div className="flex items-center justify-center h-32 sm:h-64">
+            <div className="animate-spin rounded-full h-8 w-8 sm:h-12 sm:w-12 border-b-2 border-blue-600"></div>
           </div>
         ) : (
           <>
@@ -192,7 +196,7 @@ const SalesDashboard = () => {
             />
             
             {/* Revenue Charts Row */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
               {/* Revenue Contribution Chart */}
               <RevenueContributionChart
                 data={salesData?.revenueContribution || []}

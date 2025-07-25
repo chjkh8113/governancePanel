@@ -33,8 +33,13 @@ interface Props {
 const StorageCostRevenue = ({ data, selectedTier }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
+<<<<<<< HEAD
   const { language } = useLanguage()
   const isRTL = language === 'fa'
+=======
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
+>>>>>>> origin/main
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', {
@@ -53,7 +58,11 @@ const StorageCostRevenue = ({ data, selectedTier }: Props) => {
       size /= 1024
       unitIndex++
     }
+<<<<<<< HEAD
     return `${size.toFixed(2)} ${units[unitIndex]}`
+=======
+    return `${size?.toFixed(2)} ${units[unitIndex]}`
+>>>>>>> origin/main
   }
 
   // Cost Breakdown Pie Chart
@@ -100,7 +109,11 @@ const StorageCostRevenue = ({ data, selectedTier }: Props) => {
         callbacks: {
           label: (context) => {
             const value = context.parsed as number
+<<<<<<< HEAD
             const percentage = ((value / data.totalCost) * 100).toFixed(1)
+=======
+            const percentage = ((value / data.totalCost) * 100)?.toFixed(1)
+>>>>>>> origin/main
             return `${context.label}: ${formatCurrency(value)} (${percentage}%)`
           }
         }
@@ -114,16 +127,28 @@ const StorageCostRevenue = ({ data, selectedTier }: Props) => {
     : data.tierAnalysis.filter(t => t.tier.toLowerCase() === selectedTier)
 
   const tierChartData = {
+<<<<<<< HEAD
     labels: tierData.map(t => t.tier),
     datasets: [
       {
         label: t('infrastructure.storage.costRevenue.revenue'),
         data: tierData.map(t => t.revenue),
+=======
+    labels: tierData?.map(t => t.tier),
+    datasets: [
+      {
+        label: t('infrastructure.storage.costRevenue.revenue'),
+        data: tierData?.map(t => t.revenue),
+>>>>>>> origin/main
         backgroundColor: '#10b981'
       },
       {
         label: t('infrastructure.storage.costRevenue.cost'),
+<<<<<<< HEAD
         data: tierData.map(t => t.cost),
+=======
+        data: tierData?.map(t => t.cost),
+>>>>>>> origin/main
         backgroundColor: '#ef4444'
       }
     ]
@@ -274,7 +299,11 @@ const StorageCostRevenue = ({ data, selectedTier }: Props) => {
               </tr>
             </thead>
             <tbody>
+<<<<<<< HEAD
               {tierData.map((tier) => (
+=======
+              {tierData?.map((tier) => (
+>>>>>>> origin/main
                 <tr key={tier.tier} className={`border-b ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`}>
                   <td className={`px-4 py-3 font-medium ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
                     {tier.tier}
@@ -289,7 +318,11 @@ const StorageCostRevenue = ({ data, selectedTier }: Props) => {
                     {formatCurrency(tier.cost)}
                   </td>
                   <td className={`px-4 py-3 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
+<<<<<<< HEAD
                     {tier.roi.toFixed(1)}%
+=======
+                    {tier.roi?.toFixed(1)}%
+>>>>>>> origin/main
                   </td>
                   <td className={`px-4 py-3 ${getMarginColor(tier.margin)}`}>
                     {tier.margin}%
@@ -307,7 +340,11 @@ const StorageCostRevenue = ({ data, selectedTier }: Props) => {
           {t('infrastructure.storage.costRevenue.optimizations')}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+<<<<<<< HEAD
           {data.optimizationSuggestions.map((suggestion, index) => (
+=======
+          {data.optimizationSuggestions?.map((suggestion, index) => (
+>>>>>>> origin/main
             <div
               key={index}
               className={`p-4 rounded-lg border ${
@@ -334,7 +371,11 @@ const StorageCostRevenue = ({ data, selectedTier }: Props) => {
           {t('infrastructure.storage.costRevenue.underutilized')}
         </h3>
         <div className="space-y-3">
+<<<<<<< HEAD
           {data.underutilized.map((item, index) => (
+=======
+          {data.underutilized?.map((item, index) => (
+>>>>>>> origin/main
             <div
               key={index}
               className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}

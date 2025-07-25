@@ -492,7 +492,11 @@ export const generatePerformanceData = (server: Server) => {
 }
 
 // Generate historical performance data
+<<<<<<< HEAD
 export const generateHistoricalPerformance = (metric: string, hours: number = 24) => {
+=======
+export const generateHistoricalPerformance = (metric: string, hours = 24) => {
+>>>>>>> origin/main
   const data = []
   const now = new Date()
   
@@ -524,6 +528,7 @@ export const generateHistoricalPerformance = (metric: string, hours: number = 24
   }
   
   return data
+<<<<<<< HEAD
 }
 
 // Configuration change history
@@ -1075,4 +1080,6 @@ function getCapacityRecommendations(resource: string, usage: number, growth: num
   }
   
   return recommendations.slice(0, 3)
+=======
+>>>>>>> origin/main
 }

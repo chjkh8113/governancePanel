@@ -38,8 +38,13 @@ interface Props {
 const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
+<<<<<<< HEAD
   const { language } = useLanguage()
   const isRTL = language === 'fa'
+=======
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
+>>>>>>> origin/main
   const [performanceView, setPerformanceView] = useState<'iops' | 'throughput' | 'latency'>('iops')
 
   const formatBytes = (bytes: number) => {
@@ -50,7 +55,11 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
       size /= 1024
       unitIndex++
     }
+<<<<<<< HEAD
     return `${size.toFixed(2)} ${units[unitIndex]}`
+=======
+    return `${size?.toFixed(2)} ${units[unitIndex]}`
+>>>>>>> origin/main
   }
 
   const getHealthColor = (status: string) => {
@@ -143,6 +152,7 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
 
   // Pool utilization bar chart
   const poolChartData = {
+<<<<<<< HEAD
     labels: data.pools.map(p => p.name),
     datasets: [{
       label: t('infrastructure.storage.cephHealth.used'),
@@ -151,6 +161,16 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
     }, {
       label: t('infrastructure.storage.cephHealth.available'),
       data: data.pools.map(p => p.availableBytes),
+=======
+    labels: (data?.pools || [])?.map(p => p?.name || 'Unknown'),
+    datasets: [{
+      label: t('infrastructure.storage.cephHealth.used'),
+      data: (data?.pools || [])?.map(p => p?.usedBytes || 0),
+      backgroundColor: '#3b82f6'
+    }, {
+      label: t('infrastructure.storage.cephHealth.available'),
+      data: (data?.pools || [])?.map(p => p?.availableBytes || 0),
+>>>>>>> origin/main
       backgroundColor: theme === 'dark' ? '#374151' : '#e5e7eb'
     }]
   }
@@ -213,8 +233,13 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
         <h2 className={`text-xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
           {t('infrastructure.storage.cephHealth.title')}
         </h2>
+<<<<<<< HEAD
         <div className={`px-4 py-2 rounded-lg font-semibold ${getHealthBg(data.status)} ${getHealthText(data.status)}`}>
           {data.status}
+=======
+        <div className={`px-4 py-2 rounded-lg font-semibold ${getHealthBg(data?.status || 'unknown')} ${getHealthText(data?.status || 'unknown')}`}>
+          {data?.status || 'Unknown'}
+>>>>>>> origin/main
         </div>
       </div>
 
@@ -225,7 +250,11 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
             {t('infrastructure.storage.cephHealth.healthScore')}
           </h3>
           <p className={`text-2xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+<<<<<<< HEAD
             {data.healthScore}%
+=======
+            {data?.healthScore || 0}%
+>>>>>>> origin/main
           </p>
         </div>
         <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
@@ -233,7 +262,11 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
             {t('infrastructure.storage.cephHealth.slaCompliance')}
           </h3>
           <p className={`text-2xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+<<<<<<< HEAD
             {data.performance.slaCompliance}%
+=======
+            {data?.performance?.slaCompliance || 0}%
+>>>>>>> origin/main
           </p>
         </div>
         <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
@@ -241,7 +274,11 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
             {t('infrastructure.storage.cephHealth.replicationFactor')}
           </h3>
           <p className={`text-2xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+<<<<<<< HEAD
             {data.replication.factor}x
+=======
+            {data?.replication?.factor || 0}x
+>>>>>>> origin/main
           </p>
         </div>
         <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
@@ -269,7 +306,11 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
             {t('infrastructure.storage.cephHealth.performanceMetrics')}
           </h3>
           <div className="flex gap-2">
+<<<<<<< HEAD
             {(['iops', 'throughput', 'latency'] as const).map((metric) => (
+=======
+            {(['iops', 'throughput', 'latency'] as const)?.map((metric) => (
+>>>>>>> origin/main
               <button
                 key={metric}
                 onClick={() => setPerformanceView(metric)}
@@ -333,7 +374,11 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
           {t('infrastructure.storage.cephHealth.diskPredictions')}
         </h3>
         <div className="space-y-3">
+<<<<<<< HEAD
           {data.diskPredictions.map((disk) => (
+=======
+          {data.diskPredictions?.map((disk) => (
+>>>>>>> origin/main
             <div
               key={disk.osdId}
               className={`p-4 rounded-lg border ${
@@ -343,7 +388,11 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
               <div className="flex justify-between items-start">
                 <div>
                   <p className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+<<<<<<< HEAD
                     {disk.osdId} - {disk.serialNumber}
+=======
+                    {disk.osdId} - {disk.diskSerial}
+>>>>>>> origin/main
                   </p>
                   <p className={`text-sm mt-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
                     {t('infrastructure.storage.cephHealth.temperature')}: {disk.smartData.temperature}°C |
@@ -370,7 +419,11 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
           {t('infrastructure.storage.cephHealth.bottlenecks')}
         </h3>
         <div className="space-y-3">
+<<<<<<< HEAD
           {data.bottlenecks.map((bottleneck, index) => (
+=======
+          {data.bottlenecks?.map((bottleneck, index) => (
+>>>>>>> origin/main
             <div
               key={index}
               className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}

@@ -32,10 +32,20 @@ interface Props {
 const StorageEfficiencyOptimization = ({ data }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
+<<<<<<< HEAD
   const { language } = useLanguage()
   const isRTL = language === 'fa'
 
   const formatBytes = (bytes: number) => {
+=======
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
+
+  const formatBytes = (bytes: number) => {
+    if (typeof bytes !== 'number' || bytes === undefined || bytes === null) {
+      return '0 B'
+    }
+>>>>>>> origin/main
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']
     let size = bytes
     let unitIndex = 0
@@ -43,7 +53,11 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
       size /= 1024
       unitIndex++
     }
+<<<<<<< HEAD
     return `${size.toFixed(2)} ${units[unitIndex]}`
+=======
+    return `${size?.toFixed(2)} ${units[unitIndex]}`
+>>>>>>> origin/main
   }
 
   const formatCurrency = (amount: number) => {
@@ -66,7 +80,11 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
       data: [
         data.deduplication.savedBytes,
         data.compression.savedBytes,
+<<<<<<< HEAD
         (data.thinProvisioning.allocated - data.thinProvisioning.used)
+=======
+        (data.thinProvisioning.allocatedSpace - data.thinProvisioning.usedSpace)
+>>>>>>> origin/main
       ],
       backgroundColor: ['#3b82f6', '#10b981', '#f59e0b'],
       borderWidth: 0
@@ -104,6 +122,7 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
     ],
     datasets: [
       {
+<<<<<<< HEAD
         label: t('infrastructure.storage.efficiency.size'),
         data: [
           data.tieringEffectiveness.hot.size,
@@ -120,6 +139,15 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
           data.tieringEffectiveness.cold.cost
         ],
         backgroundColor: '#ef4444'
+=======
+        label: t('infrastructure.storage.efficiency.utilization'),
+        data: [
+          data.tieringEffectiveness.hotTierUtilization,
+          data.tieringEffectiveness.warmTierUtilization,
+          data.tieringEffectiveness.coldTierUtilization
+        ],
+        backgroundColor: '#3b82f6'
+>>>>>>> origin/main
       }
     ]
   }
@@ -143,7 +171,11 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
           font: { family: isRTL ? 'Vazir' : 'inherit' },
           callback: (value) => {
             if (typeof value === 'number') {
+<<<<<<< HEAD
               return value > 1000000 ? formatBytes(value) : formatCurrency(value)
+=======
+              return `${value}%`
+>>>>>>> origin/main
             }
             return value
           }
@@ -269,7 +301,11 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
             </div>
             <div className="text-right">
               <p className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
+<<<<<<< HEAD
                 {formatBytes(data.thinProvisioning.used)} / {formatBytes(data.thinProvisioning.allocated)}
+=======
+                {formatBytes(data.thinProvisioning.usedSpace)} / {formatBytes(data.thinProvisioning.allocatedSpace)}
+>>>>>>> origin/main
               </p>
               <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
                 {t('infrastructure.storage.efficiency.usedVsAllocated')}
@@ -326,7 +362,11 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
               </tr>
             </thead>
             <tbody>
+<<<<<<< HEAD
               {data.orphanedStorage.map((item, index) => (
+=======
+              {data.orphanedStorage?.map((item, index) => (
+>>>>>>> origin/main
                 <tr key={index} className={`border-b ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`}>
                   <td className={`px-4 py-3 font-mono text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
                     {item.location}
@@ -353,7 +393,11 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
           {t('infrastructure.storage.efficiency.recommendations')}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+<<<<<<< HEAD
           {data.recommendations.map((rec, index) => (
+=======
+          {data.recommendations?.map((rec, index) => (
+>>>>>>> origin/main
             <div
               key={index}
               className={`p-4 rounded-lg border ${
@@ -362,14 +406,22 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
             >
               <div className="flex justify-between items-start mb-2">
                 <h4 className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+<<<<<<< HEAD
                   {rec.action}
+=======
+                  {rec.type}
+>>>>>>> origin/main
                 </h4>
                 <span className={`px-2 py-1 text-xs font-semibold rounded-full ${getEffortBg(rec.effort)} ${getEffortColor(rec.effort)}`}>
                   {t(`infrastructure.storage.efficiency.effort.${rec.effort}`)}
                 </span>
               </div>
               <p className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
+<<<<<<< HEAD
                 {rec.impact}
+=======
+                {rec.description}
+>>>>>>> origin/main
               </p>
               <p className="text-green-600 dark:text-green-400 font-semibold">
                 {t('infrastructure.storage.efficiency.potentialSavings')}: {formatCurrency(rec.potentialSavings)}

@@ -12,8 +12,14 @@ import TotalRevenueDashboard from './pages/TotalRevenueDashboard'
 import PaymentsDashboard from './pages/PaymentsDashboard'
 import ExportDashboard from './pages/ExportDashboard'
 import DataCentersDashboard from './pages/infrastructure/DataCentersDashboard'
+<<<<<<< HEAD
 import StorageDashboard from './pages/infrastructure/StorageDashboard'
 import ServersDashboard from './pages/infrastructure/ServersDashboard'
+=======
+import ServersDashboard from './pages/infrastructure/ServersDashboard'
+import StorageDashboard from './pages/infrastructure/StorageDashboard'
+import TrafficDashboard from './pages/infrastructure/TrafficDashboard'
+>>>>>>> origin/main
 import { LanguageProvider } from './contexts/LanguageContext'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { ErrorProvider } from './contexts/ErrorContext'
@@ -116,16 +122,32 @@ function App() {
                         <DataCentersDashboard />
                       </PageErrorBoundary>
                     } />
+<<<<<<< HEAD
                     <Route path="/infrastructure/storage" element={
                       <PageErrorBoundary>
                         <StorageDashboard />
                       </PageErrorBoundary>
                     } />
+=======
+>>>>>>> origin/main
                     <Route path="/infrastructure/servers" element={
                       <PageErrorBoundary>
                         <ServersDashboard />
                       </PageErrorBoundary>
                     } />
+<<<<<<< HEAD
+=======
+                    <Route path="/infrastructure/storage" element={
+                      <PageErrorBoundary>
+                        <StorageDashboard />
+                      </PageErrorBoundary>
+                    } />
+                    <Route path="/infrastructure/traffic" element={
+                      <PageErrorBoundary>
+                        <TrafficDashboard />
+                      </PageErrorBoundary>
+                    } />
+>>>>>>> origin/main
                   </Routes>
                 </MainLayout>
               </Router>
