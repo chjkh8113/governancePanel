@@ -2081,12 +2081,13 @@
         "title": "مدیریت قالب‌های خروجی",
         "description": "ایجاد و مدیریت قالب‌های قابل استفاده مجدد برای استخراج داده‌های یکنواخت",
         "search": "جستجوی قالب‌ها...",
+        "searchPlaceholder": "جستجو بر اساس نام یا توضیحات قالب",
         "allCategories": "همه دسته‌ها",
         "financial": "مالی",
         "customer": "مشتری",
         "operational": "عملیاتی",
         "analytics": "تحلیلی",
-        "createTemplate": "ایجاد قالب",
+        "createTemplate": "ایجاد قالب جدید",
         "duplicate": "کپی",
         "shared": "مشترک",
         "private": "خصوصی",
@@ -2105,6 +2106,40 @@
         "performanceMetricsDesc": "شاخص‌های کلیدی عملکرد و معیارهای عملیاتی",
         "executiveSummary": "گزارش خلاصه مدیریتی",
         "executiveSummaryDesc": "نمای کلی کسب‌وکار برای ارائه به مدیریت"
+      },
+      "templateBuilder": {
+        "title": "سازنده قالب",
+        "placeholder": "عملکرد سازنده قالب در اینجا پیاده‌سازی خواهد شد"
+      },
+      "templates": {
+        "executiveSummary": "خلاصه مدیریتی",
+        "executiveSummaryDesc": "نمای کلی سطح بالا برای مدیران",
+        "financialReport": "گزارش مالی",
+        "financialReportDesc": "تحلیل و معیارهای مالی جامع",
+        "customerList": "لیست مشتریان",
+        "customerListDesc": "خروجی کامل پایگاه داده مشتریان",
+        "serviceInventory": "موجودی سرویس",
+        "serviceInventoryDesc": "سرویس‌های فعال و تخصیص منابع",
+        "monthlyPerformance": "عملکرد ماهانه",
+        "monthlyPerformanceDesc": "معیارهای عملکرد و KPIها"
+      },
+      "categories": {
+        "all": "همه",
+        "executive": "مدیریتی",
+        "financial": "مالی",
+        "customers": "مشتریان",
+        "services": "سرویس‌ها",
+        "performance": "عملکرد",
+        "customerManagement": "مدیریت مشتری",
+        "financialData": "داده‌های مالی",
+        "serviceInfrastructure": "زیرساخت سرویس",
+        "supportTickets": "تیکت‌های پشتیبانی",
+        "analyticsReports": "تحلیل‌ها و گزارش‌ها"
+      },
+      "actions": {
+        "duplicate": "کپی",
+        "edit": "ویرایش",
+        "delete": "حذف"
       },
       "dataSource": {
         "title": "انتخاب منبع داده",
@@ -2138,12 +2173,36 @@
         "payments": "پرداخت‌ها",
         "paymentsDesc": "تراکنش‌های پرداخت، روش‌ها و تطبیق"
       },
+      "dataSourceSelector": {
+        "title": "انتخاب منابع داده",
+        "searchPlaceholder": "جستجوی منابع داده بر اساس نام یا دسته",
+        "selected": "انتخاب شده",
+        "recentlyUsed": "اخیراً استفاده شده",
+        "availableSources": "منابع داده موجود",
+        "selectAll": "انتخاب همه",
+        "deselectAll": "لغو انتخاب همه",
+        "records": "رکورد",
+        "lastUpdated": "آخرین به‌روزرسانی"
+      },
+      "dataSources": {
+        "customers": "پایگاه داده مشتریان",
+        "customersDesc": "پروفایل‌های کامل مشتریان با اطلاعات تماس و اشتراک سرویس",
+        "transactions": "تراکنش‌های مالی",
+        "transactionsDesc": "تاریخچه پرداخت، فاکتورها و تراکنش‌های مالی",
+        "services": "کاتالوگ سرویس",
+        "servicesDesc": "سرویس‌های فعال، پیکربندی‌ها و استفاده از منابع",
+        "tickets": "تیکت‌های پشتیبانی",
+        "ticketsDesc": "تیکت‌های پشتیبانی مشتری و تاریخچه حل مسئله",
+        "analytics": "داده‌های تحلیلی",
+        "analyticsDesc": "معیارهای عملکرد، آمار استفاده و تحلیل‌های کسب‌وکار"
+      },
       "fieldSelection": {
         "title": "انتخاب پیشرفته فیلد",
         "description": "با کشیدن و رها کردن فیلدها، ساختار خروجی خود را سفارشی کنید",
         "available": "فیلدهای موجود",
         "selected": "فیلدهای انتخاب شده",
         "search": "جستجوی فیلدها...",
+        "searchPlaceholder": "جستجوی فیلدها بر اساس نام یا نوع",
         "dragToReorder": "برای مرتب‌سازی بکشید",
         "basic": "اطلاعات پایه",
         "extended": "جزئیات تکمیلی",
@@ -2161,7 +2220,57 @@
         "date": "تاریخ",
         "boolean": "بولی",
         "currency": "ارز",
-        "percentage": "درصد"
+        "percentage": "درصد",
+        "allFields": "همه فیلدها",
+        "selectedCount": "{{count}} فیلد انتخاب شده",
+        "clearSelection": "پاک کردن انتخاب",
+        "selectAll": "انتخاب همه",
+        "categories": {
+          "customer": "اطلاعات مشتری",
+          "financial": "داده‌های مالی",
+          "service": "جزئیات سرویس",
+          "calculated": "فیلدهای محاسباتی"
+        },
+        "formulaBuilder": {
+          "title": "سازنده فرمول",
+          "placeholder": "عملکرد سازنده فرمول در اینجا پیاده‌سازی خواهد شد"
+        },
+        "noFieldsSelected": "هیچ فیلدی انتخاب نشده است. از لیست موجود فیلدها را انتخاب کنید.",
+        "customFieldBuilder": {
+          "title": "سازنده فیلد سفارشی",
+          "fieldName": "نام فیلد",
+          "selectFunction": "انتخاب تابع",
+          "buildFormula": "ساخت فرمول",
+          "preview": "پیش‌نمایش",
+          "createField": "ایجاد فیلد"
+        }
+      },
+      "fields": {
+        "customerId": "شناسه مشتری",
+        "customerName": "نام مشتری",
+        "customerEmail": "آدرس ایمیل",
+        "customerPhone": "شماره تلفن",
+        "customerStatus": "وضعیت مشتری",
+        "customerCreated": "تاریخ ثبت‌نام",
+        "revenue": "درآمد",
+        "expenses": "هزینه‌ها",
+        "profit": "سود",
+        "paymentDate": "تاریخ پرداخت",
+        "paymentMethod": "روش پرداخت",
+        "serviceName": "نام سرویس",
+        "serviceStatus": "وضعیت سرویس",
+        "servicePrice": "قیمت سرویس",
+        "serviceDuration": "مدت سرویس",
+        "profitMargin": "حاشیه سود",
+        "customerLifetimeValue": "ارزش دوره عمر مشتری",
+        "status": "وضعیت",
+        "amount": "مبلغ",
+        "date": "تاریخ",
+        "customerType": "نوع مشتری",
+        "lastPurchase": "آخرین خرید",
+        "createdAt": "تاریخ ایجاد",
+        "updatedAt": "تاریخ بروزرسانی",
+        "currency": "ارز"
       },
       "scheduling": {
         "title": "سیستم زمان‌بندی خروجی",
@@ -2196,7 +2305,28 @@
         "quarterlyPerformance": "بررسی عملکرد فصلی",
         "executiveAt": "{{time}} (تیم مدیریت)",
         "financeAt": "{{time}} (دپارتمان مالی)",
-        "noSchedules": "هنوز زمان‌بندی ایجاد نشده است"
+        "noSchedules": "هنوز زمان‌بندی ایجاد نشده است",
+        "lastRun": "آخرین اجرا",
+        "custom": "سفارشی",
+        "edit": "ویرایش",
+        "delete": "حذف",
+        "noActiveSchedules": "زمان‌بندی فعالی وجود ندارد",
+        "noPausedSchedules": "زمان‌بندی متوقفی وجود ندارد",
+        "calendarEvent": {
+          "title": "سازنده زمان‌بندی",
+          "placeholder": "عملکرد سازنده زمان‌بندی در اینجا پیاده‌سازی خواهد شد"
+        }
+      },
+      "schedules": {
+        "dailySalesReport": "گزارش فروش روزانه",
+        "weeklyCustomerAnalysis": "تحلیل هفتگی مشتریان",
+        "monthlyFinancialSummary": "خلاصه مالی ماهانه"
+      },
+      "delivery": {
+        "email": "ایمیل",
+        "ftp": "آپلود FTP",
+        "cloud": "فضای ابری",
+        "download": "دانلود مستقیم"
       },
       "filtering": {
         "title": "فیلترگذاری و شرایط داده",
@@ -2232,7 +2362,30 @@
         "thisWeek": "این هفته",
         "thisMonth": "این ماه",
         "lastMonth": "ماه گذشته",
-        "customRange": "بازه سفارشی"
+        "customRange": "بازه سفارشی",
+        "filterBuilder": {
+          "title": "سازنده فیلتر",
+          "placeholder": "عملکرد سازنده فیلتر در اینجا پیاده‌سازی خواهد شد"
+        },
+        "noFilters": "هنوز شرط فیلتری اضافه نشده است",
+        "applyFilters": "اعمال فیلترها"
+      },
+      "filters": {
+        "activeCustomers": "مشتریان فعال",
+        "highValueTransactions": "تراکنش‌های پرارزش"
+      },
+      "operators": {
+        "equals": "برابر با",
+        "notEquals": "برابر نیست با",
+        "contains": "شامل",
+        "startsWith": "شروع می‌شود با",
+        "endsWith": "پایان می‌یابد با",
+        "greaterThan": "بزرگتر از",
+        "lessThan": "کوچکتر از",
+        "between": "بین",
+        "before": "قبل از",
+        "after": "بعد از",
+        "within": "در بازه"
       },
       "format": {
         "title": "سفارشی‌سازی قالب",
@@ -2481,6 +2634,274 @@
         "insight2": "قالب اکسل ۴۰٪ سریع‌تر از CSV برای مجموعه داده‌های بزرگ است",
         "insight3": "زمان‌بندی خروجی‌های بزرگ در ساعات غیر اوج را در نظر بگیرید"
       }
+    }
+  },
+  "infrastructure": {
+    "title": "داشبورد مراکز داده",
+    "description": "نظارت و مدیریت زیرساخت مرکز داده",
+    "selectDataCenter": "انتخاب مرکز داده",
+    "allDataCenters": "همه مراکز داده",
+    "tabs": {
+      "overview": "نمای کلی",
+      "capacity": "ظرفیت",
+      "powerCooling": "برق و خنک‌سازی",
+      "environmental": "محیطی",
+      "network": "شبکه",
+      "security": "امنیت",
+      "assets": "دارایی‌ها",
+      "maintenance": "نگهداری",
+      "cost": "هزینه",
+      "disasterRecovery": "بازیابی بحران"
+    },
+    "overview": {
+      "totalDataCenters": "مجموع مراکز داده",
+      "operational": "عملیاتی",
+      "warning": "هشدار",
+      "rackUtilization": "استفاده از رک",
+      "racks": "رک",
+      "powerUsage": "مصرف برق",
+      "avgPUE": "میانگین PUE",
+      "capacity": "ظرفیت",
+      "networkBandwidth": "پهنای باند شبکه",
+      "avgLatency": "میانگین تاخیر",
+      "connections": "اتصالات فعال",
+      "locationMap": "موقعیت مراکز داده",
+      "status": "وضعیت",
+      "power": "برق",
+      "details": "جزئیات",
+      "capacityInfo": "اطلاعات ظرفیت",
+      "serverCount": "تعداد سرور",
+      "powerUtilization": "استفاده از برق",
+      "environmentalInfo": "محیطی",
+      "temperature": "دما",
+      "humidity": "رطوبت",
+      "pue": "PUE",
+      "networkInfo": "اطلاعات شبکه",
+      "bandwidth": "پهنای باند",
+      "utilization": "استفاده",
+      "latency": "تاخیر"
+    },
+    "status": {
+      "operational": "عملیاتی",
+      "warning": "هشدار",
+      "critical": "بحرانی"
+    },
+    "capacity": {
+      "racks": "رک‌ها",
+      "power": "برق",
+      "cooling": "خنک‌سازی",
+      "network": "شبکه",
+      "used": "استفاده شده",
+      "available": "موجود",
+      "utilization": "استفاده",
+      "comparison": "مقایسه ظرفیت",
+      "overallUtilization": "استفاده کلی",
+      "totalUtilization": "کل استفاده",
+      "floorPlan": "نقشه طبقه",
+      "floorPlans": "نقشه‌های طبقه",
+      "occupied": "اشغال شده",
+      "forecasting": "پیش‌بینی ظرفیت",
+      "currentUtilization": "استفاده فعلی",
+      "monthlyGrowth": "رشد ماهانه",
+      "timeToFull": "زمان تا پر شدن",
+      "full": "پر",
+      "months": "ماه"
+    },
+    "power": {
+      "title": "زیرساخت برق",
+      "consumption": "مصرف برق",
+      "capacity": "ظرفیت",
+      "pue": "PUE",
+      "excellent": "عالی",
+      "good": "خوب",
+      "needsImprovement": "نیاز به بهبود",
+      "ups": "وضعیت UPS",
+      "upsStatus": {
+        "normal": "عادی",
+        "battery": "روی باتری",
+        "bypass": "بای‌پس",
+        "offline": "آفلاین"
+      },
+      "batteryHealth": "سلامت باتری",
+      "redundancy": "افزونگی",
+      "redundancyLevel": "سطح افزونگی",
+      "generator": "ژنراتور",
+      "generatorStatus": "وضعیت",
+      "generatorStates": {
+        "standby": "آماده به کار",
+        "running": "در حال کار",
+        "maintenance": "تعمیرات",
+        "offline": "آفلاین"
+      },
+      "historicalUsage": "مصرف تاریخی برق"
+    },
+    "cooling": {
+      "title": "سیستم‌های خنک‌سازی",
+      "temperature": "دما",
+      "target": "هدف",
+      "capacity": "ظرفیت خنک‌سازی",
+      "total": "کل",
+      "utilized": "استفاده شده",
+      "humidity": "رطوبت",
+      "optimalRange": "محدوده بهینه",
+      "outsideOptimal": "خارج از محدوده بهینه",
+      "optimal": "بهینه",
+      "maintenance": "تعمیرات",
+      "operational": "عملیاتی",
+      "efficiency": "بازدهی",
+      "temperatureTrend": "روند دما"
+    },
+    "efficiency": {
+      "powerUsage": "مصرف برق",
+      "coolingEfficiency": "بازدهی خنک‌سازی",
+      "spaceUtilization": "استفاده از فضا",
+      "networkUtilization": "استفاده از شبکه",
+      "redundancy": "افزونگی",
+      "reliability": "قابلیت اطمینان",
+      "overallEfficiency": "بازدهی کلی"
+    },
+    "environmental": {
+      "heatMap": "نقشه حرارتی دما",
+      "sensorReadings": "خوانش سنسورها",
+      "temperature": "دما",
+      "humidity": "رطوبت",
+      "pressure": "فشار هوا",
+      "cool": "خنک",
+      "normal": "عادی",
+      "hot": "گرم",
+      "activeAlerts": "هشدارهای فعال",
+      "alerts": {
+        "active": "فعال",
+        "noAlerts": "هشدار فعالی وجود ندارد",
+        "highTemp": "دمای بالا شناسایی شد",
+        "waterLeak": "نشت آب شناسایی شد",
+        "notifications": "اعلان‌ها",
+        "email": "هشدار ایمیل",
+        "sms": "هشدار پیامک",
+        "dashboard": "هشدار داشبورد"
+      },
+      "currentValue": "مقدار فعلی",
+      "historicalTrends": "روندهای تاریخی",
+      "thresholds": "آستانه‌های هشدار",
+      "thresholds": {
+        "min": "حداقل",
+        "max": "حداکثر"
+      },
+      "saveThresholds": "ذخیره آستانه‌ها"
+    },
+    "network": {
+      "topology": "توپولوژی شبکه",
+      "utilization": "استفاده",
+      "throughput": "توان عبوری",
+      "trafficAnalysis": "تحلیل ترافیک",
+      "ingress": "ورودی",
+      "egress": "خروجی",
+      "total": "کل",
+      "currentIngress": "ورودی فعلی",
+      "currentEgress": "خروجی فعلی",
+      "totalBandwidth": "کل پهنای باند",
+      "peakToday": "اوج امروز",
+      "ddosProtection": "محافظت DDoS",
+      "ddosStatus": "وضعیت",
+      "active": "فعال",
+      "threatsBlocked": "تهدیدات مسدود شده",
+      "last24h": "24 ساعت گذشته",
+      "ispConnections": "اتصالات ISP",
+      "bandwidth": "پهنای باند",
+      "latency": "تاخیر",
+      "packetLoss": "از دست دادن بسته",
+      "status": {
+        "active": "فعال",
+        "degraded": "کاهش یافته",
+        "down": "قطع"
+      },
+      "bgpSessions": "جلسات BGP",
+      "bgp": {
+        "peer": "AS همتا",
+        "status": "وضعیت",
+        "prefixes": "پیشوندها",
+        "uptime": "زمان فعالیت",
+        "totalPeers": "کل همتایان",
+        "activeSessions": "جلسات فعال",
+        "totalPrefixes": "کل پیشوندها"
+      },
+      "crossConnects": "موجودی Cross-Connect",
+      "totalPorts": "کل پورت‌ها",
+      "activePorts": "پورت‌های فعال",
+      "availablePorts": "پورت‌های موجود",
+      "portUtilization": "استفاده از پورت",
+      "views": {
+        "topology": "توپولوژی",
+        "traffic": "ترافیک",
+        "isp": "ISP",
+        "bgp": "BGP"
+      }
+    },
+    "security": {
+      "title": "امنیت و دسترسی",
+      "accessToday": "گزارش دسترسی امروز",
+      "activeVisitors": "بازدیدکنندگان فعال",
+      "alerts": "هشدارهای امنیتی",
+      "compliance": "امتیاز انطباق"
+    },
+    "assets": {
+      "title": "موجودی دارایی‌ها",
+      "total": "کل دارایی‌ها",
+      "warrantyExpiring": "انقضای گارانتی",
+      "maintenanceDue": "نیاز به تعمیرات",
+      "endOfLife": "پایان عمر"
+    },
+    "maintenance": {
+      "title": "برنامه نگهداری",
+      "task": "وظیفه",
+      "date": "تاریخ برنامه‌ریزی",
+      "status": "وضعیت",
+      "scheduled": "برنامه‌ریزی شده",
+      "completed": "تکمیل شده",
+      "tasks": {
+        "cooling": "تعمیرات واحد CRAC",
+        "ups": "تست باتری UPS",
+        "generator": "تست ژنراتور",
+        "network": "به‌روزرسانی تجهیزات شبکه"
+      }
+    },
+    "cost": {
+      "title": "تحلیل هزینه",
+      "power": "هزینه‌های برق",
+      "cooling": "هزینه‌های خنک‌سازی",
+      "maintenance": "نگهداری",
+      "staff": "هزینه‌های پرسنل",
+      "perRack": "هزینه هر رک",
+      "perKw": "هزینه هر کیلووات",
+      "totalMonthly": "کل ماهانه"
+    },
+    "dr": {
+      "title": "بازیابی بحران",
+      "objectives": "اهداف بازیابی",
+      "rpo": "RPO",
+      "rto": "RTO",
+      "testing": "تست DR",
+      "lastTest": "آخرین تست",
+      "result": "نتیجه",
+      "success": "موفق",
+      "failed": "ناموفق",
+      "readiness": "آمادگی DR",
+      "replication": "تکرار",
+      "active": "فعال",
+      "inactive": "غیرفعال",
+      "failover": "Failover",
+      "ready": "آماده",
+      "notReady": "آماده نیست",
+      "siteRedundancy": "افزونگی سایت",
+      "operational": "عملیاتی",
+      "warning": "هشدار",
+      "critical": "بحرانی"
+    },
+    "timeRange": {
+      "1h": "1 ساعت",
+      "24h": "24 ساعت",
+      "7d": "7 روز",
+      "30d": "30 روز"
     }
   }
 }

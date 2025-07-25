@@ -2049,12 +2049,13 @@
       "title": "Export Template Manager",
       "description": "Create and manage reusable export templates for consistent data extraction",
       "search": "Search templates...",
+      "searchPlaceholder": "Search templates by name or description",
       "allCategories": "All Categories",
       "financial": "Financial",
       "customer": "Customer",
       "operational": "Operational",
       "analytics": "Analytics",
-      "createTemplate": "Create Template",
+      "createTemplate": "Create New Template",
       "duplicate": "Duplicate",
       "shared": "Shared",
       "private": "Private",
@@ -2073,6 +2074,40 @@
       "performanceMetricsDesc": "Key performance indicators and operational metrics",
       "executiveSummary": "Executive Summary Report",
       "executiveSummaryDesc": "High-level business overview for executive presentation"
+    },
+    "templateBuilder": {
+      "title": "Template Builder",
+      "placeholder": "Template builder functionality will be implemented here"
+    },
+    "templates": {
+      "executiveSummary": "Executive Summary",
+      "executiveSummaryDesc": "High-level overview for executives",
+      "financialReport": "Financial Report",
+      "financialReportDesc": "Comprehensive financial analysis and metrics",
+      "customerList": "Customer List",
+      "customerListDesc": "Complete customer database export",
+      "serviceInventory": "Service Inventory",
+      "serviceInventoryDesc": "Active services and resource allocation",
+      "monthlyPerformance": "Monthly Performance",
+      "monthlyPerformanceDesc": "Performance metrics and KPIs"
+    },
+    "categories": {
+      "all": "All",
+      "executive": "Executive",
+      "financial": "Financial",
+      "customers": "Customers",
+      "services": "Services",
+      "performance": "Performance",
+      "customerManagement": "Customer Management",
+      "financialData": "Financial Data",
+      "serviceInfrastructure": "Service Infrastructure",
+      "supportTickets": "Support Tickets",
+      "analyticsReports": "Analytics & Reports"
+    },
+    "actions": {
+      "duplicate": "Duplicate",
+      "edit": "Edit",
+      "delete": "Delete"
     },
     "dataSource": {
       "title": "Data Source Selector",
@@ -2106,12 +2141,36 @@
       "payments": "Payments",
       "paymentsDesc": "Payment transactions, methods, and reconciliation"
     },
+    "dataSourceSelector": {
+      "title": "Select Data Sources",
+      "searchPlaceholder": "Search data sources by name or category",
+      "selected": "selected",
+      "recentlyUsed": "Recently Used",
+      "availableSources": "Available Data Sources",
+      "selectAll": "Select All",
+      "deselectAll": "Deselect All",
+      "records": "records",
+      "lastUpdated": "Last updated"
+    },
+    "dataSources": {
+      "customers": "Customer Database",
+      "customersDesc": "Complete customer profiles with contact information and service subscriptions",
+      "transactions": "Financial Transactions", 
+      "transactionsDesc": "Payment history, invoices, and financial transactions",
+      "services": "Service Catalog",
+      "servicesDesc": "Active services, configurations, and resource usage",
+      "tickets": "Support Tickets",
+      "ticketsDesc": "Customer support tickets and resolution history",
+      "analytics": "Analytics Data",
+      "analyticsDesc": "Performance metrics, usage statistics, and business analytics"
+    },
     "fieldSelection": {
       "title": "Advanced Field Selection",
       "description": "Drag and drop fields to customize your export structure",
       "available": "Available Fields",
       "selected": "Selected Fields",
       "search": "Search fields...",
+      "searchPlaceholder": "Search fields by name or type",
       "dragToReorder": "Drag to reorder",
       "basic": "Basic Information",
       "extended": "Extended Details",
@@ -2129,7 +2188,57 @@
       "date": "Date",
       "boolean": "Boolean",
       "currency": "Currency",
-      "percentage": "Percentage"
+      "percentage": "Percentage",
+      "allFields": "All Fields",
+      "selectedCount": "{{count}} fields selected",
+      "clearSelection": "Clear Selection",
+      "selectAll": "Select All",
+      "categories": {
+        "customer": "Customer Information",
+        "financial": "Financial Data",
+        "service": "Service Details",
+        "calculated": "Calculated Fields"
+      },
+      "formulaBuilder": {
+        "title": "Formula Builder",
+        "placeholder": "Formula builder functionality will be implemented here"
+      },
+      "noFieldsSelected": "No fields selected. Select fields from the available list.",
+      "customFieldBuilder": {
+        "title": "Custom Field Builder",
+        "fieldName": "Field Name",
+        "selectFunction": "Select Function",
+        "buildFormula": "Build Formula",
+        "preview": "Preview",
+        "createField": "Create Field"
+      }
+    },
+    "fields": {
+      "customerId": "Customer ID",
+      "customerName": "Customer Name",
+      "customerEmail": "Email Address",
+      "customerPhone": "Phone Number",
+      "customerStatus": "Customer Status",
+      "customerCreated": "Registration Date",
+      "revenue": "Revenue",
+      "expenses": "Expenses",
+      "profit": "Profit",
+      "paymentDate": "Payment Date",
+      "paymentMethod": "Payment Method",
+      "serviceName": "Service Name",
+      "serviceStatus": "Service Status",
+      "servicePrice": "Service Price",
+      "serviceDuration": "Service Duration",
+      "profitMargin": "Profit Margin",
+      "customerLifetimeValue": "Customer Lifetime Value",
+      "status": "Status",
+      "amount": "Amount",
+      "date": "Date",
+      "customerType": "Customer Type",
+      "lastPurchase": "Last Purchase",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At",
+      "currency": "Currency"
     },
     "scheduling": {
       "title": "Export Scheduling System",
@@ -2144,6 +2253,7 @@
       "deliveryMethod": "Delivery Method",
       "status": "Status",
       "nextRun": "Next Run",
+      "lastRun": "Last Run",
       "recipients": "Recipients",
       "active": "Active",
       "paused": "Paused",
@@ -2152,19 +2262,39 @@
       "weekly": "Weekly",
       "monthly": "Monthly",
       "quarterly": "Quarterly",
+      "custom": "Custom",
       "email": "Email",
       "ftp": "FTP",
       "cloud": "Cloud Storage",
       "download": "Direct Download",
       "pause": "Pause",
       "resume": "Resume",
+      "edit": "Edit",
+      "delete": "Delete",
       "dailyRevenue": "Daily Revenue Report",
       "weeklyCustomer": "Weekly Customer Summary",
       "monthlyFinancial": "Monthly Financial Statement",
       "quarterlyPerformance": "Quarterly Performance Review",
       "executiveAt": "{{time}} (Executive Team)",
       "financeAt": "{{time}} (Finance Department)",
-      "noSchedules": "No schedules created yet"
+      "noSchedules": "No schedules created yet",
+      "noActiveSchedules": "No active schedules",
+      "noPausedSchedules": "No paused schedules",
+      "calendarEvent": {
+        "title": "Schedule Builder",
+        "placeholder": "Schedule builder functionality will be implemented here"
+      }
+    },
+    "schedules": {
+      "dailySalesReport": "Daily Sales Report",
+      "weeklyCustomerAnalysis": "Weekly Customer Analysis",
+      "monthlyFinancialSummary": "Monthly Financial Summary"
+    },
+    "delivery": {
+      "email": "Email",
+      "ftp": "FTP Upload",
+      "cloud": "Cloud Storage",
+      "download": "Direct Download"
     },
     "filtering": {
       "title": "Data Filtering & Conditions",
@@ -2200,7 +2330,30 @@
       "thisWeek": "This Week",
       "thisMonth": "This Month",
       "lastMonth": "Last Month",
-      "customRange": "Custom Range"
+      "customRange": "Custom Range",
+      "filterBuilder": {
+        "title": "Filter Builder",
+        "placeholder": "Filter builder functionality will be implemented here"
+      },
+      "noFilters": "No filter conditions added yet",
+      "applyFilters": "Apply Filters"
+    },
+    "filters": {
+      "activeCustomers": "Active Customers",
+      "highValueTransactions": "High Value Transactions"
+    },
+    "operators": {
+      "equals": "Equals",
+      "notEquals": "Not Equals",
+      "contains": "Contains",
+      "startsWith": "Starts With",
+      "endsWith": "Ends With",
+      "greaterThan": "Greater Than",
+      "lessThan": "Less Than",
+      "between": "Between",
+      "before": "Before",
+      "after": "After",
+      "within": "Within"
     },
     "format": {
       "title": "Format Customization",
@@ -2448,6 +2601,274 @@
       "insight1": "Peak export times: 9 AM and 2 PM",
       "insight2": "Excel format is 40% faster than CSV for large datasets",
       "insight3": "Consider scheduling large exports during off-peak hours"
+    }
+  },
+  "infrastructure": {
+    "title": "Data Centers Dashboard",
+    "description": "Monitor and manage data center infrastructure",
+    "selectDataCenter": "Select Data Center",
+    "allDataCenters": "All Data Centers",
+    "tabs": {
+      "overview": "Overview",
+      "capacity": "Capacity",
+      "powerCooling": "Power & Cooling",
+      "environmental": "Environmental",
+      "network": "Network",
+      "security": "Security",
+      "assets": "Assets",
+      "maintenance": "Maintenance",
+      "cost": "Cost",
+      "disasterRecovery": "Disaster Recovery"
+    },
+    "overview": {
+      "totalDataCenters": "Total Data Centers",
+      "operational": "Operational",
+      "warning": "Warning",
+      "rackUtilization": "Rack Utilization",
+      "racks": "racks",
+      "powerUsage": "Power Usage",
+      "avgPUE": "Average PUE",
+      "capacity": "Capacity",
+      "networkBandwidth": "Network Bandwidth",
+      "avgLatency": "Average Latency",
+      "connections": "Active Connections",
+      "locationMap": "Data Center Locations",
+      "status": "Status",
+      "power": "Power",
+      "details": "Details",
+      "capacityInfo": "Capacity Information",
+      "serverCount": "Server Count",
+      "powerUtilization": "Power Utilization",
+      "environmentalInfo": "Environmental",
+      "temperature": "Temperature",
+      "humidity": "Humidity",
+      "pue": "PUE",
+      "networkInfo": "Network Information",
+      "bandwidth": "Bandwidth",
+      "utilization": "Utilization",
+      "latency": "Latency"
+    },
+    "status": {
+      "operational": "Operational",
+      "warning": "Warning",
+      "critical": "Critical"
+    },
+    "capacity": {
+      "racks": "Racks",
+      "power": "Power",
+      "cooling": "Cooling",
+      "network": "Network",
+      "used": "Used",
+      "available": "Available",
+      "utilization": "Utilization",
+      "comparison": "Capacity Comparison",
+      "overallUtilization": "Overall Utilization",
+      "totalUtilization": "Total Utilization",
+      "floorPlan": "Floor Plan",
+      "floorPlans": "Floor Plans",
+      "occupied": "Occupied",
+      "forecasting": "Capacity Forecasting",
+      "currentUtilization": "Current Utilization",
+      "monthlyGrowth": "Monthly Growth",
+      "timeToFull": "Time to Full",
+      "full": "Full",
+      "months": "months"
+    },
+    "power": {
+      "title": "Power Infrastructure",
+      "consumption": "Power Consumption",
+      "capacity": "Capacity",
+      "pue": "PUE",
+      "excellent": "Excellent",
+      "good": "Good",
+      "needsImprovement": "Needs Improvement",
+      "ups": "UPS Status",
+      "upsStatus": {
+        "normal": "Normal",
+        "battery": "On Battery",
+        "bypass": "Bypass",
+        "offline": "Offline"
+      },
+      "batteryHealth": "Battery Health",
+      "redundancy": "Redundancy",
+      "redundancyLevel": "Redundancy Level",
+      "generator": "Generator",
+      "generatorStatus": "Status",
+      "generatorStates": {
+        "standby": "Standby",
+        "running": "Running",
+        "maintenance": "Maintenance",
+        "offline": "Offline"
+      },
+      "historicalUsage": "Historical Power Usage"
+    },
+    "cooling": {
+      "title": "Cooling Systems",
+      "temperature": "Temperature",
+      "target": "Target",
+      "capacity": "Cooling Capacity",
+      "total": "Total",
+      "utilized": "Utilized",
+      "humidity": "Humidity",
+      "optimalRange": "Optimal Range",
+      "outsideOptimal": "Outside Optimal",
+      "optimal": "Optimal",
+      "maintenance": "Maintenance",
+      "operational": "Operational",
+      "efficiency": "Efficiency",
+      "temperatureTrend": "Temperature Trend"
+    },
+    "efficiency": {
+      "powerUsage": "Power Usage",
+      "coolingEfficiency": "Cooling Efficiency",
+      "spaceUtilization": "Space Utilization",
+      "networkUtilization": "Network Utilization",
+      "redundancy": "Redundancy",
+      "reliability": "Reliability",
+      "overallEfficiency": "Overall Efficiency"
+    },
+    "environmental": {
+      "heatMap": "Temperature Heat Map",
+      "sensorReadings": "Sensor Readings",
+      "temperature": "Temperature",
+      "humidity": "Humidity",
+      "pressure": "Air Pressure",
+      "cool": "Cool",
+      "normal": "Normal",
+      "hot": "Hot",
+      "activeAlerts": "Active Alerts",
+      "alerts": {
+        "active": "active",
+        "noAlerts": "No active alerts",
+        "highTemp": "High temperature detected",
+        "waterLeak": "Water leak detected",
+        "notifications": "Notifications",
+        "email": "Email Alerts",
+        "sms": "SMS Alerts",
+        "dashboard": "Dashboard Alerts"
+      },
+      "currentValue": "Current Value",
+      "historicalTrends": "Historical Trends",
+      "thresholds": "Alert Thresholds",
+      "thresholds": {
+        "min": "Minimum",
+        "max": "Maximum"
+      },
+      "saveThresholds": "Save Thresholds"
+    },
+    "network": {
+      "topology": "Network Topology",
+      "utilization": "Utilization",
+      "throughput": "Throughput",
+      "trafficAnalysis": "Traffic Analysis",
+      "ingress": "Ingress",
+      "egress": "Egress",
+      "total": "Total",
+      "currentIngress": "Current Ingress",
+      "currentEgress": "Current Egress",
+      "totalBandwidth": "Total Bandwidth",
+      "peakToday": "Peak Today",
+      "ddosProtection": "DDoS Protection",
+      "ddosStatus": "Status",
+      "active": "Active",
+      "threatsBlocked": "Threats Blocked",
+      "last24h": "Last 24 hours",
+      "ispConnections": "ISP Connections",
+      "bandwidth": "Bandwidth",
+      "latency": "Latency",
+      "packetLoss": "Packet Loss",
+      "status": {
+        "active": "Active",
+        "degraded": "Degraded",
+        "down": "Down"
+      },
+      "bgpSessions": "BGP Sessions",
+      "bgp": {
+        "peer": "Peer AS",
+        "status": "Status",
+        "prefixes": "Prefixes",
+        "uptime": "Uptime",
+        "totalPeers": "Total Peers",
+        "activeSessions": "Active Sessions",
+        "totalPrefixes": "Total Prefixes"
+      },
+      "crossConnects": "Cross-Connect Inventory",
+      "totalPorts": "Total Ports",
+      "activePorts": "Active Ports",
+      "availablePorts": "Available Ports",
+      "portUtilization": "Port Utilization",
+      "views": {
+        "topology": "Topology",
+        "traffic": "Traffic",
+        "isp": "ISP",
+        "bgp": "BGP"
+      }
+    },
+    "security": {
+      "title": "Security & Access",
+      "accessToday": "Access Logs Today",
+      "activeVisitors": "Active Visitors",
+      "alerts": "Security Alerts",
+      "compliance": "Compliance Score"
+    },
+    "assets": {
+      "title": "Asset Inventory",
+      "total": "Total Assets",
+      "warrantyExpiring": "Warranty Expiring",
+      "maintenanceDue": "Maintenance Due",
+      "endOfLife": "End of Life"
+    },
+    "maintenance": {
+      "title": "Maintenance Schedule",
+      "task": "Task",
+      "date": "Scheduled Date",
+      "status": "Status",
+      "scheduled": "Scheduled",
+      "completed": "Completed",
+      "tasks": {
+        "cooling": "CRAC Unit Maintenance",
+        "ups": "UPS Battery Test",
+        "generator": "Generator Test",
+        "network": "Network Equipment Update"
+      }
+    },
+    "cost": {
+      "title": "Cost Analysis",
+      "power": "Power Costs",
+      "cooling": "Cooling Costs",
+      "maintenance": "Maintenance",
+      "staff": "Staff Costs",
+      "perRack": "Cost per Rack",
+      "perKw": "Cost per kW",
+      "totalMonthly": "Total Monthly"
+    },
+    "dr": {
+      "title": "Disaster Recovery",
+      "objectives": "Recovery Objectives",
+      "rpo": "RPO",
+      "rto": "RTO",
+      "testing": "DR Testing",
+      "lastTest": "Last Test",
+      "result": "Result",
+      "success": "Success",
+      "failed": "Failed",
+      "readiness": "DR Readiness",
+      "replication": "Replication",
+      "active": "Active",
+      "inactive": "Inactive",
+      "failover": "Failover",
+      "ready": "Ready",
+      "notReady": "Not Ready",
+      "siteRedundancy": "Site Redundancy",
+      "operational": "Operational",
+      "warning": "Warning",
+      "critical": "Critical"
+    },
+    "timeRange": {
+      "1h": "1 Hour",
+      "24h": "24 Hours",
+      "7d": "7 Days",
+      "30d": "30 Days"
     }
   }
 }
