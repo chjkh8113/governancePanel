@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
 import { useTheme } from '../../hooks/useTheme'
 import { DataCenter } from '../../data/mockInfrastructureData'
@@ -12,7 +13,8 @@ interface InfrastructureCapacityProps {
 }
 
 const InfrastructureCapacity = ({ dataCenters }: InfrastructureCapacityProps) => {
-  const { t, language } = useLanguage()
+  const { t } = useTranslation('common')
+  const { language } = useLanguage()
   const { theme } = useTheme()
   const [selectedView, setSelectedView] = useState<'racks' | 'power' | 'cooling' | 'network'>('racks')
   const isRTL = language === 'fa'

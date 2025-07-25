@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
 import { useTheme } from '../../hooks/useTheme'
 import DataCenterOverview from '../../components/infrastructure/DataCenterOverview'
@@ -15,7 +16,8 @@ import { mockDataCenters, DataCenter } from '../../data/mockInfrastructureData'
 import { TabNavigation } from '../../components/common/TabNavigation'
 
 const DataCentersDashboard = () => {
-  const { t } = useLanguage()
+  const { t } = useTranslation('common')
+  const { language } = useLanguage()
   const { theme } = useTheme()
   const [selectedDataCenter, setSelectedDataCenter] = useState<string>('all')
   const [activeTab, setActiveTab] = useState<string>('overview')

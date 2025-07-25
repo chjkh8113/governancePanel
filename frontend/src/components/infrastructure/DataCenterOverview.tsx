@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
 import { useTheme } from '../../hooks/useTheme'
 import { DataCenter } from '../../data/mockInfrastructureData'
@@ -19,7 +20,8 @@ interface DataCenterOverviewProps {
 }
 
 const DataCenterOverview = ({ dataCenters }: DataCenterOverviewProps) => {
-  const { t, language } = useLanguage()
+  const { t } = useTranslation('common')
+  const { language } = useLanguage()
   const { theme } = useTheme()
   const [selectedDC, setSelectedDC] = useState<DataCenter | null>(null)
   const [connections, setConnections] = useState<any[]>([])

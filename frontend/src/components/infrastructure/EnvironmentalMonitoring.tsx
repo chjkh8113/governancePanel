@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
 import { useTheme } from '../../hooks/useTheme'
 import { DataCenter, generateSensorData, generateHistoricalData } from '../../data/mockInfrastructureData'
@@ -21,7 +22,8 @@ interface SensorData {
 }
 
 const EnvironmentalMonitoring = ({ dataCenters }: EnvironmentalMonitoringProps) => {
-  const { t, language } = useLanguage()
+  const { t } = useTranslation('common')
+  const { language } = useLanguage()
   const { theme } = useTheme()
   const [selectedDC, setSelectedDC] = useState<string>('all')
   const [selectedMetric, setSelectedMetric] = useState<'temperature' | 'humidity' | 'pressure'>('temperature')
