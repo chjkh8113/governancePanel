@@ -153,7 +153,7 @@ const OperationalExpenseTrends: React.FC<OperationalExpenseTrendsProps> = ({ dat
         }
       },
       y: {
-        position: isRTL ? 'right' : 'left',
+        position: (isRTL ? 'right' : 'left') as const,
         stacked: viewMode !== 'trend',
         ticks: {
           callback: (value: any) => formatCurrency(value),

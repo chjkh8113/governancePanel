@@ -13,7 +13,7 @@ const RevenueSummaryDashboard = ({ data, isLoading }: RevenueSummaryDashboardPro
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
-      currency: data.currency,
+      currency: data?.currency || 'IRR',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0
     }).format(amount)
@@ -27,6 +27,14 @@ const RevenueSummaryDashboard = ({ data, isLoading }: RevenueSummaryDashboardPro
     if (percentage >= 100) return 'text-green-600 dark:text-green-400'
     if (percentage >= 80) return 'text-yellow-600 dark:text-yellow-400'
     return 'text-red-600 dark:text-red-400'
+  }
+
+  if (!data) {
+    return (
+      <div className="bg-bg-secondary p-6 rounded-lg border border-border-primary">
+        <p className="text-text-secondary text-center">{t('common.noData')}</p>
+      </div>
+    )
   }
 
   const metrics = [

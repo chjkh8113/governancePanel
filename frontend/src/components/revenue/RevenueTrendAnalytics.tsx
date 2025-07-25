@@ -54,21 +54,24 @@ const RevenueTrendAnalytics = ({ data, period, isLoading }: RevenueTrendAnalytic
   }
 
   const calculateGrowthRate = () => {
-    if (data.length < 2) return 0
+    if (!data || !Array.isArray(data) || data.length < 2) return 0
     const firstRevenue = data[0].revenue
     const lastRevenue = data[data.length - 1].revenue
     return ((lastRevenue - firstRevenue) / firstRevenue) * 100
   }
 
   const calculateAverageRevenue = () => {
+    if (!data || !Array.isArray(data) || data.length === 0) return 0
     return data.reduce((sum, item) => sum + item.revenue, 0) / data.length
   }
 
   const findPeakRevenue = () => {
+    if (!data || !Array.isArray(data) || data.length === 0) return 0
     return Math.max(...data.map(item => item.revenue))
   }
 
   const findLowRevenue = () => {
+    if (!data || !Array.isArray(data) || data.length === 0) return 0
     return Math.min(...data.map(item => item.revenue))
   }
 
@@ -104,6 +107,8 @@ const RevenueTrendAnalytics = ({ data, period, isLoading }: RevenueTrendAnalytic
   }
 
   const handleExport = () => {
+    if (!data || !Array.isArray(data)) return
+    
     const csvContent = [
       ['Date', 'Revenue', 'Moving Average', 'Forecast', 'Seasonal Index'],
       ...data.map(item => [
@@ -140,10 +145,10 @@ const RevenueTrendAnalytics = ({ data, period, isLoading }: RevenueTrendAnalytic
   const peakRevenue = findPeakRevenue()
   const lowRevenue = findLowRevenue()
 
-  const chartData = data.map(item => ({
+  const chartData = data && Array.isArray(data) ? data.map(item => ({
     ...item,
     formattedDate: formatDate(item.date)
-  }))
+  })) : []
 
   return (
     <div className="bg-bg-secondary p-6 rounded-lg border border-border-primary">

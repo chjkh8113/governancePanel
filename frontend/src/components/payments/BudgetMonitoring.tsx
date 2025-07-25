@@ -10,7 +10,7 @@ import {
   ArrowUp,
   ArrowDown
 } from 'lucide-react';
-import { HorizontalBar } from 'react-chartjs-2';
+import { Bar } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -143,7 +143,7 @@ const BudgetMonitoring: React.FC<BudgetMonitoringProps> = ({ data }) => {
       },
       y: {
         stacked: true,
-        position: isRTL ? 'right' : 'left',
+        position: (isRTL ? 'right' : 'left') as const,
         ticks: {
           font: {
             family: isRTL ? 'IRANSans' : 'Inter'
@@ -265,7 +265,7 @@ const BudgetMonitoring: React.FC<BudgetMonitoringProps> = ({ data }) => {
           {t('payments.budgetMonitoring.budgetUtilization')}
         </h3>
         <div style={{ height: `${Math.max(200, filteredBudgets.length * 60)}px` }}>
-          <HorizontalBar data={chartData} options={chartOptions} />
+          <Bar data={chartData} options={chartOptions} />
         </div>
       </div>
 
