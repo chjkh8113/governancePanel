@@ -2903,30 +2903,21 @@
       "description": "Monitor and manage server infrastructure",
       "selectServer": "Select Server",
       "allServers": "All Servers",
-<<<<<<< HEAD
-=======
       "comingSoon": "This feature is coming soon.",
->>>>>>> origin/main
       "tabs": {
         "inventory": "Inventory",
         "monitoring": "Monitoring",
         "lifecycle": "Lifecycle",
-<<<<<<< HEAD
         "resources": "Resources",
-        "configuration": "Configuration",
-        "performance": "Performance",
-        "remote": "Remote",
-=======
         "allocation": "Resource Allocation",
         "configuration": "Configuration",
         "performance": "Performance",
         "remote": "Remote Management",
->>>>>>> origin/main
         "storage": "Storage",
         "virtualization": "Virtualization",
         "network": "Network",
         "maintenance": "Maintenance",
-<<<<<<< HEAD
+
         "failures": "Failures",
         "capacity": "Capacity",
         "security": "Security",
@@ -3310,8 +3301,7 @@
         "rightSizingDesc": "Adjust server specifications to match actual usage",
         "powerOptimization": "Power Optimization",
         "powerOptimizationDesc": "Implement power saving features during low usage periods",
-        "potentialSavings": "Potential Savings"
-=======
+        "potentialSavings": "Potential Savings",
         "failure": "Failure Management",
         "capacity": "Capacity Planning",
         "security": "Security & Compliance",
@@ -3477,7 +3467,7 @@
         "optimizeUsage": "Optimize Usage",
         "optimizeUsageMessage": "Redistribute workloads to improve efficiency.",
         "runOptimization": "Run Optimization"
->>>>>>> origin/main
+
       }
     },
     "storage": {
@@ -3749,8 +3739,8 @@
           "medium": "Medium"
         }
       }
-<<<<<<< HEAD
-=======
+
+
     }
   },
   "traffic": {
@@ -3828,7 +3818,7 @@
     },
     "capacityPlanning": {
       "title": "Network Capacity Planning & Forecasting"
->>>>>>> origin/main
+
     }
   }
 }
