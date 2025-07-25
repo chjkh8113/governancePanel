@@ -132,64 +132,80 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
   const significantChanges = data.filter(item => Math.abs(item.variancePercentage) > 10)
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
-      <div className="flex items-center justify-between mb-6">
+    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
-          <BarChart3 className="text-blue-600" size={20} />
-          {t('sales.comparison.title')}
+          <BarChart3 className="text-blue-600 flex-shrink-0" size={20} />
+          <span className="truncate">{t('sales.comparison.title')}</span>
         </h2>
         
         <div className="flex items-center gap-2">
           <button
             onClick={() => setViewMode('absolute')}
-            className={`px-3 py-1 text-sm rounded ${
+            className={`px-3 py-2 text-sm rounded min-h-[44px] flex items-center justify-center transition-colors ${
               viewMode === 'absolute' 
                 ? 'bg-blue-600 text-white' 
-                : 'bg-bg-tertiary text-text-secondary hover:bg-bg-tertiary'
+                : 'bg-bg-tertiary text-text-secondary hover:bg-bg-secondary'
             }`}
           >
-            {t('sales.comparison.absolute')}
+            <span className="hidden sm:inline">{t('sales.comparison.absolute')}</span>
+            <span className="sm:hidden">$</span>
           </button>
           <button
             onClick={() => setViewMode('percentage')}
-            className={`px-3 py-1 text-sm rounded ${
+            className={`px-3 py-2 text-sm rounded min-h-[44px] flex items-center justify-center transition-colors ${
               viewMode === 'percentage' 
                 ? 'bg-blue-600 text-white' 
-                : 'bg-bg-tertiary text-text-secondary hover:bg-bg-tertiary'
+                : 'bg-bg-tertiary text-text-secondary hover:bg-bg-secondary'
             }`}
           >
-            {t('sales.comparison.percentage')}
+            <span className="hidden sm:inline">{t('sales.comparison.percentage')}</span>
+            <span className="sm:hidden">%</span>
           </button>
         </div>
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-bg-secondary rounded-lg p-4">
-          <p className="text-sm text-text-secondary mb-1">{t('sales.comparison.currentTotal')}</p>
-          <p className="text-xl font-bold text-text-primary">{formatCurrency(totalCurrent)}</p>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
+        <div className="bg-bg-secondary rounded-lg p-3 sm:p-4">
+          <p className="text-xs sm:text-sm text-text-secondary mb-1">
+            <span className="hidden sm:inline">{t('sales.comparison.currentTotal')}</span>
+            <span className="sm:hidden">Current</span>
+          </p>
+          <p className="text-lg sm:text-xl font-bold text-text-primary">{formatCurrency(totalCurrent)}</p>
         </div>
-        <div className="bg-bg-secondary rounded-lg p-4">
-          <p className="text-sm text-text-secondary mb-1">{t('sales.comparison.previousTotal')}</p>
-          <p className="text-xl font-bold text-text-primary">{formatCurrency(totalPrevious)}</p>
+        <div className="bg-bg-secondary rounded-lg p-3 sm:p-4">
+          <p className="text-xs sm:text-sm text-text-secondary mb-1">
+            <span className="hidden sm:inline">{t('sales.comparison.previousTotal')}</span>
+            <span className="sm:hidden">Previous</span>
+          </p>
+          <p className="text-lg sm:text-xl font-bold text-text-primary">{formatCurrency(totalPrevious)}</p>
         </div>
-        <div className={`rounded-lg p-4 ${totalVariance >= 0 ? 'bg-green-50' : 'bg-red-50'}`}>
-          <p className="text-sm text-text-secondary mb-1">{t('sales.comparison.totalVariance')}</p>
-          <p className={`text-xl font-bold ${totalVariance >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+        <div className={`rounded-lg p-3 sm:p-4 ${totalVariance >= 0 ? 'bg-green-50' : 'bg-red-50'}`}>
+          <p className="text-xs sm:text-sm text-text-secondary mb-1">
+            <span className="hidden sm:inline">{t('sales.comparison.totalVariance')}</span>
+            <span className="sm:hidden">Change</span>
+          </p>
+          <p className={`text-lg sm:text-xl font-bold ${totalVariance >= 0 ? 'text-green-600' : 'text-red-600'}`}>
             {formatCurrency(totalVariance)}
           </p>
-          <p className={`text-sm ${totalVariance >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+          <p className={`text-xs sm:text-sm ${totalVariance >= 0 ? 'text-green-600' : 'text-red-600'}`}>
             {formatPercentage(totalVariancePercentage)}
           </p>
         </div>
       </div>
 
       {/* Bar Chart */}
-      <div className="h-80 mb-6">
+      <div className="h-64 sm:h-80 mb-4 sm:mb-6 overflow-hidden">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={chartData}
-            margin={{ top: 20, right: 30, left: 20, bottom: 60 }}
+            margin={{ 
+              top: 10, 
+              right: 10, 
+              left: 10, 
+              bottom: 50 
+            }}
             onClick={(data) => data && handleCategoryClick(data.activeLabel || '')}
           >
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -197,8 +213,9 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
               dataKey="category" 
               angle={-45}
               textAnchor="end"
-              height={80}
-              tick={{ fontSize: 12 }}
+              height={60}
+              tick={{ fontSize: 10 }}
+              interval={0}
             />
             <YAxis 
               tickFormatter={(value) => 
@@ -206,58 +223,60 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
                   ? formatCurrency(value) 
                   : formatPercentage(value)
               }
-              tick={{ fontSize: 12 }}
+              tick={{ fontSize: 10 }}
+              width={60}
             />
             <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(59, 130, 246, 0.1)' }} />
             <Legend 
-              wrapperStyle={{ paddingTop: '20px' }}
+              wrapperStyle={{ paddingTop: '10px' }}
               formatter={(value) => t(`sales.comparison.${value}`)}
+              iconType="rect"
             />
             
             <Bar 
               dataKey="currentMonth" 
               fill="#3b82f6" 
               name="currentMonth"
-              radius={[4, 4, 0, 0]}
+              radius={[2, 2, 0, 0]}
             />
             <Bar 
               dataKey="previousMonth" 
               fill="#e5e7eb" 
               name="previousMonth"
-              radius={[4, 4, 0, 0]}
+              radius={[2, 2, 0, 0]}
             />
           </BarChart>
         </ResponsiveContainer>
       </div>
 
       {/* Variance Analysis */}
-      <div className="border-t border-border-primary pt-6">
-        <h3 className="text-sm font-medium text-text-primary mb-4 flex items-center gap-2">
-          <Filter size={16} />
-          {t('sales.comparison.varianceAnalysis')}
+      <div className="border-t border-border-primary pt-4 sm:pt-6">
+        <h3 className="text-sm font-medium text-text-primary mb-3 sm:mb-4 flex items-center gap-2">
+          <Filter size={16} className="flex-shrink-0" />
+          <span className="truncate">{t('sales.comparison.varianceAnalysis')}</span>
         </h3>
         
-        <div className="space-y-3">
+        <div className="space-y-2 sm:space-y-3">
           {data
             .sort((a, b) => Math.abs(b.variance) - Math.abs(a.variance))
             .slice(0, 5)
             .map((item) => (
-              <div key={item.category} className="flex items-center justify-between p-3 bg-bg-secondary rounded-lg">
-                <div className="flex items-center gap-3">
+              <div key={item.category} className="flex items-center justify-between p-2 sm:p-3 bg-bg-secondary rounded-lg">
+                <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
                   {item.variance >= 0 ? (
-                    <TrendingUp className="text-green-600" size={16} />
+                    <TrendingUp className="text-green-600 flex-shrink-0" size={16} />
                   ) : (
-                    <TrendingDown className="text-red-600" size={16} />
+                    <TrendingDown className="text-red-600 flex-shrink-0" size={16} />
                   )}
-                  <span className="text-sm font-medium text-text-primary">{item.category}</span>
+                  <span className="text-xs sm:text-sm font-medium text-text-primary truncate">{item.category}</span>
                 </div>
-                <div className="text-right">
-                  <p className={`text-sm font-semibold ${
+                <div className="text-right flex-shrink-0">
+                  <p className={`text-xs sm:text-sm font-semibold ${
                     item.variance >= 0 ? 'text-green-600' : 'text-red-600'
                   }`}>
                     {formatCurrency(item.variance)}
                   </p>
-                  <p className="text-xs text-text-secondary">
+                  <p className="text-xs text-text-secondary hidden sm:block">
                     {t('sales.comparison.contributionTo')}: {Math.abs(item.contribution).toFixed(1)}%
                   </p>
                 </div>
@@ -267,11 +286,11 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
 
         {/* Significant Changes Alert */}
         {significantChanges.length > 0 && (
-          <div className="mt-4 p-3 bg-amber-50 rounded-lg border border-amber-200">
-            <p className="text-sm font-medium text-amber-900 mb-1">
+          <div className="mt-3 sm:mt-4 p-2 sm:p-3 bg-amber-50 rounded-lg border border-amber-200">
+            <p className="text-xs sm:text-sm font-medium text-amber-900 mb-1">
               {t('sales.comparison.significantChanges')}
             </p>
-            <p className="text-xs text-amber-700">
+            <p className="text-xs text-amber-700 break-words">
               {significantChanges.map(item => item.category).join(', ')}
             </p>
           </div>
@@ -280,13 +299,13 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
 
       {/* Drill-down Modal Placeholder */}
       {showDrillDown && selectedCategory && (
-        <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-          <p className="text-sm text-blue-900">
+        <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-blue-50 rounded-lg border border-blue-200">
+          <p className="text-xs sm:text-sm text-blue-900 break-words">
             {t('sales.comparison.drillDown')}: {selectedCategory}
           </p>
           <button 
             onClick={() => setShowDrillDown(false)}
-            className="mt-2 text-xs text-blue-600 hover:text-blue-800"
+            className="mt-2 text-xs text-blue-600 hover:text-blue-800 min-h-[44px] py-2 px-3 -mx-3 -my-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             {t('sales.comparison.close')}
           </button>

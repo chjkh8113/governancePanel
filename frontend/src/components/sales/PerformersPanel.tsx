@@ -91,9 +91,9 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {[1, 2].map(i => (
-          <div key={i} className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
+          <div key={i} className="bg-white rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
             <div className="animate-pulse">
               <div className="h-6 bg-bg-tertiary rounded w-1/2 mb-4"></div>
               <div className="space-y-3">
@@ -114,42 +114,43 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
     isTop: boolean 
   }) => (
     <div 
-      className={`p-4 rounded-lg border transition-all hover:shadow-md cursor-pointer ${
+      className={`p-3 sm:p-4 rounded-lg border transition-all hover:shadow-md cursor-pointer ${
         isTop ? 'border-green-200 bg-green-50' : 'border-red-200 bg-red-50'
       }`}
     >
       <div className="flex items-start justify-between mb-2">
-        <div className="flex items-center gap-3">
-          <div className={`flex items-center justify-center w-8 h-8 rounded-full ${
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+          <div className={`flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 rounded-full ${
             isTop ? 'bg-green-600' : 'bg-red-600'
-          } text-white text-sm font-bold`}>
+          } text-white text-xs sm:text-sm font-bold flex-shrink-0`}>
             {rank}
           </div>
-          <div>
-            <h4 className="text-sm font-semibold text-text-primary">{performer.name}</h4>
+          <div className="min-w-0 flex-1">
+            <h4 className="text-xs sm:text-sm font-semibold text-text-primary truncate">{performer.name}</h4>
             <p className="text-xs text-text-secondary">
               {t(`sales.performers.${performer.metricType}`)}
             </p>
           </div>
         </div>
-        <div className={`${getMetricColor(performer, isTop)}`}>
+        <div className={`${getMetricColor(performer, isTop)} flex-shrink-0`}>
           {getMetricIcon(performer.metricType)}
         </div>
       </div>
       
-      <div className="flex items-end justify-between">
-        <div>
-          <p className={`text-2xl font-bold ${getMetricColor(performer, isTop)}`}>
+      <div className="flex items-end justify-between gap-2">
+        <div className="min-w-0 flex-1">
+          <p className={`text-lg sm:text-2xl font-bold ${getMetricColor(performer, isTop)} break-words`}>
             {formatMetric(performer)}
           </p>
           {performer.change !== 0 && (
             <p className="text-xs text-text-secondary mt-1">
-              {t('sales.performers.change')}: {getChangeIndicator(performer.change, performer.metricType)}
+              <span className="hidden sm:inline">{t('sales.performers.change')}: </span>
+              {getChangeIndicator(performer.change, performer.metricType)}
             </p>
           )}
         </div>
         {performer.metricType === 'revenueAmount' && (
-          <div className="text-right">
+          <div className="text-right flex-shrink-0 hidden sm:block">
             <p className="text-xs text-text-secondary">
               {t('sales.performers.impact')}
             </p>
@@ -169,17 +170,17 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
   )
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
       {/* Top Performers */}
-      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
-        <div className="flex items-center gap-2 mb-6">
-          <Trophy className="text-yellow-500" size={24} />
-          <h3 className="text-lg font-semibold text-text-primary">
+      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
+        <div className="flex items-center gap-2 mb-4 sm:mb-6">
+          <Trophy className="text-yellow-500 flex-shrink-0" size={20} />
+          <h3 className="text-base sm:text-lg font-semibold text-text-primary truncate">
             {t('sales.performers.topPerformers')}
           </h3>
         </div>
         
-        <div className="space-y-3">
+        <div className="space-y-2 sm:space-y-3">
           {topPerformers.map((performer) => (
             <PerformerCard
               key={performer.id}
@@ -190,8 +191,8 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
           ))}
         </div>
 
-        <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-          <p className="text-sm font-medium text-blue-900 mb-1">
+        <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-blue-50 rounded-lg">
+          <p className="text-xs sm:text-sm font-medium text-blue-900 mb-1">
             {t('sales.performers.topInsight')}
           </p>
           <p className="text-xs text-blue-700">
@@ -201,15 +202,15 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
       </div>
 
       {/* Under Performers */}
-      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
-        <div className="flex items-center gap-2 mb-6">
-          <AlertTriangle className="text-red-500" size={24} />
-          <h3 className="text-lg font-semibold text-text-primary">
+      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
+        <div className="flex items-center gap-2 mb-4 sm:mb-6">
+          <AlertTriangle className="text-red-500 flex-shrink-0" size={20} />
+          <h3 className="text-base sm:text-lg font-semibold text-text-primary truncate">
             {t('sales.performers.underPerformers')}
           </h3>
         </div>
         
-        <div className="space-y-3">
+        <div className="space-y-2 sm:space-y-3">
           {underPerformers.map((performer) => (
             <PerformerCard
               key={performer.id}
@@ -220,8 +221,8 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
           ))}
         </div>
 
-        <div className="mt-6 p-4 bg-amber-50 rounded-lg">
-          <p className="text-sm font-medium text-amber-900 mb-1">
+        <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-amber-50 rounded-lg">
+          <p className="text-xs sm:text-sm font-medium text-amber-900 mb-1">
             {t('sales.performers.attentionNeeded')}
           </p>
           <p className="text-xs text-amber-700">
