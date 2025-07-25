@@ -38,8 +38,8 @@ interface Props {
 const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
   const [performanceView, setPerformanceView] = useState<'iops' | 'throughput' | 'latency'>('iops')
 
   const formatBytes = (bytes: number) => {
@@ -50,7 +50,7 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
       size /= 1024
       unitIndex++
     }
-    return `${size.toFixed(2)} ${units[unitIndex]}`
+    return `${size?.toFixed(2)} ${units[unitIndex]}`
   }
 
   const getHealthColor = (status: string) => {
@@ -143,14 +143,14 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
 
   // Pool utilization bar chart
   const poolChartData = {
-    labels: data.pools.map(p => p.name),
+    labels: (data?.pools || [])?.map(p => p?.name || 'Unknown'),
     datasets: [{
       label: t('infrastructure.storage.cephHealth.used'),
-      data: data.pools.map(p => p.usedBytes),
+      data: (data?.pools || [])?.map(p => p?.usedBytes || 0),
       backgroundColor: '#3b82f6'
     }, {
       label: t('infrastructure.storage.cephHealth.available'),
-      data: data.pools.map(p => p.availableBytes),
+      data: (data?.pools || [])?.map(p => p?.availableBytes || 0),
       backgroundColor: theme === 'dark' ? '#374151' : '#e5e7eb'
     }]
   }
@@ -213,8 +213,8 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
         <h2 className={`text-xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
           {t('infrastructure.storage.cephHealth.title')}
         </h2>
-        <div className={`px-4 py-2 rounded-lg font-semibold ${getHealthBg(data.status)} ${getHealthText(data.status)}`}>
-          {data.status}
+        <div className={`px-4 py-2 rounded-lg font-semibold ${getHealthBg(data?.status || 'unknown')} ${getHealthText(data?.status || 'unknown')}`}>
+          {data?.status || 'Unknown'}
         </div>
       </div>
 
@@ -225,7 +225,7 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
             {t('infrastructure.storage.cephHealth.healthScore')}
           </h3>
           <p className={`text-2xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-            {data.healthScore}%
+            {data?.healthScore || 0}%
           </p>
         </div>
         <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
@@ -233,7 +233,7 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
             {t('infrastructure.storage.cephHealth.slaCompliance')}
           </h3>
           <p className={`text-2xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-            {data.performance.slaCompliance}%
+            {data?.performance?.slaCompliance || 0}%
           </p>
         </div>
         <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
@@ -241,7 +241,7 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
             {t('infrastructure.storage.cephHealth.replicationFactor')}
           </h3>
           <p className={`text-2xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-            {data.replication.factor}x
+            {data?.replication?.factor || 0}x
           </p>
         </div>
         <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
@@ -269,7 +269,7 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
             {t('infrastructure.storage.cephHealth.performanceMetrics')}
           </h3>
           <div className="flex gap-2">
-            {(['iops', 'throughput', 'latency'] as const).map((metric) => (
+            {(['iops', 'throughput', 'latency'] as const)?.map((metric) => (
               <button
                 key={metric}
                 onClick={() => setPerformanceView(metric)}
@@ -333,7 +333,7 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
           {t('infrastructure.storage.cephHealth.diskPredictions')}
         </h3>
         <div className="space-y-3">
-          {data.diskPredictions.map((disk) => (
+          {data.diskPredictions?.map((disk) => (
             <div
               key={disk.osdId}
               className={`p-4 rounded-lg border ${
@@ -343,7 +343,7 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
               <div className="flex justify-between items-start">
                 <div>
                   <p className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                    {disk.osdId} - {disk.serialNumber}
+                    {disk.osdId} - {disk.diskSerial}
                   </p>
                   <p className={`text-sm mt-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
                     {t('infrastructure.storage.cephHealth.temperature')}: {disk.smartData.temperature}°C |
@@ -370,7 +370,7 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
           {t('infrastructure.storage.cephHealth.bottlenecks')}
         </h3>
         <div className="space-y-3">
-          {data.bottlenecks.map((bottleneck, index) => (
+          {data.bottlenecks?.map((bottleneck, index) => (
             <div
               key={index}
               className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}

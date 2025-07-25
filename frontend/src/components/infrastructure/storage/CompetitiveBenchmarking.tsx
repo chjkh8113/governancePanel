@@ -39,8 +39,8 @@ interface Props {
 const CompetitiveBenchmarking = ({ data }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
   const [viewMode, setViewMode] = useState<'features' | 'pricing'>('features')
 
   const formatCurrency = (amount: number) => {
@@ -64,10 +64,10 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
       {
         label: t('infrastructure.storage.competitive.ourPosition'),
         data: [
-          data.features.performance.us,
-          data.features.reliability.us,
-          data.features.cost.us,
-          data.features.support.us
+          data?.features?.performance?.us || 0,
+          data?.features?.reliability?.us || 0,
+          data?.features?.cost?.us || 0,
+          data?.features?.support?.us || 0
         ],
         backgroundColor: 'rgba(59, 130, 246, 0.2)',
         borderColor: '#3b82f6',
@@ -76,10 +76,10 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
       {
         label: t('infrastructure.storage.competitive.marketLeader'),
         data: [
-          data.features.performance.marketLeader,
-          data.features.reliability.marketLeader,
-          data.features.cost.marketLeader,
-          data.features.support.marketLeader
+          data?.features?.performance?.marketLeader || 0,
+          data?.features?.reliability?.marketLeader || 0,
+          data?.features?.cost?.marketLeader || 0,
+          data?.features?.support?.marketLeader || 0
         ],
         backgroundColor: 'rgba(16, 185, 129, 0.2)',
         borderColor: '#10b981',
@@ -126,13 +126,13 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
   const pricingChartData = {
     labels: [
       t('infrastructure.storage.competitive.ourCompany'),
-      ...data.pricing.competitors.map(c => c.name)
+      ...data.pricing.competitors?.map(c => c.name)
     ],
     datasets: [{
       label: t('infrastructure.storage.competitive.pricePerTB'),
       data: [
         data.pricing.ourPrice,
-        ...data.pricing.competitors.map(c => c.price)
+        ...data.pricing.competitors?.map(c => c.price)
       ],
       backgroundColor: [
         '#3b82f6',
@@ -303,11 +303,11 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
           <h3 className={`text-sm font-medium mb-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
             {t('infrastructure.storage.competitive.priceVsMarket')}
           </h3>
-          <p className={`text-2xl font-bold ${data.pricing.ourPrice < data.pricing.marketAverage ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
-            {((data.pricing.ourPrice / data.pricing.marketAverage - 1) * 100).toFixed(0)}%
+          <p className={`text-2xl font-bold ${(data?.pricing?.ourPrice || 0) < (data?.pricing?.marketAverage || 1) ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+            {(((data?.pricing?.ourPrice || 0) / (data?.pricing?.marketAverage || 1) - 1) * 100).toFixed(0)}%
           </p>
           <p className={`text-sm mt-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-            {data.pricing.ourPrice < data.pricing.marketAverage ? t('common.belowAverage') : t('common.aboveAverage')}
+            {(data?.pricing?.ourPrice || 0) < (data?.pricing?.marketAverage || 1) ? t('common.belowAverage') : t('common.aboveAverage')}
           </p>
         </div>
       </div>
@@ -349,7 +349,7 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
             {t('infrastructure.storage.competitive.competitorFeatures')}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {data.pricing.competitors.map((competitor) => (
+            {data.pricing.competitors?.map((competitor) => (
               <div
                 key={competitor.name}
                 className={`p-4 rounded-lg border ${
@@ -363,7 +363,7 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
                   {formatCurrency(competitor.price)}/TB
                 </p>
                 <ul className={`text-sm space-y-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-                  {competitor.features.map((feature, index) => (
+                  {competitor.features?.map((feature, index) => (
                     <li key={index}>• {feature}</li>
                   ))}
                 </ul>
@@ -379,7 +379,7 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
           {t('infrastructure.storage.competitive.customerReviews')}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {data.customerSatisfaction.reviews.map((review) => (
+          {data.customerSatisfaction.reviews?.map((review) => (
             <div
               key={review.source}
               className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}
@@ -411,7 +411,7 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
               {t('infrastructure.storage.competitive.adopted')}
             </h4>
             <ul className={`text-sm space-y-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-              {data.innovation.adoptedTechnologies.map((tech, index) => (
+              {data.innovation.adoptedTechnologies?.map((tech, index) => (
                 <li key={index}>• {tech}</li>
               ))}
             </ul>
@@ -421,7 +421,7 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
               {t('infrastructure.storage.competitive.inPipeline')}
             </h4>
             <ul className={`text-sm space-y-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-              {data.innovation.inPipeline.map((tech, index) => (
+              {data.innovation.inPipeline?.map((tech, index) => (
                 <li key={index}>• {tech}</li>
               ))}
             </ul>
@@ -431,7 +431,7 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
               {t('infrastructure.storage.competitive.competitorTech')}
             </h4>
             <ul className={`text-sm space-y-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-              {data.innovation.competitorTech.map((tech, index) => (
+              {data.innovation.competitorTech?.map((tech, index) => (
                 <li key={index}>• {tech}</li>
               ))}
             </ul>

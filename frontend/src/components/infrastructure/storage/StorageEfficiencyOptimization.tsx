@@ -32,8 +32,8 @@ interface Props {
 const StorageEfficiencyOptimization = ({ data }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
 
   const formatBytes = (bytes: number) => {
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']
@@ -43,7 +43,7 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
       size /= 1024
       unitIndex++
     }
-    return `${size.toFixed(2)} ${units[unitIndex]}`
+    return `${size?.toFixed(2)} ${units[unitIndex]}`
   }
 
   const formatCurrency = (amount: number) => {
@@ -326,7 +326,7 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
               </tr>
             </thead>
             <tbody>
-              {data.orphanedStorage.map((item, index) => (
+              {data.orphanedStorage?.map((item, index) => (
                 <tr key={index} className={`border-b ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`}>
                   <td className={`px-4 py-3 font-mono text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
                     {item.location}
@@ -353,7 +353,7 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
           {t('infrastructure.storage.efficiency.recommendations')}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {data.recommendations.map((rec, index) => (
+          {data.recommendations?.map((rec, index) => (
             <div
               key={index}
               className={`p-4 rounded-lg border ${
