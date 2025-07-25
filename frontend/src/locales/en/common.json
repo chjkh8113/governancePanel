@@ -2049,12 +2049,13 @@
       "title": "Export Template Manager",
       "description": "Create and manage reusable export templates for consistent data extraction",
       "search": "Search templates...",
+      "searchPlaceholder": "Search templates by name or description",
       "allCategories": "All Categories",
       "financial": "Financial",
       "customer": "Customer",
       "operational": "Operational",
       "analytics": "Analytics",
-      "createTemplate": "Create Template",
+      "createTemplate": "Create New Template",
       "duplicate": "Duplicate",
       "shared": "Shared",
       "private": "Private",
@@ -2073,6 +2074,40 @@
       "performanceMetricsDesc": "Key performance indicators and operational metrics",
       "executiveSummary": "Executive Summary Report",
       "executiveSummaryDesc": "High-level business overview for executive presentation"
+    },
+    "templateBuilder": {
+      "title": "Template Builder",
+      "placeholder": "Template builder functionality will be implemented here"
+    },
+    "templates": {
+      "executiveSummary": "Executive Summary",
+      "executiveSummaryDesc": "High-level overview for executives",
+      "financialReport": "Financial Report",
+      "financialReportDesc": "Comprehensive financial analysis and metrics",
+      "customerList": "Customer List",
+      "customerListDesc": "Complete customer database export",
+      "serviceInventory": "Service Inventory",
+      "serviceInventoryDesc": "Active services and resource allocation",
+      "monthlyPerformance": "Monthly Performance",
+      "monthlyPerformanceDesc": "Performance metrics and KPIs"
+    },
+    "categories": {
+      "all": "All",
+      "executive": "Executive",
+      "financial": "Financial",
+      "customers": "Customers",
+      "services": "Services",
+      "performance": "Performance",
+      "customerManagement": "Customer Management",
+      "financialData": "Financial Data",
+      "serviceInfrastructure": "Service Infrastructure",
+      "supportTickets": "Support Tickets",
+      "analyticsReports": "Analytics & Reports"
+    },
+    "actions": {
+      "duplicate": "Duplicate",
+      "edit": "Edit",
+      "delete": "Delete"
     },
     "dataSource": {
       "title": "Data Source Selector",
@@ -2106,12 +2141,36 @@
       "payments": "Payments",
       "paymentsDesc": "Payment transactions, methods, and reconciliation"
     },
+    "dataSourceSelector": {
+      "title": "Select Data Sources",
+      "searchPlaceholder": "Search data sources by name or category",
+      "selected": "selected",
+      "recentlyUsed": "Recently Used",
+      "availableSources": "Available Data Sources",
+      "selectAll": "Select All",
+      "deselectAll": "Deselect All",
+      "records": "records",
+      "lastUpdated": "Last updated"
+    },
+    "dataSources": {
+      "customers": "Customer Database",
+      "customersDesc": "Complete customer profiles with contact information and service subscriptions",
+      "transactions": "Financial Transactions", 
+      "transactionsDesc": "Payment history, invoices, and financial transactions",
+      "services": "Service Catalog",
+      "servicesDesc": "Active services, configurations, and resource usage",
+      "tickets": "Support Tickets",
+      "ticketsDesc": "Customer support tickets and resolution history",
+      "analytics": "Analytics Data",
+      "analyticsDesc": "Performance metrics, usage statistics, and business analytics"
+    },
     "fieldSelection": {
       "title": "Advanced Field Selection",
       "description": "Drag and drop fields to customize your export structure",
       "available": "Available Fields",
       "selected": "Selected Fields",
       "search": "Search fields...",
+      "searchPlaceholder": "Search fields by name or type",
       "dragToReorder": "Drag to reorder",
       "basic": "Basic Information",
       "extended": "Extended Details",
@@ -2129,7 +2188,49 @@
       "date": "Date",
       "boolean": "Boolean",
       "currency": "Currency",
-      "percentage": "Percentage"
+      "percentage": "Percentage",
+      "allFields": "All Fields",
+      "selectedCount": "{{count}} fields selected",
+      "clearSelection": "Clear Selection",
+      "selectAll": "Select All",
+      "categories": {
+        "customer": "Customer Information",
+        "financial": "Financial Data",
+        "service": "Service Details",
+        "calculated": "Calculated Fields"
+      },
+      "formulaBuilder": {
+        "title": "Formula Builder",
+        "placeholder": "Formula builder functionality will be implemented here"
+      },
+      "noFieldsSelected": "No fields selected. Select fields from the available list.",
+      "customFieldBuilder": {
+        "title": "Custom Field Builder",
+        "fieldName": "Field Name",
+        "selectFunction": "Select Function",
+        "buildFormula": "Build Formula",
+        "preview": "Preview",
+        "createField": "Create Field"
+      }
+    },
+    "fields": {
+      "customerId": "Customer ID",
+      "customerName": "Customer Name",
+      "customerEmail": "Email Address",
+      "customerPhone": "Phone Number",
+      "customerStatus": "Customer Status",
+      "customerCreated": "Registration Date",
+      "revenue": "Revenue",
+      "expenses": "Expenses",
+      "profit": "Profit",
+      "paymentDate": "Payment Date",
+      "paymentMethod": "Payment Method",
+      "serviceName": "Service Name",
+      "serviceStatus": "Service Status",
+      "servicePrice": "Service Price",
+      "serviceDuration": "Service Duration",
+      "profitMargin": "Profit Margin",
+      "customerLifetimeValue": "Customer Lifetime Value"
     },
     "scheduling": {
       "title": "Export Scheduling System",
@@ -2144,6 +2245,7 @@
       "deliveryMethod": "Delivery Method",
       "status": "Status",
       "nextRun": "Next Run",
+      "lastRun": "Last Run",
       "recipients": "Recipients",
       "active": "Active",
       "paused": "Paused",
@@ -2152,19 +2254,39 @@
       "weekly": "Weekly",
       "monthly": "Monthly",
       "quarterly": "Quarterly",
+      "custom": "Custom",
       "email": "Email",
       "ftp": "FTP",
       "cloud": "Cloud Storage",
       "download": "Direct Download",
       "pause": "Pause",
       "resume": "Resume",
+      "edit": "Edit",
+      "delete": "Delete",
       "dailyRevenue": "Daily Revenue Report",
       "weeklyCustomer": "Weekly Customer Summary",
       "monthlyFinancial": "Monthly Financial Statement",
       "quarterlyPerformance": "Quarterly Performance Review",
       "executiveAt": "{{time}} (Executive Team)",
       "financeAt": "{{time}} (Finance Department)",
-      "noSchedules": "No schedules created yet"
+      "noSchedules": "No schedules created yet",
+      "noActiveSchedules": "No active schedules",
+      "noPausedSchedules": "No paused schedules",
+      "calendarEvent": {
+        "title": "Schedule Builder",
+        "placeholder": "Schedule builder functionality will be implemented here"
+      }
+    },
+    "schedules": {
+      "dailySalesReport": "Daily Sales Report",
+      "weeklyCustomerAnalysis": "Weekly Customer Analysis",
+      "monthlyFinancialSummary": "Monthly Financial Summary"
+    },
+    "delivery": {
+      "email": "Email",
+      "ftp": "FTP Upload",
+      "cloud": "Cloud Storage",
+      "download": "Direct Download"
     },
     "filtering": {
       "title": "Data Filtering & Conditions",
