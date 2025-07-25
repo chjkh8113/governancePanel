@@ -2,10 +2,15 @@ FROM node:18-alpine AS builder
 
 WORKDIR /app
 
+# Set NODE_ENV to production for proper dependency handling
+ENV NODE_ENV=production
+
 COPY package*.json ./
-RUN npm ci
+# Install all dependencies including devDependencies for build
+RUN npm ci --include=dev
 
 COPY . .
+# Build the application
 RUN npm run build
 
 FROM nginx:alpine

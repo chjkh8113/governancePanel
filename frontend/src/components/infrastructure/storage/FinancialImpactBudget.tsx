@@ -34,8 +34,13 @@ interface Props {
 const FinancialImpactBudget = ({ data, dateRange }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
+<<<<<<< HEAD
+  const { language } = useLanguage()
+  const isRTL = language === 'fa'
+=======
   const { currentLanguage } = useLanguage()
   const isRTL = currentLanguage === 'fa'
+>>>>>>> origin/main
   const [viewMode, setViewMode] = useState<'capex' | 'opex' | 'combined'>('combined')
 
   const formatCurrency = (amount: number) => {
@@ -55,7 +60,11 @@ const FinancialImpactBudget = ({ data, dateRange }: Props) => {
       size /= 1024
       unitIndex++
     }
+<<<<<<< HEAD
+    return `${size.toFixed(2)} ${units[unitIndex]}`
+=======
     return `${size?.toFixed(2)} ${units[unitIndex]}`
+>>>>>>> origin/main
   }
 
   const getVarianceColor = (variance: number) => {
@@ -122,7 +131,11 @@ const FinancialImpactBudget = ({ data, dateRange }: Props) => {
         callbacks: {
           label: (context) => {
             const value = context.parsed as number
+<<<<<<< HEAD
+            const percentage = ((value / budgetData.budget) * 100).toFixed(1)
+=======
             const percentage = ((value / budgetData.budget) * 100)?.toFixed(1)
+>>>>>>> origin/main
             return `${context.label}: ${formatCurrency(value)} (${percentage}%)`
           }
         }
@@ -132,16 +145,28 @@ const FinancialImpactBudget = ({ data, dateRange }: Props) => {
 
   // Expansion Scenarios Bar Chart
   const scenariosChartData = {
+<<<<<<< HEAD
+    labels: data.expansionScenarios.map(s => s.name),
+    datasets: [
+      {
+        label: t('infrastructure.storage.budget.cost'),
+        data: data.expansionScenarios.map(s => s.cost),
+=======
     labels: data.expansionScenarios?.map(s => s.name),
     datasets: [
       {
         label: t('infrastructure.storage.budget.cost'),
         data: data.expansionScenarios?.map(s => s.cost),
+>>>>>>> origin/main
         backgroundColor: '#ef4444'
       },
       {
         label: t('infrastructure.storage.budget.expectedReturn'),
+<<<<<<< HEAD
+        data: data.expansionScenarios.map(s => (s.cost * s.roi / 100)),
+=======
         data: data.expansionScenarios?.map(s => (s.cost * s.roi / 100)),
+>>>>>>> origin/main
         backgroundColor: '#10b981'
       }
     ]
@@ -200,7 +225,11 @@ const FinancialImpactBudget = ({ data, dateRange }: Props) => {
           {t('infrastructure.storage.budget.title')}
         </h2>
         <div className="flex gap-2">
+<<<<<<< HEAD
+          {(['combined', 'capex', 'opex'] as const).map((mode) => (
+=======
           {(['combined', 'capex', 'opex'] as const)?.map((mode) => (
+>>>>>>> origin/main
             <button
               key={mode}
               onClick={() => setViewMode(mode)}
@@ -230,7 +259,11 @@ const FinancialImpactBudget = ({ data, dateRange }: Props) => {
           </div>
           <div className="mt-4 text-center">
             <p className={`text-2xl font-bold ${getVarianceColor(budgetData.variance)}`}>
+<<<<<<< HEAD
+              {budgetData.variance > 0 ? '+' : ''}{budgetData.variance.toFixed(1)}%
+=======
               {budgetData.variance > 0 ? '+' : ''}{budgetData.variance?.toFixed(1)}%
+>>>>>>> origin/main
             </p>
             <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
               {t('infrastructure.storage.budget.variance')}
@@ -340,7 +373,11 @@ const FinancialImpactBudget = ({ data, dateRange }: Props) => {
           <Bar data={scenariosChartData} options={barOptions} />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+<<<<<<< HEAD
+          {data.expansionScenarios.map((scenario) => (
+=======
           {data.expansionScenarios?.map((scenario) => (
+>>>>>>> origin/main
             <div
               key={scenario.name}
               className={`p-4 rounded-lg border ${
@@ -395,7 +432,11 @@ const FinancialImpactBudget = ({ data, dateRange }: Props) => {
           {t('infrastructure.storage.budget.investmentRecommendations')}
         </h3>
         <div className="space-y-3">
+<<<<<<< HEAD
+          {data.investmentRecommendations.map((rec, index) => (
+=======
           {data.investmentRecommendations?.map((rec, index) => (
+>>>>>>> origin/main
             <div
               key={index}
               className={`p-4 rounded-lg border ${

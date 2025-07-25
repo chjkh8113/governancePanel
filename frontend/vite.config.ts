@@ -20,6 +20,47 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    // Ensure all dependencies are properly bundled
+    commonjsOptions: {
+      include: [/node_modules/],
+      transformMixedEsModules: true
+    },
+    rollupOptions: {
+      output: {
+        // Ensure proper code splitting for large libraries
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'chart-vendor': ['chart.js', 'react-chartjs-2', 'recharts'],
+          'map-vendor': ['leaflet', 'react-leaflet'],
+          'ui-vendor': ['lucide-react', '@heroicons/react'],
+          'i18n-vendor': ['i18next', 'react-i18next', 'i18next-browser-languagedetector']
+        }
+      }
+    }
+  },
+  optimizeDeps: {
+    // Ensure these packages are pre-bundled for production
+    include: [
+      'react',
+      'react-dom',
+      'react-router-dom',
+      'chart.js',
+      'react-chartjs-2',
+      'recharts',
+      'leaflet',
+      'react-leaflet',
+      'lucide-react',
+      '@heroicons/react/20/solid',
+      '@heroicons/react/24/outline',
+      '@heroicons/react/24/solid',
+      'i18next',
+      'react-i18next',
+      'i18next-browser-languagedetector',
+      'axios',
+      'date-fns'
+    ]
+  },
   test: {
     globals: true,
     environment: 'jsdom',

@@ -34,8 +34,13 @@ interface Props {
 const RiskManagementCompliance = ({ data }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
+<<<<<<< HEAD
+  const { language } = useLanguage()
+  const isRTL = language === 'fa'
+=======
   const { currentLanguage } = useLanguage()
   const isRTL = currentLanguage === 'fa'
+>>>>>>> origin/main
 
   const formatBytes = (bytes: number) => {
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']
@@ -45,7 +50,11 @@ const RiskManagementCompliance = ({ data }: Props) => {
       size /= 1024
       unitIndex++
     }
+<<<<<<< HEAD
+    return `${size.toFixed(2)} ${units[unitIndex]}`
+=======
     return `${size?.toFixed(2)} ${units[unitIndex]}`
+>>>>>>> origin/main
   }
 
   const getComplianceColor = (value: number, target: number) => {
@@ -74,11 +83,19 @@ const RiskManagementCompliance = ({ data }: Props) => {
 
   // Availability History Line Chart
   const availabilityChartData = {
+<<<<<<< HEAD
+    labels: data.availability.history.map(h => new Date(h.date).toLocaleDateString()),
+    datasets: [
+      {
+        label: t('infrastructure.storage.compliance.availability'),
+        data: data.availability.history.map(h => h.value),
+=======
     labels: data.availability.history?.map(h => new Date(h.date).toLocaleDateString()),
     datasets: [
       {
         label: t('infrastructure.storage.compliance.availability'),
         data: data.availability.history?.map(h => h.value),
+>>>>>>> origin/main
         borderColor: '#3b82f6',
         backgroundColor: 'rgba(59, 130, 246, 0.1)',
         fill: true,
@@ -86,7 +103,11 @@ const RiskManagementCompliance = ({ data }: Props) => {
       },
       {
         label: t('infrastructure.storage.compliance.target'),
+<<<<<<< HEAD
+        data: data.availability.history.map(() => data.availability.target),
+=======
         data: data.availability.history?.map(() => data.availability.target),
+>>>>>>> origin/main
         borderColor: '#ef4444',
         borderDash: [5, 5],
         fill: false
@@ -134,7 +155,11 @@ const RiskManagementCompliance = ({ data }: Props) => {
         callbacks: {
           label: (context) => {
             const value = context.parsed.y
+<<<<<<< HEAD
+            return `${context.dataset.label}: ${value.toFixed(4)}%`
+=======
             return `${context.dataset.label}: ${value?.toFixed(4)}%`
+>>>>>>> origin/main
           }
         }
       }
@@ -143,11 +168,19 @@ const RiskManagementCompliance = ({ data }: Props) => {
 
   // Geographic Distribution Bar Chart
   const geoChartData = {
+<<<<<<< HEAD
+    labels: data.geographicDistribution.map(g => g.region),
+    datasets: [{
+      label: t('infrastructure.storage.compliance.dataSize'),
+      data: data.geographicDistribution.map(g => g.dataSize),
+      backgroundColor: data.geographicDistribution.map(g => 
+=======
     labels: data.geographicDistribution?.map(g => g.region),
     datasets: [{
       label: t('infrastructure.storage.compliance.dataSize'),
       data: data.geographicDistribution?.map(g => g.dataSize),
       backgroundColor: data.geographicDistribution?.map(g => 
+>>>>>>> origin/main
         g.compliance ? '#10b981' : '#ef4444'
       )
     }]
@@ -274,7 +307,11 @@ const RiskManagementCompliance = ({ data }: Props) => {
           {t('infrastructure.storage.compliance.retentionPolicies')}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+<<<<<<< HEAD
+          {data.retentionPolicies.map((policy) => (
+=======
           {data.retentionPolicies?.map((policy) => (
+>>>>>>> origin/main
             <div
               key={policy.name}
               className={`p-4 rounded-lg border ${
@@ -311,7 +348,11 @@ const RiskManagementCompliance = ({ data }: Props) => {
           <Bar data={geoChartData} options={barOptions} />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+<<<<<<< HEAD
+          {data.geographicDistribution.map((geo) => (
+=======
           {data.geographicDistribution?.map((geo) => (
+>>>>>>> origin/main
             <div
               key={geo.region}
               className={`p-3 rounded-lg ${theme === 'dark' ? 'bg-gray-600' : 'bg-white'}`}
@@ -343,7 +384,11 @@ const RiskManagementCompliance = ({ data }: Props) => {
           </p>
         ) : (
           <div className="space-y-3">
+<<<<<<< HEAD
+            {data.securityIncidents.map((incident, index) => (
+=======
             {data.securityIncidents?.map((incident, index) => (
+>>>>>>> origin/main
               <div
                 key={index}
                 className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}

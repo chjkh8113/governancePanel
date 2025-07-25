@@ -38,8 +38,13 @@ interface Props {
 const StorageGrowthAnalytics = ({ data, dateRange }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
+<<<<<<< HEAD
+  const { language } = useLanguage()
+  const isRTL = language === 'fa'
+=======
   const { currentLanguage } = useLanguage()
   const isRTL = currentLanguage === 'fa'
+>>>>>>> origin/main
   const [timeRange, setTimeRange] = useState<'7d' | '30d' | '90d' | '365d'>('30d')
 
   const formatBytes = (bytes: number) => {
@@ -50,7 +55,11 @@ const StorageGrowthAnalytics = ({ data, dateRange }: Props) => {
       size /= 1024
       unitIndex++
     }
+<<<<<<< HEAD
+    return `${size.toFixed(2)} ${units[unitIndex]}`
+=======
     return `${size?.toFixed(2)} ${units[unitIndex]}`
+>>>>>>> origin/main
   }
 
   const getFilteredData = () => {
@@ -62,11 +71,19 @@ const StorageGrowthAnalytics = ({ data, dateRange }: Props) => {
 
   // Historical Growth Line Chart
   const growthChartData = {
+<<<<<<< HEAD
+    labels: filteredData.map(d => new Date(d.date).toLocaleDateString()),
+    datasets: [
+      {
+        label: t('infrastructure.storage.growthAnalytics.usedCapacity'),
+        data: filteredData.map(d => d.used),
+=======
     labels: filteredData?.map(d => new Date(d.date).toLocaleDateString()),
     datasets: [
       {
         label: t('infrastructure.storage.growthAnalytics.usedCapacity'),
         data: filteredData?.map(d => d.used),
+>>>>>>> origin/main
         borderColor: '#3b82f6',
         backgroundColor: 'rgba(59, 130, 246, 0.1)',
         fill: true,
@@ -74,7 +91,11 @@ const StorageGrowthAnalytics = ({ data, dateRange }: Props) => {
       },
       {
         label: t('infrastructure.storage.growthAnalytics.totalCapacity'),
+<<<<<<< HEAD
+        data: filteredData.map(d => d.capacity),
+=======
         data: filteredData?.map(d => d.capacity),
+>>>>>>> origin/main
         borderColor: '#10b981',
         borderDash: [5, 5],
         backgroundColor: 'transparent',
@@ -130,16 +151,28 @@ const StorageGrowthAnalytics = ({ data, dateRange }: Props) => {
 
   // Segment Growth Bar Chart
   const segmentChartData = {
+<<<<<<< HEAD
+    labels: data.segmentGrowth.map(s => s.segment),
+    datasets: [
+      {
+        label: t('infrastructure.storage.growthAnalytics.currentUsage'),
+        data: data.segmentGrowth.map(s => s.currentUsage),
+=======
     labels: data.segmentGrowth?.map(s => s.segment),
     datasets: [
       {
         label: t('infrastructure.storage.growthAnalytics.currentUsage'),
         data: data.segmentGrowth?.map(s => s.currentUsage),
+>>>>>>> origin/main
         backgroundColor: '#3b82f6'
       },
       {
         label: t('infrastructure.storage.growthAnalytics.projectedUsage'),
+<<<<<<< HEAD
+        data: data.segmentGrowth.map(s => s.projected),
+=======
         data: data.segmentGrowth?.map(s => s.projected),
+>>>>>>> origin/main
         backgroundColor: '#10b981'
       }
     ]
@@ -202,7 +235,11 @@ const StorageGrowthAnalytics = ({ data, dateRange }: Props) => {
           {t('infrastructure.storage.growthAnalytics.title')}
         </h2>
         <div className="flex gap-2">
+<<<<<<< HEAD
+          {(['7d', '30d', '90d', '365d'] as const).map((range) => (
+=======
           {(['7d', '30d', '90d', '365d'] as const)?.map((range) => (
+>>>>>>> origin/main
             <button
               key={range}
               onClick={() => setTimeRange(range)}
@@ -283,7 +320,11 @@ const StorageGrowthAnalytics = ({ data, dateRange }: Props) => {
           {t('infrastructure.storage.growthAnalytics.seasonalPatterns')}
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+<<<<<<< HEAD
+          {data.seasonalPatterns.map((pattern) => (
+=======
           {data.seasonalPatterns?.map((pattern) => (
+>>>>>>> origin/main
             <div
               key={pattern.month}
               className={`p-3 rounded-lg text-center ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}
@@ -308,7 +349,11 @@ const StorageGrowthAnalytics = ({ data, dateRange }: Props) => {
           {t('infrastructure.storage.growthAnalytics.recommendations')}
         </h3>
         <div className="space-y-3">
+<<<<<<< HEAD
+          {data.recommendations.map((rec, index) => (
+=======
           {data.recommendations?.map((rec, index) => (
+>>>>>>> origin/main
             <div
               key={index}
               className={`p-4 rounded-lg border ${
