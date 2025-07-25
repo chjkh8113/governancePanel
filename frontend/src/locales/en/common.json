@@ -2230,7 +2230,15 @@
       "servicePrice": "Service Price",
       "serviceDuration": "Service Duration",
       "profitMargin": "Profit Margin",
-      "customerLifetimeValue": "Customer Lifetime Value"
+      "customerLifetimeValue": "Customer Lifetime Value",
+      "status": "Status",
+      "amount": "Amount",
+      "date": "Date",
+      "customerType": "Customer Type",
+      "lastPurchase": "Last Purchase",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At",
+      "currency": "Currency"
     },
     "scheduling": {
       "title": "Export Scheduling System",
@@ -2322,7 +2330,30 @@
       "thisWeek": "This Week",
       "thisMonth": "This Month",
       "lastMonth": "Last Month",
-      "customRange": "Custom Range"
+      "customRange": "Custom Range",
+      "filterBuilder": {
+        "title": "Filter Builder",
+        "placeholder": "Filter builder functionality will be implemented here"
+      },
+      "noFilters": "No filter conditions added yet",
+      "applyFilters": "Apply Filters"
+    },
+    "filters": {
+      "activeCustomers": "Active Customers",
+      "highValueTransactions": "High Value Transactions"
+    },
+    "operators": {
+      "equals": "Equals",
+      "notEquals": "Not Equals",
+      "contains": "Contains",
+      "startsWith": "Starts With",
+      "endsWith": "Ends With",
+      "greaterThan": "Greater Than",
+      "lessThan": "Less Than",
+      "between": "Between",
+      "before": "Before",
+      "after": "After",
+      "within": "Within"
     },
     "format": {
       "title": "Format Customization",
