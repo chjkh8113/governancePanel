@@ -626,7 +626,8 @@
     "dashboard": {
       "title": "Total Revenue Dashboard",
       "subtitle": "Comprehensive revenue analytics and real-time monitoring",
-      "noData": "No revenue data available"
+      "noData": "No revenue data available",
+      "loadError": "Failed to load revenue data. Please try again."
     },
     "summary": {
       "title": "Revenue Summary",

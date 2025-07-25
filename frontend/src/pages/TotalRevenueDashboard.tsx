@@ -23,12 +23,14 @@ import ComparativePerformanceAnalysis from '../components/revenue/ComparativePer
 import RevenueForecastingProjections from '../components/revenue/RevenueForecastingProjections'
 import RevenueLeakageAnalysis from '../components/revenue/RevenueLeakageAnalysis'
 import ExecutiveRevenueIntelligence from '../components/revenue/ExecutiveRevenueIntelligence'
+import { ComponentErrorBoundary } from '../components/ErrorBoundary'
 
 const TotalRevenueDashboard = () => {
   const { t } = useTranslation()
   const [selectedPeriod, setSelectedPeriod] = useState<RevenuePeriod>('today')
   const [isLoading, setIsLoading] = useState(true)
   const [data, setData] = useState<TotalRevenueData | null>(null)
+  const [error, setError] = useState<Error | null>(null)
   const [showFilters, setShowFilters] = useState(false)
   const [filters, setFilters] = useState<RevenueFilters>({
     dateRange: { start: '', end: '' },
@@ -43,11 +45,14 @@ const TotalRevenueDashboard = () => {
   useEffect(() => {
     const loadData = async () => {
       setIsLoading(true)
+      setError(null)
       try {
         const revenueData = await fetchTotalRevenueData(selectedPeriod, filters)
         setData(revenueData)
       } catch (error) {
         console.error('Failed to load revenue data:', error)
+        setError(error instanceof Error ? error : new Error('Unknown error loading revenue data'))
+        setData(null)
       } finally {
         setIsLoading(false)
       }
@@ -82,11 +87,14 @@ const TotalRevenueDashboard = () => {
   const handleRefresh = () => {
     const loadData = async () => {
       setIsLoading(true)
+      setError(null)
       try {
         const revenueData = await fetchTotalRevenueData(selectedPeriod, filters)
         setData(revenueData)
       } catch (error) {
         console.error('Failed to refresh revenue data:', error)
+        setError(error instanceof Error ? error : new Error('Unknown error refreshing revenue data'))
+        setData(null)
       } finally {
         setIsLoading(false)
       }
@@ -236,15 +244,39 @@ const TotalRevenueDashboard = () => {
           </div>
         )}
 
+        {/* Error State */}
+        {error && !isLoading && (
+          <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-6">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="w-6 h-6 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
+              <div className="flex-1">
+                <h3 className="text-lg font-semibold text-red-800 dark:text-red-200 mb-1">
+                  {t('common.error')}
+                </h3>
+                <p className="text-red-600 dark:text-red-400">
+                  {error.message || t('revenue.dashboard.loadError')}
+                </p>
+                <button
+                  onClick={handleRefresh}
+                  className="mt-3 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors flex items-center gap-2"
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  {t('common.tryAgain')}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Loading State */}
-        {isLoading && (
+        {isLoading && !error && (
           <div className="flex justify-center items-center h-64">
             <RefreshCw className="w-8 h-8 text-primary animate-spin" />
           </div>
         )}
 
         {/* No Data State */}
-        {!isLoading && !data && (
+        {!isLoading && !data && !error && (
           <div className="text-center py-12">
             <AlertCircle className="w-12 h-12 text-text-secondary mx-auto mb-4" />
             <p className="text-text-secondary">{t('revenue.dashboard.noData')}</p>
@@ -255,34 +287,54 @@ const TotalRevenueDashboard = () => {
         {!isLoading && data && (
           <div className="space-y-6">
             {/* Revenue Summary Dashboard */}
-            <RevenueSummaryDashboard data={data.summary} isLoading={isLoading} />
+            <ComponentErrorBoundary>
+              <RevenueSummaryDashboard data={data.summary} isLoading={isLoading} />
+            </ComponentErrorBoundary>
             
             {/* Revenue Stream Breakdown */}
-            <RevenueStreamBreakdown data={data.streams} isLoading={isLoading} />
+            <ComponentErrorBoundary>
+              <RevenueStreamBreakdown data={data.streams} isLoading={isLoading} />
+            </ComponentErrorBoundary>
             
             {/* Revenue Trend Analytics */}
-            <RevenueTrendAnalytics data={data.trends} period={selectedPeriod} isLoading={isLoading} />
+            <ComponentErrorBoundary>
+              <RevenueTrendAnalytics data={data.trends} period={selectedPeriod} isLoading={isLoading} />
+            </ComponentErrorBoundary>
             
             {/* Geographic Revenue Distribution */}
-            <GeographicRevenueDistribution data={data.geographic} isLoading={isLoading} />
+            <ComponentErrorBoundary>
+              <GeographicRevenueDistribution data={data.geographic} isLoading={isLoading} />
+            </ComponentErrorBoundary>
             
             {/* Revenue Quality Metrics */}
-            <RevenueQualityMetrics data={data.quality} isLoading={isLoading} />
+            <ComponentErrorBoundary>
+              <RevenueQualityMetrics data={data.quality} isLoading={isLoading} />
+            </ComponentErrorBoundary>
             
             {/* Real-time Revenue Monitor */}
-            <RealtimeRevenueMonitor transactions={data.realtimeTransactions} isLoading={isLoading} />
+            <ComponentErrorBoundary>
+              <RealtimeRevenueMonitor transactions={data.realtimeTransactions} isLoading={isLoading} />
+            </ComponentErrorBoundary>
             
             {/* Comparative Performance Analysis */}
-            <ComparativePerformanceAnalysis data={data.comparative} isLoading={isLoading} />
+            <ComponentErrorBoundary>
+              <ComparativePerformanceAnalysis data={data.comparative} isLoading={isLoading} />
+            </ComponentErrorBoundary>
             
             {/* Revenue Forecasting & Projections */}
-            <RevenueForecastingProjections data={data.forecast} isLoading={isLoading} />
+            <ComponentErrorBoundary>
+              <RevenueForecastingProjections data={data.forecast} isLoading={isLoading} />
+            </ComponentErrorBoundary>
             
             {/* Revenue Leakage Analysis */}
-            <RevenueLeakageAnalysis data={data.leakage} isLoading={isLoading} />
+            <ComponentErrorBoundary>
+              <RevenueLeakageAnalysis data={data.leakage} isLoading={isLoading} />
+            </ComponentErrorBoundary>
             
             {/* Executive Revenue Intelligence */}
-            <ExecutiveRevenueIntelligence data={data.insights} isLoading={isLoading} />
+            <ComponentErrorBoundary>
+              <ExecutiveRevenueIntelligence data={data.insights} isLoading={isLoading} />
+            </ComponentErrorBoundary>
           </div>
         )}
       </div>
