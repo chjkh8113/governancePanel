@@ -492,7 +492,7 @@ export const generatePerformanceData = (server: Server) => {
 }
 
 // Generate historical performance data
-export const generateHistoricalPerformanceData = (metric: 'cpu' | 'memory' | 'disk' | 'network', hours: number = 24) => {
+export const generateHistoricalPerformanceData = (metric: 'cpu' | 'memory' | 'disk' | 'network', hours = 24) => {
   const data = []
   const now = new Date()
   

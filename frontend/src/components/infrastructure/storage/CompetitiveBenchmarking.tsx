@@ -1,10 +1,10 @@
 import React from 'react'
-import { useTranslation } from 'react-i18next'
+// import { useTranslation } from 'react-i18next'
 import { useTheme } from '../../../hooks/useTheme'
 
 const CompetitiveBenchmarking: React.FC = () => {
-  const { t } = useTranslation('common')
-  const { theme } = useTheme()
+  // const { t } = useTranslation('common')
+  // const { theme } = useTheme()
 
   return (
     <div className={`p-6 rounded-lg ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow`}>

@@ -254,7 +254,7 @@ export const generateSensorData = (dataCenter: DataCenter) => {
 }
 
 // Mock historical data generator
-export const generateHistoricalData = (metric: string, days: number = 7) => {
+export const generateHistoricalData = (metric: string, days = 7) => {
   const data = []
   const now = new Date()
   

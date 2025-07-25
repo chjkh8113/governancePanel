@@ -39,7 +39,7 @@ const VirtualizationManagement = ({ servers }: Props) => {
   const virtualServers = servers.filter(s => s.type === 'virtual')
   const physicalServers = servers.filter(s => s.type === 'physical' && s.virtualization)
   
-  const [_selectedHypervisor, _setSelectedHypervisor] = useState<string>('all')
+  // const [selectedHypervisor, setSelectedHypervisor] = useState<string>('all')
   const [showCreateVM, setShowCreateVM] = useState(false)
 
   // Calculate virtualization metrics

@@ -18,7 +18,7 @@ export interface StorageData {
   revenue: number
 }
 
-export const getStorageData = (filters: StorageFilters): StorageData => {
+export const getStorageData = (_filters: StorageFilters): StorageData => {
   return {
     totalCapacity: 1000,
     usedCapacity: 650,

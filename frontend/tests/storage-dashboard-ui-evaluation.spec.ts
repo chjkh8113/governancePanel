@@ -178,7 +178,7 @@ class UIEvaluator {
 
     // Check for proper button/link labeling
     const buttons = await this.page.locator('button').count();
-    const buttonsWithAria = await this.page.locator('button[aria-label], button[title]').count();
+    // const buttonsWithAria = await this.page.locator('button[aria-label], button[title]').count();
     
     // Check for focus indicators
     await this.page.keyboard.press('Tab');
@@ -240,10 +240,10 @@ class UIEvaluator {
     console.log('🔍 Evaluating usability...');
     
     // Check for loading states
-    const loadingElements = await this.page.locator('*[class*="loading"], *[class*="spinner"]').count();
+    // const loadingElements = await this.page.locator('*[class*="loading"], *[class*="spinner"]').count();
     
     // Check for error handling
-    const errorElements = await this.page.locator('*[class*="error"], *[class*="alert"]').count();
+    // const errorElements = await this.page.locator('*[class*="error"], *[class*="alert"]').count();
     
     // Check for interactive feedback
     const hoverElements = await this.page.locator('*[class*="hover:"]').count();
