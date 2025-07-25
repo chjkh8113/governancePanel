@@ -27,16 +27,10 @@ interface Schedule {
   template: string
 }
 
-interface Recipient {
-  id: string
-  name: string
-  email: string
-}
 
 const ExportSchedulingSystem = () => {
   const { t } = useTranslation()
   const { theme } = useTheme()
-  const [selectedSchedule, setSelectedSchedule] = useState<string | null>(null)
   const [showScheduleModal, setShowScheduleModal] = useState(false)
   const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list')
 
@@ -83,12 +77,6 @@ const ExportSchedulingSystem = () => {
     { id: 'download', name: t('export.delivery.download'), icon: LinkIcon }
   ]
 
-  const frequencies = [
-    { id: 'daily', name: t('export.frequency.daily') },
-    { id: 'weekly', name: t('export.frequency.weekly') },
-    { id: 'monthly', name: t('export.frequency.monthly') },
-    { id: 'custom', name: t('export.frequency.custom') }
-  ]
 
   const getStatusColor = (status: string) => {
     switch (status) {

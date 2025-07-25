@@ -22,7 +22,7 @@ interface TransformationRule {
   sourceField: string
   targetField: string
   transformationType: string
-  parameters: Record<string, any>
+  parameters: Record<string, unknown>
   enabled: boolean
   preview?: string
 }
@@ -40,7 +40,7 @@ const DataTransformationTools = () => {
   const { theme } = useTheme()
   const [activeTab, setActiveTab] = useState<'rules' | 'templates'>('rules')
   const [showAddModal, setShowAddModal] = useState(false)
-  const [selectedTransform, setSelectedTransform] = useState<string | null>(null)
+  const [, setSelectedTransform] = useState<string | null>(null)
   
   const [transformations, setTransformations] = useState<TransformationRule[]>([
     {

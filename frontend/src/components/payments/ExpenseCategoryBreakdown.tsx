@@ -116,7 +116,7 @@ const ExpenseCategoryBreakdown: React.FC<ExpenseCategoryBreakdownProps> = ({ dat
     }
   };
 
-  const renderCategory = (category: CategoryBreakdown, level: number = 0) => {
+  const renderCategory = (category: CategoryBreakdown, level = 0) => {
     const isExpanded = expandedCategories.has(category.id);
     const hasSubcategories = category.subcategories && category.subcategories.length > 0;
 

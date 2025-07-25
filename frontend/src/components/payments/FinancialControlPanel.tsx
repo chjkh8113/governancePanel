@@ -53,7 +53,7 @@ const FinancialControlPanel: React.FC<FinancialControlPanelProps> = ({ data }) =
   };
 
   // Filter items
-  let filteredItems = data.filter(item => {
+  const filteredItems = data.filter(item => {
     const matchesType = selectedType === 'all' || item.type === selectedType;
     const matchesUrgency = selectedUrgency === 'all' || item.urgency === selectedUrgency;
     const matchesSearch = searchTerm === '' || 

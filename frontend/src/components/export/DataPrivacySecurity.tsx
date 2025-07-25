@@ -11,7 +11,6 @@ import {
   UserGroupIcon,
   DocumentCheckIcon,
   KeyIcon,
-  FingerPrintIcon
 } from '@heroicons/react/24/outline'
 
 interface SecurityRule {
@@ -80,7 +79,7 @@ const DataPrivacySecurity = () => {
     }
   ])
 
-  const [accessControls, setAccessControls] = useState<AccessControl[]>([
+  const [accessControls] = useState<AccessControl[]>([
     {
       id: '1',
       role: t('export.security.roles.admin'),

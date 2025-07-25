@@ -8,7 +8,6 @@ import {
   TableCellsIcon,
   ChartBarIcon,
   DocumentTextIcon,
-  CogIcon,
   EyeIcon
 } from '@heroicons/react/24/outline'
 
@@ -123,7 +122,7 @@ const FormatCustomization = () => {
 
   const activeFormatCategory = formatCategories.find(cat => cat.id === activeCategory)
 
-  const handleOptionChange = (optionId: string, value: any) => {
+  const handleOptionChange = (optionId: string, value: string | boolean | number) => {
     // Handle option change logic here
     console.log('Option changed:', optionId, value)
   }

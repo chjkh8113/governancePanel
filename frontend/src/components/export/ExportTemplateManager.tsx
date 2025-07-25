@@ -8,7 +8,6 @@ import {
   ShareIcon,
   TrashIcon,
   PencilIcon,
-  FolderOpenIcon
 } from '@heroicons/react/24/outline'
 
 interface ExportTemplate {

@@ -60,7 +60,7 @@ const BudgetMonitoring: React.FC<BudgetMonitoringProps> = ({ data }) => {
   };
 
   // Filter budgets
-  let filteredBudgets = data.filter(budget => {
+  const filteredBudgets = data.filter(budget => {
     const matchesType = selectedType === 'all' || budget.type === selectedType;
     const matchesAlert = !showOnlyAlerts || budget.alerts.length > 0;
     return matchesType && matchesAlert;
