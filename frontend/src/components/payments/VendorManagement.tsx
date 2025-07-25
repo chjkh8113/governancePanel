@@ -81,7 +81,7 @@ const VendorManagement: React.FC<VendorManagementProps> = ({ data }) => {
   };
 
   // Filter and sort vendors
-  let filteredVendors = data.filter(vendor => {
+  const filteredVendors = data.filter(vendor => {
     const matchesSearch = vendor.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          vendor.category.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === 'all' || vendor.category === selectedCategory;
@@ -94,9 +94,10 @@ const VendorManagement: React.FC<VendorManagementProps> = ({ data }) => {
         return a.name.localeCompare(b.name);
       case 'amount':
         return b.totalPaymentsYTD - a.totalPaymentsYTD;
-      case 'risk':
+      case 'risk': {
         const riskOrder = { high: 0, medium: 1, low: 2 };
         return riskOrder[a.riskLevel] - riskOrder[b.riskLevel];
+      }
       default:
         return 0;
     }

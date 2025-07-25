@@ -10,6 +10,7 @@ import SalesDashboard from './pages/SalesDashboard'
 import TopCustomersDashboard from './pages/TopCustomersDashboard'
 import TotalRevenueDashboard from './pages/TotalRevenueDashboard'
 import PaymentsDashboard from './pages/PaymentsDashboard'
+import ExportDashboard from './pages/ExportDashboard'
 import { LanguageProvider } from './contexts/LanguageContext'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { ErrorProvider } from './contexts/ErrorContext'
@@ -100,6 +101,11 @@ function App() {
                     <Route path="/main-menu/payments" element={
                       <PageErrorBoundary>
                         <PaymentsDashboard />
+                      </PageErrorBoundary>
+                    } />
+                    <Route path="/main-menu/export" element={
+                      <PageErrorBoundary>
+                        <ExportDashboard />
                       </PageErrorBoundary>
                     } />
                   </Routes>

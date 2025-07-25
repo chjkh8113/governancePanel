@@ -49,7 +49,7 @@ const CostCenterAnalysis: React.FC<CostCenterAnalysisProps> = ({ data }) => {
   // };
 
   const chartData = {
-    labels: data.map(cc => t(`payments.costCenters.${cc.name.toLowerCase().replace(/[\/\s]+/g, '')}`)),
+    labels: data.map(cc => t(`payments.costCenters.${cc.name.toLowerCase().replace(/[/\s]+/g, '')}`)),
     datasets: [
       {
         label: t('payments.costCenterAnalysis.budget'),
@@ -172,7 +172,7 @@ const CostCenterAnalysis: React.FC<CostCenterAnalysisProps> = ({ data }) => {
                     </div>
                     <div>
                       <div className="font-medium text-text-primary">
-                        {t(`payments.costCenters.${center.name.toLowerCase().replace(/[\/\s]+/g, '')}`)}
+                        {t(`payments.costCenters.${center.name.toLowerCase().replace(/[/\s]+/g, '')}`)}
                       </div>
                       <div className="text-xs text-text-tertiary flex items-center mt-1">
                         <Users className="w-3 h-3 mr-1" />
