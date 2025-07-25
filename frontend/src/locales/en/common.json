@@ -3353,5 +3353,82 @@
         }
       }
     }
+  },
+  "traffic": {
+    "title": "Traffic Dashboard",
+    "description": "Comprehensive traffic infrastructure management and analytics for executive decision making",
+    "filters": {
+      "title": "Dashboard Filters",
+      "datacenter": "Datacenter",
+      "startDate": "Start Date",
+      "endDate": "End Date", 
+      "trafficType": "Traffic Type",
+      "customerSegment": "Customer Segment",
+      "region": "Region",
+      "refreshInterval": "Refresh Interval"
+    },
+    "types": {
+      "internet": "Internet Traffic",
+      "internal": "Internal Traffic",
+      "peering": "Peering",
+      "transit": "Transit",
+      "cdn": "CDN"
+    },
+    "segments": {
+      "enterprise": "Enterprise",
+      "standard": "Standard", 
+      "basic": "Basic",
+      "wholesale": "Wholesale"
+    },
+    "regions": {
+      "domestic": "Domestic",
+      "middleEast": "Middle East",
+      "europe": "Europe",
+      "asia": "Asia",
+      "americas": "Americas"
+    },
+    "tabs": {
+      "overview": "Executive Overview",
+      "bandwidthCost": "Bandwidth Cost & Revenue",
+      "customerProfiling": "Customer Profiling",
+      "capacityPlanning": "Capacity Planning",
+      "qosMetrics": "QoS Metrics",
+      "ddosSecurity": "DDoS & Security",
+      "peeringTransit": "Peering & Transit",
+      "trafficEngineering": "Traffic Engineering",
+      "billingAssurance": "Billing Assurance",
+      "businessImpact": "Business Impact",
+      "regionalInternational": "Regional & International",
+      "contentApplication": "Content & Application",
+      "costOptimization": "Cost Optimization",
+      "competitiveIntelligence": "Competitive Intelligence",
+      "strategicPlanning": "Strategic Planning"
+    },
+    "overview": {
+      "title": "Executive Traffic Overview Dashboard",
+      "totalBandwidth": "Total Bandwidth Utilization",
+      "internetTraffic": "Internet Traffic",
+      "billing95th": "95th Percentile Billing",
+      "projected95th": "Projected 95th Percentile",
+      "internetVsInternal": "Internet vs Internal Traffic Split",
+      "geographicDistribution": "Geographic Traffic Distribution",
+      "peakPatterns": "Peak vs Off-Peak Usage Patterns",
+      "datacenterDetails": "Datacenter Traffic Details",
+      "bandwidth": "Bandwidth",
+      "cost": "Cost",
+      "revenue": "Revenue",
+      "location": "Location",
+      "datacenter": "Datacenter",
+      "margin": "Margin"
+    },
+    "bandwidthCost": {
+      "title": "Bandwidth Cost & Revenue Analytics"
+    },
+    "customerProfiling": {
+      "title": "Customer Traffic Profiling & Analytics"
+    },
+    "capacityPlanning": {
+      "title": "Network Capacity Planning & Forecasting"
+    }
   }
 }

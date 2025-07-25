@@ -3386,5 +3386,82 @@
         }
       }
     }
+  },
+  "traffic": {
+    "title": "داشبورد ترافیک",
+    "description": "مدیریت جامع زیرساخت ترافیک و تحلیل‌های اجرایی برای تصمیم‌گیری مدیریت",
+    "filters": {
+      "title": "فیلترهای داشبورد",
+      "datacenter": "مرکز داده",
+      "startDate": "تاریخ شروع",
+      "endDate": "تاریخ پایان",
+      "trafficType": "نوع ترافیک",
+      "customerSegment": "بخش مشتری",
+      "region": "منطقه",
+      "refreshInterval": "فاصله بروزرسانی"
+    },
+    "types": {
+      "internet": "ترافیک اینترنت",
+      "internal": "ترافیک داخلی",
+      "peering": "همتایی",
+      "transit": "عبور",
+      "cdn": "شبکه توزیع محتوا"
+    },
+    "segments": {
+      "enterprise": "سازمانی",
+      "standard": "استاندارد",
+      "basic": "پایه",
+      "wholesale": "عمده‌فروشی"
+    },
+    "regions": {
+      "domestic": "داخلی",
+      "middleEast": "خاورمیانه",
+      "europe": "اروپا",
+      "asia": "آسیا",
+      "americas": "آمریکا"
+    },
+    "tabs": {
+      "overview": "نمای کلی اجرایی",
+      "bandwidthCost": "هزینه و درآمد پهنای باند",
+      "customerProfiling": "پروفایل‌سازی مشتری",
+      "capacityPlanning": "برنامه‌ریزی ظرفیت",
+      "qosMetrics": "معیارهای کیفیت سرویس",
+      "ddosSecurity": "امنیت و DDoS",
+      "peeringTransit": "همتایی و عبور",
+      "trafficEngineering": "مهندسی ترافیک",
+      "billingAssurance": "اطمینان صورتحساب",
+      "businessImpact": "تأثیر کسب‌وکار",
+      "regionalInternational": "منطقه‌ای و بین‌المللی",
+      "contentApplication": "محتوا و برنامه‌کاربردی",
+      "costOptimization": "بهینه‌سازی هزینه",
+      "competitiveIntelligence": "هوش رقابتی",
+      "strategicPlanning": "برنامه‌ریزی استراتژیک"
+    },
+    "overview": {
+      "title": "داشبورد نمای کلی ترافیک اجرایی",
+      "totalBandwidth": "استفاده کل پهنای باند",
+      "internetTraffic": "ترافیک اینترنت",
+      "billing95th": "صورتحساب صدک ۹۵",
+      "projected95th": "پیش‌بینی صدک ۹۵",
+      "internetVsInternal": "تقسیم ترافیک اینترنت به داخلی",
+      "geographicDistribution": "توزیع جغرافیایی ترافیک",
+      "peakPatterns": "الگوهای استفاده در ساعات پیک و غیرپیک",
+      "datacenterDetails": "جزئیات ترافیک مرکز داده",
+      "bandwidth": "پهنای باند",
+      "cost": "هزینه",
+      "revenue": "درآمد",
+      "location": "موقعیت",
+      "datacenter": "مرکز داده",
+      "margin": "حاشیه"
+    },
+    "bandwidthCost": {
+      "title": "تحلیل هزینه و درآمد پهنای باند"
+    },
+    "customerProfiling": {
+      "title": "پروفایل‌سازی و تحلیل ترافیک مشتری"
+    },
+    "capacityPlanning": {
+      "title": "برنامه‌ریزی و پیش‌بینی ظرفیت شبکه"
+    }
   }
 }

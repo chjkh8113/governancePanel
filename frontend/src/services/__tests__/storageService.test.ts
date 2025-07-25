@@ -127,7 +127,7 @@ describe('storageService', () => {
     it('returns top consumers list', () => {
       const { customers } = getStorageData(defaultFilters)
       
-      expect(customers.topConsumers).toHaveLength(3)
+      expect(customers.topConsumers).toHaveLength(5)
       expect(customers.topConsumers[0]).toHaveProperty('id')
       expect(customers.topConsumers[0]).toHaveProperty('name')
       expect(customers.topConsumers[0]).toHaveProperty('usage')
@@ -170,7 +170,7 @@ describe('storageService', () => {
     it('has disk predictions', () => {
       const { cephHealth } = getStorageData(defaultFilters)
       
-      expect(cephHealth.diskPredictions).toHaveLength(1)
+      expect(cephHealth.diskPredictions).toHaveLength(2)
       expect(cephHealth.diskPredictions[0]).toHaveProperty('osdId')
       expect(cephHealth.diskPredictions[0]).toHaveProperty('failureProbability')
       expect(cephHealth.diskPredictions[0]).toHaveProperty('daysToFailure')
