@@ -26,6 +26,35 @@ This is a full-stack application with a Go backend (using Gin framework), React 
 - `docker-compose down` - Stop all services
 - `docker-compose logs [service]` - View logs for specific service
 
+### Production Deployment
+- `docker-compose -f docker-compose.prod.yml up -d` - Start production services
+- `./scripts/deploy-prod.sh` - Automated production deployment script
+
+## 🚨 CRITICAL: Self-Hosted Runner Testing Requirement
+
+**MANDATORY TESTING PROTOCOL**: Before making ANY changes to CI/CD workflows, Docker configurations, or deployment scripts, you MUST test them using the self-hosted GitHub runner to simulate production environment conditions.
+
+### Self-Hosted Runner Testing Rules:
+1. **CI/CD Changes**: Any modifications to `.github/workflows/` files MUST be tested on the self-hosted runner first
+2. **Docker Changes**: Any changes to `Dockerfile`, `Dockerfile.dev`, `docker-compose.yml`, or `docker-compose.prod.yml` MUST be validated on the runner
+3. **Deployment Scripts**: Any changes to `scripts/deploy-prod.sh` or deployment configurations MUST be tested
+4. **Package Dependencies**: Major package updates or new dependencies MUST be tested for compatibility
+
+### Testing Process:
+1. Create a test branch for CI/Docker changes
+2. Push to trigger self-hosted runner workflow
+3. Verify successful build and deployment simulation
+4. Only after successful runner tests, merge to main branch
+5. Document any runner-specific issues or fixes needed
+
+### Self-Hosted Runner Environment:
+- **OS**: Ubuntu Server
+- **Docker**: Production-like configuration
+- **Network**: Similar to production environment constraints
+- **Hardware**: Representative of production resources
+
+This ensures production deployments will succeed and prevents environment-specific failures.
+
 ## Architecture & Key Patterns
 
 ### Backend (Go Clean Architecture)
@@ -185,3 +214,32 @@ await waitFor(() => {
 - Generally keep the more advanced/complete version
 - Ensure all imports and dependencies are available
 - Test that the chosen version works with both feature sets
+
+## Production Deployment Lessons Learned
+
+### Ubuntu Server Docker Issues (Resolved)
+**Issues Encountered**: Production server deployment failures with Docker Compose
+**Root Causes**:
+- Docker Compose version field obsolescence warnings
+- npm ci command syntax errors (`--only=production=false`)
+- Node.js 18 incompatibility with newer packages requiring Node 20+
+- Network connectivity issues during npm install (ECONNRESET errors)
+
+**Solutions Applied**:
+- Removed obsolete `version` field from all docker-compose files  
+- Fixed npm syntax: `--only=production=false` → `--include=dev`
+- Upgraded Node.js from 18-alpine to 20-alpine in all Dockerfiles
+- Added npm retry configuration for network resilience:
+  ```bash
+  npm config set fetch-retry-mintimeout 20000
+  npm config set fetch-retry-maxtimeout 120000  
+  npm config set fetch-retries 3
+  ```
+- Added `--no-audit --no-fund` flags for faster installs
+
+**Prevention**: Always test Docker changes on self-hosted runner before production deployment.
+
+### Self-Hosted Runner Integration
+**Requirement**: All CI/CD and Docker changes MUST be tested on the self-hosted GitHub runner first.
+**Rationale**: The runner environment closely matches production Ubuntu server conditions.
+**Process**: Create test branch → Push to trigger runner → Verify success → Merge to main.

@@ -1,4 +1,4 @@
-FROM node:18-alpine AS builder
+FROM node:20-alpine AS builder
 
 WORKDIR /app
 
@@ -6,8 +6,12 @@ WORKDIR /app
 ENV NODE_ENV=production
 
 COPY package*.json ./
-# Install all dependencies including devDependencies for build
-RUN npm ci --include=dev
+
+# Configure npm for better network handling and install dependencies
+RUN npm config set fetch-retry-mintimeout 20000 && \
+    npm config set fetch-retry-maxtimeout 120000 && \
+    npm config set fetch-retries 3 && \
+    npm ci --include=dev --no-audit --no-fund
 
 COPY . .
 # Build the application

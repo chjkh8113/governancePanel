@@ -2936,38 +2936,25 @@
       "description": "نظارت و مدیریت زیرساخت سرور",
       "selectServer": "انتخاب سرور",
       "allServers": "همه سرورها",
-<<<<<<< HEAD
-=======
       "comingSoon": "این قابلیت به زودی ارائه خواهد شد.",
->>>>>>> origin/main
       "tabs": {
         "inventory": "موجودی",
         "monitoring": "نظارت",
         "lifecycle": "چرخه عمر",
-<<<<<<< HEAD
         "resources": "منابع",
-        "configuration": "پیکربندی",
-        "performance": "عملکرد",
-        "remote": "از راه دور",
-=======
         "allocation": "تخصیص منابع",
         "configuration": "پیکربندی",
         "performance": "عملکرد",
         "remote": "مدیریت از راه دور",
->>>>>>> origin/main
         "storage": "ذخیره‌سازی",
         "virtualization": "مجازی‌سازی",
         "network": "شبکه",
         "maintenance": "نگهداری",
-<<<<<<< HEAD
         "failures": "خرابی‌ها",
-        "capacity": "ظرفیت",
-        "security": "امنیت",
-        "cost": "هزینه"
-=======
         "failure": "مدیریت خرابی",
         "capacity": "برنامه‌ریزی ظرفیت",
         "security": "امنیت و انطباق",
+        "cost": "هزینه",
         "costs": "هزینه و کارایی"
       },
       "inventory": {
@@ -3130,7 +3117,6 @@
         "optimizeUsage": "بهینه‌سازی استفاده",
         "optimizeUsageMessage": "توزیع مجدد بارهای کاری برای بهبود کارایی.",
         "runOptimization": "اجرای بهینه‌سازی"
->>>>>>> origin/main
       }
     },
     "storage": {
@@ -3402,8 +3388,6 @@
           "medium": "متوسط"
         }
       }
-<<<<<<< HEAD
-=======
     }
   },
   "traffic": {
@@ -3481,7 +3465,6 @@
     },
     "capacityPlanning": {
       "title": "برنامه‌ریزی و پیش‌بینی ظرفیت شبکه"
->>>>>>> origin/main
     }
   }
 }
