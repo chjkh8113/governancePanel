@@ -72,6 +72,11 @@ function App() {
                         <CurrentStatusHistoricalReports />
                       </PageErrorBoundary>
                     } />
+                    <Route path="/main-menu/current-status" element={
+                      <PageErrorBoundary>
+                        <CurrentStatusHistoricalReports />
+                      </PageErrorBoundary>
+                    } />
                     <Route path="/main-menu/customers" element={
                       <PageErrorBoundary>
                         <CustomerAnalyticsDashboard />
