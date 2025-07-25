@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 import { PageErrorBoundary } from '../ErrorBoundary'
@@ -34,6 +34,7 @@ const TestApp = () => {
           <Link to="/crashing">Crashing Page</Link>
         </nav>
         <Routes>
+          <Route path="/" element={<div>Home Page</div>} />
           <Route path="/working" element={
             <PageErrorBoundary>
               <WorkingComponent />
@@ -51,38 +52,48 @@ const TestApp = () => {
 }
 
 describe('Error Cascade Prevention', () => {
-  it('prevents errors from cascading between pages', () => {
+  it('prevents errors from cascading between pages', async () => {
     render(<TestApp />)
     
     // Navigate to working page first
     fireEvent.click(screen.getByText('Working Page'))
-    expect(screen.getByText('This component is working fine')).toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.getByText('This component is working fine')).toBeInTheDocument()
+    })
     
     // Navigate to crashing page
     fireEvent.click(screen.getByText('Crashing Page'))
-    expect(screen.getByText('Page Error')).toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.getByText('Page Error')).toBeInTheDocument()
+    })
     expect(screen.getByText('This page encountered an error. Other parts of the application should still work normally.')).toBeInTheDocument()
     
     // Navigate back to working page - it should still work
-    fireEvent.click(screen.getByText('Working Page'))
-    expect(screen.getByText('This component is working fine')).toBeInTheDocument()
+    fireEvent.click(screen.getAllByText('Working Page')[0])
+    await waitFor(() => {
+      expect(screen.getByText('This component is working fine')).toBeInTheDocument()
+    })
     expect(screen.queryByText('Page Error')).not.toBeInTheDocument()
   })
 
-  it('allows navigation away from error page', () => {
+  it('allows navigation away from error page', async () => {
     render(<TestApp />)
     
     // Navigate to crashing page
     fireEvent.click(screen.getByText('Crashing Page'))
-    expect(screen.getByText('Page Error')).toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.getByText('Page Error')).toBeInTheDocument()
+    })
     
     // Should show navigation button
     const homeButton = screen.getByText('Go to Homepage')
     expect(homeButton).toBeInTheDocument()
     
     // Can also navigate using the nav links
-    fireEvent.click(screen.getByText('Working Page'))
-    expect(screen.getByText('This component is working fine')).toBeInTheDocument()
+    fireEvent.click(screen.getAllByText('Working Page')[0])
+    await waitFor(() => {
+      expect(screen.getByText('This component is working fine')).toBeInTheDocument()
+    })
   })
 
   it('isolates errors to individual components', () => {
