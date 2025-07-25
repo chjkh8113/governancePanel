@@ -68,30 +68,30 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const CustomLegend = ({ payload }: any) => {
     return (
-      <div className="grid grid-cols-2 gap-3 mt-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-3 sm:mt-4">
         {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
         {payload.map((entry: any, index: number) => {
           const service = data[index]
           return (
-            <div key={`item-${index}`} className="flex items-start gap-2">
+            <div key={`item-${index}`} className="flex items-start gap-2 p-2 rounded-lg bg-bg-secondary sm:bg-transparent sm:p-0">
               <div 
-                className="w-4 h-4 rounded mt-0.5 flex-shrink-0" 
+                className="w-3 h-3 sm:w-4 sm:h-4 rounded mt-0.5 flex-shrink-0" 
                 style={{ backgroundColor: entry.color }}
               />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-medium text-text-primary truncate">
+                  <span className="text-xs sm:text-sm font-medium text-text-primary truncate">
                     {entry.value}
                   </span>
                   {service.growthRate >= 0 ? (
-                    <TrendingUp className="text-green-600 flex-shrink-0" size={14} />
+                    <TrendingUp className="text-green-600 flex-shrink-0" size={12} />
                   ) : (
-                    <TrendingDown className="text-red-600 flex-shrink-0" size={14} />
+                    <TrendingDown className="text-red-600 flex-shrink-0" size={12} />
                   )}
                 </div>
                 <div className="flex items-center justify-between text-xs text-text-secondary mt-1">
-                  <span>{formatCurrency(service.revenue)}</span>
-                  <span>{formatPercentage(service.percentage)}</span>
+                  <span className="truncate">{formatCurrency(service.revenue)}</span>
+                  <span className="flex-shrink-0">{formatPercentage(service.percentage)}</span>
                 </div>
               </div>
             </div>
@@ -127,30 +127,30 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
   const topPerformers = [...data].sort((a, b) => b.revenue - a.revenue).slice(0, 3)
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
-      <div className="flex items-center justify-between mb-6">
+    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 sm:mb-6">
         <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
-          <DollarSign className="text-blue-600" size={20} />
-          {t('sales.contribution.title')}
+          <DollarSign className="text-blue-600 flex-shrink-0" size={20} />
+          <span className="truncate">{t('sales.contribution.title')}</span>
         </h2>
         
         <div className="flex items-center gap-2">
           <button
             onClick={() => setDisplayMode('percentage')}
-            className={`px-3 py-1 text-sm rounded ${
+            className={`px-3 py-2 text-sm rounded min-h-[44px] flex items-center justify-center transition-colors ${
               displayMode === 'percentage' 
                 ? 'bg-blue-600 text-white' 
-                : 'bg-bg-tertiary text-text-secondary hover:bg-bg-tertiary'
+                : 'bg-bg-tertiary text-text-secondary hover:bg-bg-secondary'
             }`}
           >
             %
           </button>
           <button
             onClick={() => setDisplayMode('value')}
-            className={`px-3 py-1 text-sm rounded ${
+            className={`px-3 py-2 text-sm rounded min-h-[44px] flex items-center justify-center transition-colors ${
               displayMode === 'value' 
                 ? 'bg-blue-600 text-white' 
-                : 'bg-bg-tertiary text-text-secondary hover:bg-bg-tertiary'
+                : 'bg-bg-tertiary text-text-secondary hover:bg-bg-secondary'
             }`}
           >
             $
@@ -159,27 +159,27 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
       </div>
 
       {/* Top Performers Banner */}
-      <div className="mb-4 p-3 bg-blue-50 rounded-lg">
-        <p className="text-sm font-medium text-blue-900 mb-2">{t('sales.contribution.topPerformers')}</p>
-        <div className="flex items-center gap-4">
+      <div className="mb-3 sm:mb-4 p-2 sm:p-3 bg-blue-50 rounded-lg">
+        <p className="text-xs sm:text-sm font-medium text-blue-900 mb-2">{t('sales.contribution.topPerformers')}</p>
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4">
           {topPerformers.map((performer, index) => (
-            <div key={performer.id} className="flex items-center gap-2 text-xs">
+            <div key={performer.id} className="flex items-center gap-1 sm:gap-2 text-xs">
               <span className="font-semibold text-blue-700">#{index + 1}</span>
-              <span className="text-blue-600">{performer.name}</span>
+              <span className="text-blue-600 truncate max-w-[100px] sm:max-w-none">{performer.name}</span>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="h-96">
+      <div className="h-64 sm:h-80 lg:h-96">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
               data={chartData}
               cx="50%"
               cy="50%"
-              innerRadius={60}
-              outerRadius={120}
+              innerRadius={40}
+              outerRadius={80}
               fill="#8884d8"
               dataKey="value"
             >
@@ -195,20 +195,29 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
       <CustomLegend payload={data.map(item => ({ value: item.name, color: item.color }))} />
 
       {/* Summary Stats */}
-      <div className="mt-6 pt-6 border-t border-border-primary grid grid-cols-3 gap-4">
-        <div className="text-center">
-          <p className="text-sm text-text-secondary">{t('sales.contribution.totalRevenue')}</p>
-          <p className="text-lg font-semibold text-text-primary">
+      <div className="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-border-primary grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div className="text-center p-2 sm:p-0 bg-bg-secondary sm:bg-transparent rounded-lg sm:rounded-none">
+          <p className="text-xs sm:text-sm text-text-secondary">
+            <span className="hidden sm:inline">{t('sales.contribution.totalRevenue')}</span>
+            <span className="sm:hidden">Total</span>
+          </p>
+          <p className="text-base sm:text-lg font-semibold text-text-primary">
             {formatCurrency(data.reduce((sum, item) => sum + item.revenue, 0))}
           </p>
         </div>
-        <div className="text-center">
-          <p className="text-sm text-text-secondary">{t('sales.contribution.services')}</p>
-          <p className="text-lg font-semibold text-text-primary">{data.length}</p>
+        <div className="text-center p-2 sm:p-0 bg-bg-secondary sm:bg-transparent rounded-lg sm:rounded-none">
+          <p className="text-xs sm:text-sm text-text-secondary">
+            <span className="hidden sm:inline">{t('sales.contribution.services')}</span>
+            <span className="sm:hidden">Services</span>
+          </p>
+          <p className="text-base sm:text-lg font-semibold text-text-primary">{data.length}</p>
         </div>
-        <div className="text-center">
-          <p className="text-sm text-text-secondary">{t('sales.contribution.avgGrowth')}</p>
-          <p className={`text-lg font-semibold ${
+        <div className="text-center p-2 sm:p-0 bg-bg-secondary sm:bg-transparent rounded-lg sm:rounded-none">
+          <p className="text-xs sm:text-sm text-text-secondary">
+            <span className="hidden sm:inline">{t('sales.contribution.avgGrowth')}</span>
+            <span className="sm:hidden">Avg Growth</span>
+          </p>
+          <p className={`text-base sm:text-lg font-semibold ${
             data.reduce((sum, item) => sum + item.growthRate, 0) / data.length >= 0
               ? 'text-green-600'
               : 'text-red-600'

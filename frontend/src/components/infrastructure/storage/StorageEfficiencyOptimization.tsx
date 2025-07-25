@@ -36,6 +36,9 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
   const isRTL = currentLanguage === 'fa'
 
   const formatBytes = (bytes: number) => {
+    if (typeof bytes !== 'number' || bytes === undefined || bytes === null) {
+      return '0 B'
+    }
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']
     let size = bytes
     let unitIndex = 0
@@ -66,7 +69,7 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
       data: [
         data.deduplication.savedBytes,
         data.compression.savedBytes,
-        (data.thinProvisioning.allocated - data.thinProvisioning.used)
+        (data.thinProvisioning.allocatedSpace - data.thinProvisioning.usedSpace)
       ],
       backgroundColor: ['#3b82f6', '#10b981', '#f59e0b'],
       borderWidth: 0
@@ -104,22 +107,13 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
     ],
     datasets: [
       {
-        label: t('infrastructure.storage.efficiency.size'),
+        label: t('infrastructure.storage.efficiency.utilization'),
         data: [
-          data.tieringEffectiveness.hot.size,
-          data.tieringEffectiveness.warm.size,
-          data.tieringEffectiveness.cold.size
+          data.tieringEffectiveness.hotTierUtilization,
+          data.tieringEffectiveness.warmTierUtilization,
+          data.tieringEffectiveness.coldTierUtilization
         ],
         backgroundColor: '#3b82f6'
-      },
-      {
-        label: t('infrastructure.storage.efficiency.cost'),
-        data: [
-          data.tieringEffectiveness.hot.cost,
-          data.tieringEffectiveness.warm.cost,
-          data.tieringEffectiveness.cold.cost
-        ],
-        backgroundColor: '#ef4444'
       }
     ]
   }
@@ -143,7 +137,7 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
           font: { family: isRTL ? 'Vazir' : 'inherit' },
           callback: (value) => {
             if (typeof value === 'number') {
-              return value > 1000000 ? formatBytes(value) : formatCurrency(value)
+              return `${value}%`
             }
             return value
           }
@@ -269,7 +263,7 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
             </div>
             <div className="text-right">
               <p className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-                {formatBytes(data.thinProvisioning.used)} / {formatBytes(data.thinProvisioning.allocated)}
+                {formatBytes(data.thinProvisioning.usedSpace)} / {formatBytes(data.thinProvisioning.allocatedSpace)}
               </p>
               <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
                 {t('infrastructure.storage.efficiency.usedVsAllocated')}
@@ -362,14 +356,14 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
             >
               <div className="flex justify-between items-start mb-2">
                 <h4 className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {rec.action}
+                  {rec.type}
                 </h4>
                 <span className={`px-2 py-1 text-xs font-semibold rounded-full ${getEffortBg(rec.effort)} ${getEffortColor(rec.effort)}`}>
                   {t(`infrastructure.storage.efficiency.effort.${rec.effort}`)}
                 </span>
               </div>
               <p className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-                {rec.impact}
+                {rec.description}
               </p>
               <p className="text-green-600 dark:text-green-400 font-semibold">
                 {t('infrastructure.storage.efficiency.potentialSavings')}: {formatCurrency(rec.potentialSavings)}
