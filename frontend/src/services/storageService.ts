@@ -117,7 +117,9 @@ export interface CustomerStorageData {
     name: string
     usage: number
     revenue: number
-    churnRisk: number
+    growth: number
+    segment: string
+    churnRisk: 'low' | 'medium' | 'high'
   }[]
   segmentDistribution: {
     segment: string
@@ -159,6 +161,12 @@ export interface CephHealthData {
     daysToFailure: number
     diskSerial: string
     model: string
+    smartData: {
+      temperature: number
+      reallocatedSectors: number
+      pendingSectors: number
+      powerOnHours: number
+    }
   }[]
   bottlenecks: {
     type: string
@@ -255,9 +263,14 @@ export interface MarketPositionData {
   pricing: {
     competitorComparison: { competitor: string; price: number; marketShare: number }[]
     pricingAdvantage: number
+    ourPrice: number
+    marketAverage: number
   }
   features: {
-    featureComparison: { feature: string; us: boolean; competitors: { name: string; has: boolean }[] }[]
+    performance: { us: number; marketLeader: number; average: number }
+    reliability: { us: number; marketLeader: number; average: number }
+    cost: { us: number; marketLeader: number; average: number }
+    support: { us: number; marketLeader: number; average: number }
     featureScore: number
   }
   marketShare: {
@@ -506,21 +519,45 @@ export function getStorageData(filters: StorageFilters): StorageData {
           name: 'TechCorp Solutions',
           usage: 800000,
           revenue: 40000,
-          churnRisk: 15
+          growth: 15,
+          segment: 'Enterprise',
+          churnRisk: 'low'
         },
         {
           id: 'CUST002',
           name: 'DataFlow Inc',
           usage: 600000,
           revenue: 30000,
-          churnRisk: 25
+          growth: -5,
+          segment: 'Enterprise',
+          churnRisk: 'medium'
         },
         {
           id: 'CUST003',
           name: 'CloudFirst Ltd',
           usage: 400000,
           revenue: 20000,
-          churnRisk: 10
+          growth: 25,
+          segment: 'Standard',
+          churnRisk: 'low'
+        },
+        {
+          id: 'CUST004',
+          name: 'StartupTech',
+          usage: 300000,
+          revenue: 15000,
+          growth: 50,
+          segment: 'Basic',
+          churnRisk: 'high'
+        },
+        {
+          id: 'CUST005',
+          name: 'MegaCorp Ltd',
+          usage: 1200000,
+          revenue: 60000,
+          growth: 8,
+          segment: 'Enterprise',
+          churnRisk: 'low'
         }
       ],
       segmentDistribution: [
@@ -580,7 +617,26 @@ export function getStorageData(filters: StorageFilters): StorageData {
           failureProbability: 85,
           daysToFailure: 7,
           diskSerial: 'WD-XXXX1234',
-          model: 'WD Black 2TB'
+          model: 'WD Black 2TB',
+          smartData: {
+            temperature: 42,
+            reallocatedSectors: 12,
+            pendingSectors: 3,
+            powerOnHours: 15420
+          }
+        },
+        {
+          osdId: 'osd.22',
+          failureProbability: 65,
+          daysToFailure: 30,
+          diskSerial: 'WD-XXXX5678',
+          model: 'WD Blue 4TB',
+          smartData: {
+            temperature: 38,
+            reallocatedSectors: 5,
+            pendingSectors: 0,
+            powerOnHours: 8920
+          }
         }
       ],
       bottlenecks: [
@@ -718,19 +774,15 @@ export function getStorageData(filters: StorageFilters): StorageData {
           { competitor: 'Competitor A', price: 30, marketShare: 25 },
           { competitor: 'Competitor B', price: 28, marketShare: 20 }
         ],
-        pricingAdvantage: 15
+        pricingAdvantage: 15,
+        ourPrice: 25,
+        marketAverage: 29
       },
       features: {
-        featureComparison: [
-          {
-            feature: 'Auto-tiering',
-            us: true,
-            competitors: [
-              { name: 'Competitor A', has: false },
-              { name: 'Competitor B', has: true }
-            ]
-          }
-        ],
+        performance: { us: 85, marketLeader: 90, average: 75 },
+        reliability: { us: 92, marketLeader: 88, average: 80 },
+        cost: { us: 78, marketLeader: 85, average: 70 },
+        support: { us: 88, marketLeader: 82, average: 75 },
         featureScore: 85
       },
       marketShare: {

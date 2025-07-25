@@ -34,8 +34,8 @@ interface Props {
 const StorageCapacityDashboard = ({ data, refreshInterval }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
   const [lastUpdate, setLastUpdate] = useState(new Date())
 
   useEffect(() => {
@@ -53,7 +53,7 @@ const StorageCapacityDashboard = ({ data, refreshInterval }: Props) => {
       size /= 1024
       unitIndex++
     }
-    return `${size.toFixed(2)} ${units[unitIndex]}`
+    return `${size?.toFixed(2)} ${units[unitIndex]}`
   }
 
   const getStatusColor = (status: string) => {
@@ -108,7 +108,7 @@ const StorageCapacityDashboard = ({ data, refreshInterval }: Props) => {
         callbacks: {
           label: (context) => {
             const value = context.parsed as number
-            const percentage = ((value / data.totalCapacity) * 100).toFixed(1)
+            const percentage = ((value / data.totalCapacity) * 100)?.toFixed(1)
             return `${context.label}: ${formatBytes(value)} (${percentage}%)`
           }
         }
@@ -118,17 +118,17 @@ const StorageCapacityDashboard = ({ data, refreshInterval }: Props) => {
 
   // Datacenter Capacity Bar Chart
   const datacenterChartData = {
-    labels: data.datacenters.map(dc => dc.name),
+    labels: data.datacenters?.map(dc => dc.name),
     datasets: [
       {
         label: t('infrastructure.storage.used'),
-        data: data.datacenters.map(dc => dc.used),
-        backgroundColor: data.datacenters.map(dc => getUtilizationColor(dc.utilization)),
+        data: data.datacenters?.map(dc => dc.used),
+        backgroundColor: data.datacenters?.map(dc => getUtilizationColor(dc.utilization)),
         borderRadius: 4
       },
       {
         label: t('infrastructure.storage.available'),
-        data: data.datacenters.map(dc => dc.capacity - dc.used),
+        data: data.datacenters?.map(dc => dc.capacity - dc.used),
         backgroundColor: theme === 'dark' ? '#374151' : '#e5e7eb',
         borderRadius: 4
       }
@@ -213,7 +213,7 @@ const StorageCapacityDashboard = ({ data, refreshInterval }: Props) => {
             {formatBytes(data.usedCapacity)}
           </p>
           <p className={`text-sm mt-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-            {data.utilizationPercentage.toFixed(1)}% {t('common.utilized')}
+            {data.utilizationPercentage?.toFixed(1)}% {t('common.utilized')}
           </p>
         </div>
 
@@ -280,7 +280,7 @@ const StorageCapacityDashboard = ({ data, refreshInterval }: Props) => {
             </tr>
           </thead>
           <tbody>
-            {data.datacenters.map((dc) => (
+            {data.datacenters?.map((dc) => (
               <tr key={dc.id} className={`border-b ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`}>
                 <td className={`px-4 py-3 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
                   {dc.name}

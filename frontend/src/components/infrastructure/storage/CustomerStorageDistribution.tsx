@@ -34,8 +34,8 @@ interface Props {
 const CustomerStorageDistribution = ({ data, selectedSegment }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
   const [viewMode, setViewMode] = useState<'usage' | 'revenue'>('usage')
 
   const formatBytes = (bytes: number) => {
@@ -46,7 +46,7 @@ const CustomerStorageDistribution = ({ data, selectedSegment }: Props) => {
       size /= 1024
       unitIndex++
     }
-    return `${size.toFixed(2)} ${units[unitIndex]}`
+    return `${size?.toFixed(2)} ${units[unitIndex]}`
   }
 
   const formatCurrency = (amount: number) => {
@@ -76,21 +76,21 @@ const CustomerStorageDistribution = ({ data, selectedSegment }: Props) => {
     }
   }
 
-  // Filter data based on selected segment
+  // Filter data based on selected segment with null checks
   const filteredCustomers = selectedSegment === 'all'
-    ? data.topConsumers
-    : data.topConsumers.filter(c => c.segment.toLowerCase() === selectedSegment)
+    ? (data?.topConsumers || [])
+    : (data?.topConsumers || []).filter(c => c.segment?.toLowerCase() === selectedSegment)
 
   const filteredSegments = selectedSegment === 'all'
-    ? data.segmentDistribution
-    : data.segmentDistribution.filter(s => s.segment.toLowerCase() === selectedSegment)
+    ? (data?.segmentDistribution || [])
+    : (data?.segmentDistribution || []).filter(s => s.segment?.toLowerCase() === selectedSegment)
 
   // Segment Distribution Pie Chart
   const segmentChartData = {
-    labels: data.segmentDistribution.map(s => s.segment),
+    labels: (data?.segmentDistribution || [])?.map(s => s?.segment || 'Unknown'),
     datasets: [{
-      data: data.segmentDistribution.map(s => 
-        viewMode === 'usage' ? s.totalUsage : s.revenue
+      data: (data?.segmentDistribution || [])?.map(s => 
+        viewMode === 'usage' ? (s?.totalUsage || 0) : (s?.revenue || 0)
       ),
       backgroundColor: [
         '#3b82f6',
@@ -120,7 +120,7 @@ const CustomerStorageDistribution = ({ data, selectedSegment }: Props) => {
           label: (context) => {
             const value = context.parsed as number
             const total = (context.dataset.data as number[]).reduce((a, b) => a + b, 0)
-            const percentage = ((value / total) * 100).toFixed(1)
+            const percentage = ((value / total) * 100)?.toFixed(1)
             const formattedValue = viewMode === 'usage' ? formatBytes(value) : formatCurrency(value)
             return `${context.label}: ${formattedValue} (${percentage}%)`
           }
@@ -131,13 +131,13 @@ const CustomerStorageDistribution = ({ data, selectedSegment }: Props) => {
 
   // Top Customers Bar Chart
   const topCustomersChartData = {
-    labels: filteredCustomers.slice(0, 10).map(c => c.name),
+    labels: filteredCustomers.slice(0, 10)?.map(c => c?.name || 'Unknown'),
     datasets: [{
       label: viewMode === 'usage' ? t('infrastructure.storage.customerDistribution.usage') : t('infrastructure.storage.customerDistribution.revenue'),
-      data: filteredCustomers.slice(0, 10).map(c => viewMode === 'usage' ? c.usage : c.revenue),
-      backgroundColor: filteredCustomers.slice(0, 10).map(c => {
-        if (c.churnRisk === 'high') return '#ef4444'
-        if (c.churnRisk === 'medium') return '#f59e0b'
+      data: filteredCustomers.slice(0, 10)?.map(c => viewMode === 'usage' ? (c?.usage || 0) : (c?.revenue || 0)),
+      backgroundColor: filteredCustomers.slice(0, 10)?.map(c => {
+        if (c?.churnRisk === 'high') return '#ef4444'
+        if (c?.churnRisk === 'medium') return '#f59e0b'
         return '#10b981'
       }),
       borderRadius: 4
@@ -221,7 +221,7 @@ const CustomerStorageDistribution = ({ data, selectedSegment }: Props) => {
 
       {/* Segment Summary */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-        {filteredSegments.map((segment) => (
+        {filteredSegments?.map((segment) => (
           <div key={segment.segment} className={`p-3 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
             <h3 className={`text-sm font-medium mb-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
               {segment.segment}
@@ -289,7 +289,7 @@ const CustomerStorageDistribution = ({ data, selectedSegment }: Props) => {
               </tr>
             </thead>
             <tbody>
-              {filteredCustomers.slice(0, 10).map((customer) => (
+              {filteredCustomers.slice(0, 10)?.map((customer) => (
                 <tr key={customer.id} className={`border-b ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`}>
                   <td className={`px-4 py-3 font-medium ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
                     {customer.name}
@@ -324,8 +324,8 @@ const CustomerStorageDistribution = ({ data, selectedSegment }: Props) => {
           {t('infrastructure.storage.customerDistribution.quotaUtilization')}
         </h3>
         <div className="space-y-3">
-          {data.quotaUtilization.slice(0, 5).map((quota) => {
-            const customer = data.topConsumers.find(c => c.id === quota.customerId)
+          {(data?.quotaUtilization || []).slice(0, 5)?.map((quota) => {
+            const customer = (data?.topConsumers || []).find(c => c?.id === quota?.customerId)
             return (
               <div key={quota.customerId} className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
                 <div className="flex justify-between items-center mb-2">
@@ -333,24 +333,24 @@ const CustomerStorageDistribution = ({ data, selectedSegment }: Props) => {
                     {customer?.name}
                   </span>
                   <span className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-                    {formatBytes(quota.used)} / {formatBytes(quota.quota)}
+                    {formatBytes(quota?.used || 0)} / {formatBytes(quota?.quota || 0)}
                   </span>
                 </div>
                 <div className="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2">
                   <div
                     className={`h-2 rounded-full ${
-                      quota.percentage >= 90 ? 'bg-red-500' : 
-                      quota.percentage >= 70 ? 'bg-yellow-500' : 
+                      (quota?.percentage || 0) >= 90 ? 'bg-red-500' : 
+                      (quota?.percentage || 0) >= 70 ? 'bg-yellow-500' : 
                       'bg-green-500'
                     }`}
-                    style={{ width: `${quota.percentage}%` }}
+                    style={{ width: `${quota?.percentage || 0}%` }}
                   />
                 </div>
                 <div className="flex justify-between items-center mt-2">
                   <span className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                    {quota.percentage.toFixed(1)}% {t('common.utilized')}
+                    {(quota?.percentage || 0)?.toFixed(1)}% {t('common.utilized')}
                   </span>
-                  {quota.upsellOpportunity && (
+                  {quota?.upsellOpportunity && (
                     <span className="text-sm text-blue-600 dark:text-blue-400">
                       {t('infrastructure.storage.customerDistribution.upsellOpportunity')}
                     </span>

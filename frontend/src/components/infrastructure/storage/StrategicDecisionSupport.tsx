@@ -40,8 +40,8 @@ interface Props {
 const StrategicDecisionSupport = ({ data, allData }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
   const [selectedDecision, setSelectedDecision] = useState(0)
 
   const formatCurrency = (amount: number) => {
@@ -79,7 +79,7 @@ const StrategicDecisionSupport = ({ data, allData }: Props) => {
       t('infrastructure.storage.strategic.support'),
       t('infrastructure.storage.strategic.cost')
     ],
-    datasets: data.vendorScores.map((vendor, index) => ({
+    datasets: data.vendorScores?.map((vendor, index) => ({
       label: vendor.vendor,
       data: [
         vendor.performance,
@@ -268,7 +268,7 @@ const StrategicDecisionSupport = ({ data, allData }: Props) => {
         </h3>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="space-y-3">
-            {data.decisions.map((decision, index) => (
+            {data.decisions?.map((decision, index) => (
               <div
                 key={index}
                 onClick={() => setSelectedDecision(index)}
@@ -309,7 +309,7 @@ const StrategicDecisionSupport = ({ data, allData }: Props) => {
             </h4>
             {data.decisions[selectedDecision] && (
               <div className="space-y-2">
-                {data.decisions[selectedDecision].options.map((option, index) => (
+                {data.decisions[selectedDecision].options?.map((option, index) => (
                   <div
                     key={index}
                     className={`p-3 rounded-lg ${theme === 'dark' ? 'bg-gray-600' : 'bg-white'}`}
@@ -336,13 +336,13 @@ const StrategicDecisionSupport = ({ data, allData }: Props) => {
             <Radar data={vendorChartData} options={radarOptions} />
           </div>
           <div className="mt-4 space-y-2">
-            {data.vendorScores.map((vendor) => (
+            {data.vendorScores?.map((vendor) => (
               <div key={vendor.vendor} className="flex justify-between items-center">
                 <span className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
                   {vendor.vendor}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {vendor.overall.toFixed(1)}%
+                  {vendor.overall?.toFixed(1)}%
                 </span>
               </div>
             ))}
@@ -365,7 +365,7 @@ const StrategicDecisionSupport = ({ data, allData }: Props) => {
               </span>
             </p>
             <div className="space-y-1">
-              {data.profitabilityAnalysis.recommendations.map((rec, index) => (
+              {data.profitabilityAnalysis.recommendations?.map((rec, index) => (
                 <p key={index} className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
                   • {rec}
                 </p>
@@ -418,7 +418,7 @@ const StrategicDecisionSupport = ({ data, allData }: Props) => {
                 {t('infrastructure.storage.strategic.blockers')}:
               </p>
               <ul className={`text-sm space-y-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                {data.migrationReadiness.blockers.map((blocker, index) => (
+                {data.migrationReadiness.blockers?.map((blocker, index) => (
                   <li key={index}>• {blocker}</li>
                 ))}
               </ul>
@@ -435,7 +435,7 @@ const StrategicDecisionSupport = ({ data, allData }: Props) => {
             {t('infrastructure.storage.strategic.requiredCapacity')}: {formatCurrency(data.expansionAnalysis.requiredCapacity)}
           </p>
           <div className="space-y-3">
-            {data.expansionAnalysis.options.map((option, index) => (
+            {data.expansionAnalysis.options?.map((option, index) => (
               <div
                 key={index}
                 className={`p-3 rounded-lg border ${
@@ -461,7 +461,7 @@ const StrategicDecisionSupport = ({ data, allData }: Props) => {
                       {t('infrastructure.storage.strategic.pros')}:
                     </p>
                     <ul className={`${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                      {option.pros.map((pro, i) => (
+                      {option.pros?.map((pro, i) => (
                         <li key={i}>• {pro}</li>
                       ))}
                     </ul>
@@ -471,7 +471,7 @@ const StrategicDecisionSupport = ({ data, allData }: Props) => {
                       {t('infrastructure.storage.strategic.cons')}:
                     </p>
                     <ul className={`${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                      {option.cons.map((con, i) => (
+                      {option.cons?.map((con, i) => (
                         <li key={i}>• {con}</li>
                       ))}
                     </ul>
