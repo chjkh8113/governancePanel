@@ -1548,7 +1548,24 @@
         "storage": "فضای ذخیره‌سازی",
         "networking": "شبکه",
         "backup": "پشتیبان‌گیری",
-        "managed": "خدمات مدیریت شده"
+        "managed": "خدمات مدیریت شده",
+        "upperBound": "حد بالا"
+      },
+      "grid": {
+        "title": "جدول درآمد سرویس‌ها",
+        "export": "خروجی داده‌ها",
+        "search": "جستجوی سرویس‌ها...",
+        "serviceName": "نام سرویس",
+        "currentMonth": "ماه جاری",
+        "previousMonth": "ماه قبل",
+        "change": "تغییر",
+        "changePercent": "تغییر %",
+        "trend": "روند",
+        "customers": "مشتریان",
+        "showing": "نمایش",
+        "of": "از",
+        "previous": "قبلی",
+        "next": "بعدی"
       },
       "revenueGrid": {
         "title": "عملکرد درآمد سرویس‌ها",
@@ -1584,7 +1601,13 @@
         "donutView": "نمای دونات",
         "totalRevenue": "کل درآمد",
         "topContributor": "بیشترین سهم",
-        "details": "جزئیات سهم"
+        "details": "جزئیات سهم",
+        "topPerformers": "برترین‌ها",
+        "services": "سرویس‌ها",
+        "avgGrowth": "میانگین رشد",
+        "revenue": "درآمد",
+        "share": "سهم",
+        "growth": "رشد"
       },
       "matrix": {
         "title": "ماتریس رشد سرویس‌ها",

@@ -1516,7 +1516,24 @@
       "storage": "Storage",
       "networking": "Networking",
       "backup": "Backup",
-      "managed": "Managed Services"
+      "managed": "Managed Services",
+      "upperBound": "Upper Bound"
+    },
+    "grid": {
+      "title": "Service Revenue Grid",
+      "export": "Export Data",
+      "search": "Search services...",
+      "serviceName": "Service Name",
+      "currentMonth": "Current Month",
+      "previousMonth": "Previous Month",
+      "change": "Change",
+      "changePercent": "Change %",
+      "trend": "Trend",
+      "customers": "Customers",
+      "showing": "Showing",
+      "of": "of",
+      "previous": "Previous",
+      "next": "Next"
     },
     "revenueGrid": {
       "title": "Service Revenue Performance",
@@ -1552,7 +1569,13 @@
       "donutView": "Donut View",
       "totalRevenue": "Total Revenue",
       "topContributor": "Top Contributor",
-      "details": "Contribution Details"
+      "details": "Contribution Details",
+      "topPerformers": "Top Performers",
+      "services": "Services",
+      "avgGrowth": "Avg. Growth",
+      "revenue": "Revenue",
+      "share": "Share",
+      "growth": "Growth"
     },
     "matrix": {
       "title": "Service Growth Matrix",
