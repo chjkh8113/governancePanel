@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useTheme } from '../../../hooks/useTheme'
 import { useLanguage } from '../../../hooks/useLanguage'
 import { Server, PerformanceMetrics, generatePerformanceHistory } from '../../../data/mockServerData'
-import { Line, Bar, Doughnut } from 'react-chartjs-2'
+import { Line, Bar } from 'react-chartjs-2'
 import {
   Chart as ChartJS,
   CategoryScale,

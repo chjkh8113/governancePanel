@@ -1021,7 +1021,22 @@ function getCurrentResourceUsage(server: Server, resource: CapacityProjection['r
 function calculateSaturationDate(currentUsage: number, growthRate: number): string {
   if (currentUsage >= 90) return new Date().toISOString()
   
+  // If growth rate is 0 or negative, or currentUsage is 0, return a far future date
+  if (growthRate <= 0 || currentUsage <= 0) {
+    const farFuture = new Date()
+    farFuture.setFullYear(farFuture.getFullYear() + 10)
+    return farFuture.toISOString()
+  }
+  
   const monthsToSaturation = Math.log(90 / currentUsage) / Math.log(1 + growthRate / 100)
+  
+  // Check for invalid calculation result
+  if (!isFinite(monthsToSaturation) || monthsToSaturation < 0) {
+    const farFuture = new Date()
+    farFuture.setFullYear(farFuture.getFullYear() + 10)
+    return farFuture.toISOString()
+  }
+  
   const saturationDate = new Date()
   saturationDate.setMonth(saturationDate.getMonth() + Math.floor(monthsToSaturation))
   
