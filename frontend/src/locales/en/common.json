@@ -19,6 +19,23 @@
     "auto-off": "Auto OFF",
     "advanced-filters": "Advanced Filters"
   },
+  "header": {
+    "toggle-sidebar": "Toggle Sidebar",
+    "go-to-home": "Go to Home",
+    "app-name": "Governance Panel",
+    "notifications": "Notifications",
+    "user-settings": "User Settings",
+    "admin": "Admin"
+  },
+  "language": {
+    "switch-language": "Switch Language"
+  },
+  "theme": {
+    "switch-to-light": "Switch to Light Theme"
+  },
+  "status": {
+    "checking": "Checking..."
+  },
   "filters": "Filters",
   "refresh": "Refresh",
   "export": "Export",
@@ -133,6 +150,120 @@
     "english": "English",
     "persian": "Persian",
     "switch-language": "Switch Language"
+  },
+  "taskLocationsMap": {
+    "title": "Task Locations Map",
+    "subtitle": "Global Task Distribution",
+    "description": "Monitor task distribution across different locations",
+    "active": "Active",
+    "maintenance": "Maintenance",
+    "serverFarmA": "Server Farm A",
+    "cloudRegionB": "Cloud Region B",
+    "dataCenterC": "Data Center C",
+    "edgeNodeD": "Edge Node D",
+    "newYork": "New York",
+    "california": "California",
+    "london": "London",
+    "tokyo": "Tokyo",
+    "tasks": "tasks"
+  },
+  "needsActionList": {
+    "title": "Items Needing Action",
+    "tasks": {
+      "serverMaintenance": "Server Maintenance Required",
+      "updateBilling": "Update Billing Information",
+      "reviewCompliance": "Review Compliance Report",
+      "resolveTicket": "Resolve Support Ticket"
+    },
+    "priority": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "dueToday": "Due Today",
+    "dueTomorrow": "Due Tomorrow",
+    "dueIn": "Due in",
+    "days": "days",
+    "viewAll": "View All"
+  },
+  "tasksOverview": {
+    "title": "Tasks Overview",
+    "completed": "Completed",
+    "completedDesc": "tasks completed this week",
+    "in_progress": "In Progress",
+    "in_progressDesc": "tasks currently active",
+    "upcoming": "Upcoming",
+    "upcomingDesc": "tasks scheduled",
+    "viewDetails": "View Details"
+  },
+  "employeeEntryChart": {
+    "title": "Employee Performance",
+    "subtitle": "Team productivity metrics",
+    "statistics": {
+      "totalTickets": "Total Tickets",
+      "totalTasks": "Total Tasks",
+      "avgResolutionTime": "Avg Resolution Time",
+      "hours": "hours"
+    },
+    "ticketsResolved": "tickets resolved",
+    "tasksCompleted": "tasks completed",
+    "months": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Aug",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dec"
+    }
+  },
+  "employeesList": {
+    "title": "Team Members",
+    "online": "Online",
+    "employees": {
+      "johnSmith": "John Smith",
+      "sarahJohnson": "Sarah Johnson",
+      "mikeChen": "Mike Chen",
+      "emmaWilson": "Emma Wilson"
+    },
+    "roles": {
+      "systemAdmin": "System Admin",
+      "supportLead": "Support Lead",
+      "securityAnalyst": "Security Analyst",
+      "networkEngineer": "Network Engineer"
+    },
+    "departments": {
+      "itOperations": "IT Operations",
+      "support": "Support",
+      "security": "Security",
+      "infrastructure": "Infrastructure"
+    },
+    "lastActivity": {
+      "minAgo": "min ago",
+      "online": "Online now"
+    }
+  },
+  "extendedContentArea": {
+    "title": "Recent Updates",
+    "security": "Security",
+    "performance": "Performance",
+    "documentation": "Documentation",
+    "updated": "Updated",
+    "hours": "hours",
+    "days": "days",
+    "ago": "ago",
+    "securityPatch": "Security Patch Applied",
+    "securityPatchDesc": "Latest security updates have been successfully deployed",
+    "performanceReport": "Performance Report Available",
+    "performanceReportDesc": "Monthly system performance analysis is ready",
+    "apiDocs": "API Documentation Updated",
+    "apiDocsDesc": "New endpoints and examples added to developer documentation",
+    "viewDetails": "View Details"
   },
   "theme": {
     "light": "Light",
