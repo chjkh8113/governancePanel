@@ -14,7 +14,7 @@ import type { PaymentFlow } from '../../services/mockPaymentsData';
 
 interface PaymentFlowAnalyticsProps {
   data: PaymentFlow[];
-  filters: any;
+  filters: Record<string, unknown>;
 }
 
 const PaymentFlowAnalytics: React.FC<PaymentFlowAnalyticsProps> = ({ data }) => {

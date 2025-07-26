@@ -27,7 +27,7 @@ ChartJS.register(
 
 interface ExpenseOverviewProps {
   data: ExpenseData;
-  filters: any;
+  filters: Record<string, unknown>;
 }
 
 const ExpenseOverview: React.FC<ExpenseOverviewProps> = ({ data }) => {

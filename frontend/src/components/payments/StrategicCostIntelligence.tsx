@@ -35,7 +35,7 @@ ChartJS.register(
 
 interface StrategicCostIntelligenceProps {
   data: StrategicInsight[];
-  filters: any;
+  filters: Record<string, unknown>;
 }
 
 const StrategicCostIntelligence: React.FC<StrategicCostIntelligenceProps> = ({ data }) => {

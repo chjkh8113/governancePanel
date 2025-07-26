@@ -341,7 +341,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
             </label>
             <select
               value={selectedMetric}
-              onChange={(e) => setSelectedMetric(e.target.value as any)}
+              onChange={(e) => setSelectedMetric(e.target.value as string)}
               className={`w-full px-4 py-2 rounded-lg border ${
                 theme === 'dark' 
                   ? 'bg-gray-700 border-gray-600 text-white' 

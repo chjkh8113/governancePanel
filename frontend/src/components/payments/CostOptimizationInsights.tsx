@@ -16,7 +16,7 @@ import type { CostOptimization } from '../../services/mockPaymentsData';
 
 interface CostOptimizationInsightsProps {
   data: CostOptimization[];
-  filters: any;
+  filters: Record<string, unknown>;
 }
 
 const CostOptimizationInsights: React.FC<CostOptimizationInsightsProps> = ({ data }) => {

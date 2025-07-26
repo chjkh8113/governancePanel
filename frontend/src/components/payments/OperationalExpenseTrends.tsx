@@ -13,7 +13,7 @@ import type { ExpenseTrend } from '../../services/mockPaymentsData';
 
 interface OperationalExpenseTrendsProps {
   data: ExpenseTrend[];
-  filters: any;
+  filters: Record<string, unknown>;
 }
 
 const OperationalExpenseTrends: React.FC<OperationalExpenseTrendsProps> = ({ data }) => {

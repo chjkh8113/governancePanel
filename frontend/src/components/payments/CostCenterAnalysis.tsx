@@ -23,7 +23,7 @@ ChartJS.register(
 
 interface CostCenterAnalysisProps {
   data: CostCenter[];
-  filters: any;
+  filters: Record<string, unknown>;
 }
 
 const CostCenterAnalysis: React.FC<CostCenterAnalysisProps> = ({ data }) => {

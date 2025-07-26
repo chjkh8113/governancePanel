@@ -16,7 +16,7 @@ import type { ControlPanelItem } from '../../services/mockPaymentsData';
 
 interface FinancialControlPanelProps {
   data: ControlPanelItem[];
-  filters: any;
+  filters: Record<string, unknown>;
 }
 
 const FinancialControlPanel: React.FC<FinancialControlPanelProps> = ({ data }) => {

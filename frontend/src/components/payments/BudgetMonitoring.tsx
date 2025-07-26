@@ -33,7 +33,7 @@ ChartJS.register(
 
 interface BudgetMonitoringProps {
   data: Budget[];
-  filters: any;
+  filters: Record<string, unknown>;
 }
 
 const BudgetMonitoring: React.FC<BudgetMonitoringProps> = ({ data }) => {

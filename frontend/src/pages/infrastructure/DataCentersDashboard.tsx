@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLanguage } from '../../hooks/useLanguage'
+// import { useLanguage } from '../../hooks/useLanguage'
 import { useTheme } from '../../hooks/useTheme'
 import DataCenterOverview from '../../components/infrastructure/DataCenterOverview'
 import InfrastructureCapacity from '../../components/infrastructure/InfrastructureCapacity'
