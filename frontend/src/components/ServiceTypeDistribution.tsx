@@ -158,7 +158,7 @@ const ServiceTypeDistribution = ({ serviceTypes, isLoading }: ServiceTypeDistrib
               {/* Resource Consumption */}
               <div className="flex items-center gap-1">
                 <Cpu className="text-gray-400" size={12} />
-                <span className="text-gray-600">
+                <span className="text-text-secondary">
                   {type.resourceConsumption}% {t('services.distribution.resources')}
                 </span>
               </div>
