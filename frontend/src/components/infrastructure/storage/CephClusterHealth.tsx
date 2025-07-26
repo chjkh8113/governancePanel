@@ -42,6 +42,20 @@ const CephClusterHealth = ({ data }: Props) => {
   const isRTL = currentLanguage === 'fa'
   const [performanceView, setPerformanceView] = useState<'iops' | 'throughput' | 'latency'>('iops')
 
+  // Guard against undefined data
+  if (!data || !data.performance) {
+    return (
+      <div className={`p-6 rounded-lg shadow-lg ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
+        <h2 className={`text-xl font-bold mb-6 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+          {t('infrastructure.storage.cephHealth.title')}
+        </h2>
+        <p className={`text-center ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+          {t('common.noData')}
+        </p>
+      </div>
+    )
+  }
+
   const formatBytes = (bytes: number) => {
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']
     let size = bytes

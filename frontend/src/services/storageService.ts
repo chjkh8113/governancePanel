@@ -251,6 +251,7 @@ export interface ComplianceData {
     region: string
     dataPercentage: number
     compliance: boolean
+    regulations: string[]
   }[]
   securityIncidents: {
     type: string
@@ -752,12 +753,14 @@ export function getStorageData(_filters: StorageFilters): StorageData {
         {
           region: 'Tehran',
           dataPercentage: 60,
-          compliance: true
+          compliance: true,
+          regulations: ['GDPR', 'Local Data Protection']
         },
         {
           region: 'Isfahan',
           dataPercentage: 40,
-          compliance: true
+          compliance: true,
+          regulations: ['GDPR', 'ISO 27001']
         }
       ],
       securityIncidents: [

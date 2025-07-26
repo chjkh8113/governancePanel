@@ -2925,11 +2925,13 @@
       "title": "Storage Dashboard",
       "description": "Comprehensive storage infrastructure management and analytics",
       "filters": {
+        "title": "Filters",
         "datacenter": "Datacenter",
         "startDate": "Start Date",
         "endDate": "End Date",
         "storageTier": "Storage Tier",
-        "customerSegment": "Customer Segment"
+        "customerSegment": "Customer Segment",
+        "refreshInterval": "Refresh Interval"
       },
       "datacenters": {
         "dc1": "Primary DC - Tehran",

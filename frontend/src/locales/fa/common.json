@@ -2958,11 +2958,13 @@
       "title": "داشبورد ذخیره‌سازی",
       "description": "مدیریت و تحلیل جامع زیرساخت ذخیره‌سازی",
       "filters": {
+        "title": "فیلترها",
         "datacenter": "مرکز داده",
         "startDate": "تاریخ شروع",
         "endDate": "تاریخ پایان",
         "storageTier": "سطح ذخیره‌سازی",
-        "customerSegment": "بخش مشتری"
+        "customerSegment": "بخش مشتری",
+        "refreshInterval": "بازه بروزرسانی"
       },
       "datacenters": {
         "dc1": "مرکز اصلی - تهران",

@@ -38,6 +38,20 @@ const StorageCapacityDashboard = ({ data, refreshInterval }: Props) => {
   const isRTL = currentLanguage === 'fa'
   const [lastUpdate, setLastUpdate] = useState(new Date())
 
+  // Guard against undefined data
+  if (!data) {
+    return (
+      <div className={`p-6 rounded-lg shadow-lg ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
+        <h2 className={`text-xl font-bold mb-6 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+          {t('infrastructure.storage.capacityDashboard.title')}
+        </h2>
+        <p className={`text-center ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+          {t('common.noData')}
+        </p>
+      </div>
+    )
+  }
+
   useEffect(() => {
     const interval = setInterval(() => {
       setLastUpdate(new Date())
