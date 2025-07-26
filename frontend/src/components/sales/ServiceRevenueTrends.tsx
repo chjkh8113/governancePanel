@@ -63,7 +63,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
       const today = new Date()
       const isForecast = dataDate > today
       return (
-        <div className="bg-white p-4 rounded-lg shadow-lg border border-border-primary">
+        <div className="bg-bg-primary p-4 rounded-lg shadow-lg border border-border-primary">
           <p className="text-sm font-semibold text-text-primary mb-2">
             {label} {isForecast && `(${t('sales.trends.forecast')})`}
           </p>
@@ -101,7 +101,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
           <div className="h-6 bg-bg-tertiary rounded w-1/2 mb-6"></div>
           <div className="h-96 bg-bg-tertiary rounded"></div>
@@ -170,10 +170,10 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
   }).sort((a, b) => b.growth - a.growth)
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
-          <TrendingUp className="text-blue-600" size={20} />
+          <TrendingUp className="text-interactive-primary" size={20} />
           {t('sales.trends.title')}
         </h2>
         
@@ -186,7 +186,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
                 onClick={() => setTimeRange(range)}
                 className={`px-3 py-1 text-sm rounded transition-colors ${
                   timeRange === range 
-                    ? 'bg-white text-text-primary shadow-sm' 
+                    ? 'bg-bg-primary text-text-primary shadow-sm' 
                     : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
@@ -199,7 +199,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
           <select
             value={selectedService}
             onChange={(e) => setSelectedService(e.target.value)}
-            className="px-3 py-1.5 text-sm border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-3 py-1.5 text-sm border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-primary"
           >
             <option value="all">{t('sales.trends.allServices')}</option>
             {services.map(service => (
@@ -214,7 +214,7 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
             onClick={() => setShowForecast(!showForecast)}
             className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
               showForecast 
-                ? 'bg-blue-600 text-white' 
+                ? 'bg-interactive-primary text-white' 
                 : 'bg-bg-tertiary text-text-secondary hover:bg-bg-tertiary'
             }`}
           >
@@ -235,12 +235,12 @@ const ServiceRevenueTrends = ({ trendData, forecastData, isLoading }: ServiceRev
         </div>
         
         {showForecast && (
-          <div className="bg-blue-50 rounded-lg p-3">
+          <div className="bg-interactive-primary/10 rounded-lg p-3">
             <p className="text-xs text-text-secondary">{t('sales.trends.projectedRevenue')}</p>
-            <p className="text-lg font-semibold text-blue-600">
+            <p className="text-lg font-semibold text-interactive-primary">
               {formatCurrency(forecastData[forecastData.length - 1].total)}
             </p>
-            <p className="text-xs text-blue-600">
+            <p className="text-xs text-interactive-primary">
               {t('sales.trends.in30Days')}
             </p>
           </div>

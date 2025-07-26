@@ -49,7 +49,7 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (
-        <div className="bg-white p-4 rounded-lg shadow-lg border border-border-primary">
+        <div className="bg-bg-primary p-4 rounded-lg shadow-lg border border-border-primary">
           <p className="text-sm font-semibold text-text-primary mb-2">{label}</p>
           <div className="space-y-2">
             <div className="flex justify-between items-center gap-4">
@@ -79,7 +79,7 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
               </div>
               <div className="flex justify-between items-center gap-4">
                 <span className="text-sm text-text-secondary">{t('sales.comparison.contribution')}:</span>
-                <span className="text-sm font-medium text-blue-600">
+                <span className="text-sm font-medium text-interactive-primary">
                   {Math.abs(data.contribution).toFixed(1)}%
                 </span>
               </div>
@@ -100,7 +100,7 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
           <div className="h-6 bg-bg-tertiary rounded w-1/2 mb-6"></div>
           <div className="h-80 bg-bg-tertiary rounded"></div>
@@ -132,10 +132,10 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
   const significantChanges = data.filter(item => Math.abs(item.variancePercentage) > 10)
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
-          <BarChart3 className="text-blue-600 flex-shrink-0" size={20} />
+          <BarChart3 className="text-interactive-primary flex-shrink-0" size={20} />
           <span className="truncate">{t('sales.comparison.title')}</span>
         </h2>
         
@@ -144,7 +144,7 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
             onClick={() => setViewMode('absolute')}
             className={`px-3 py-2 text-sm rounded min-h-[44px] flex items-center justify-center transition-colors ${
               viewMode === 'absolute' 
-                ? 'bg-blue-600 text-white' 
+                ? 'bg-interactive-primary text-white' 
                 : 'bg-bg-tertiary text-text-secondary hover:bg-bg-secondary'
             }`}
           >
@@ -155,7 +155,7 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
             onClick={() => setViewMode('percentage')}
             className={`px-3 py-2 text-sm rounded min-h-[44px] flex items-center justify-center transition-colors ${
               viewMode === 'percentage' 
-                ? 'bg-blue-600 text-white' 
+                ? 'bg-interactive-primary text-white' 
                 : 'bg-bg-tertiary text-text-secondary hover:bg-bg-secondary'
             }`}
           >
@@ -299,13 +299,13 @@ const MonthlyRevenueComparison = ({ data, isLoading }: MonthlyRevenueComparisonP
 
       {/* Drill-down Modal Placeholder */}
       {showDrillDown && selectedCategory && (
-        <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-blue-50 rounded-lg border border-blue-200">
-          <p className="text-xs sm:text-sm text-blue-900 break-words">
+        <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-interactive-primary/10 rounded-lg border border-interactive-primary/20">
+          <p className="text-xs sm:text-sm text-interactive-primary break-words">
             {t('sales.comparison.drillDown')}: {selectedCategory}
           </p>
           <button 
             onClick={() => setShowDrillDown(false)}
-            className="mt-2 text-xs text-blue-600 hover:text-blue-800 min-h-[44px] py-2 px-3 -mx-3 -my-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="mt-2 text-xs text-interactive-primary hover:text-interactive-hover min-h-[44px] py-2 px-3 -mx-3 -my-2 rounded focus:outline-none focus:ring-2 focus:ring-interactive-primary"
           >
             {t('sales.comparison.close')}
           </button>

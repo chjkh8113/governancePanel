@@ -69,17 +69,19 @@ const SalesDashboard = () => {
           
           <button 
             onClick={() => setShowFilters(!showFilters)}
-            className={`p-2 transition-colors rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center ${
+            className={`p-3 transition-colors rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center ${
               showFilters ? 'text-interactive-primary bg-bg-accent' : 'text-text-secondary hover:text-text-primary hover:bg-bg-secondary'
             }`}
             aria-label={showFilters ? 'Hide filters' : 'Show filters'}
+            title={showFilters ? 'Hide filters' : 'Show filters'}
           >
             <Filter size={20} />
           </button>
 
           <button 
-            className="p-2 text-text-secondary hover:text-text-primary hover:bg-bg-secondary rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center"
+            className="p-3 text-text-secondary hover:text-text-primary hover:bg-bg-secondary rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors"
             aria-label="Download data"
+            title="Download data"
           >
             <Download size={20} />
           </button>
@@ -167,13 +169,13 @@ const SalesDashboard = () => {
                 growthRate: 'all',
                 dateRange: 'last30days'
               })}
-              className="px-4 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors min-h-[44px] flex items-center justify-center"
+              className="px-4 py-2 text-sm text-text-secondary hover:text-text-primary hover:bg-bg-secondary rounded-lg transition-colors min-h-[44px] flex items-center justify-center border border-border-secondary"
             >
               {t('sales.filters.clearAll')}
             </button>
             <button
               onClick={() => console.log('Applying filters:', filters)}
-              className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors min-h-[44px] flex items-center justify-center"
+              className="px-4 py-2 text-sm bg-interactive-primary text-white rounded-lg hover:bg-interactive-hover transition-colors min-h-[44px] flex items-center justify-center"
             >
               {t('sales.filters.apply')}
             </button>
@@ -184,8 +186,30 @@ const SalesDashboard = () => {
       {/* Main Content */}
       <div className="space-y-4 sm:space-y-6">
         {isLoading ? (
-          <div className="flex items-center justify-center h-32 sm:h-64">
-            <div className="animate-spin rounded-full h-8 w-8 sm:h-12 sm:w-12 border-b-2 border-blue-600"></div>
+          <div className="space-y-4 sm:space-y-6">
+            {/* Service Revenue Grid Skeleton */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="animate-pulse">
+                  <div className="bg-bg-secondary rounded-lg p-4 h-32">
+                    <div className="h-4 bg-border-secondary rounded w-3/4 mb-2" />
+                    <div className="h-6 bg-border-secondary rounded w-1/2 mb-2" />
+                    <div className="h-3 bg-border-secondary rounded w-full" />
+                  </div>
+                </div>
+              ))}
+            </div>
+            {/* Charts Skeleton */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {[1, 2].map((i) => (
+                <div key={i} className="animate-pulse">
+                  <div className="bg-bg-secondary rounded-lg p-6 h-80">
+                    <div className="h-6 bg-border-secondary rounded w-1/3 mb-4" />
+                    <div className="h-full bg-border-primary rounded" />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         ) : (
           <>

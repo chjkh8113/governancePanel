@@ -45,7 +45,7 @@ const RevenueQualityMetrics = ({ metrics, isLoading }: RevenueQualityMetricsProp
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
           <div className="h-6 bg-bg-tertiary rounded w-1/2 mb-6"></div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -64,9 +64,9 @@ const RevenueQualityMetrics = ({ metrics, isLoading }: RevenueQualityMetricsProp
       value: formatCurrency(metrics.revenuePerService),
       icon: DollarSign,
       color: 'blue',
-      bgColor: 'bg-blue-50',
-      textColor: 'text-blue-600',
-      borderColor: 'border-blue-200',
+      bgColor: 'bg-interactive-primary/5',
+      textColor: 'text-interactive-primary',
+      borderColor: 'border-interactive-primary/20',
       description: t('sales.quality.revenuePerServiceDesc')
     },
     {
@@ -74,9 +74,9 @@ const RevenueQualityMetrics = ({ metrics, isLoading }: RevenueQualityMetricsProp
       value: formatPercentage(metrics.grossMargin),
       icon: Percent,
       color: 'green',
-      bgColor: 'bg-green-50',
-      textColor: 'text-green-600',
-      borderColor: 'border-green-200',
+      bgColor: 'bg-status-success/5',
+      textColor: 'text-status-success',
+      borderColor: 'border-status-success/20',
       description: t('sales.quality.grossMarginDesc'),
       isGood: metrics.grossMargin > 40
     },
@@ -179,10 +179,10 @@ const RevenueQualityMetrics = ({ metrics, isLoading }: RevenueQualityMetricsProp
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
-          <ShieldCheck className="text-blue-600" size={20} />
+          <ShieldCheck className="text-interactive-primary" size={20} />
           {t('sales.quality.title')}
         </h2>
         
@@ -337,13 +337,13 @@ const RevenueQualityMetrics = ({ metrics, isLoading }: RevenueQualityMetricsProp
           
           {/* Upsell Opportunity */}
           {metrics.upsellOpportunities > 200000 && (
-            <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg">
-              <Target className="text-blue-600 mt-0.5" size={16} />
+            <div className="flex items-start gap-3 p-3 bg-interactive-primary/10 rounded-lg">
+              <Target className="text-interactive-primary mt-0.5" size={16} />
               <div>
-                <p className="text-sm font-medium text-blue-900">
+                <p className="text-sm font-medium text-interactive-primary">
                   {t('sales.quality.significantUpsell')}
                 </p>
-                <p className="text-xs text-blue-700 mt-1">
+                <p className="text-xs text-interactive-primary mt-1">
                   {t('sales.quality.upsellPotential', { 
                     amount: formatCurrency(metrics.upsellOpportunities)
                   })}
