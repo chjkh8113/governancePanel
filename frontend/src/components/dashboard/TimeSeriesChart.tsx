@@ -2,6 +2,7 @@ import React from 'react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
+import { formatIranianRial } from '../../utils/currencyFormatter'
 
 interface Metric {
   key: string
@@ -38,7 +39,7 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
   const formatValue = (value: number, unit: string) => {
     switch (unit) {
       case 'currency':
-        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact' }).format(value)
+        return formatIranianRial(value, 'compact', isRTL ? 'fa-IR' : 'en-US')
       case 'percentage':
         return `${value.toFixed(1)}%`
       default:

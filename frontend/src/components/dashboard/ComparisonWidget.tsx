@@ -1,6 +1,8 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { TrendingUp, TrendingDown } from 'lucide-react'
+import { formatIranianRial } from '../../utils/currencyFormatter'
+import { useLanguage } from '../../hooks/useLanguage'
 
 interface ComparisonData {
   period: {
@@ -24,11 +26,12 @@ interface ComparisonWidgetProps {
 
 const ComparisonWidget: React.FC<ComparisonWidgetProps> = ({ data }) => {
   const { i18n, t } = useTranslation()
+  const { isRTL } = useLanguage()
 
   const formatValue = (value: number, unit: string): string => {
     switch (unit) {
       case 'currency':
-        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact' }).format(value)
+        return formatIranianRial(value, 'compact', isRTL ? 'fa-IR' : 'en-US')
       case 'percentage':
         return `${value.toFixed(1)}%`
       case 'milliseconds':

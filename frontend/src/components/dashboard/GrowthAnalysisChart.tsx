@@ -1,6 +1,8 @@
 import React from 'react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { useTranslation } from 'react-i18next'
+import { formatIranianRial } from '../../utils/currencyFormatter'
+import { useLanguage } from '../../hooks/useLanguage'
 
 interface GrowthComponent {
   name: { en: string; fa: string }
@@ -19,6 +21,7 @@ interface GrowthAnalysisChartProps {
 
 const GrowthAnalysisChart: React.FC<GrowthAnalysisChartProps> = ({ data }) => {
   const { i18n, t } = useTranslation()
+  const { isRTL } = useLanguage()
   
   // Create waterfall data
   const chartData = [
@@ -34,11 +37,7 @@ const GrowthAnalysisChart: React.FC<GrowthAnalysisChartProps> = ({ data }) => {
   ]
 
   const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('en-US', { 
-      style: 'currency', 
-      currency: 'USD', 
-      notation: 'compact' 
-    }).format(Math.abs(value))
+    return formatIranianRial(Math.abs(value), 'compact', isRTL ? 'fa-IR' : 'en-US')
   }
 
   return (

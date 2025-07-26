@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
 import { approximateJalaliDate, getBusinessPeriod } from '../../utils/jalaliCalendar'
+import { formatIranianRial } from '../../utils/currencyFormatter'
 
 interface HeatmapData {
   date: string
@@ -50,7 +51,7 @@ const TrendHeatmap: React.FC<TrendHeatmapProps> = ({ data, metricOptions }) => {
   const formatValue = (value: number, metric: string): string => {
     switch (metric) {
       case 'revenue':
-        return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', { style: 'currency', currency: 'USD', notation: 'compact' }).format(value)
+        return formatIranianRial(value, 'compact', isRTL ? 'fa-IR' : 'en-US')
       case 'customerActivity':
         return value.toLocaleString()
       case 'serviceProvisioning':
