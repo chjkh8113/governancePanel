@@ -18,7 +18,7 @@ interface VendorManagementProps {
 
 const VendorManagement: React.FC<VendorManagementProps> = ({ data }) => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.currentLanguage === 'fa';
+  const isRTL = i18n.language === 'fa';
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'name' | 'amount' | 'risk'>('amount');

@@ -19,7 +19,7 @@ interface PaymentFlowAnalyticsProps {
 
 const PaymentFlowAnalytics: React.FC<PaymentFlowAnalyticsProps> = ({ data }) => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.currentLanguage === 'fa';
+  const isRTL = i18n.language === 'fa';
   const [viewMode, setViewMode] = useState<'daily' | 'weekly' | 'monthly'>('daily');
   // const [selectedMethod, setSelectedMethod] = useState<'all' | 'bankTransfer' | 'creditCard' | 'automated' | 'manual'>('all');
 

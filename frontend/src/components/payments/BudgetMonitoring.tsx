@@ -38,7 +38,7 @@ interface BudgetMonitoringProps {
 
 const BudgetMonitoring: React.FC<BudgetMonitoringProps> = ({ data }) => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.currentLanguage === 'fa';
+  const isRTL = i18n.language === 'fa';
   const [selectedType, setSelectedType] = useState<'all' | 'department' | 'category' | 'project'>('all');
   const [showOnlyAlerts, setShowOnlyAlerts] = useState(false);
 

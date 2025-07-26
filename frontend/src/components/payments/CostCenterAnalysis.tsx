@@ -28,7 +28,7 @@ interface CostCenterAnalysisProps {
 
 const CostCenterAnalysis: React.FC<CostCenterAnalysisProps> = ({ data }) => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.currentLanguage === 'fa';
+  const isRTL = i18n.language === 'fa';
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {
