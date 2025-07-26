@@ -3029,7 +3029,8 @@
           "high": "High"
         },
         "quotaUtilization": "Quota Utilization",
-        "upsellOpportunity": "Upsell Opportunity"
+        "upsellOpportunity": "Upsell Opportunity",
+        "customers": "customers"
       },
       "cephHealth": {
         "title": "Ceph Cluster Health & Performance Metrics",
@@ -3050,7 +3051,8 @@
         "temperature": "Temperature",
         "reallocatedSectors": "Reallocated Sectors",
         "bottlenecks": "Performance Bottlenecks",
-        "recommendation": "Recommendation"
+        "recommendation": "Recommendation",
+        "days": "days"
       },
       "efficiency": {
         "title": "Storage Efficiency & Optimization Dashboard",

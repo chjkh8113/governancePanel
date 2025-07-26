@@ -293,67 +293,87 @@ export interface MarketPositionData {
 
 export interface BudgetData {
   capex: {
-    allocated: number
+    budget: number
     spent: number
+    remaining: number
+    variance: number
     projected: number
     breakdown: { category: string; amount: number }[]
   }
   opex: {
-    monthly: number
-    annual: number
-    trend: number[]
+    budget: number
+    spent: number
+    remaining: number
+    variance: number
     breakdown: { category: string; amount: number }[]
   }
   expansionScenarios: {
     scenario: string
+    name: string
     cost: number
     capacity: number
+    additionalCapacity: number
     timeline: string
     roi: number
+    paybackPeriod: number
   }[]
   disruptionImpact: {
     technology: string
     impact: number
     timeline: string
     mitigation: string
+    potentialRevenueLoss: number
+    affectedCustomers: number
+    estimatedDowntime: number
   }
   investmentRecommendations: {
     priority: string
+    category: string
     investment: string
     amount: number
     expectedReturn: number
+    justification: string
   }[]
 }
 
 export interface StrategicData {
   vendorScores: {
     vendor: string
-    score: number
-    strengths: string[]
-    weaknesses: string[]
+    performance: number
+    reliability: number
+    support: number
+    cost: number
+    overall: number
   }[]
   migrationReadiness: {
-    currentScore: number
-    requiredScore: number
-    gaps: string[]
+    readinessScore: number
+    currentVersion: string
+    targetVersion: string
     timeline: string
+    blockers: string[]
   }
   expansionAnalysis: {
-    market: string
-    opportunity: number
-    investment: number
-    timeline: string
-  }[]
+    requiredCapacity: number
+    options: {
+      location: string
+      cost: number
+      timeline: string
+      pros: string[]
+      cons: string[]
+    }[]
+  }
   profitabilityAnalysis: {
-    tier: string
-    profitability: number
+    currentMargin: number
+    projectedMargin: number
+    breakEvenPoint: number
     recommendations: string[]
-  }[]
+  }
   decisions: {
-    decision: string
+    title: string
     impact: string
-    timeline: string
-    stakeholders: string[]
+    deadline: string
+    priority: string
+    options: string[]
   }[]
 }
 
@@ -806,8 +826,10 @@ export function getStorageData(_filters: StorageFilters): StorageData {
     },
     budget: {
       capex: {
-        allocated: 5000000,
+        budget: 5000000,
         spent: 3500000,
+        remaining: 1500000,
+        variance: -30,
         projected: 4800000,
         breakdown: [
           { category: 'Hardware', amount: 3000000 },
@@ -816,9 +838,10 @@ export function getStorageData(_filters: StorageFilters): StorageData {
         ]
       },
       opex: {
-        monthly: 200000,
-        annual: 2400000,
-        trend: [180000, 185000, 190000, 195000, 200000],
+        budget: 2400000,
+        spent: 2000000,
+        remaining: 400000,
+        variance: -16.7,
         breakdown: [
           { category: 'Power', amount: 800000 },
           { category: 'Cooling', amount: 600000 },
@@ -828,63 +851,126 @@ export function getStorageData(_filters: StorageFilters): StorageData {
       expansionScenarios: [
         {
           scenario: 'Aggressive Growth',
+          name: 'Aggressive Growth',
           cost: 10000000,
           capacity: 10000000,
+          additionalCapacity: 10000000,
           timeline: '12 months',
-          roi: 25
+          roi: 25,
+          paybackPeriod: 18
         }
       ],
       disruptionImpact: {
         technology: 'Quantum Storage',
         impact: 30,
         timeline: '5 years',
-        mitigation: 'Gradual adoption strategy'
+        mitigation: 'Gradual adoption strategy',
+        potentialRevenueLoss: 500000,
+        affectedCustomers: 120,
+        estimatedDowntime: 4
       },
       investmentRecommendations: [
         {
-          priority: 'High',
+          priority: 'high',
+          category: 'NVMe Upgrade',
           investment: 'NVMe Upgrade',
           amount: 2000000,
-          expectedReturn: 35
+          expectedReturn: 35,
+          justification: 'Improve storage performance and reduce latency for critical workloads'
         }
       ]
     },
     strategic: {
       vendorScores: [
         {
-          vendor: 'Vendor A',
-          score: 85,
-          strengths: ['Reliability', 'Support'],
-          weaknesses: ['Cost', 'Innovation']
+          vendor: 'Current Provider',
+          performance: 85,
+          reliability: 90,
+          support: 80,
+          cost: 70,
+          overall: 81.25
+        },
+        {
+          vendor: 'Market Leader',
+          performance: 95,
+          reliability: 95,
+          support: 90,
+          cost: 60,
+          overall: 85
+        },
+        {
+          vendor: 'Challenger',
+          performance: 80,
+          reliability: 85,
+          support: 85,
+          cost: 90,
+          overall: 85
         }
       ],
       migrationReadiness: {
-        currentScore: 75,
-        requiredScore: 90,
-        gaps: ['Staff training', 'Process documentation'],
-        timeline: '6 months'
+        readinessScore: 75,
+        currentVersion: 'Ceph 14.2.22',
+        targetVersion: 'Ceph 17.2.6',
+        timeline: '6-9 months',
+        blockers: [
+          'Legacy application dependencies',
+          'Staff training requirements',
+          'Hardware compatibility issues'
+        ]
       },
-      expansionAnalysis: [
-        {
-          market: 'European Union',
-          opportunity: 15000000,
-          investment: 8000000,
-          timeline: '18 months'
-        }
-      ],
-      profitabilityAnalysis: [
-        {
-          tier: 'Premium',
-          profitability: 45,
-          recommendations: ['Increase automation']
-        }
-      ],
+      expansionAnalysis: {
+        requiredCapacity: 3000000,
+        options: [
+          {
+            location: 'Tehran DC Expansion',
+            cost: 5000000,
+            timeline: '6 months',
+            pros: ['Existing infrastructure', 'Trained staff', 'Lower costs'],
+            cons: ['Limited physical space', 'Power constraints']
+          },
+          {
+            location: 'New Tabriz DC',
+            cost: 8000000,
+            timeline: '12 months',
+            pros: ['Green field site', 'Modern infrastructure', 'Room for growth'],
+            cons: ['Higher initial cost', 'Staff recruitment needed']
+          }
+        ]
+      },
+      profitabilityAnalysis: {
+        currentMargin: 42,
+        projectedMargin: 48,
+        breakEvenPoint: 2500000,
+        recommendations: [
+          'Implement tiered storage to reduce costs',
+          'Automate provisioning to reduce operational overhead',
+          'Negotiate better hardware procurement deals'
+        ]
+      },
       decisions: [
         {
-          decision: 'Cloud migration strategy',
-          impact: 'Major operational change',
-          timeline: '12 months',
-          stakeholders: ['CTO', 'Operations', 'Finance']
+          title: 'Cloud Migration Strategy',
+          impact: 'Major operational change requiring significant investment',
+          deadline: '2024-12-31',
+          priority: 'high',
+          options: [
+            'Hybrid cloud approach with gradual migration',
+            'Full cloud migration with lift-and-shift',
+            'Multi-cloud strategy for redundancy',
+            'Maintain on-premise with cloud backup'
+          ]
+        },
+        {
+          title: 'Storage Expansion Planning',
+          impact: 'Critical for supporting business growth',
+          deadline: '2024-09-30',
+          priority: 'critical',
+          options: [
+            'Add new storage cluster in Tehran DC',
+            'Upgrade existing clusters to higher capacity',
+            'Implement storage virtualization',
+            'Outsource to cloud storage provider'
+          ]
         }
       ]
     }

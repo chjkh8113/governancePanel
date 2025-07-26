@@ -35,7 +35,7 @@ interface Props {
   dateRange: { start: string; end: string }
 }
 
-const StorageGrowthAnalytics = ({ data, dateRange }: Props) => {
+const StorageGrowthAnalytics = ({ data, _dateRange }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
   const { currentLanguage } = useLanguage()

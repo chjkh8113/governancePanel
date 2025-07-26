@@ -31,7 +31,7 @@ interface Props {
   dateRange: { start: string; end: string }
 }
 
-const FinancialImpactBudget = ({ data, dateRange }: Props) => {
+const FinancialImpactBudget = ({ data, _dateRange }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
   const { currentLanguage } = useLanguage()
@@ -132,7 +132,7 @@ const FinancialImpactBudget = ({ data, dateRange }: Props) => {
 
   // Expansion Scenarios Bar Chart
   const scenariosChartData = {
-    labels: data.expansionScenarios?.map(s => s.name),
+    labels: data.expansionScenarios?.map(s => s.scenario),
     datasets: [
       {
         label: t('infrastructure.storage.budget.cost'),
@@ -342,7 +342,7 @@ const FinancialImpactBudget = ({ data, dateRange }: Props) => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {data.expansionScenarios?.map((scenario) => (
             <div
-              key={scenario.name}
+              key={scenario.scenario}
               className={`p-4 rounded-lg border ${
                 theme === 'dark' ? 'bg-gray-600 border-gray-500' : 'bg-white border-gray-200'
               }`}

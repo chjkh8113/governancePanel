@@ -2979,7 +2979,8 @@
       "segments": {
         "enterprise": "سازمانی",
         "standard": "استاندارد",
-        "startup": "استارتاپ"
+        "startup": "استارتاپ",
+        "basic": "پایه"
       },
       "refreshInterval": "بازه تازه‌سازی",
       "used": "استفاده شده",
@@ -3062,7 +3063,8 @@
           "high": "بالا"
         },
         "quotaUtilization": "استفاده از سهمیه",
-        "upsellOpportunity": "فرصت فروش بیشتر"
+        "upsellOpportunity": "فرصت فروش بیشتر",
+        "customers": "مشتریان"
       },
       "cephHealth": {
         "title": "سلامت و معیارهای عملکرد کلاستر Ceph",
@@ -3083,7 +3085,8 @@
         "temperature": "دما",
         "reallocatedSectors": "سکتورهای تخصیص مجدد",
         "bottlenecks": "گلوگاه‌های عملکرد",
-        "recommendation": "توصیه"
+        "recommendation": "توصیه",
+        "days": "روز"
       },
       "efficiency": {
         "title": "داشبورد کارایی و بهینه‌سازی ذخیره‌سازی",

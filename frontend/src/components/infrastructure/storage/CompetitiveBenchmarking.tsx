@@ -126,13 +126,13 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
   const pricingChartData = {
     labels: [
       t('infrastructure.storage.competitive.ourCompany'),
-      ...data.pricing.competitorComparison?.map((c: { competitor: string; price: number }) => c.competitor)
+      ...(data.pricing.competitorComparison?.map((c: { competitor: string; price: number }) => c.competitor) || [])
     ],
     datasets: [{
       label: t('infrastructure.storage.competitive.pricePerTB'),
       data: [
         data.pricing.ourPrice,
-        ...data.pricing.competitorComparison?.map((c: { competitor: string; price: number }) => c.price)
+        ...(data.pricing.competitorComparison?.map((c: { competitor: string; price: number }) => c.price) || [])
       ],
       backgroundColor: [
         '#3b82f6',

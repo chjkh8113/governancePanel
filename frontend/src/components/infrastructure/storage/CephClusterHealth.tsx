@@ -360,7 +360,7 @@ const CephClusterHealth = ({ data }: Props) => {
                     {disk.failureProbability}%
                   </p>
                   <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                    {disk.daysToFailure} {t('common.days')}
+                    {disk.daysToFailure} {t('infrastructure.storage.cephHealth.days')}
                   </p>
                 </div>
               </div>

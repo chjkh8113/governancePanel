@@ -38,6 +38,13 @@ const StorageCapacityDashboard = ({ data, refreshInterval }: Props) => {
   const isRTL = currentLanguage === 'fa'
   const [lastUpdate, setLastUpdate] = useState(new Date())
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLastUpdate(new Date())
+    }, refreshInterval * 1000)
+    return () => clearInterval(interval)
+  }, [refreshInterval])
+
   // Guard against undefined data
   if (!data) {
     return (
@@ -51,13 +58,6 @@ const StorageCapacityDashboard = ({ data, refreshInterval }: Props) => {
       </div>
     )
   }
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setLastUpdate(new Date())
-    }, refreshInterval * 1000)
-    return () => clearInterval(interval)
-  }, [refreshInterval])
 
   const formatBytes = (bytes: number) => {
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']

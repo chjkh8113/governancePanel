@@ -227,7 +227,7 @@ const CustomerStorageDistribution = ({ data, selectedSegment }: Props) => {
               {segment.segment}
             </h3>
             <p className={`text-lg font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-              {segment.customerCount} {t('common.customers')}
+              {segment.customerCount} {t('infrastructure.storage.customerDistribution.customers')}
             </p>
             <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
               {viewMode === 'usage' ? formatBytes(segment.totalUsage) : formatCurrency(segment.revenue)}

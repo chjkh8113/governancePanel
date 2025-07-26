@@ -35,6 +35,18 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
   const { currentLanguage } = useLanguage()
   const isRTL = currentLanguage === 'fa'
 
+  // Guard clause for undefined data
+  if (!data || !data.tieringEffectiveness || !data.tieringEffectiveness.hot || 
+      !data.tieringEffectiveness.warm || !data.tieringEffectiveness.cold) {
+    return (
+      <div className={`p-6 rounded-lg shadow-lg ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
+        <p className={`text-center ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+          Loading storage efficiency data...
+        </p>
+      </div>
+    )
+  }
+
   const formatBytes = (bytes: number) => {
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB']
     let size = bytes

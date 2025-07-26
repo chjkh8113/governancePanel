@@ -274,9 +274,9 @@ const RiskManagementCompliance = ({ data }: Props) => {
           {t('infrastructure.storage.compliance.retentionPolicies')}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {data.retentionPolicies?.map((policy) => (
+          {data.retentionPolicies?.map((policy, index) => (
             <div
-              key={policy.name}
+              key={policy.name || index}
               className={`p-4 rounded-lg border ${
                 theme === 'dark' ? 'bg-gray-700 border-gray-600' : 'bg-gray-50 border-gray-200'
               }`}
@@ -286,7 +286,7 @@ const RiskManagementCompliance = ({ data }: Props) => {
                   {policy.name}
                 </h4>
                 <span className={`px-2 py-1 text-xs font-semibold rounded-full ${getStatusBg(policy.status)} ${getStatusColor(policy.status)}`}>
-                  {t(`infrastructure.storage.compliance.status.${policy.status}`)}
+                  {t(`infrastructure.storage.compliance.status.${policy.status || 'compliant'}`)}
                 </span>
               </div>
               <p className={`text-sm mb-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useTheme } from '../../../hooks/useTheme'
 import { useLanguage } from '../../../hooks/useLanguage'
-import { StrategicData } from '../../../services/storageService'
+import { StrategicData, StorageData } from '../../../services/storageService'
 import { Radar, Bar } from 'react-chartjs-2'
 import {
   Chart as ChartJS,
@@ -34,7 +34,7 @@ ChartJS.register(
 
 interface Props {
   data: StrategicData
-  allData: any // Full storage data for comprehensive analysis
+  allData: StorageData // Full storage data for comprehensive analysis
 }
 
 const StrategicDecisionSupport = ({ data, allData }: Props) => {
@@ -193,8 +193,8 @@ const StrategicDecisionSupport = ({ data, allData }: Props) => {
     monthlyGrowthRate: allData.capacity.projectedExhaustion.growthRate,
     healthScore: allData.cephHealth.healthScore,
     profitMargin: allData.financial.profitMargin,
-    marketShare: allData.marketPosition.marketShare.percentage,
-    complianceScore: allData.compliance.availability.current
+    marketShare: allData.marketPosition.marketShare.currentShare,
+    complianceScore: allData.compliance.availability.uptime
   }
 
   return (
