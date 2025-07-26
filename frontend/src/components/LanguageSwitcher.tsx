@@ -18,7 +18,7 @@ const LanguageSwitcher = () => {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`compact-btn-sm rounded-md hover:text-text-primary hover:bg-bg-secondary focus:outline-none focus:ring-2 focus:ring-blue-500 text-text-tertiary flex items-center gap-1`}
+        className={`compact-btn-sm rounded-md hover:text-text-primary hover:bg-bg-secondary focus:outline-none focus:ring-2 focus:ring-blue-500 text-text-secondary flex items-center gap-1`}
         title={t('common.language.switch-language')}
       >
         <Languages className="icon-sm" />

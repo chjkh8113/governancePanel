@@ -110,7 +110,7 @@
   
   --color-text-primary: 243 244 246;   /* gray-100 */
   --color-text-secondary: 209 213 219; /* gray-300 */
-  --color-text-tertiary: 156 163 175;  /* gray-400 */
+  --color-text-tertiary: 209 213 219;  /* gray-300 - improved contrast */
   --color-text-accent: 147 197 253;    /* blue-300 */
   --color-text-accent-hover: 96 165 250;/* blue-400 */
   
@@ -125,6 +125,13 @@
   --color-success: 74 222 128;         /* green-400 */
   --color-warning: 251 191 36;         /* amber-400 */
   --color-error: 248 113 113;          /* red-400 */
+}
+
+/* Base body styles for proper theming */
+body {
+  color: rgb(var(--color-text-primary));
+  background-color: rgb(var(--color-bg-secondary));
+  transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out;
 }
 
 /* Global Compact Overrides */
