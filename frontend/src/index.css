@@ -270,6 +270,11 @@ body {
   display: none;  /* Chrome, Safari and Opera */
 }
 
+/* Override Tailwind gray-500 for dark mode compatibility */
+.text-gray-500 {
+  color: rgb(var(--color-text-tertiary));
+}
+
 /* Line clamp utilities */
 .line-clamp-1 {
   overflow: hidden;

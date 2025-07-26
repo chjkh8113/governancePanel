@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 test.describe('Dark Theme Analysis', () => {
   test('analyze dark theme on home page', async ({ page }) => {
     // Navigate to home page
-    await page.goto('http://localhost:3007/home', { waitUntil: 'networkidle' })
+    await page.goto('http://localhost:3008/home', { waitUntil: 'networkidle' })
     
     // Wait for the page to fully load
     await page.waitForTimeout(2000)

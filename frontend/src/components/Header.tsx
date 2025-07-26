@@ -29,7 +29,7 @@ const Header = ({ isSidebarOpen, onToggleSidebar }: HeaderProps) => {
             className="flex items-center gap-2 hover:opacity-80 transition-opacity"
             title={t('common.header.go-to-home')}
           >
-            <div className="w-6 h-6 bg-interactive-primary rounded flex items-center justify-center">
+            <div className="w-6 h-6 bg-interactive-primary dark:bg-interactive-hover rounded flex items-center justify-center">
               <span className="text-white font-bold text-xs">BM</span>
             </div>
             <h1 className="compact-header text-base font-semibold text-text-primary hidden sm:block">
