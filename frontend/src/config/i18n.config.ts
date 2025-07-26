@@ -26,7 +26,7 @@ const resources = {
 // Log when i18n is ready
 i18n.on('initialized', (options) => {
   if (process.env.NODE_ENV === 'development') {
-    console.log('i18n initialized with options:', {
+    console.log('i18n initialized with modular structure:', {
       lng: options.lng,
       fallbackLng: options.fallbackLng,
       defaultNS: options.defaultNS,
