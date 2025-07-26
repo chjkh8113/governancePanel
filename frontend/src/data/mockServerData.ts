@@ -492,7 +492,7 @@ export const generatePerformanceData = (server: Server) => {
 }
 
 // Generate historical performance data
-export const generateHistoricalPerformance = (metric: string, hours: number = 24) => {
+export const generateHistoricalPerformanceData = (metric: 'cpu' | 'memory' | 'disk' | 'network', hours = 24) => {
   const data = []
   const now = new Date()
   
@@ -524,4 +524,29 @@ export const generateHistoricalPerformance = (metric: string, hours: number = 24
   }
   
   return data
+}
+
+// Additional helper functions
+export const generateCapacityProjections = () => {
+  return []
+}
+
+export const generateFailurePredictions = () => {
+  return []
+}
+
+export const generateMaintenanceTasks = () => {
+  return []
+}
+
+export const generatePerformanceHistory = () => {
+  return []
+}
+
+export const generateRemoteManagementInfo = () => {
+  return {}
+}
+
+export const generateConfigChanges = () => {
+  return []
 }

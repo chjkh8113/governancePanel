@@ -131,17 +131,17 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
 
   return (
     <div className="bg-white rounded-lg shadow-sm border border-border-primary">
-      <div className="p-6 border-b border-border-primary">
-        <div className="flex items-center justify-between mb-4">
+      <div className="p-4 sm:p-6 border-b border-border-primary">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
           <h2 className="text-lg font-semibold text-text-primary">
             {t('sales.grid.title')}
           </h2>
           <button
             onClick={exportToExcel}
-            className="flex items-center gap-2 px-4 py-2 text-sm text-text-secondary bg-bg-tertiary rounded-lg hover:bg-bg-tertiary"
+            className="flex items-center justify-center gap-2 px-4 py-2 text-sm text-text-secondary bg-bg-tertiary rounded-lg hover:bg-bg-tertiary min-h-[44px] transition-colors"
           >
             <Download size={16} />
-            {t('sales.grid.export')}
+            <span className="hidden sm:inline">{t('sales.grid.export')}</span>
           </button>
         </div>
         
@@ -152,19 +152,19 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
             placeholder={t('sales.grid.search')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-10 pr-4 py-3 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
           />
         </div>
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full">
+        <table className="w-full min-w-[800px]">
           <thead>
             <tr className="bg-bg-secondary border-b border-border-primary">
-              <th className="px-6 py-3 text-left">
+              <th className="px-3 sm:px-6 py-3 text-left min-w-[200px]">
                 <button
                   onClick={() => handleSort('name')}
-                  className="flex items-center gap-1 text-xs font-medium text-text-secondary uppercase tracking-wider hover:text-text-primary"
+                  className="flex items-center gap-1 text-xs font-medium text-text-secondary uppercase tracking-wider hover:text-text-primary min-h-[44px] py-2"
                 >
                   {t('sales.grid.serviceName')}
                   {sortKey === 'name' && (
@@ -172,32 +172,34 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
                   )}
                 </button>
               </th>
-              <th className="px-6 py-3 text-right">
+              <th className="px-3 sm:px-6 py-3 text-right min-w-[120px]">
                 <button
                   onClick={() => handleSort('currentMonth')}
-                  className="flex items-center gap-1 text-xs font-medium text-text-secondary uppercase tracking-wider hover:text-text-primary ml-auto"
+                  className="flex items-center gap-1 text-xs font-medium text-text-secondary uppercase tracking-wider hover:text-text-primary ml-auto min-h-[44px] py-2"
                 >
-                  {t('sales.grid.currentMonth')}
+                  <span className="hidden sm:inline">{t('sales.grid.currentMonth')}</span>
+                  <span className="sm:hidden">Current</span>
                   {sortKey === 'currentMonth' && (
                     sortOrder === 'asc' ? <ChevronUp size={14} /> : <ChevronDown size={14} />
                   )}
                 </button>
               </th>
-              <th className="px-6 py-3 text-right">
+              <th className="px-3 sm:px-6 py-3 text-right min-w-[120px]">
                 <button
                   onClick={() => handleSort('previousMonth')}
-                  className="flex items-center gap-1 text-xs font-medium text-text-secondary uppercase tracking-wider hover:text-text-primary ml-auto"
+                  className="flex items-center gap-1 text-xs font-medium text-text-secondary uppercase tracking-wider hover:text-text-primary ml-auto min-h-[44px] py-2"
                 >
-                  {t('sales.grid.previousMonth')}
+                  <span className="hidden sm:inline">{t('sales.grid.previousMonth')}</span>
+                  <span className="sm:hidden">Previous</span>
                   {sortKey === 'previousMonth' && (
                     sortOrder === 'asc' ? <ChevronUp size={14} /> : <ChevronDown size={14} />
                   )}
                 </button>
               </th>
-              <th className="px-6 py-3 text-right">
+              <th className="px-3 sm:px-6 py-3 text-right min-w-[100px]">
                 <button
                   onClick={() => handleSort('changeAmount')}
-                  className="flex items-center gap-1 text-xs font-medium text-text-secondary uppercase tracking-wider hover:text-text-primary ml-auto"
+                  className="flex items-center gap-1 text-xs font-medium text-text-secondary uppercase tracking-wider hover:text-text-primary ml-auto min-h-[44px] py-2"
                 >
                   {t('sales.grid.change')}
                   {sortKey === 'changeAmount' && (
@@ -205,18 +207,19 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
                   )}
                 </button>
               </th>
-              <th className="px-6 py-3 text-right">
+              <th className="px-3 sm:px-6 py-3 text-right min-w-[100px]">
                 <button
                   onClick={() => handleSort('changePercentage')}
-                  className="flex items-center gap-1 text-xs font-medium text-text-secondary uppercase tracking-wider hover:text-text-primary ml-auto"
+                  className="flex items-center gap-1 text-xs font-medium text-text-secondary uppercase tracking-wider hover:text-text-primary ml-auto min-h-[44px] py-2"
                 >
-                  {t('sales.grid.changePercent')}
+                  <span className="hidden sm:inline">{t('sales.grid.changePercent')}</span>
+                  <span className="sm:hidden">%</span>
                   {sortKey === 'changePercentage' && (
                     sortOrder === 'asc' ? <ChevronUp size={14} /> : <ChevronDown size={14} />
                   )}
                 </button>
               </th>
-              <th className="px-6 py-3 text-center">
+              <th className="px-3 sm:px-6 py-3 text-center min-w-[80px]">
                 <span className="text-xs font-medium text-text-secondary uppercase tracking-wider">
                   {t('sales.grid.trend')}
                 </span>
@@ -231,41 +234,41 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
                   className="hover:bg-bg-secondary cursor-pointer"
                   onClick={() => service.subcategories && toggleRowExpansion(service.id)}
                 >
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-3 sm:px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center gap-2">
                       {service.subcategories && (
                         <ChevronRight 
-                          className={`text-text-tertiary transition-transform ${
+                          className={`text-text-tertiary transition-transform flex-shrink-0 ${
                             expandedRows.has(service.id) ? 'transform rotate-90' : ''
                           }`} 
                           size={16} 
                         />
                       )}
-                      <div>
-                        <div className="text-sm font-medium text-text-primary">{service.name}</div>
+                      <div className="min-w-0">
+                        <div className="text-sm font-medium text-text-primary truncate">{service.name}</div>
                         <div className="text-xs text-text-tertiary">{service.customerCount} {t('sales.grid.customers')}</div>
                       </div>
                     </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right">
+                  <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-right">
                     <span className="text-sm font-semibold text-text-primary">
                       {formatCurrency(service.currentMonth)}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right">
+                  <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-right">
                     <span className="text-sm text-text-secondary">
                       {formatCurrency(service.previousMonth)}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right">
+                  <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-right">
                     <span className={`text-sm font-medium ${
                       service.changeAmount >= 0 ? 'text-green-600' : 'text-red-600'
                     }`}>
                       {formatCurrency(service.changeAmount)}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right">
-                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                  <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-right">
+                    <span className={`inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-full text-xs font-medium ${
                       service.changePercentage >= 0 
                         ? 'bg-green-100 text-green-800' 
                         : 'bg-red-100 text-red-800'
@@ -273,7 +276,7 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
                       {formatPercentage(service.changePercentage)}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-center">
+                  <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-center">
                     {getTrendIcon(service.trend)}
                   </td>
                 </tr>
@@ -282,31 +285,31 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
                 {service.subcategories && expandedRows.has(service.id) && 
                   service.subcategories.map(sub => (
                     <tr key={sub.id} className="bg-bg-secondary">
-                      <td className="px-6 py-3 whitespace-nowrap pl-12">
-                        <div>
-                          <div className="text-sm text-text-secondary">{sub.name}</div>
+                      <td className="px-3 sm:px-6 py-3 whitespace-nowrap pl-8 sm:pl-12">
+                        <div className="min-w-0">
+                          <div className="text-sm text-text-secondary truncate">{sub.name}</div>
                           <div className="text-xs text-text-tertiary">{sub.customerCount} {t('sales.grid.customers')}</div>
                         </div>
                       </td>
-                      <td className="px-6 py-3 whitespace-nowrap text-right">
+                      <td className="px-3 sm:px-6 py-3 whitespace-nowrap text-right">
                         <span className="text-sm text-text-secondary">
                           {formatCurrency(sub.currentMonth)}
                         </span>
                       </td>
-                      <td className="px-6 py-3 whitespace-nowrap text-right">
+                      <td className="px-3 sm:px-6 py-3 whitespace-nowrap text-right">
                         <span className="text-sm text-text-secondary">
                           {formatCurrency(sub.previousMonth)}
                         </span>
                       </td>
-                      <td className="px-6 py-3 whitespace-nowrap text-right">
+                      <td className="px-3 sm:px-6 py-3 whitespace-nowrap text-right">
                         <span className={`text-sm ${
                           sub.changeAmount >= 0 ? 'text-green-600' : 'text-red-600'
                         }`}>
                           {formatCurrency(sub.changeAmount)}
                         </span>
                       </td>
-                      <td className="px-6 py-3 whitespace-nowrap text-right">
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs ${
+                      <td className="px-3 sm:px-6 py-3 whitespace-nowrap text-right">
+                        <span className={`inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full text-xs ${
                           sub.changePercentage >= 0 
                             ? 'bg-green-50 text-green-700' 
                             : 'bg-red-50 text-red-700'
@@ -314,7 +317,7 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
                           {formatPercentage(sub.changePercentage)}
                         </span>
                       </td>
-                      <td className="px-6 py-3 whitespace-nowrap text-center">
+                      <td className="px-3 sm:px-6 py-3 whitespace-nowrap text-center">
                         {getTrendIcon(sub.trend)}
                       </td>
                     </tr>
@@ -328,22 +331,22 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="px-6 py-4 border-t border-border-primary flex items-center justify-between">
-          <div className="text-sm text-text-secondary">
+        <div className="px-4 sm:px-6 py-4 border-t border-border-primary flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-sm text-text-secondary text-center sm:text-left">
             {t('sales.grid.showing')} {((currentPage - 1) * itemsPerPage) + 1} - {Math.min(currentPage * itemsPerPage, sortedData.length)} {t('sales.grid.of')} {sortedData.length}
           </div>
           <div className="flex gap-2">
             <button
               onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
               disabled={currentPage === 1}
-              className="px-3 py-1 text-sm border border-border-secondary rounded-lg hover:bg-bg-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 text-sm border border-border-secondary rounded-lg hover:bg-bg-secondary disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] flex items-center justify-center transition-colors"
             >
               {t('sales.grid.previous')}
             </button>
             <button
               onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
               disabled={currentPage === totalPages}
-              className="px-3 py-1 text-sm border border-border-secondary rounded-lg hover:bg-bg-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 text-sm border border-border-secondary rounded-lg hover:bg-bg-secondary disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] flex items-center justify-center transition-colors"
             >
               {t('sales.grid.next')}
             </button>

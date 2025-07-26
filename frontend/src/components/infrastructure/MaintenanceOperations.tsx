@@ -7,7 +7,7 @@ interface MaintenanceOperationsProps {
   dataCenters: DataCenter[]
 }
 
-const MaintenanceOperations = ({ dataCenters }: MaintenanceOperationsProps) => {
+const MaintenanceOperations = ({ dataCenters: _dataCenters }: MaintenanceOperationsProps) => {
   const { t } = useTranslation('common')
   const { language } = useLanguage()
   const { theme } = useTheme()
