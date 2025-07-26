@@ -49,7 +49,7 @@ const ResourceRevenueImpact = ({ resources, financial, isLoading }: ResourceReve
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
           <div className="h-6 bg-gray-200 rounded w-1/3 mb-6"></div>
           <div className="grid grid-cols-2 gap-6">
@@ -70,8 +70,8 @@ const ResourceRevenueImpact = ({ resources, financial, isLoading }: ResourceReve
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <h2 className="text-lg font-semibold mb-6 flex items-center gap-2">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
+      <h2 className="text-lg font-semibold mb-6 flex items-center gap-2 text-text-primary">
         <Database className="text-blue-600" size={20} />
         {t('services.impact.title')}
       </h2>
@@ -79,7 +79,7 @@ const ResourceRevenueImpact = ({ resources, financial, isLoading }: ResourceReve
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Resource Utilization */}
         <div>
-          <h3 className="text-md font-medium text-gray-700 mb-4 flex items-center gap-2">
+          <h3 className="text-md font-medium text-text-secondary mb-4 flex items-center gap-2">
             <Server size={16} />
             {t('services.impact.resourceUtilization')}
           </h3>
@@ -181,7 +181,7 @@ const ResourceRevenueImpact = ({ resources, financial, isLoading }: ResourceReve
 
         {/* Financial Impact */}
         <div>
-          <h3 className="text-md font-medium text-gray-700 mb-4 flex items-center gap-2">
+          <h3 className="text-md font-medium text-text-secondary mb-4 flex items-center gap-2">
             <DollarSign size={16} />
             {t('services.impact.financialImpact')}
           </h3>
@@ -252,8 +252,8 @@ const ResourceRevenueImpact = ({ resources, financial, isLoading }: ResourceReve
       {/* Resource Warnings */}
       {(resources.cpu.utilization > 80 || resources.memory.utilization > 80 || 
         resources.storage.utilization > 80 || resources.bandwidth.utilization > 80) && (
-        <div className="mt-6 p-4 bg-orange-50 rounded-lg border border-orange-200">
-          <p className="text-sm text-orange-700 flex items-center gap-2">
+        <div className="mt-6 p-4 bg-orange-50 dark:bg-orange-900/20 rounded-lg border border-orange-200 dark:border-orange-800">
+          <p className="text-sm text-orange-700 dark:text-orange-300 flex items-center gap-2">
             <Activity className="text-orange-600" size={16} />
             {t('services.impact.capacityWarning')}
           </p>

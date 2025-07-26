@@ -39,10 +39,10 @@ const ServiceTypeDistribution = ({ serviceTypes, isLoading }: ServiceTypeDistrib
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (
-        <div className="bg-white p-3 rounded-lg shadow-lg border border-gray-200">
-          <p className="text-sm font-semibold text-gray-900">{data.name}</p>
-          <p className="text-sm text-gray-600">{formatNumber(data.count)} services</p>
-          <p className="text-xs text-gray-500">{formatPercentage(data.percentage)}</p>
+        <div className="bg-bg-primary p-3 rounded-lg shadow-lg border border-border-primary">
+          <p className="text-sm font-semibold text-text-primary">{data.name}</p>
+          <p className="text-sm text-text-secondary">{formatNumber(data.count)} services</p>
+          <p className="text-xs text-text-tertiary">{formatPercentage(data.percentage)}</p>
         </div>
       )
     }
@@ -78,7 +78,7 @@ const ServiceTypeDistribution = ({ serviceTypes, isLoading }: ServiceTypeDistrib
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
           <div className="h-6 bg-gray-200 rounded w-1/2 mb-4"></div>
           <div className="h-64 bg-gray-200 rounded mb-4"></div>
@@ -93,8 +93,8 @@ const ServiceTypeDistribution = ({ serviceTypes, isLoading }: ServiceTypeDistrib
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
+      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-text-primary">
         <Package className="text-blue-600" size={20} />
         {t('services.distribution.title')}
       </h2>
@@ -132,11 +132,11 @@ const ServiceTypeDistribution = ({ serviceTypes, isLoading }: ServiceTypeDistrib
                   className="w-3 h-3 rounded-full" 
                   style={{ backgroundColor: colors[type.id as keyof typeof colors] }}
                 />
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-sm font-medium text-text-primary">
                   {t(`services.distribution.types.${type.id}`)}
                 </span>
               </div>
-              <span className="text-sm font-semibold text-gray-900">
+              <span className="text-sm font-semibold text-text-primary">
                 {formatNumber(type.count)}
               </span>
             </div>
@@ -166,7 +166,7 @@ const ServiceTypeDistribution = ({ serviceTypes, isLoading }: ServiceTypeDistrib
               {/* Revenue Contribution */}
               <div className="flex items-center gap-1">
                 <DollarSign className="text-gray-400" size={12} />
-                <span className="text-gray-600">
+                <span className="text-text-secondary">
                   {type.revenueContribution}% {t('services.distribution.revenue')}
                 </span>
               </div>
@@ -176,8 +176,8 @@ const ServiceTypeDistribution = ({ serviceTypes, isLoading }: ServiceTypeDistrib
       </div>
 
       {/* Summary */}
-      <div className="mt-4 pt-4 border-t border-gray-200 text-center">
-        <p className="text-sm text-gray-600">
+      <div className="mt-4 pt-4 border-t border-border-primary text-center">
+        <p className="text-sm text-text-secondary">
           {t('services.distribution.totalTypes', { count: serviceTypes.length })}
         </p>
       </div>

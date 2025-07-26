@@ -54,7 +54,7 @@ const ServiceLifecycleAnalytics = ({ lifecycle, ageDistribution, isLoading }: Se
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
       <h2 className="text-lg font-semibold mb-6 flex items-center gap-2 text-text-primary">
         <Activity className="text-blue-600 dark:text-blue-400" size={20} />
         {t('services.lifecycle.title')}

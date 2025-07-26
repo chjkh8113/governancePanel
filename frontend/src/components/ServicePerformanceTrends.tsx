@@ -186,15 +186,15 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
                   </linearGradient>
                 ))}
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border-primary)" />
               <XAxis 
                 dataKey="month" 
-                stroke="#6b7280"
+                stroke="var(--color-text-secondary)"
                 style={{ fontSize: '12px' }}
                 reversed={isRTL}
               />
               <YAxis 
-                stroke="#6b7280"
+                stroke="var(--color-text-secondary)"
                 style={{ fontSize: '12px' }}
                 tickFormatter={formatNumber}
                 orientation={isRTL ? 'right' : 'left'}
@@ -257,15 +257,15 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
               data={trends} 
               margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border-primary)" />
               <XAxis 
                 dataKey="month" 
-                stroke="#6b7280"
+                stroke="var(--color-text-secondary)"
                 style={{ fontSize: '12px' }}
                 reversed={isRTL}
               />
               <YAxis 
-                stroke="#6b7280"
+                stroke="var(--color-text-secondary)"
                 style={{ fontSize: '12px' }}
                 tickFormatter={formatNumber}
                 orientation={isRTL ? 'right' : 'left'}
@@ -275,9 +275,9 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
               <Line 
                 type="monotone" 
                 dataKey="total" 
-                stroke="#000000" 
+                stroke="var(--color-text-primary)" 
                 strokeWidth={2}
-                dot={{ fill: '#000000', r: 3 }}
+                dot={{ fill: 'var(--color-text-primary)', r: 3 }}
                 name={t('services.trends.totalServices')}
               />
               
