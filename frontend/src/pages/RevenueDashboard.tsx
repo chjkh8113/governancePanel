@@ -44,10 +44,10 @@ const RevenueDashboard = () => {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-text-primary">
             {t('revenue.dashboard.title')}
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-text-secondary mt-1">
             {t('revenue.dashboard.subtitle')}
           </p>
         </div>
@@ -57,7 +57,7 @@ const RevenueDashboard = () => {
           <select
             value={selectedPeriod}
             onChange={(e) => setSelectedPeriod(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-4 py-2 border border-border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary"
           >
             <option value="today">{t('revenue.periods.today')}</option>
             <option value="wtd">{t('revenue.periods.weekToDate')}</option>
@@ -66,7 +66,7 @@ const RevenueDashboard = () => {
             <option value="ytd">{t('revenue.periods.yearToDate')}</option>
           </select>
           
-          <button className="p-2 text-gray-600 hover:text-gray-900">
+          <button className="p-2 text-text-secondary hover:text-text-primary">
             <Filter size={20} />
           </button>
         </div>

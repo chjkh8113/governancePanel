@@ -88,23 +88,23 @@ const DailyRevenueChart = ({
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (
-        <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-200">
-          <p className="text-sm font-semibold text-gray-900">
+        <div className="bg-bg-primary p-4 rounded-lg shadow-lg border border-border-primary">
+          <p className="text-sm font-semibold text-text-primary">
             {formatDate(data.date)}
           </p>
           <div className="space-y-1 mt-2">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-text-secondary">
               {t('revenue.dailyChart.dailyRevenue')}: {formatCurrency(data.revenue)}
             </p>
-            <p className="text-sm font-semibold text-blue-600">
+            <p className="text-sm font-semibold text-blue-600 dark:text-blue-400">
               {t('revenue.dailyChart.cumulative')}: {formatCurrency(data.cumulativeRevenue)}
             </p>
             {data.previousCumulative && (
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-text-tertiary">
                 {t('revenue.dailyChart.previousMonth')}: {formatCurrency(data.previousCumulative)}
               </p>
             )}
-            <p className="text-sm text-purple-600">
+            <p className="text-sm text-purple-600 dark:text-purple-400">
               {t('revenue.dailyChart.target')}: {formatCurrency(data.targetLine)}
               </p>
           </div>
@@ -116,10 +116,10 @@ const DailyRevenueChart = ({
   
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-200 rounded w-1/3 mb-4"></div>
-          <div className="h-80 bg-gray-200 rounded"></div>
+          <div className="h-6 bg-bg-secondary rounded w-1/3 mb-4"></div>
+          <div className="h-80 bg-bg-secondary rounded"></div>
         </div>
       </div>
     )
@@ -130,25 +130,25 @@ const DailyRevenueChart = ({
   const isAheadOfTarget = latestData?.cumulativeRevenue > latestData?.targetLine
   
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-semibold flex items-center gap-2">
-          <TrendingUp className="text-blue-600" size={20} />
+        <h2 className="text-lg font-semibold flex items-center gap-2 text-text-primary">
+          <TrendingUp className="text-blue-600 dark:text-blue-400" size={20} />
           {t('revenue.dailyChart.title')}
         </h2>
         
         <div className="flex items-center gap-4 text-sm">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-            <span>{t('revenue.dailyChart.currentMonth')}</span>
+            <div className="w-3 h-3 bg-blue-600 dark:bg-blue-400 rounded-full"></div>
+            <span className="text-text-secondary">{t('revenue.dailyChart.currentMonth')}</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 border-2 border-gray-400 rounded-full"></div>
-            <span>{t('revenue.dailyChart.previousMonth')}</span>
+            <div className="w-3 h-3 border-2 border-gray-400 dark:border-gray-600 rounded-full"></div>
+            <span className="text-text-secondary">{t('revenue.dailyChart.previousMonth')}</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-3 h-0.5 bg-purple-600"></div>
-            <span>{t('revenue.dailyChart.targetLine')}</span>
+            <div className="w-3 h-0.5 bg-purple-600 dark:bg-purple-400"></div>
+            <span className="text-text-secondary">{t('revenue.dailyChart.targetLine')}</span>
           </div>
         </div>
       </div>
@@ -159,17 +159,19 @@ const DailyRevenueChart = ({
             data={chartData} 
             margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" className="dark:opacity-20" />
             
             <XAxis 
               dataKey="day" 
               stroke="#6b7280"
+              className="dark:stroke-gray-500"
               style={{ fontSize: '12px' }}
               reversed={isRTL}
             />
             
             <YAxis 
               stroke="#6b7280"
+              className="dark:stroke-gray-500"
               style={{ fontSize: '12px' }}
               tickFormatter={(value) => formatCurrency(value)}
               orientation={isRTL ? 'right' : 'left'}
@@ -186,6 +188,7 @@ const DailyRevenueChart = ({
                     x1={entry.day - 0.5}
                     x2={entry.day + 0.5}
                     fill="#f3f4f6"
+                    className="dark:fill-gray-800"
                     fillOpacity={0.5}
                   />
                 )
@@ -244,7 +247,7 @@ const DailyRevenueChart = ({
       
       {/* Status indicator */}
       <div className={`mt-4 p-3 rounded-lg flex items-center gap-2 ${
-        isAheadOfTarget ? 'bg-green-50 text-green-700' : 'bg-orange-50 text-orange-700'
+        isAheadOfTarget ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400' : 'bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-400'
       }`}>
         <Calendar size={16} />
         <span className="text-sm font-medium">
