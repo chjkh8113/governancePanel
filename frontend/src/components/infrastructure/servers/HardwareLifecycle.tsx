@@ -33,8 +33,8 @@ interface Props {
 const HardwareLifecycle = ({ servers }: Props) => {
   const { t } = useTranslation('common')
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
   
   const [viewMode, setViewMode] = useState<'overview' | 'details'>('overview')
 

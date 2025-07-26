@@ -12,8 +12,8 @@ interface Props {
 const ServerInventory = ({ servers, onServerSelect }: Props) => {
   const { t } = useTranslation('common')
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
   
   const [searchTerm, setSearchTerm] = useState('')
   const [filterType, setFilterType] = useState<string>('all')

@@ -1,4 +1,3 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Users, TrendingUp, TrendingDown, AlertCircle } from 'lucide-react';
 import { Bar } from 'react-chartjs-2';

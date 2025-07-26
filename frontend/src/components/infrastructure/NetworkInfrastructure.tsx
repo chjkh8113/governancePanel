@@ -1,4 +1,3 @@
-import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
 import { useTheme } from '../../hooks/useTheme'
@@ -10,9 +9,9 @@ interface NetworkInfrastructureProps {
 
 const NetworkInfrastructure = ({ dataCenters }: NetworkInfrastructureProps) => {
   const { t } = useTranslation('common')
-  const { language } = useLanguage()
+  const { currentLanguage } = useLanguage()
   const { theme } = useTheme()
-  const isRTL = language === 'fa'
+  const isRTL = currentLanguage === 'fa'
 
   return (
     <div className={`space-y-6 ${isRTL ? 'dir-rtl' : ''}`}>

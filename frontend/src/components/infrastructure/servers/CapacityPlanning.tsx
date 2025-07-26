@@ -33,8 +33,8 @@ interface Props {
 const CapacityPlanning = ({ servers }: Props) => {
   const { t } = useTranslation('common')
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
   
   const [projections, setProjections] = useState<CapacityProjection[]>([])
   const [selectedResource, setSelectedResource] = useState<CapacityProjection['resource']>('cpu')

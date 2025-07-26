@@ -35,9 +35,17 @@ export default defineConfig({
           'map-vendor': ['leaflet', 'react-leaflet'],
           'ui-vendor': ['lucide-react', '@heroicons/react'],
           'i18n-vendor': ['i18next', 'react-i18next', 'i18next-browser-languagedetector']
-        }
+        },
+        // Add chunk file naming for better CDN caching
+        chunkFileNames: 'assets/[name]-[hash].js',
+        entryFileNames: 'assets/[name]-[hash].js',
+        assetFileNames: 'assets/[name]-[hash].[ext]'
       }
-    }
+    },
+    // Inline small assets to reduce CDN requests
+    assetsInlineLimit: 4096,
+    // Generate source maps for debugging
+    sourcemap: true
   },
   optimizeDeps: {
     // Ensure these packages are pre-bundled for production

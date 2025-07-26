@@ -9,9 +9,9 @@ interface SecurityAccessProps {
 
 const SecurityAccess = ({ dataCenters }: SecurityAccessProps) => {
   const { t } = useTranslation('common')
-  const { language } = useLanguage()
+  const { currentLanguage } = useLanguage()
   const { theme } = useTheme()
-  const isRTL = language === 'fa'
+  const isRTL = currentLanguage === 'fa'
 
   return (
     <div className={`space-y-6 ${isRTL ? 'dir-rtl' : ''}`}>

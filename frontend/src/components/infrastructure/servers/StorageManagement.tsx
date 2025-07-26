@@ -33,8 +33,8 @@ interface Props {
 const StorageManagement = ({ servers }: Props) => {
   const { t } = useTranslation('common')
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
   
   const [selectedServer, setSelectedServer] = useState<Server | null>(servers[0] || null)
   const [showRAIDConfig, setShowRAIDConfig] = useState(false)

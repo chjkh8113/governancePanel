@@ -74,10 +74,16 @@ export interface RevenueQualityMetrics {
     range: string
     count: number
     revenue: number
+    percentage: number
   }[]
   predictabilityScore: number
   churnImpact: number
   retentionRate: number
+  retentionMetrics: {
+    grossRetentionRate: number
+    netRetentionRate: number
+    churnImpact: number
+  }
 }
 
 export interface RealtimeTransaction {
@@ -337,14 +343,19 @@ export const fetchTotalRevenueData = async (
       { segment: 'شرکت‌های کوچک', segmentEn: 'SMB', revenue: currentRevenue * 0.20, customerCount: 500 }
     ],
     contractValueDistribution: [
-      { range: '0-50M', count: 400, revenue: currentRevenue * 0.1 },
-      { range: '50M-200M', count: 200, revenue: currentRevenue * 0.25 },
-      { range: '200M-500M', count: 100, revenue: currentRevenue * 0.30 },
-      { range: '500M+', count: 50, revenue: currentRevenue * 0.35 }
+      { range: '0-50M', count: 400, revenue: currentRevenue * 0.1, percentage: 10 },
+      { range: '50M-200M', count: 200, revenue: currentRevenue * 0.25, percentage: 25 },
+      { range: '200M-500M', count: 100, revenue: currentRevenue * 0.30, percentage: 30 },
+      { range: '500M+', count: 50, revenue: currentRevenue * 0.35, percentage: 35 }
     ],
     predictabilityScore: 0.82,
     churnImpact: -0.05,
-    retentionRate: 0.95
+    retentionRate: 0.95,
+    retentionMetrics: {
+      grossRetentionRate: 92.5,
+      netRetentionRate: 108.3,
+      churnImpact: currentRevenue * 0.05
+    }
   }
 
   // Generate realtime transactions

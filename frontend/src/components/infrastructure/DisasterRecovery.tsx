@@ -9,9 +9,9 @@ interface DisasterRecoveryProps {
 
 const DisasterRecovery = ({ dataCenters }: DisasterRecoveryProps) => {
   const { t } = useTranslation('common')
-  const { language } = useLanguage()
+  const { currentLanguage } = useLanguage()
   const { theme } = useTheme()
-  const isRTL = language === 'fa'
+  const isRTL = currentLanguage === 'fa'
 
   const drMetrics = {
     rpo: '15 minutes', // Recovery Point Objective

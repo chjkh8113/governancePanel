@@ -11,8 +11,8 @@ interface Props {
 const ServerConfiguration = ({ servers }: Props) => {
   const { t } = useTranslation('common')
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
   
   const [selectedServer, setSelectedServer] = useState<Server | null>(servers[0] || null)
   const [configChanges, setConfigChanges] = useState<ConfigChange[]>([])

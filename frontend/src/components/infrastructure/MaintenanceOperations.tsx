@@ -9,9 +9,9 @@ interface MaintenanceOperationsProps {
 
 const MaintenanceOperations = ({ dataCenters: _dataCenters }: MaintenanceOperationsProps) => {
   const { t } = useTranslation('common')
-  const { language } = useLanguage()
+  const { currentLanguage } = useLanguage()
   const { theme } = useTheme()
-  const isRTL = language === 'fa'
+  const isRTL = currentLanguage === 'fa'
 
   const maintenanceTasks = [
     { id: 1, task: t('infrastructure.maintenance.tasks.cooling'), date: '2024-02-15', status: 'scheduled' },

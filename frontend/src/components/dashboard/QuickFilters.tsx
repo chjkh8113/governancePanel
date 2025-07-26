@@ -1,4 +1,3 @@
-import React from 'react'
 import { Calendar, Filter } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
