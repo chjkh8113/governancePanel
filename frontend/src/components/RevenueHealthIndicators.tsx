@@ -19,38 +19,38 @@ interface MetricCardProps {
 
 const MetricCard = ({ title, value, subtitle, icon: Icon, color, trend, status }: MetricCardProps) => {
   const statusColors = {
-    good: 'bg-green-50 border-green-200',
-    warning: 'bg-yellow-50 border-yellow-200',
-    critical: 'bg-red-50 border-red-200'
+    good: 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800',
+    warning: 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800',
+    critical: 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800'
   }
 
   const statusTextColors = {
-    good: 'text-green-700',
-    warning: 'text-yellow-700',
-    critical: 'text-red-700'
+    good: 'text-green-700 dark:text-green-400',
+    warning: 'text-yellow-700 dark:text-yellow-400',
+    critical: 'text-red-700 dark:text-red-400'
   }
 
   return (
-    <div className={`p-4 rounded-lg border ${status ? statusColors[status] : 'bg-gray-50 border-gray-200'}`}>
+    <div className={`p-4 rounded-lg border ${status ? statusColors[status] : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700'}`}>
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <p className="text-sm text-gray-600 mb-1">{title}</p>
-          <p className={`text-2xl font-bold ${status ? statusTextColors[status] : 'text-gray-900'}`}>
+          <p className="text-sm text-text-secondary mb-1">{title}</p>
+          <p className={`text-2xl font-bold ${status ? statusTextColors[status] : 'text-text-primary'}`}>
             {value}
           </p>
           {subtitle && (
-            <p className="text-xs text-gray-500 mt-1">{subtitle}</p>
+            <p className="text-xs text-text-tertiary mt-1">{subtitle}</p>
           )}
           {trend !== undefined && (
             <div className={`flex items-center gap-1 mt-2 text-sm ${
-              trend > 0 ? 'text-green-600' : trend < 0 ? 'text-red-600' : 'text-gray-500'
+              trend > 0 ? 'text-green-600 dark:text-green-400' : trend < 0 ? 'text-red-600 dark:text-red-400' : 'text-gray-500 dark:text-gray-400'
             }`}>
               <TrendingUp size={14} className={trend < 0 ? 'rotate-180' : ''} />
               <span>{Math.abs(trend)}%</span>
             </div>
           )}
         </div>
-        <div className={`p-2 rounded-lg bg-white`}>
+        <div className={`p-2 rounded-lg bg-white dark:bg-gray-700`}>
           <Icon size={20} className={color} />
         </div>
       </div>
@@ -98,12 +98,12 @@ const RevenueHealthIndicators = ({ healthIndicators, isLoading }: RevenueHealthI
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-200 rounded w-1/2 mb-4"></div>
+          <div className="h-6 bg-bg-secondary rounded w-1/2 mb-4"></div>
           <div className="grid grid-cols-2 gap-4">
             {[1, 2, 3, 4].map(i => (
-              <div key={i} className="h-24 bg-gray-200 rounded"></div>
+              <div key={i} className="h-24 bg-bg-secondary rounded"></div>
             ))}
           </div>
         </div>
@@ -117,7 +117,7 @@ const RevenueHealthIndicators = ({ healthIndicators, isLoading }: RevenueHealthI
       value: formatPercentage(healthIndicators.collectionEfficiency),
       subtitle: t('revenue.health.invoicedVsCollected'),
       icon: Percent,
-      color: 'text-blue-600',
+      color: 'text-blue-600 dark:text-blue-400',
       trend: 2.3,
       status: getEfficiencyStatus(healthIndicators.collectionEfficiency) as 'good' | 'warning' | 'critical'
     },
@@ -125,7 +125,7 @@ const RevenueHealthIndicators = ({ healthIndicators, isLoading }: RevenueHealthI
       title: t('revenue.health.onTimePayments'),
       value: formatPercentage(healthIndicators.onTimePaymentRate),
       icon: Clock,
-      color: 'text-green-600',
+      color: 'text-green-600 dark:text-green-400',
       trend: -1.5,
       status: getPaymentStatus(healthIndicators.onTimePaymentRate) as 'good' | 'warning' | 'critical'
     },
@@ -133,7 +133,7 @@ const RevenueHealthIndicators = ({ healthIndicators, isLoading }: RevenueHealthI
       title: t('revenue.health.avgDaysToPayment'),
       value: formatDays(healthIndicators.avgDaysToPayment),
       icon: Activity,
-      color: 'text-indigo-600',
+      color: 'text-indigo-600 dark:text-indigo-400',
       trend: -5.2,
       status: getDaysStatus(healthIndicators.avgDaysToPayment) as 'good' | 'warning' | 'critical'
     },
@@ -142,16 +142,16 @@ const RevenueHealthIndicators = ({ healthIndicators, isLoading }: RevenueHealthI
       value: formatPercentage(healthIndicators.mrrQualityScore),
       subtitle: t('revenue.health.recurringStability'),
       icon: TrendingUp,
-      color: 'text-purple-600',
+      color: 'text-purple-600 dark:text-purple-400',
       trend: 3.7,
       status: getEfficiencyStatus(healthIndicators.mrrQualityScore) as 'good' | 'warning' | 'critical'
     }
   ]
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-        <Activity className="text-blue-600" size={20} />
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
+      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-text-primary">
+        <Activity className="text-blue-600 dark:text-blue-400" size={20} />
         {t('revenue.health.title')}
       </h2>
 
@@ -162,10 +162,10 @@ const RevenueHealthIndicators = ({ healthIndicators, isLoading }: RevenueHealthI
       </div>
 
       {/* Currency Breakdown */}
-      <div className="border-t border-gray-200 pt-4">
+      <div className="border-t border-border-primary pt-4">
         <div className="flex items-center gap-2 mb-3">
-          <Globe className="text-gray-600" size={16} />
-          <span className="text-sm font-medium text-gray-700">
+          <Globe className="text-gray-600 dark:text-gray-400" size={16} />
+          <span className="text-sm font-medium text-text-secondary">
             {t('revenue.health.currencyBreakdown')}
           </span>
         </div>
@@ -174,16 +174,16 @@ const RevenueHealthIndicators = ({ healthIndicators, isLoading }: RevenueHealthI
           {Object.entries(healthIndicators.currencyBreakdown).map(([currency, percentage]) => (
             <div key={currency} className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-gray-600">{currency}</span>
+                <span className="text-sm font-medium text-text-secondary">{currency}</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="w-24 bg-gray-200 rounded-full h-2">
+                <div className="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                   <div
-                    className="bg-blue-600 h-2 rounded-full"
+                    className="bg-blue-600 dark:bg-blue-400 h-2 rounded-full"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
-                <span className="text-sm text-gray-700 w-12 text-right">
+                <span className="text-sm text-text-secondary w-12 text-right">
                   {formatPercentage(percentage)}
                 </span>
               </div>
@@ -193,15 +193,15 @@ const RevenueHealthIndicators = ({ healthIndicators, isLoading }: RevenueHealthI
       </div>
 
       {/* Refunds Impact */}
-      <div className="mt-4 p-3 bg-orange-50 rounded-lg border border-orange-200">
+      <div className="mt-4 p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg border border-orange-200 dark:border-orange-800">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <DollarSign className="text-orange-600" size={16} />
-            <span className="text-sm font-medium text-orange-700">
+            <DollarSign className="text-orange-600 dark:text-orange-400" size={16} />
+            <span className="text-sm font-medium text-orange-700 dark:text-orange-400">
               {t('revenue.health.refundsImpact')}
             </span>
           </div>
-          <span className="text-sm font-semibold text-orange-700">
+          <span className="text-sm font-semibold text-orange-700 dark:text-orange-400">
             {formatPercentage(Math.abs(healthIndicators.refundsImpact))}
           </span>
         </div>

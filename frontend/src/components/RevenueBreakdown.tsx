@@ -95,10 +95,10 @@ const RevenueBreakdown = ({ dailyData, isLoading }: RevenueBreakdownProps) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (
-        <div className="bg-white p-3 rounded-lg shadow-lg border border-gray-200">
-          <p className="text-sm font-semibold">{data.name}</p>
-          <p className="text-sm text-gray-600">{formatCurrency(data.value)}</p>
-          <p className="text-xs text-gray-500">{formatPercentage(data.percentage)}</p>
+        <div className="bg-bg-primary p-3 rounded-lg shadow-lg border border-border-primary">
+          <p className="text-sm font-semibold text-text-primary">{data.name}</p>
+          <p className="text-sm text-text-secondary">{formatCurrency(data.value)}</p>
+          <p className="text-xs text-text-tertiary">{formatPercentage(data.percentage)}</p>
         </div>
       )
     }
@@ -106,20 +106,20 @@ const RevenueBreakdown = ({ dailyData, isLoading }: RevenueBreakdownProps) => {
   }
 
   const renderTrendIcon = (change: number) => {
-    if (change > 1) return <TrendingUp size={14} className="text-green-600" />
-    if (change < -1) return <TrendingDown size={14} className="text-red-600" />
-    return <Minus size={14} className="text-gray-400" />
+    if (change > 1) return <TrendingUp size={14} className="text-green-600 dark:text-green-400" />
+    if (change < -1) return <TrendingDown size={14} className="text-red-600 dark:text-red-400" />
+    return <Minus size={14} className="text-gray-400 dark:text-gray-600" />
   }
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-200 rounded w-1/2 mb-4"></div>
-          <div className="h-48 bg-gray-200 rounded mb-4"></div>
+          <div className="h-6 bg-bg-secondary rounded w-1/2 mb-4"></div>
+          <div className="h-48 bg-bg-secondary rounded mb-4"></div>
           <div className="space-y-3">
             {[1, 2, 3, 4].map(i => (
-              <div key={i} className="h-4 bg-gray-200 rounded"></div>
+              <div key={i} className="h-4 bg-bg-secondary rounded"></div>
             ))}
           </div>
         </div>
@@ -128,9 +128,9 @@ const RevenueBreakdown = ({ dailyData, isLoading }: RevenueBreakdownProps) => {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-        <DollarSign className="text-blue-600" size={20} />
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
+      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-text-primary">
+        <DollarSign className="text-blue-600 dark:text-blue-400" size={20} />
         {t('revenue.breakdown.title')}
       </h2>
 
@@ -168,21 +168,21 @@ const RevenueBreakdown = ({ dailyData, isLoading }: RevenueBreakdownProps) => {
                   style={{ backgroundColor: item.color }}
                 />
                 <div>
-                  <p className="text-sm font-medium text-gray-900">{item.name}</p>
-                  <p className="text-xs text-gray-500">{formatPercentage(item.percentage)}</p>
+                  <p className="text-sm font-medium text-text-primary">{item.name}</p>
+                  <p className="text-xs text-text-tertiary">{formatPercentage(item.percentage)}</p>
                 </div>
               </div>
               
               <div className="text-right">
-                <p className="text-sm font-semibold text-gray-900">
+                <p className="text-sm font-semibold text-text-primary">
                   {formatCurrency(item.value)}
                 </p>
                 <div className="flex items-center gap-1 justify-end">
                   {renderTrendIcon(item.change)}
                   <span className={`text-xs ${
-                    item.change > 0 ? 'text-green-600' : 
-                    item.change < 0 ? 'text-red-600' : 
-                    'text-gray-400'
+                    item.change > 0 ? 'text-green-600 dark:text-green-400' : 
+                    item.change < 0 ? 'text-red-600 dark:text-red-400' : 
+                    'text-gray-400 dark:text-gray-600'
                   }`}>
                     {Math.abs(item.change).toFixed(1)}%
                   </span>
@@ -193,12 +193,12 @@ const RevenueBreakdown = ({ dailyData, isLoading }: RevenueBreakdownProps) => {
       </div>
 
       {/* Total */}
-      <div className="mt-4 pt-4 border-t border-gray-200">
+      <div className="mt-4 pt-4 border-t border-border-primary">
         <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold text-gray-900">
+          <span className="text-sm font-semibold text-text-primary">
             {t('revenue.breakdown.total')}
           </span>
-          <span className="text-lg font-bold text-gray-900">
+          <span className="text-lg font-bold text-text-primary">
             {formatCurrency(totals.total)}
           </span>
         </div>

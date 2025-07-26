@@ -36,15 +36,15 @@ const RevenuePerformanceCard = ({ metrics, isLoading }: RevenuePerformanceCardPr
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-200 rounded w-1/4 mb-4"></div>
+          <div className="h-6 bg-bg-secondary rounded w-1/4 mb-4"></div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
             {[...Array(5)].map((_, i) => (
               <div key={i}>
-                <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
-                <div className="h-8 bg-gray-200 rounded w-full mb-2"></div>
-                <div className="h-3 bg-gray-200 rounded w-1/2"></div>
+                <div className="h-4 bg-bg-secondary rounded w-3/4 mb-2"></div>
+                <div className="h-8 bg-bg-secondary rounded w-full mb-2"></div>
+                <div className="h-3 bg-bg-secondary rounded w-1/2"></div>
               </div>
             ))}
           </div>
@@ -94,9 +94,9 @@ const RevenuePerformanceCard = ({ metrics, isLoading }: RevenuePerformanceCardPr
   ]
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
       <h2 className="text-lg font-semibold mb-6 flex items-center gap-2">
-        <DollarSign className="text-blue-600" size={20} />
+        <DollarSign className="text-interactive-primary" size={20} />
         {t('revenue.performance.title')}
       </h2>
       
@@ -104,12 +104,12 @@ const RevenuePerformanceCard = ({ metrics, isLoading }: RevenuePerformanceCardPr
         {performanceData.map((item, index) => {
           const Icon = item.icon
           const colorClasses = {
-            blue: 'text-blue-600 bg-blue-50',
-            green: 'text-green-600 bg-green-50',
-            yellow: 'text-yellow-600 bg-yellow-50',
-            red: 'text-red-600 bg-red-50',
-            indigo: 'text-indigo-600 bg-indigo-50',
-            orange: 'text-orange-600 bg-orange-50'
+            blue: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20',
+            green: 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20',
+            yellow: 'text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-yellow-900/20',
+            red: 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20',
+            indigo: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20',
+            orange: 'text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/20'
           }
           
           return (
@@ -118,19 +118,19 @@ const RevenuePerformanceCard = ({ metrics, isLoading }: RevenuePerformanceCardPr
                 <div className={`p-2 rounded-lg ${colorClasses[item.color as keyof typeof colorClasses]}`}>
                   <Icon size={16} />
                 </div>
-                <span className="text-sm text-gray-600">{item.label}</span>
+                <span className="text-sm text-text-secondary">{item.label}</span>
               </div>
               
               <div className="space-y-1">
-                <div className="text-2xl font-bold text-gray-900">{item.value}</div>
+                <div className="text-2xl font-bold text-text-primary">{item.value}</div>
                 
                 {item.subtitle && (
-                  <div className="text-xs text-gray-500">{item.subtitle}</div>
+                  <div className="text-xs text-text-tertiary">{item.subtitle}</div>
                 )}
                 
                 {item.change !== undefined && (
                   <div className={`flex items-center gap-1 text-sm ${
-                    item.change > 0 ? 'text-green-600' : 'text-red-600'
+                    item.change > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
                   }`}>
                     {item.change > 0 ? (
                       <TrendingUp size={14} />
@@ -148,16 +148,16 @@ const RevenuePerformanceCard = ({ metrics, isLoading }: RevenuePerformanceCardPr
       
       {/* Progress Bar */}
       <div className="mt-6 space-y-2">
-        <div className="flex justify-between text-sm text-gray-600">
+        <div className="flex justify-between text-sm text-text-secondary">
           <span>{t('revenue.performance.monthProgress')}</span>
           <span>{formatPercentage(metrics.targetAchievement)}</span>
         </div>
-        <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+        <div className="w-full bg-bg-secondary rounded-full h-3 overflow-hidden">
           <div
             className={`h-full transition-all duration-500 ${
-              metrics.targetAchievement >= 100 ? 'bg-green-500' :
-              metrics.targetAchievement >= 80 ? 'bg-yellow-500' :
-              'bg-red-500'
+              metrics.targetAchievement >= 100 ? 'bg-green-500 dark:bg-green-400' :
+              metrics.targetAchievement >= 80 ? 'bg-yellow-500 dark:bg-yellow-400' :
+              'bg-red-500 dark:bg-red-400'
             }`}
             style={{ width: `${Math.min(metrics.targetAchievement, 100)}%` }}
           />

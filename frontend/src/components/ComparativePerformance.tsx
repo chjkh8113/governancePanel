@@ -119,17 +119,17 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (
-        <div className="bg-white p-3 rounded-lg shadow-lg border border-gray-200">
-          <p className="text-sm font-semibold text-gray-900">{data.name}</p>
+        <div className="bg-bg-primary p-3 rounded-lg shadow-lg border border-border-primary">
+          <p className="text-sm font-semibold text-text-primary">{data.name}</p>
           <div className="space-y-1 mt-2">
-            <p className="text-sm text-blue-600">
+            <p className="text-sm text-blue-600 dark:text-blue-400">
               {t('revenue.comparative.current')}: {formatCurrency(data.current)}
             </p>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-text-tertiary">
               {t('revenue.comparative.previous')}: {formatCurrency(data.previous)}
             </p>
             <p className={`text-sm font-semibold ${
-              data.change > 0 ? 'text-green-600' : 'text-red-600'
+              data.change > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
             }`}>
               {t('revenue.comparative.change')}: {formatPercentage(data.change)}
             </p>
@@ -141,20 +141,20 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
   }
 
   const renderChangeIcon = (change: number) => {
-    if (change > 1) return <TrendingUp size={16} className="text-green-600" />
-    if (change < -1) return <TrendingDown size={16} className="text-red-600" />
-    return <Minus size={16} className="text-gray-400" />
+    if (change > 1) return <TrendingUp size={16} className="text-green-600 dark:text-green-400" />
+    if (change < -1) return <TrendingDown size={16} className="text-red-600 dark:text-red-400" />
+    return <Minus size={16} className="text-gray-400 dark:text-gray-600" />
   }
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-200 rounded w-1/2 mb-4"></div>
-          <div className="h-48 bg-gray-200 rounded mb-4"></div>
+          <div className="h-6 bg-bg-secondary rounded w-1/2 mb-4"></div>
+          <div className="h-48 bg-bg-secondary rounded mb-4"></div>
           <div className="space-y-3">
             {[1, 2, 3].map(i => (
-              <div key={i} className="h-4 bg-gray-200 rounded"></div>
+              <div key={i} className="h-4 bg-bg-secondary rounded"></div>
             ))}
           </div>
         </div>
@@ -165,29 +165,29 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
   const insights = generateInsights()
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-        <Calendar className="text-blue-600" size={20} />
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
+      <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-text-primary">
+        <Calendar className="text-blue-600 dark:text-blue-400" size={20} />
         {t('revenue.comparative.title')}
       </h2>
 
       {/* Comparison Grid */}
       <div className="grid grid-cols-2 gap-4 mb-6">
         {comparisonData.map((item, index) => (
-          <div key={index} className="p-4 bg-gray-50 rounded-lg">
+          <div key={index} className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium text-gray-700">{item.name}</span>
+              <span className="text-sm font-medium text-text-secondary">{item.name}</span>
               {renderChangeIcon(item.change)}
             </div>
             <div className="space-y-1">
-              <p className="text-lg font-bold text-gray-900">
+              <p className="text-lg font-bold text-text-primary">
                 {formatCurrency(item.current)}
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-text-tertiary">
                 {t('revenue.comparative.vs')} {formatCurrency(item.previous)}
               </p>
               <p className={`text-sm font-semibold ${
-                item.change > 0 ? 'text-green-600' : 'text-red-600'
+                item.change > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
               }`}>
                 {formatPercentage(item.change)}
               </p>
@@ -203,7 +203,7 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
             data={comparisonData}
             margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" className="dark:opacity-20" />
             <XAxis 
               dataKey="name" 
               tick={{ fontSize: 12 }} 
@@ -217,11 +217,12 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
             />
             <Tooltip content={<CustomTooltip />} />
             
-            <Bar dataKey="current" fill="#2563eb" radius={[4, 4, 0, 0]}>
+            <Bar dataKey="current" fill="#2563eb" className="dark:fill-blue-400" radius={[4, 4, 0, 0]}>
               {comparisonData.map((entry, index) => (
                 <Cell 
                   key={`cell-${index}`} 
-                  fill={entry.change > 0 ? '#10b981' : '#ef4444'} 
+                  fill={entry.change > 0 ? '#10b981' : '#ef4444'}
+                  className={entry.change > 0 ? 'dark:fill-green-400' : 'dark:fill-red-400'} 
                 />
               ))}
             </Bar>
@@ -230,10 +231,10 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
       </div>
 
       {/* Quick Insights */}
-      <div className="border-t border-gray-200 pt-4">
+      <div className="border-t border-border-primary pt-4">
         <div className="flex items-center gap-2 mb-3">
-          <Zap className="text-yellow-600" size={16} />
-          <span className="text-sm font-medium text-gray-700">
+          <Zap className="text-yellow-600 dark:text-yellow-400" size={16} />
+          <span className="text-sm font-medium text-text-secondary">
             {t('revenue.comparative.insights')}
           </span>
         </div>
@@ -241,20 +242,20 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
         <div className="space-y-2">
           {insights.map((insight, index) => (
             <div key={index} className={`flex items-start gap-2 p-2 rounded-lg ${
-              insight.type === 'positive' ? 'bg-green-50' :
-              insight.type === 'negative' ? 'bg-red-50' :
-              'bg-gray-50'
+              insight.type === 'positive' ? 'bg-green-50 dark:bg-green-900/20' :
+              insight.type === 'negative' ? 'bg-red-50 dark:bg-red-900/20' :
+              'bg-gray-50 dark:bg-gray-800'
             }`}>
               <Info size={14} className={
-                insight.type === 'positive' ? 'text-green-600 mt-0.5' :
-                insight.type === 'negative' ? 'text-red-600 mt-0.5' :
-                'text-gray-600 mt-0.5'
+                insight.type === 'positive' ? 'text-green-600 dark:text-green-400 mt-0.5' :
+                insight.type === 'negative' ? 'text-red-600 dark:text-red-400 mt-0.5' :
+                'text-gray-600 dark:text-gray-400 mt-0.5'
               } />
               <div className="flex-1">
                 <p className={`text-sm ${
-                  insight.type === 'positive' ? 'text-green-700' :
-                  insight.type === 'negative' ? 'text-red-700' :
-                  'text-gray-700'
+                  insight.type === 'positive' ? 'text-green-700 dark:text-green-400' :
+                  insight.type === 'negative' ? 'text-red-700 dark:text-red-400' :
+                  'text-gray-700 dark:text-gray-300'
                 }`}>
                   {insight.text}
                   {insight.value && (
@@ -267,8 +268,8 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
         </div>
 
         {/* Performance Summary */}
-        <div className="mt-4 p-3 bg-blue-50 rounded-lg">
-          <p className="text-sm text-blue-700">
+        <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+          <p className="text-sm text-blue-700 dark:text-blue-400">
             <span className="font-semibold">{t('revenue.comparative.overallTrend')}:</span>{' '}
             {comparisonData.filter(d => d.change > 0).length} {t('revenue.comparative.outOf')} 4{' '}
             {t('revenue.comparative.periodsPositive')}
