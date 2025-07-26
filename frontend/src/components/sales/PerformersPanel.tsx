@@ -93,7 +93,7 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
     return (
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {[1, 2].map(i => (
-          <div key={i} className="bg-white rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
+          <div key={i} className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
             <div className="animate-pulse">
               <div className="h-6 bg-bg-tertiary rounded w-1/2 mb-4"></div>
               <div className="space-y-3">
@@ -172,7 +172,7 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
       {/* Top Performers */}
-      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
         <div className="flex items-center gap-2 mb-4 sm:mb-6">
           <Trophy className="text-yellow-500 flex-shrink-0" size={20} />
           <h3 className="text-base sm:text-lg font-semibold text-text-primary truncate">
@@ -191,18 +191,18 @@ const PerformersPanel = ({ topPerformers, underPerformers, isLoading }: Performe
           ))}
         </div>
 
-        <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-blue-50 rounded-lg">
-          <p className="text-xs sm:text-sm font-medium text-blue-900 mb-1">
+        <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-interactive-primary/10 rounded-lg">
+          <p className="text-xs sm:text-sm font-medium text-interactive-primary mb-1">
             {t('sales.performers.topInsight')}
           </p>
-          <p className="text-xs text-blue-700">
+          <p className="text-xs text-interactive-primary">
             {t('sales.performers.topDescription')}
           </p>
         </div>
       </div>
 
       {/* Under Performers */}
-      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
         <div className="flex items-center gap-2 mb-4 sm:mb-6">
           <AlertTriangle className="text-red-500 flex-shrink-0" size={20} />
           <h3 className="text-base sm:text-lg font-semibold text-text-primary truncate">

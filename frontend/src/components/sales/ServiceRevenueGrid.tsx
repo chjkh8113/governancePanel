@@ -51,9 +51,9 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
   const getTrendIcon = (trend: 'up' | 'down' | 'stable') => {
     switch (trend) {
       case 'up':
-        return <ArrowUp className="text-green-600" size={16} />
+        return <ArrowUp className="text-status-success" size={16} />
       case 'down':
-        return <ArrowDown className="text-red-600" size={16} />
+        return <ArrowDown className="text-status-error" size={16} />
       default:
         return <Minus className="text-text-tertiary" size={16} />
     }
@@ -116,7 +116,7 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
           <div className="h-8 bg-bg-tertiary rounded w-1/3 mb-6"></div>
           <div className="space-y-3">
@@ -130,7 +130,7 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-border-primary">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary">
       <div className="p-4 sm:p-6 border-b border-border-primary">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
           <h2 className="text-lg font-semibold text-text-primary">
@@ -152,7 +152,7 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
             placeholder={t('sales.grid.search')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-base"
+            className="w-full pl-10 pr-4 py-3 border border-border-secondary rounded-lg focus:outline-none focus:ring-2 focus:ring-interactive-focus bg-bg-primary text-text-primary text-base"
           />
         </div>
       </div>
@@ -226,7 +226,7 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
               </th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-border-primary">
+          <tbody className="bg-bg-primary divide-y divide-border-primary">
             {paginatedData.map((service) => (
               <>
                 <tr 
@@ -262,7 +262,7 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
                   </td>
                   <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-right">
                     <span className={`text-sm font-medium ${
-                      service.changeAmount >= 0 ? 'text-green-600' : 'text-red-600'
+                      service.changeAmount >= 0 ? 'text-status-success' : 'text-status-error'
                     }`}>
                       {formatCurrency(service.changeAmount)}
                     </span>
@@ -270,8 +270,8 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
                   <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-right">
                     <span className={`inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-full text-xs font-medium ${
                       service.changePercentage >= 0 
-                        ? 'bg-green-100 text-green-800' 
-                        : 'bg-red-100 text-red-800'
+                        ? 'bg-status-success/10 text-status-success' 
+                        : 'bg-status-error/10 text-status-error'
                     }`}>
                       {formatPercentage(service.changePercentage)}
                     </span>
@@ -303,7 +303,7 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
                       </td>
                       <td className="px-3 sm:px-6 py-3 whitespace-nowrap text-right">
                         <span className={`text-sm ${
-                          sub.changeAmount >= 0 ? 'text-green-600' : 'text-red-600'
+                          sub.changeAmount >= 0 ? 'text-status-success' : 'text-status-error'
                         }`}>
                           {formatCurrency(sub.changeAmount)}
                         </span>
@@ -311,8 +311,8 @@ const ServiceRevenueGrid = ({ data, isLoading }: ServiceRevenueGridProps) => {
                       <td className="px-3 sm:px-6 py-3 whitespace-nowrap text-right">
                         <span className={`inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full text-xs ${
                           sub.changePercentage >= 0 
-                            ? 'bg-green-50 text-green-700' 
-                            : 'bg-red-50 text-red-700'
+                            ? 'bg-status-success/5 text-status-success' 
+                            : 'bg-status-error/5 text-status-error'
                         }`}>
                           {formatPercentage(sub.changePercentage)}
                         </span>

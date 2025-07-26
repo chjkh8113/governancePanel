@@ -38,7 +38,7 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (
-        <div className="bg-white p-4 rounded-lg shadow-lg border border-border-primary">
+        <div className="bg-bg-primary p-4 rounded-lg shadow-lg border border-border-primary">
           <p className="text-sm font-semibold text-text-primary">{data.name}</p>
           <div className="mt-2 space-y-1">
             <div className="flex justify-between items-center gap-4">
@@ -103,7 +103,7 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
           <div className="h-6 bg-bg-tertiary rounded w-1/2 mb-6"></div>
           <div className="h-80 bg-bg-tertiary rounded-full mx-auto" style={{ width: '320px' }}></div>
@@ -127,10 +127,10 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
   const topPerformers = [...data].sort((a, b) => b.revenue - a.revenue).slice(0, 3)
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 sm:mb-6">
         <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
-          <DollarSign className="text-blue-600 flex-shrink-0" size={20} />
+          <DollarSign className="text-interactive-primary flex-shrink-0" size={20} />
           <span className="truncate">{t('sales.contribution.title')}</span>
         </h2>
         
@@ -139,7 +139,7 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
             onClick={() => setDisplayMode('percentage')}
             className={`px-3 py-2 text-sm rounded min-h-[44px] flex items-center justify-center transition-colors ${
               displayMode === 'percentage' 
-                ? 'bg-blue-600 text-white' 
+                ? 'bg-interactive-primary text-white' 
                 : 'bg-bg-tertiary text-text-secondary hover:bg-bg-secondary'
             }`}
           >
@@ -149,7 +149,7 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
             onClick={() => setDisplayMode('value')}
             className={`px-3 py-2 text-sm rounded min-h-[44px] flex items-center justify-center transition-colors ${
               displayMode === 'value' 
-                ? 'bg-blue-600 text-white' 
+                ? 'bg-interactive-primary text-white' 
                 : 'bg-bg-tertiary text-text-secondary hover:bg-bg-secondary'
             }`}
           >
@@ -159,13 +159,13 @@ const RevenueContributionChart = ({ data, isLoading }: RevenueContributionChartP
       </div>
 
       {/* Top Performers Banner */}
-      <div className="mb-3 sm:mb-4 p-2 sm:p-3 bg-blue-50 rounded-lg">
-        <p className="text-xs sm:text-sm font-medium text-blue-900 mb-2">{t('sales.contribution.topPerformers')}</p>
+      <div className="mb-3 sm:mb-4 p-2 sm:p-3 bg-interactive-primary/10 rounded-lg">
+        <p className="text-xs sm:text-sm font-medium text-interactive-primary mb-2">{t('sales.contribution.topPerformers')}</p>
         <div className="flex flex-wrap items-center gap-2 sm:gap-4">
           {topPerformers.map((performer, index) => (
             <div key={performer.id} className="flex items-center gap-1 sm:gap-2 text-xs">
-              <span className="font-semibold text-blue-700">#{index + 1}</span>
-              <span className="text-blue-600 truncate max-w-[100px] sm:max-w-none">{performer.name}</span>
+              <span className="font-semibold text-interactive-primary">#{index + 1}</span>
+              <span className="text-interactive-primary truncate max-w-[100px] sm:max-w-none">{performer.name}</span>
             </div>
           ))}
         </div>

@@ -77,7 +77,7 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (
-        <div className="bg-white p-4 rounded-lg shadow-lg border border-border-primary">
+        <div className="bg-bg-primary p-4 rounded-lg shadow-lg border border-border-primary">
           <p className="text-sm font-semibold text-text-primary mb-2">{data.name}</p>
           <div className="space-y-1">
             <div className="flex justify-between items-center gap-4">
@@ -128,7 +128,7 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
           <div className="h-6 bg-bg-tertiary rounded w-1/2 mb-6"></div>
           <div className="h-96 bg-bg-tertiary rounded"></div>
@@ -154,10 +154,10 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
   const avgGrowth = 10 // 10% threshold
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-4 sm:p-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 sm:mb-6">
         <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
-          <Target className="text-blue-600 flex-shrink-0" size={20} />
+          <Target className="text-interactive-primary flex-shrink-0" size={20} />
           <span className="truncate">{t('sales.matrix.title')}</span>
         </h2>
         
@@ -189,7 +189,7 @@ const ServiceGrowthMatrix = ({ data, isLoading }: ServiceGrowthMatrixProps) => {
           onClick={() => setSelectedQuadrant(null)}
           className={`px-3 py-2 text-sm rounded-full transition-colors min-h-[44px] flex items-center justify-center ${
             !selectedQuadrant 
-              ? 'bg-gray-800 text-white' 
+              ? 'bg-bg-tertiary text-white' 
               : 'bg-bg-tertiary text-text-secondary hover:bg-bg-secondary'
           }`}
         >
