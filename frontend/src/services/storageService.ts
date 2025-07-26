@@ -369,7 +369,7 @@ export interface StorageData {
   strategic: StrategicData
 }
 
-export function getStorageData(filters: StorageFilters): StorageData {
+export function getStorageData(_filters: StorageFilters): StorageData {
   // Mock data generation based on filters
   return {
     capacity: {

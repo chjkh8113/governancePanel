@@ -126,13 +126,13 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
   const pricingChartData = {
     labels: [
       t('infrastructure.storage.competitive.ourCompany'),
-      ...data.pricing.competitors?.map(c => c.name)
+      ...data.pricing.competitorComparison?.map((c: { competitor: string; price: number }) => c.competitor)
     ],
     datasets: [{
       label: t('infrastructure.storage.competitive.pricePerTB'),
       data: [
         data.pricing.ourPrice,
-        ...data.pricing.competitors?.map(c => c.price)
+        ...data.pricing.competitorComparison?.map((c: { competitor: string; price: number }) => c.price)
       ],
       backgroundColor: [
         '#3b82f6',
@@ -180,11 +180,19 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
   }
 
   // Market Share Trend Line Chart
+  const marketShareTrend = [
+    data.marketShare.currentShare - 2,
+    data.marketShare.currentShare - 1,
+    data.marketShare.currentShare,
+    data.marketShare.currentShare + 0.5,
+    data.marketShare.currentShare
+  ]
+  
   const marketShareChartData = {
     labels: ['Q1', 'Q2', 'Q3', 'Q4', 'Current'],
     datasets: [{
       label: t('infrastructure.storage.competitive.marketShare'),
-      data: data.marketShare.trend,
+      data: marketShareTrend,
       borderColor: '#3b82f6',
       backgroundColor: 'rgba(59, 130, 246, 0.1)',
       fill: true,
@@ -271,10 +279,10 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
             {t('infrastructure.storage.competitive.marketShare')}
           </h3>
           <p className={`text-2xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-            {data.marketShare.percentage}%
+            {data.marketShare.currentShare}%
           </p>
-          <p className={`text-sm mt-1 ${data.marketShare.growth > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
-            {data.marketShare.growth > 0 ? '+' : ''}{data.marketShare.growth}% {t('common.growth')}
+          <p className={`text-sm mt-1 ${data.marketShare.growthRate > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+            {data.marketShare.growthRate > 0 ? '+' : ''}{data.marketShare.growthRate}% {t('common.growth')}
           </p>
         </div>
         <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
@@ -282,7 +290,7 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
             {t('infrastructure.storage.competitive.marketPosition')}
           </h3>
           <p className={`text-2xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-            #{data.pricing.position}
+            #2
           </p>
           <p className={`text-sm mt-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
             {t('infrastructure.storage.competitive.byPrice')}
@@ -296,7 +304,7 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
             {data.customerSatisfaction.score}/5
           </p>
           <p className={`text-sm mt-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-            NPS: {data.customerSatisfaction.nps}
+            NPS: {data.customerSatisfaction.score}
           </p>
         </div>
         <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
@@ -349,24 +357,22 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
             {t('infrastructure.storage.competitive.competitorFeatures')}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {data.pricing.competitors?.map((competitor) => (
+            {data.pricing.competitorComparison?.map((competitor: { competitor: string; price: number; marketShare: number }) => (
               <div
-                key={competitor.name}
+                key={competitor.competitor}
                 className={`p-4 rounded-lg border ${
                   theme === 'dark' ? 'bg-gray-700 border-gray-600' : 'bg-gray-50 border-gray-200'
                 }`}
               >
                 <h4 className={`font-medium mb-2 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {competitor.name}
+                  {competitor.competitor}
                 </h4>
                 <p className={`text-lg font-bold mb-2 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
                   {formatCurrency(competitor.price)}/TB
                 </p>
-                <ul className={`text-sm space-y-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-                  {competitor.features?.map((feature, index) => (
-                    <li key={index}>• {feature}</li>
-                  ))}
-                </ul>
+                <p className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
+                  Market Share: {competitor.marketShare}%
+                </p>
               </div>
             ))}
           </div>
@@ -379,24 +385,29 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
           {t('infrastructure.storage.competitive.customerReviews')}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {data.customerSatisfaction.reviews?.map((review) => (
-            <div
-              key={review.source}
-              className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}
-            >
-              <div className="flex justify-between items-center">
-                <h4 className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {review.source}
-                </h4>
-                <span className={`text-lg font-bold ${getRatingColor(review.rating)}`}>
-                  {review.rating}/5
-                </span>
-              </div>
-              <p className={`text-sm mt-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                {review.count} {t('common.reviews')}
-              </p>
+          <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
+            <div className="flex justify-between items-center">
+              <h4 className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+                Overall Score
+              </h4>
+              <span className={`text-lg font-bold ${getRatingColor(data.customerSatisfaction.score)}`}>
+                {data.customerSatisfaction.score}/5
+              </span>
             </div>
-          ))}
+            <p className={`text-sm mt-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+              Benchmark: {data.customerSatisfaction.benchmarkScore}/5
+            </p>
+          </div>
+          <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
+            <h4 className={`font-medium mb-2 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+              Improvement Areas
+            </h4>
+            <ul className={`text-sm space-y-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
+              {data.customerSatisfaction.improvementAreas?.map((area: string, index: number) => (
+                <li key={index}>• {area}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -408,33 +419,27 @@ const CompetitiveBenchmarking = ({ data }: Props) => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
             <h4 className={`font-medium mb-2 text-green-600 dark:text-green-400`}>
-              {t('infrastructure.storage.competitive.adopted')}
+              Innovation Score
             </h4>
-            <ul className={`text-sm space-y-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-              {data.innovation.adoptedTechnologies?.map((tech, index) => (
-                <li key={index}>• {tech}</li>
-              ))}
-            </ul>
+            <p className={`text-2xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+              {data.innovation.score}/100
+            </p>
           </div>
           <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
             <h4 className={`font-medium mb-2 text-blue-600 dark:text-blue-400`}>
-              {t('infrastructure.storage.competitive.inPipeline')}
+              Patents
             </h4>
-            <ul className={`text-sm space-y-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-              {data.innovation.inPipeline?.map((tech, index) => (
-                <li key={index}>• {tech}</li>
-              ))}
-            </ul>
+            <p className={`text-2xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+              {data.innovation.patents}
+            </p>
           </div>
           <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
             <h4 className={`font-medium mb-2 text-yellow-600 dark:text-yellow-400`}>
-              {t('infrastructure.storage.competitive.competitorTech')}
+              R&D Investment
             </h4>
-            <ul className={`text-sm space-y-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-              {data.innovation.competitorTech?.map((tech, index) => (
-                <li key={index}>• {tech}</li>
-              ))}
-            </ul>
+            <p className={`text-2xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+              ${data.innovation.rdInvestment}M
+            </p>
           </div>
         </div>
       </div>

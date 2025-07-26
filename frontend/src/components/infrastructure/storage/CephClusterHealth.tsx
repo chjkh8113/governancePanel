@@ -35,7 +35,7 @@ interface Props {
   selectedDatacenter: string
 }
 
-const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
+const CephClusterHealth = ({ data }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
   const { currentLanguage } = useLanguage()
@@ -51,15 +51,6 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
       unitIndex++
     }
     return `${size?.toFixed(2)} ${units[unitIndex]}`
-  }
-
-  const getHealthColor = (status: string) => {
-    switch (status) {
-      case 'HEALTH_OK': return '#10b981'
-      case 'HEALTH_WARN': return '#f59e0b'
-      case 'HEALTH_ERR': return '#ef4444'
-      default: return '#6b7280'
-    }
   }
 
   const getHealthBg = (status: string) => {
@@ -146,11 +137,11 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
     labels: (data?.pools || [])?.map(p => p?.name || 'Unknown'),
     datasets: [{
       label: t('infrastructure.storage.cephHealth.used'),
-      data: (data?.pools || [])?.map(p => p?.usedBytes || 0),
+      data: (data?.pools || [])?.map(p => p?.used || 0),
       backgroundColor: '#3b82f6'
     }, {
       label: t('infrastructure.storage.cephHealth.available'),
-      data: (data?.pools || [])?.map(p => p?.availableBytes || 0),
+      data: (data?.pools || [])?.map(p => (p?.size || 0) - (p?.used || 0)),
       backgroundColor: theme === 'dark' ? '#374151' : '#e5e7eb'
     }]
   }
@@ -376,7 +367,7 @@ const CephClusterHealth = ({ data, selectedDatacenter }: Props) => {
               className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}
             >
               <h4 className={`font-medium mb-1 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                {bottleneck.component}
+                {bottleneck.type}
               </h4>
               <p className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
                 {bottleneck.impact}

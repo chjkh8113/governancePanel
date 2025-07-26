@@ -22,9 +22,6 @@ const StorageDashboard = () => {
   const { currentLanguage } = useLanguage()
   const isRTL = currentLanguage === 'fa'
 
-  // Add error boundary for components
-  const [hasError, setHasError] = useState(false)
-
   // State for filters
   const [selectedDatacenter, setSelectedDatacenter] = useState('all')
   const [dateRange, setDateRange] = useState({
@@ -279,19 +276,62 @@ const StorageDashboard = () => {
 
       {/* Dashboard Components */}
       <section aria-label="Storage Analytics" className="space-y-8">
-        <div className="p-4 bg-blue-100 rounded">
-          <p>Storage Dashboard Components Will Load Here</p>
-          <p>Storage Data Available: {storageData ? 'Yes' : 'No'}</p>
-          {storageData && (
-            <ul>
-              <li>Capacity: {storageData.capacity ? 'Available' : 'Missing'}</li>
-              <li>Growth: {storageData.growth ? 'Available' : 'Missing'}</li>
-              <li>Financial: {storageData.financial ? 'Available' : 'Missing'}</li>
-              <li>Customers: {storageData.customers ? 'Available' : 'Missing'}</li>
-              <li>Ceph Health: {storageData.cephHealth ? 'Available' : 'Missing'}</li>
-            </ul>
-          )}
-        </div>
+        {/* Executive Summary - Storage Capacity */}
+        <StorageCapacityDashboard 
+          data={storageData.capacity} 
+          refreshInterval={refreshInterval} 
+        />
+
+        {/* Growth Analytics & Forecasting */}
+        <StorageGrowthAnalytics 
+          data={storageData.growth} 
+          dateRange={dateRange} 
+        />
+
+        {/* Cost & Revenue Analysis */}
+        <StorageCostRevenue 
+          data={storageData.financial} 
+          selectedTier={selectedStorageTier} 
+        />
+
+        {/* Customer Storage Distribution */}
+        <CustomerStorageDistribution 
+          data={storageData.customers} 
+          selectedSegment={selectedCustomerSegment} 
+        />
+
+        {/* Ceph Cluster Health & Performance */}
+        <CephClusterHealth 
+          data={storageData.cephHealth} 
+          selectedDatacenter={selectedDatacenter} 
+        />
+
+        {/* Storage Efficiency & Optimization */}
+        <StorageEfficiencyOptimization 
+          data={storageData.efficiency} 
+        />
+
+        {/* Risk Management & Compliance */}
+        <RiskManagementCompliance 
+          data={storageData.compliance} 
+        />
+
+        {/* Competitive Benchmarking */}
+        <CompetitiveBenchmarking 
+          data={storageData.marketPosition} 
+        />
+
+        {/* Financial Impact & Budget Planning */}
+        <FinancialImpactBudget 
+          data={storageData.budget} 
+          dateRange={dateRange} 
+        />
+
+        {/* Strategic Decision Support */}
+        <StrategicDecisionSupport 
+          data={storageData.strategic} 
+          allData={storageData} 
+        />
       </section>
       </div>
     </main>
