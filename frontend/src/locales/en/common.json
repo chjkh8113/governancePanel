@@ -1,543 +1,149 @@
 {
   "common": {
-  "buttons": {
-    "save": "Save",
-    "cancel": "Cancel",
-    "submit": "Submit",
-    "close": "Close",
-    "edit": "Edit",
-    "delete": "Delete",
-    "add": "Add",
-    "view": "View",
-    "back": "Back",
-    "next": "Next",
-    "previous": "Previous",
-    "refresh": "Refresh",
-    "export": "Export",
-    "share": "Share",
-    "auto-on": "Auto ON",
-    "auto-off": "Auto OFF",
-    "advanced-filters": "Advanced Filters"
-  },
-  "header": {
-    "toggle-sidebar": "Toggle Sidebar",
-    "go-to-home": "Go to Home",
-    "app-name": "Governance Panel",
-    "notifications": "Notifications",
-    "user-settings": "User Settings",
-    "admin": "Admin"
-  },
-  "language": {
-    "switch-language": "Switch Language"
-  },
-  "theme": {
-    "switch-to-light": "Switch to Light Theme"
-  },
-  "status": {
-    "checking": "Checking..."
-  },
-  "filters": "Filters",
-  "refresh": "Refresh",
-  "export": "Export",
-  "navigation": {
-    "home": "Home",
-    "main-menu": "Main Menu",
-    "infrastructure": "Infrastructure & Hardware",
-    "security": "Security & Access",
-    "customer-management": "Customer Management",
-    "finance": "Finance & Costs",
-    "reports": "Reports",
-    "support": "Support & Tickets", 
-    "monitoring": "Monitoring & KPIs",
-    "platform": "Platform Management",
-    "profile": "Profile",
-    "main-menu-submenu": {
-      "current-status": "Current Status & Historical Reports",
-      "total-customers": "Total Active Customers + % Change",
-      "monthly-revenue": "Monthly Revenue + % Change",
-      "active-services": "Active Services Count + % Change", 
-      "service-sales": "Service Sales Revenue + % Change",
-      "top-customers": "Top 3 Key Customers (Highest Revenue)",
-      "total-revenue": "Total Monthly Revenue",
-      "total-payments": "Total Monthly Payments",
-      "excel-export": "Excel Export from All Lists"
+    "buttons": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "submit": "Submit",
+      "close": "Close",
+      "edit": "Edit",
+      "delete": "Delete",
+      "add": "Add",
+      "view": "View",
+      "back": "Back",
+      "next": "Next",
+      "previous": "Previous",
+      "refresh": "Refresh",
+      "export": "Export",
+      "share": "Share",
+      "auto-on": "Auto ON",
+      "auto-off": "Auto OFF",
+      "advanced-filters": "Advanced Filters"
     },
-    "infrastructure-submenu": {
-      "datacenter-management": "Datacenter Management",
-      "server-hardware": "Server & Hardware Management", 
-      "storage-management": "Storage Management (Ceph)",
-      "traffic-management": "Traffic Management",
-      "quota-management": "Quota Management",
-      "ip-management": "IP Management",
-      "ip-monitoring": "IP Usage Monitoring",
-      "datacenter-resources": "Total Datacenter Resource Management"
+    "header": {
+      "app-name": "B2B SaaS Management",
+      "toggle-sidebar": "Toggle sidebar",
+      "switch-direction": "Switch to {{direction}} layout",
+      "notifications": "Notifications",
+      "user-settings": "User Settings",
+      "admin": "Admin",
+      "go-to-home": "Go to Home"
     },
-    "security-submenu": {
-      "panel-security": "Panel Security",
-      "customer-services-security": "Customer Services Security",
-      "api-access": "API Access Management",
-      "app-access": "Application Access Management",
-      "event-management": "Event Management"
+    "language": {
+      "english": "English",
+      "persian": "Persian",
+      "switch-language": "Switch Language"
     },
-    "customer-management-submenu": {
-      "new-customer": "Define New Customer",
-      "customer-status": "Customer Status (Active/Suspended/Debtor)",
-      "customer-list": "Customer List (Name, Status, Group, Plan, Balance, Services)",
-      "highest-debt": "Customers with Highest Debt",
-      "revenue-plans": "Revenue Plan Management",
-      "contract-management": "Contract Management", 
-      "project-management": "Project Management",
-      "signup-monitoring": "New User Registration Monitoring"
-    },
-    "finance-submenu": {
-      "customer-wallet": "Customer Wallet Management",
-      "tax-management": "Tax Management",
-      "tax-reports": "Tax Reports",
-      "payments-invoices": "Payment & Invoice Management",
-      "official-invoice": "Official Invoice Reports",
-      "plan-revenue": "Revenue by Sales Plan",
-      "service-sales-timeline": "Service Sales by Week/Month/Quarter/Year",
-      "channel-sales": "Sales by Channel in Different Periods",
-      "provincial-sales": "Provincial Sales Since Beginning of Year"
-    },
-    "reports-submenu": {
-      "organization-reports": "Organization Reports",
-      "tax-reports": "Tax Reports", 
-      "official-invoices": "Official Invoice Reports",
-      "excel-export": "Excel Export from All Lists"
-    },
-    "support-submenu": {
-      "ticketing-management": "Ticketing Management",
-      "ticket-monitoring": "Ticket Monitoring",
-      "website-notifications": "Website Notification Management",
-      "email-management": "Email Management",
-      "sms-management": "SMS Management",
-      "noc-shifts": "NOC Shift Management"
-    },
-    "monitoring-submenu": {
-      "monitoring": "Monitoring",
-      "sla-monitoring": "SLA Monitoring",
-      "signup-monitoring": "New User Registration Monitoring", 
-      "machine-creation": "New Machine Creation Monitoring"
-    },
-    "platform-submenu": {
-      "user-profile": "User Profile Management",
-      "sales-promotions": "Sales & Promotion Programs"
-    }
-  },
-  "header": {
-    "app-name": "B2B SaaS Management",
-    "toggle-sidebar": "Toggle sidebar",
-    "switch-direction": "Switch to {{direction}} layout",
-    "notifications": "Notifications",
-    "user-settings": "User Settings",
-    "admin": "Admin",
-    "go-to-home": "Go to Home"
-  },
-  "status": {
-    "online": "Online",
-    "offline": "Offline",
-    "checking": "Checking...",
-    "healthy": "API is healthy",
-    "failed": "Failed to connect to backend"
-  },
-  "dashboard": {
-    "title": "B2B SaaS Management Dashboard",
-    "subtitle": "Comprehensive hosting and cloud service provider management",
-    "online-status": "Online Status"
-  },
-  "language": {
-    "english": "English",
-    "persian": "Persian",
-    "switch-language": "Switch Language"
-  },
-  "taskLocationsMap": {
-    "title": "Task Locations Map",
-    "subtitle": "Global Task Distribution",
-    "description": "Monitor task distribution across different locations",
-    "active": "Active",
-    "maintenance": "Maintenance",
-    "serverFarmA": "Server Farm A",
-    "cloudRegionB": "Cloud Region B",
-    "dataCenterC": "Data Center C",
-    "edgeNodeD": "Edge Node D",
-    "newYork": "New York",
-    "california": "California",
-    "london": "London",
-    "tokyo": "Tokyo",
-    "tasks": "tasks"
-  },
-  "needsActionList": {
-    "title": "Items Needing Action",
-    "tasks": {
-      "serverMaintenance": "Server Maintenance Required",
-      "updateBilling": "Update Billing Information",
-      "reviewCompliance": "Review Compliance Report",
-      "resolveTicket": "Resolve Support Ticket"
-    },
-    "priority": {
-      "high": "High",
-      "medium": "Medium",
-      "low": "Low"
-    },
-    "dueToday": "Due Today",
-    "dueTomorrow": "Due Tomorrow",
-    "dueIn": "Due in",
-    "days": "days",
-    "viewAll": "View All"
-  },
-  "tasksOverview": {
-    "title": "Tasks Overview",
-    "completed": "Completed",
-    "completedDesc": "tasks completed this week",
-    "in_progress": "In Progress",
-    "in_progressDesc": "tasks currently active",
-    "upcoming": "Upcoming",
-    "upcomingDesc": "tasks scheduled",
-    "viewDetails": "View Details"
-  },
-  "employeeEntryChart": {
-    "title": "Employee Performance",
-    "subtitle": "Team productivity metrics",
-    "statistics": {
-      "totalTickets": "Total Tickets",
-      "totalTasks": "Total Tasks",
-      "avgResolutionTime": "Avg Resolution Time",
-      "hours": "hours"
-    },
-    "ticketsResolved": "tickets resolved",
-    "tasksCompleted": "tasks completed",
-    "months": {
-      "jan": "Jan",
-      "feb": "Feb",
-      "mar": "Mar",
-      "apr": "Apr",
-      "may": "May",
-      "jun": "Jun",
-      "jul": "Jul",
-      "aug": "Aug",
-      "sep": "Sep",
-      "oct": "Oct",
-      "nov": "Nov",
-      "dec": "Dec"
-    }
-  },
-  "employeesList": {
-    "title": "Team Members",
-    "online": "Online",
-    "employees": {
-      "johnSmith": "John Smith",
-      "sarahJohnson": "Sarah Johnson",
-      "mikeChen": "Mike Chen",
-      "emmaWilson": "Emma Wilson"
-    },
-    "roles": {
-      "systemAdmin": "System Admin",
-      "supportLead": "Support Lead",
-      "securityAnalyst": "Security Analyst",
-      "networkEngineer": "Network Engineer"
-    },
-    "departments": {
-      "itOperations": "IT Operations",
-      "support": "Support",
-      "security": "Security",
-      "infrastructure": "Infrastructure"
-    },
-    "lastActivity": {
-      "minAgo": "min ago",
-      "online": "Online now"
-    }
-  },
-  "extendedContentArea": {
-    "title": "Recent Updates",
-    "security": "Security",
-    "performance": "Performance",
-    "documentation": "Documentation",
-    "updated": "Updated",
-    "hours": "hours",
-    "days": "days",
-    "ago": "ago",
-    "securityPatch": "Security Patch Applied",
-    "securityPatchDesc": "Latest security updates have been successfully deployed",
-    "performanceReport": "Performance Report Available",
-    "performanceReportDesc": "Monthly system performance analysis is ready",
-    "apiDocs": "API Documentation Updated",
-    "apiDocsDesc": "New endpoints and examples added to developer documentation",
-    "viewDetails": "View Details"
-  },
-  "theme": {
-    "light": "Light",
-    "dark": "Dark",
-    "system": "System",
-    "toggle": "Toggle Theme",
-    "switch-to-light": "Switch to Light Mode",
-    "switch-to-dark": "Switch to Dark Mode",
-    "switch-to-system": "Switch to System Mode"
-  },
-  "direction": {
-    "ltr": "LTR",
-    "rtl": "RTL"
-  },
-  "dashboard-page": {
-    "current-status-reports": "Current Status & Historical Reports",
-    "last-updated": "Last updated",
-    "comprehensive-intelligence": "Comprehensive business intelligence with real-time monitoring and historical analysis",
-    "time-ranges": {
-      "last-24-hours": "Last 24 Hours",
-      "last-7-days": "Last 7 Days",
-      "last-30-days": "Last 30 Days",
-      "last-quarter": "Last Quarter",
-      "year-to-date": "Year to Date",
-      "time-range": "Time Range"
-    },
-    "export": {
-      "modal-title": "Export Dashboard",
-      "excel-title": "Excel Report",
-      "excel-description": "Complete dashboard data with charts",
-      "pdf-title": "PDF Executive Summary",
-      "pdf-description": "Branded executive report",
-      "png-title": "PNG Images",
-      "png-description": "High-resolution chart images"
-    },
-    "components": {
-      "health-score": "Business Health Score",
-      "live-indicator": "Live",
-      "real-time-overview": "Real-time business performance overview",
-      "score-label": "Score",
-      "health-status": {
-        "excellent": "All systems performing well. Continue monitoring key metrics.",
-        "good": "Good performance with some areas for improvement.",
-        "needs-attention": "Multiple areas need attention. Review recommendations.",
-        "critical": "Critical issues detected. Immediate action required."
-      },
-      "period-comparison": "Period Comparison",
-      "kpi-grid-title": "Key Performance Indicators",
-      "kpi-grid-subtitle": "Real-time business metrics overview",
-      "target-progress": "Target Progress",
-      "current": "Current",
-      "target": "Target",
-      "last-updated": "Last updated",
-      "performance-trends": "Performance Trends",
-      "trending-up": "Trending Up",
-      "trending-down": "Trending Down",
-      "on-target": "On Target",
-      "avg-progress": "Avg Progress",
-      "growth-analysis": "Growth Analysis",
-      "revenue-progression": "Revenue progression breakdown",
-      "starting": "Starting",
-      "ending": "Ending",
-      "starting-value": "Starting Value",
-      "net-change": "Net Change",
-      "ending-value": "Ending Value",
-      "recent-alerts": "Recent Alerts",
-      "view-all-alerts": "View All Alerts →",
-      "executive-summary": "Executive Summary",
-      "ai-generated-insights": "AI-Generated Insights",
-      "this-month": "This Month",
-      "key-achievements": "Key Achievements",
-      "areas-of-concern": "Areas of Concern",
-      "recommended-actions": "Recommended Actions",
-      "key-insights": "Key Insights",
-      "activity-heatmap": "Activity Heatmap",
-      "daily-activity": "Daily activity intensity over the last month",
-      "revenue-intensity": "Revenue Intensity",
-      "less": "Less",
-      "more": "More",
-      "addition": "Addition",
-      "reduction": "Reduction",
-      "value": "Value",
-      "alerts": {
-        "just-now": "Just now",
-        "hours-ago": "{{count}}h ago",
-        "resolved": "Resolved"
-      },
-      "sentiment": {
-        "positive": "Positive",
-        "neutral": "Neutral",
-        "negative": "Negative"
-      },
-      "impact": {
-        "high": "High Impact",
-        "medium": "Medium Impact",
-        "low": "Low Impact"
-      },
-      "severity": {
-        "high": "High Severity",
-        "medium": "Medium Severity",
-        "low": "Low Severity"
-      },
-      "priority": {
-        "high": "High Priority",
-        "medium": "Medium Priority",
-        "low": "Low Priority"
-      },
-      "impact-label": "Impact",
-      "timeline-label": "Timeline",
-      "services": "services",
-      "tickets": "tickets",
-      "normal-period": "Normal Period",
-      "peak-season": "Peak Season", 
-      "nowruz-period": "Nowruz Holiday"
-    }
-  },
-  "customers": {
-    "analytics-dashboard": "Customer Analytics Dashboard",
-    "comprehensive-insights": "Comprehensive customer insights with real-time monitoring",
-    "active-customers": "Active Customers",
-    "real-time-count": "Real-time customer count",
-    "live": "Live",
-    "paused": "Paused",
-    "last-updated": "Last updated",
-    "pause-updates": "Pause Updates",
-    "start-updates": "Start Updates",
-    "refresh": "Refresh",
-    "refreshing": "Refreshing...",
-    "since-last-month": "Since last month",
-    "growth-trend": "Growth Trend",
-    "last-days": "Last {{count}} days",
-    "last-month": "Last Month",
-    "growth-rate": "Growth Rate",
-    "confidence": "Confidence",
-    "status-breakdown": "Customer Status Breakdown",
-    "customer-segments": "Customer segments overview",
-    "total-customers": "Total Customers",
-    "of-total": "of total",
-    "healthy-customers": "Healthy Customers",
-    "at-risk-customers": "At Risk Customers",
-    "lost-this-month": "Lost This Month",
-    "filtered-by": "Filtered by",
-    "clear-filter": "Clear Filter",
-    "status": {
-      "active": "Active",
-      "trial": "Trial",
-      "suspended": "Suspended",
-      "atRisk": "At Risk",
-      "churned": "Churned"
-    }
-  },
-  "days": {
-    "short": {
-      "sun": "Sun",
-      "mon": "Mon",
-      "tue": "Tue",
-      "wed": "Wed",
-      "thu": "Thu",
-      "fri": "Fri",
-      "sat": "Sat"
-    },
-    "full": {
-      "sun": "Sunday",
-      "mon": "Monday",
-      "tue": "Tuesday",
-      "wed": "Wednesday",
-      "thu": "Thursday",
-      "fri": "Friday",
-      "sat": "Saturday"
-    }
-  },
-  "customer": {
-    "segments": {
-      "enterprise": "Enterprise",
-      "business": "Business",
-      "starter": "Starter"
-    },
-    "analytics": {
-      "dailyActivityTimeline": "Customer Activity Timeline",
-      "30DayJalaliTimeline": "30-Day Activity Timeline",
-      "aiTrendPredictor": "AI Growth Predictor",
-      "forecastPeriod": "Forecast for {{period}}",
-      "predictedGrowth": "Predicted Growth",
-      "seasonalFactors": "Seasonal Factors",
-      "seasonalFactors.nowruz": "Nowruz Holiday",
-      "seasonalFactors.summer": "Summer Season",
-      "finalPrediction": "Final Prediction",
-      "forecastMonths": "Forecast Months",
-      "aiPredictionDisclaimer": "AI predictions based on historical patterns",
-      "segmentPerformance": "Segment Performance",
-      "customerTiers": "Customer Tiers",
-      "totalCustomers": "Total Customers",
-      "totalRevenue": "Total Revenue",
-      "customers": "customers",
-      "customerShare": "Customer Share",
-      "churnRisk": "Churn Risk",
-      "topPerformingSegment": "Top Performing",
-      "highestChurnRisk": "Highest Risk",
-      "highestRevenue": "Highest Revenue",
-      "customerFlow": "Customer Flow",
-      "customerHealthScore": "Health Score",
-      "healthMetricsDescription": "Real-time customer health metrics",
-      "cohortAnalysis": "Cohort Analysis",
-      "growthVelocityMeter": "Growth Velocity",
-      "current": "Current",
-      "target": "Target",
-      "historical": "Historical",
-      "projected": "Projected",
-      "growthFactors": "Growth Factors",
-      "industry": "Industry",
-      "competitors": "Competitors",
-      "bestInClass": "Best in Class",
-      "geographicDistribution": "Geographic Distribution",
-      "customersByProvince": "Customers by Province",
-      "density": {
-        "veryHigh": "Very High",
-        "high": "High",
-        "medium": "Medium",
-        "low": "Low"
-      }
-    }
-  },
-  "errors": {
-    "boundary": {
-      "application": "Application Error",
-      "applicationDescription": "Something went wrong with the application. We're working to fix this issue.",
-      "page": "Page Error", 
-      "component": "Component Error",
-      "tryAgain": "Try Again",
-      "goHome": "Go to Homepage",
-      "reportIssue": "Report Issue",
-      "maxRetries": "Maximum retry attempts reached. Please refresh the page or contact support."
-    },
-    "network": {
-      "offline": "No internet connection detected",
-      "connectionProblem": "Connection Problem",
-      "checkConnection": "Please check your internet connection and try again.",
-      "timeout": "Request timeout. Please check your connection and try again.",
-      "networkError": "Network error. Please check your internet connection.",
-      "serverUnavailable": "Unable to connect to server. Please try again later."
-    },
-    "auth": {
-      "required": "Authentication required. Please log in.",
-      "accessDenied": "Access denied. You don't have permission to perform this action.",
-      "accessRequired": "Access Required",
-      "needLogin": "You need to log in to access this content."
-    },
-    "server": {
-      "error": "Server Error",
-      "description": "Something went wrong on our end. Please try again in a moment.",
-      "internal": "Internal server error. Our team has been notified.",
-      "notFound": "The requested resource was not found.",
-      "conflict": "Conflict detected. The resource may have been modified.",
-      "tooManyRequests": "Too many requests. Please wait a moment before trying again."
-    },
-    "validation": {
-      "invalid": "Invalid Input",
-      "invalidRequest": "Invalid request. Please check your input.",
-      "failed": "Validation failed. Please check your input."
-    },
-    "general": {
-      "loading": "Loading...",
-      "tryAgain": "Try Again",
-      "somethingWrong": "Something went wrong",
-      "noData": "No Data Available",
-      "noDataDescription": "There's nothing to display right now.",
-      "notFound": "Not Found"
+    "theme": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "toggle": "Toggle Theme",
+      "switch-to-light": "Switch to Light Mode",
+      "switch-to-dark": "Switch to Dark Mode",
+      "switch-to-system": "Switch to System Mode"
     },
     "status": {
       "online": "Online",
-      "offline": "Offline"
-    }
-  },
-  "taskLocationsMap": {
+      "offline": "Offline",
+      "checking": "Checking...",
+      "healthy": "API is healthy",
+      "failed": "Failed to connect to backend"
+    },
+    "filters": "Filters",
+    "refresh": "Refresh",
+    "export": "Export",
+    "navigation": {
+      "home": "Home",
+      "main-menu": "Main Menu",
+      "infrastructure": "Infrastructure & Hardware",
+      "security": "Security & Access",
+      "customer-management": "Customer Management",
+      "finance": "Finance & Costs",
+      "reports": "Reports",
+      "support": "Support & Tickets",
+      "monitoring": "Monitoring & KPIs",
+      "platform": "Platform Management",
+      "profile": "Profile",
+      "main-menu-submenu": {
+        "current-status": "Current Status & Historical Reports",
+        "total-customers": "Total Active Customers + % Change",
+        "monthly-revenue": "Monthly Revenue + % Change",
+        "active-services": "Active Services Count + % Change",
+        "service-sales": "Service Sales Revenue + % Change",
+        "top-customers": "Top 3 Key Customers (Highest Revenue)",
+        "total-revenue": "Total Monthly Revenue",
+        "total-payments": "Total Monthly Payments",
+        "excel-export": "Excel Export from All Lists"
+      },
+      "infrastructure-submenu": {
+        "datacenter-management": "Datacenter Management",
+        "server-hardware": "Server & Hardware Management",
+        "storage-management": "Storage Management (Ceph)",
+        "traffic-management": "Traffic Management",
+        "quota-management": "Quota Management",
+        "ip-management": "IP Management",
+        "ip-monitoring": "IP Usage Monitoring",
+        "datacenter-resources": "Total Datacenter Resource Management"
+      },
+      "security-submenu": {
+        "panel-security": "Panel Security",
+        "customer-services-security": "Customer Services Security",
+        "api-access": "API Access Management",
+        "app-access": "Application Access Management",
+        "event-management": "Event Management"
+      },
+      "customer-management-submenu": {
+        "new-customer": "Define New Customer",
+        "customer-status": "Customer Status (Active/Suspended/Debtor)",
+        "customer-list": "Customer List (Name, Status, Group, Plan, Balance, Services)",
+        "highest-debt": "Customers with Highest Debt",
+        "revenue-plans": "Revenue Plan Management",
+        "contract-management": "Contract Management",
+        "project-management": "Project Management",
+        "signup-monitoring": "New User Registration Monitoring"
+      },
+      "finance-submenu": {
+        "customer-wallet": "Customer Wallet Management",
+        "tax-management": "Tax Management",
+        "tax-reports": "Tax Reports",
+        "payments-invoices": "Payment & Invoice Management",
+        "official-invoice": "Official Invoice Reports",
+        "plan-revenue": "Revenue by Sales Plan",
+        "service-sales-timeline": "Service Sales by Week/Month/Quarter/Year",
+        "channel-sales": "Sales by Channel in Different Periods",
+        "provincial-sales": "Provincial Sales Since Beginning of Year"
+      },
+      "reports-submenu": {
+        "organization-reports": "Organization Reports",
+        "tax-reports": "Tax Reports",
+        "official-invoices": "Official Invoice Reports",
+        "excel-export": "Excel Export from All Lists"
+      },
+      "support-submenu": {
+        "ticketing-management": "Ticketing Management",
+        "ticket-monitoring": "Ticket Monitoring",
+        "website-notifications": "Website Notification Management",
+        "email-management": "Email Management",
+        "sms-management": "SMS Management",
+        "noc-shifts": "NOC Shift Management"
+      },
+      "monitoring-submenu": {
+        "monitoring": "Monitoring",
+        "sla-monitoring": "SLA Monitoring",
+        "signup-monitoring": "New User Registration Monitoring",
+        "machine-creation": "New Machine Creation Monitoring"
+      },
+      "platform-submenu": {
+        "user-profile": "User Profile Management",
+        "sales-promotions": "Sales & Promotion Programs"
+      }
+    },
+    "dashboard": {
+      "title": "B2B SaaS Management Dashboard",
+      "subtitle": "Comprehensive hosting and cloud service provider management",
+      "online-status": "Online Status"
+    },
+    "taskLocationsMap": {
       "title": "Task Locations Map",
       "subtitle": "Interactive Map View",
       "description": "Task locations across regions",
@@ -603,26 +209,6 @@
         "hours": "hours"
       }
     },
-    "extendedContentArea": {
-      "title": "Extended Content Area",
-      "viewDetails": "View details",
-      "documentation": "Documentation",
-      "security": "Security",
-      "performance": "Performance",
-      "compliance": "Compliance",
-      "updated": "Updated",
-      "ago": "ago",
-      "hours": "hours",
-      "days": "days",
-      "apiDocs": "API Documentation Updates",
-      "apiDocsDesc": "New endpoints added for customer management",
-      "securityPatch": "Security Patch Notes",
-      "securityPatchDesc": "Critical security updates applied to all servers",
-      "performanceReport": "Performance Optimization Report",
-      "performanceReportDesc": "Monthly performance metrics and improvements",
-      "complianceUpdate": "Compliance Update",
-      "complianceUpdateDesc": "GDPR compliance checklist completed"
-    },
     "employeesList": {
       "title": "Employees List",
       "online": "online",
@@ -657,19 +243,284 @@
         "finance": "Finance",
         "engineering": "Engineering"
       }
+    },
+    "extendedContentArea": {
+      "title": "Extended Content Area",
+      "viewDetails": "View details",
+      "documentation": "Documentation",
+      "security": "Security",
+      "performance": "Performance",
+      "compliance": "Compliance",
+      "updated": "Updated",
+      "ago": "ago",
+      "hours": "hours",
+      "days": "days",
+      "apiDocs": "API Documentation Updates",
+      "apiDocsDesc": "New endpoints added for customer management",
+      "securityPatch": "Security Patch Notes",
+      "securityPatchDesc": "Critical security updates applied to all servers",
+      "performanceReport": "Performance Optimization Report",
+      "performanceReportDesc": "Monthly performance metrics and improvements",
+      "complianceUpdate": "Compliance Update",
+      "complianceUpdateDesc": "GDPR compliance checklist completed"
+    },
+    "direction": {
+      "ltr": "LTR",
+      "rtl": "RTL"
+    },
+    "dashboard-page": {
+      "current-status-reports": "Current Status & Historical Reports",
+      "last-updated": "Last updated",
+      "comprehensive-intelligence": "Comprehensive business intelligence with real-time monitoring and historical analysis",
+      "time-ranges": {
+        "last-24-hours": "Last 24 Hours",
+        "last-7-days": "Last 7 Days",
+        "last-30-days": "Last 30 Days",
+        "last-quarter": "Last Quarter",
+        "year-to-date": "Year to Date",
+        "time-range": "Time Range"
+      },
+      "export": {
+        "modal-title": "Export Dashboard",
+        "excel-title": "Excel Report",
+        "excel-description": "Complete dashboard data with charts",
+        "pdf-title": "PDF Executive Summary",
+        "pdf-description": "Branded executive report",
+        "png-title": "PNG Images",
+        "png-description": "High-resolution chart images"
+      },
+      "components": {
+        "health-score": "Business Health Score",
+        "live-indicator": "Live",
+        "real-time-overview": "Real-time business performance overview",
+        "score-label": "Score",
+        "health-status": {
+          "excellent": "All systems performing well. Continue monitoring key metrics.",
+          "good": "Good performance with some areas for improvement.",
+          "needs-attention": "Multiple areas need attention. Review recommendations.",
+          "critical": "Critical issues detected. Immediate action required."
+        },
+        "period-comparison": "Period Comparison",
+        "kpi-grid-title": "Key Performance Indicators",
+        "kpi-grid-subtitle": "Real-time business metrics overview",
+        "target-progress": "Target Progress",
+        "current": "Current",
+        "target": "Target",
+        "last-updated": "Last updated",
+        "performance-trends": "Performance Trends",
+        "trending-up": "Trending Up",
+        "trending-down": "Trending Down",
+        "on-target": "On Target",
+        "avg-progress": "Avg Progress",
+        "growth-analysis": "Growth Analysis",
+        "revenue-progression": "Revenue progression breakdown",
+        "starting": "Starting",
+        "ending": "Ending",
+        "starting-value": "Starting Value",
+        "net-change": "Net Change",
+        "ending-value": "Ending Value",
+        "recent-alerts": "Recent Alerts",
+        "view-all-alerts": "View All Alerts →",
+        "executive-summary": "Executive Summary",
+        "ai-generated-insights": "AI-Generated Insights",
+        "this-month": "This Month",
+        "key-achievements": "Key Achievements",
+        "areas-of-concern": "Areas of Concern",
+        "recommended-actions": "Recommended Actions",
+        "key-insights": "Key Insights",
+        "activity-heatmap": "Activity Heatmap",
+        "daily-activity": "Daily activity intensity over the last month",
+        "revenue-intensity": "Revenue Intensity",
+        "less": "Less",
+        "more": "More",
+        "addition": "Addition",
+        "reduction": "Reduction",
+        "value": "Value",
+        "alerts": {
+          "just-now": "Just now",
+          "hours-ago": "{{count}}h ago",
+          "resolved": "Resolved"
+        },
+        "sentiment": {
+          "positive": "Positive",
+          "neutral": "Neutral",
+          "negative": "Negative"
+        },
+        "impact": {
+          "high": "High Impact",
+          "medium": "Medium Impact",
+          "low": "Low Impact"
+        },
+        "severity": {
+          "high": "High Severity",
+          "medium": "Medium Severity",
+          "low": "Low Severity"
+        },
+        "priority": {
+          "high": "High Priority",
+          "medium": "Medium Priority",
+          "low": "Low Priority"
+        },
+        "impact-label": "Impact",
+        "timeline-label": "Timeline",
+        "services": "services",
+        "tickets": "tickets",
+        "normal-period": "Normal Period",
+        "peak-season": "Peak Season",
+        "nowruz-period": "Nowruz Holiday"
+      }
+    },
+    "customers": "Customers",
+    "days": "Days",
+    "customer": {
+      "segments": {
+        "enterprise": "Enterprise",
+        "business": "Business",
+        "starter": "Starter"
+      },
+      "analytics": {
+        "dailyActivityTimeline": "Customer Activity Timeline",
+        "30DayJalaliTimeline": "30-Day Activity Timeline",
+        "aiTrendPredictor": "AI Growth Predictor",
+        "forecastPeriod": "Forecast for {{period}}",
+        "predictedGrowth": "Predicted Growth",
+        "seasonalFactors": "Seasonal Factors",
+        "seasonalFactors.nowruz": "Nowruz Holiday",
+        "seasonalFactors.summer": "Summer Season",
+        "finalPrediction": "Final Prediction",
+        "forecastMonths": "Forecast Months",
+        "aiPredictionDisclaimer": "AI predictions based on historical patterns",
+        "segmentPerformance": "Segment Performance",
+        "customerTiers": "Customer Tiers",
+        "totalCustomers": "Total Customers",
+        "totalRevenue": "Total Revenue",
+        "customers": "customers",
+        "customerShare": "Customer Share",
+        "churnRisk": "Churn Risk",
+        "topPerformingSegment": "Top Performing",
+        "highestChurnRisk": "Highest Risk",
+        "highestRevenue": "Highest Revenue",
+        "customerFlow": "Customer Flow",
+        "customerHealthScore": "Health Score",
+        "healthMetricsDescription": "Real-time customer health metrics",
+        "cohortAnalysis": "Cohort Analysis",
+        "growthVelocityMeter": "Growth Velocity",
+        "current": "Current",
+        "target": "Target",
+        "historical": "Historical",
+        "projected": "Projected",
+        "growthFactors": "Growth Factors",
+        "industry": "Industry",
+        "competitors": "Competitors",
+        "bestInClass": "Best in Class",
+        "geographicDistribution": "Geographic Distribution",
+        "customersByProvince": "Customers by Province",
+        "density": {
+          "veryHigh": "Very High",
+          "high": "High",
+          "medium": "Medium",
+          "low": "Low"
+        }
+      }
+    },
+    "errors": {
+      "boundary": {
+        "application": "Application Error",
+        "applicationDescription": "Something went wrong with the application. We're working to fix this issue.",
+        "page": "Page Error",
+        "component": "Component Error",
+        "tryAgain": "Try Again",
+        "goHome": "Go to Homepage",
+        "reportIssue": "Report Issue",
+        "maxRetries": "Maximum retry attempts reached. Please refresh the page or contact support."
+      },
+      "network": {
+        "offline": "No internet connection detected",
+        "connectionProblem": "Connection Problem",
+        "checkConnection": "Please check your internet connection and try again.",
+        "timeout": "Request timeout. Please check your connection and try again.",
+        "networkError": "Network error. Please check your internet connection.",
+        "serverUnavailable": "Unable to connect to server. Please try again later."
+      },
+      "auth": {
+        "required": "Authentication required. Please log in.",
+        "accessDenied": "Access denied. You don't have permission to perform this action.",
+        "accessRequired": "Access Required",
+        "needLogin": "You need to log in to access this content."
+      },
+      "server": {
+        "error": "Server Error",
+        "description": "Something went wrong on our end. Please try again in a moment.",
+        "internal": "Internal server error. Our team has been notified.",
+        "notFound": "The requested resource was not found.",
+        "conflict": "Conflict detected. The resource may have been modified.",
+        "tooManyRequests": "Too many requests. Please wait a moment before trying again."
+      },
+      "validation": {
+        "invalid": "Invalid Input",
+        "invalidRequest": "Invalid request. Please check your input.",
+        "failed": "Validation failed. Please check your input."
+      },
+      "general": {
+        "loading": "Loading...",
+        "tryAgain": "Try Again",
+        "somethingWrong": "Something went wrong",
+        "noData": "No Data Available",
+        "noDataDescription": "There's nothing to display right now.",
+        "notFound": "Not Found"
+      },
+      "status": {
+        "online": "Online",
+        "offline": "Offline"
+      }
+    },
+    "of": "of",
+    "errorLoadingData": "Error loading data",
+    "yes": "Yes",
+    "no": "No",
+    "continue": "Continue",
+    "all": "All",
+    "lastUpdate": "Last Update",
+    "utilized": "Utilized",
+    "confidence": "Confidence",
+    "ratio": "Ratio",
+    "saved": "Saved",
+    "efficiency": "Efficiency",
+    "minutes": "Minutes",
+    "minute": "Minute",
+    "seconds": "Seconds",
+    "month": "Month",
+    "months": "Months",
+    "reviews": "Reviews",
+    "belowAverage": "Below Average",
+    "aboveAverage": "Above Average",
+    "resolved": "Resolved",
+    "pending": "Pending",
+    "monthly": "Monthly",
+    "utilization": "Utilization",
+    "growth": "Growth",
+    "timeRange": {
+      "7d": "7 Days",
+      "30d": "30 Days",
+      "90d": "90 Days",
+      "365d": "365 Days"
     }
   },
   "revenue": {
     "dashboard": {
-      "title": "Revenue Dashboard",
-      "subtitle": "Real-time revenue performance and analytics"
+      "title": "Total Revenue Dashboard",
+      "subtitle": "Comprehensive revenue analytics and real-time monitoring",
+      "noData": "No revenue data available",
+      "loadError": "Failed to load revenue data. Please try again."
     },
     "periods": {
       "today": "Today",
-      "weekToDate": "Week to Date",
-      "monthToDate": "Month to Date",
-      "quarterToDate": "Quarter to Date", 
-      "yearToDate": "Year to Date"
+      "mtd": "Month to Date",
+      "qtd": "Quarter to Date",
+      "ytd": "Year to Date",
+      "lastMonth": "Last Month",
+      "lastQuarter": "Last Quarter",
+      "lastYear": "Last Year"
     },
     "performance": {
       "title": "Revenue Performance",
@@ -716,32 +567,42 @@
       "currencyBreakdown": "Currency Breakdown"
     },
     "comparative": {
-      "title": "Comparative Performance",
-      "weekOverWeek": "Week over Week",
-      "monthToDate": "Month to Date",
-      "quarterProgress": "Quarter Progress", 
-      "yearOverYear": "Year over Year",
-      "insights": "Quick Insights",
+      "title": "Comparative Performance Analysis",
+      "yoy": "Year over Year",
+      "qoq": "Quarter over Quarter",
+      "mom": "Month over Month",
+      "wow": "Week over Week",
+      "revenue": "Revenue",
+      "customers": "Customers",
+      "avgTicket": "Avg Ticket",
+      "margin": "Margin",
+      "varianceAnalysis": "Variance Analysis",
+      "periodSummary": "Period Summary",
+      "currentPeriod": "Current Period",
+      "previousPeriod": "Previous Period",
+      "difference": "Difference",
+      "performanceVsTarget": "Performance vs Target",
+      "budgetActualForecast": "Budget vs Actual vs Forecast",
+      "budget": "Budget",
+      "actual": "Actual",
+      "forecast": "Forecast",
+      "performanceRadar": "Performance Radar",
       "current": "Current",
       "previous": "Previous",
-      "change": "Change",
-      "vs": "vs",
-      "bestPerforming": "Best performing: {{period}}",
-      "strongYearGrowth": "Strong year-over-year growth",
-      "weeklyDecline": "Weekly revenue declining",
-      "quarterOnTrack": "Quarter performance on track",
-      "overallTrend": "Overall Trend",
-      "outOf": "out of",
-      "periodsPositive": "periods showing growth"
-    },
-    "periods": {
-      "today": "Today",
-      "mtd": "Month to Date",
-      "qtd": "Quarter to Date",
-      "ytd": "Year to Date",
-      "lastMonth": "Last Month",
-      "lastQuarter": "Last Quarter",
-      "lastYear": "Last Year"
+      "benchmark": "Benchmark",
+      "vsIndustry": "vs Industry",
+      "vsCompetitors": "vs Competitors",
+      "vsBestInClass": "vs Best in Class",
+      "metrics": {
+        "revenue": "Revenue",
+        "mrr": "MRR",
+        "customerCount": "Customers",
+        "arpu": "ARPU"
+      },
+      "growth": "Growth",
+      "efficiency": "Efficiency",
+      "retention": "Retention",
+      "profitability": "Profitability"
     },
     "filters": {
       "title": "Revenue Filters",
@@ -753,12 +614,6 @@
       "previousPeriod": "Previous Period",
       "budget": "Budget",
       "forecast": "Forecast"
-    },
-    "dashboard": {
-      "title": "Total Revenue Dashboard",
-      "subtitle": "Comprehensive revenue analytics and real-time monitoring",
-      "noData": "No revenue data available",
-      "loadError": "Failed to load revenue data. Please try again."
     },
     "summary": {
       "title": "Revenue Summary",
@@ -804,7 +659,7 @@
       "title": "Geographic Revenue Distribution",
       "legend": "Revenue Intensity",
       "high": "High",
-      "medium": "Medium", 
+      "medium": "Medium",
       "low": "Low",
       "selectRegion": "Select a region to view details",
       "revenue": "Revenue",
@@ -876,44 +731,6 @@
       "healthy": "Healthy",
       "avgProcessingTime": "Avg Processing Time",
       "successRate": "Success Rate"
-    },
-    "comparative": {
-      "title": "Comparative Performance Analysis",
-      "yoy": "Year over Year",
-      "qoq": "Quarter over Quarter",
-      "mom": "Month over Month",
-      "wow": "Week over Week",
-      "revenue": "Revenue",
-      "customers": "Customers",
-      "avgTicket": "Avg Ticket",
-      "margin": "Margin",
-      "varianceAnalysis": "Variance Analysis",
-      "periodSummary": "Period Summary",
-      "currentPeriod": "Current Period",
-      "previousPeriod": "Previous Period",
-      "difference": "Difference",
-      "performanceVsTarget": "Performance vs Target",
-      "budgetActualForecast": "Budget vs Actual vs Forecast",
-      "budget": "Budget",
-      "actual": "Actual",
-      "forecast": "Forecast",
-      "performanceRadar": "Performance Radar",
-      "current": "Current",
-      "previous": "Previous",
-      "benchmark": "Benchmark",
-      "vsIndustry": "vs Industry",
-      "vsCompetitors": "vs Competitors",
-      "vsBestInClass": "vs Best in Class",
-      "metrics": {
-        "revenue": "Revenue",
-        "mrr": "MRR",
-        "customerCount": "Customers",
-        "arpu": "ARPU"
-      },
-      "growth": "Growth",
-      "efficiency": "Efficiency",
-      "retention": "Retention",
-      "profitability": "Profitability"
     },
     "forecast": {
       "title": "Revenue Forecasting & Projections",
@@ -1019,7 +836,7 @@
       "title": "Geographic Revenue Distribution",
       "legend": "Revenue Intensity",
       "high": "High",
-      "medium": "Medium", 
+      "medium": "Medium",
       "low": "Low",
       "selectRegion": "Select a region to view details",
       "revenue": "Revenue",
@@ -1353,18 +1170,16 @@
       "status": "Status",
       "usage": "Usage",
       "revenue": "Revenue",
-      "performance": "Performance",
-      "growth": "Growth",
-      "growth": {
-        "high": "High",
-        "medium": "Medium",
-        "low": "Low"
-      },
       "performance": {
         "excellent": "Excellent",
         "good": "Good",
         "fair": "Fair",
         "poor": "Poor"
+      },
+      "growth": {
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
       },
       "score": "score",
       "topPerforming": "Top Performing Services",
@@ -1412,7 +1227,6 @@
       "paymentMethods": "Payment Methods Distribution",
       "paymentBehavior": "Payment Behavior Details",
       "customer": "Customer",
-      "avgPaymentTime": "Avg Payment Time",
       "latePaymentRate": "Late Payment Rate",
       "creditLimit": "Credit Limit",
       "creditUsed": "Credit Used",
@@ -1477,13 +1291,11 @@
       "accounts": "accounts",
       "atRisk": "at risk",
       "high": "high",
-      "influence": "Influence",
       "influence": {
         "high": "High",
         "medium": "Medium",
         "low": "Low"
       },
-      "sentiment": "Sentiment",
       "sentiment": {
         "positive": "Positive",
         "neutral": "Neutral",
@@ -1919,17 +1731,16 @@
       "ytdPayments": "YTD Payments",
       "contractStatus": "Contract Status",
       "performance": "Performance",
-      "risk": "Risk",
+      "risk": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
       "score": "Score",
       "status": {
         "active": "Active",
         "expiring": "Expiring",
         "expired": "Expired"
-      },
-      "risk": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High"
       },
       "upcomingPayments": "Upcoming Payments",
       "exportVendorReport": "Export Vendor Report"
@@ -2161,57 +1972,6 @@
       "customizeAlerts": "Customize alert thresholds and notification preferences"
     }
   },
-  "common": {
-    "of": "of",
-    "days": {
-      "sunday": "Sunday",
-      "monday": "Monday",
-      "tuesday": "Tuesday",
-      "wednesday": "Wednesday",
-      "thursday": "Thursday",
-      "friday": "Friday",
-      "saturday": "Saturday",
-      "sun": "Sun",
-      "mon": "Mon",
-      "tue": "Tue",
-      "wed": "Wed",
-      "thu": "Thu",
-      "fri": "Fri",
-      "sat": "Sat"
-    },
-    "errorLoadingData": "Error loading data",
-    "yes": "Yes",
-    "no": "No",
-    "continue": "Continue",
-    "all": "All",
-    "lastUpdate": "Last Update",
-    "utilized": "Utilized",
-    "confidence": "Confidence",
-    "ratio": "Ratio",
-    "saved": "Saved",
-    "efficiency": "Efficiency",
-    "minutes": "Minutes",
-    "minute": "Minute",
-    "seconds": "Seconds",
-    "month": "Month",
-    "months": "Months",
-    "days": "Days",
-    "customers": "Customers",
-    "reviews": "Reviews",
-    "belowAverage": "Below Average",
-    "aboveAverage": "Above Average",
-    "resolved": "Resolved",
-    "pending": "Pending",
-    "monthly": "Monthly",
-    "utilization": "Utilization",
-    "growth": "Growth",
-    "timeRange": {
-      "7d": "7 Days",
-      "30d": "30 Days",
-      "90d": "90 Days",
-      "365d": "365 Days"
-    }
-  },
   "export": {
     "title": "Export Dashboard",
     "description": "Manage and customize your data exports with advanced configuration options",
@@ -2337,7 +2097,7 @@
     "dataSources": {
       "customers": "Customer Database",
       "customersDesc": "Complete customer profiles with contact information and service subscriptions",
-      "transactions": "Financial Transactions", 
+      "transactions": "Financial Transactions",
       "transactionsDesc": "Payment history, invoices, and financial transactions",
       "services": "Service Catalog",
       "servicesDesc": "Active services, configurations, and resource usage",
@@ -2592,7 +2352,6 @@
       "highlightThresholds": "Highlight Thresholds",
       "dataBarEnabled": "Enable Data Bars",
       "iconSetsEnabled": "Enable Icon Sets",
-      "templates": "Format Templates",
       "templates": {
         "professional": "Professional",
         "minimal": "Minimal",
@@ -2704,7 +2463,20 @@
       "description": "Transform and manipulate data before export",
       "addTransformation": "Add Transformation",
       "activeRules": "Active Rules",
-      "templates": "Templates",
+      "templates": {
+        "dateFormat": "Date Formatting",
+        "dateFormatDesc": "Convert dates to various formats",
+        "currencyConvert": "Currency Conversion",
+        "currencyConvertDesc": "Convert between different currencies",
+        "textClean": "Text Cleaning",
+        "textCleanDesc": "Remove special characters and normalize text",
+        "aggregate": "Data Aggregation",
+        "aggregateDesc": "Sum, average, or count grouped data",
+        "persianCalendar": "Persian Calendar",
+        "persianCalendarDesc": "Convert Gregorian to Persian dates",
+        "duplicateRemove": "Remove Duplicates",
+        "duplicateRemoveDesc": "Identify and remove duplicate records"
+      },
       "rules": {
         "formatPhone": "Format Phone Numbers",
         "calculateAge": "Calculate Age from Birthdate",
@@ -2731,21 +2503,7 @@
       "executionOrderDesc": "Transformations are applied in the order shown above",
       "addNewTransformation": "Add New Transformation",
       "transformationType": "Transformation Type",
-      "useTemplate": "Use Template",
-      "templates": {
-        "dateFormat": "Date Formatting",
-        "dateFormatDesc": "Convert dates to various formats",
-        "currencyConvert": "Currency Conversion",
-        "currencyConvertDesc": "Convert between different currencies",
-        "textClean": "Text Cleaning",
-        "textCleanDesc": "Remove special characters and normalize text",
-        "aggregate": "Data Aggregation",
-        "aggregateDesc": "Sum, average, or count grouped data",
-        "persianCalendar": "Persian Calendar",
-        "persianCalendarDesc": "Convert Gregorian to Persian dates",
-        "duplicateRemove": "Remove Duplicates",
-        "duplicateRemoveDesc": "Identify and remove duplicate records"
-      }
+      "useTemplate": "Use Template"
     },
     "analytics": {
       "title": "Export Analytics & Monitoring",
@@ -2931,7 +2689,6 @@
       },
       "currentValue": "Current Value",
       "historicalTrends": "Historical Trends",
-      "thresholds": "Alert Thresholds",
       "thresholds": {
         "min": "Minimum",
         "max": "Maximum"
@@ -3071,7 +2828,6 @@
         "virtualization": "Virtualization",
         "network": "Network",
         "maintenance": "Maintenance",
-
         "failures": "Failures",
         "capacity": "Capacity",
         "security": "Security",
@@ -3109,18 +2865,6 @@
         "component": "Component",
         "change": "Change",
         "user": "User",
-        "status": "Status",
-        "impact": "Impact",
-        "comparison": "Configuration Comparison",
-        "hideComparison": "Hide Comparison",
-        "showComparison": "Show Comparison",
-        "server1": "Server 1",
-        "server2": "Server 2",
-        "attribute": "Attribute",
-        "hostname": "Hostname",
-        "type": "Type",
-        "powerUsage": "Power Usage",
-        "location": "Location",
         "status": {
           "pending": "Pending",
           "applied": "Applied",
@@ -3131,7 +2875,17 @@
           "low": "Low",
           "medium": "Medium",
           "high": "High"
-        }
+        },
+        "comparison": "Configuration Comparison",
+        "hideComparison": "Hide Comparison",
+        "showComparison": "Show Comparison",
+        "server1": "Server 1",
+        "server2": "Server 2",
+        "attribute": "Attribute",
+        "hostname": "Hostname",
+        "type": "Type",
+        "powerUsage": "Power Usage",
+        "location": "Location"
       },
       "performance": {
         "selectServer": "Select Server",
@@ -3189,7 +2943,11 @@
         "diskDetails": "Disk Details",
         "diskId": "Disk ID",
         "size": "Size",
-        "health": "Health",
+        "health": {
+          "good": "Good",
+          "warning": "Warning",
+          "critical": "Critical"
+        },
         "temperature": "Temperature",
         "actions": "Actions",
         "viewSMART": "View SMART",
@@ -3197,12 +2955,7 @@
         "typeDistribution": "Storage Type Distribution",
         "storageTypes": "Storage Types",
         "raidConfiguration": "RAID Configuration",
-        "raidLevel": "RAID Level",
-        "health": {
-          "good": "Good",
-          "warning": "Warning",
-          "critical": "Critical"
-        }
+        "raidLevel": "RAID Level"
       },
       "network": {
         "summary": "Network Summary",
@@ -3213,7 +2966,10 @@
         "avgUtilization": "Average Utilization",
         "interface": "Interface",
         "speed": "Speed",
-        "status": "Status",
+        "status": {
+          "up": "Up",
+          "down": "Down"
+        },
         "utilization": "Utilization",
         "vlan": "VLAN",
         "actions": "Actions",
@@ -3228,11 +2984,7 @@
         "vlanConfiguration": "VLAN Configuration",
         "vlanId": "VLAN ID",
         "teamingConfiguration": "NIC Teaming Configuration",
-        "teamingMode": "Teaming Mode",
-        "status": {
-          "up": "Up",
-          "down": "Down"
-        }
+        "teamingMode": "Teaming Mode"
       },
       "virtualization": {
         "overview": "Virtualization Overview",
@@ -3306,8 +3058,19 @@
         "server": "Server",
         "scheduledDate": "Scheduled Date",
         "duration": "Duration",
-        "priority": "Priority",
-        "status": "Status",
+        "priority": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High",
+          "critical": "Critical"
+        },
+        "status": {
+          "scheduled": "Scheduled",
+          "in_progress": "In Progress",
+          "completed": "Completed",
+          "cancelled": "Cancelled",
+          "overdue": "Overdue"
+        },
         "downtime": "Downtime Required",
         "actions": "Actions",
         "taskDetails": "Task Details",
@@ -3317,19 +3080,6 @@
         "dependencies": "Dependencies",
         "scheduleNewTask": "Schedule New Task",
         "taskType": "Task Type",
-        "status": {
-          "scheduled": "Scheduled",
-          "in_progress": "In Progress",
-          "completed": "Completed",
-          "cancelled": "Cancelled",
-          "overdue": "Overdue"
-        },
-        "priority": {
-          "low": "Low",
-          "medium": "Medium",
-          "high": "High",
-          "critical": "Critical"
-        },
         "type": {
           "firmware_update": "Firmware Update",
           "hardware_replacement": "Hardware Replacement",
@@ -3358,7 +3108,6 @@
         "server": "Server",
         "compliance": "Compliance",
         "vulnerabilities": "Vulnerabilities",
-        "lastPatch": "Last Patch",
         "actions": "Actions",
         "scan": "Scan",
         "patch": "Patch",
@@ -3388,19 +3137,18 @@
         "component": "Component",
         "probability": "Failure Probability",
         "timeToFailure": "Time to Failure",
-        "severity": "Severity",
-        "recommendation": "Recommendation",
-        "actions": "Actions",
-        "createTicket": "Create Ticket",
-        "predictionDetails": "Prediction Details",
-        "symptoms": "Symptoms",
-        "dataPoints": "Data Points",
         "severity": {
           "critical": "Critical",
           "high": "High",
           "medium": "Medium",
           "low": "Low"
-        }
+        },
+        "recommendation": "Recommendation",
+        "actions": "Actions",
+        "createTicket": "Create Ticket",
+        "predictionDetails": "Prediction Details",
+        "symptoms": "Symptoms",
+        "dataPoints": "Data Points"
       },
       "capacity": {
         "overview": "Capacity Planning Overview",
@@ -3494,7 +3242,6 @@
         "customer": "Customer",
         "cpu": "CPU",
         "memory": "Memory",
-        "storage": "Storage",
         "actions": "Actions",
         "view": "View Details",
         "console": "Console Access",
@@ -3523,8 +3270,8 @@
         "needingReplacement": "Needing Replacement",
         "warrantyStatus": "Warranty Status",
         "underWarranty": "Under Warranty",
-        "warrantyExpiring": "Warranty Expiring",
-        "warrantyExpired": "Warranty Expired",
+        "warrantyExpiring": "Expiring",
+        "warrantyExpired": "Expired",
         "warrantyDetails": "Warranty Details",
         "server": "Server",
         "manufacturer": "Manufacturer",
@@ -3534,8 +3281,6 @@
         "status": "Status",
         "daysRemaining": "Days Remaining",
         "warrantyActive": "Active",
-        "warrantyExpiring": "Expiring",
-        "warrantyExpired": "Expired",
         "depreciationDetails": "Depreciation Details",
         "purchaseValue": "Purchase Value",
         "age": "Age",
@@ -3547,7 +3292,6 @@
         "value": "Value",
         "replacementCandidates": "Replacement Candidates",
         "priority": "Priority",
-        "warrantyStatus": "Warranty Status",
         "issues": "Issues",
         "estimatedCost": "Estimated Cost",
         "recommendation": "Recommendation",
@@ -3621,7 +3365,6 @@
         "optimizeUsage": "Optimize Usage",
         "optimizeUsageMessage": "Redistribute workloads to improve efficiency.",
         "runOptimization": "Run Optimization"
-
       }
     },
     "storage": {
@@ -3897,8 +3640,6 @@
           "medium": "Medium"
         }
       }
-
-
     }
   },
   "traffic": {
@@ -3908,7 +3649,7 @@
       "title": "Dashboard Filters",
       "datacenter": "Datacenter",
       "startDate": "Start Date",
-      "endDate": "End Date", 
+      "endDate": "End Date",
       "trafficType": "Traffic Type",
       "customerSegment": "Customer Segment",
       "region": "Region",
@@ -3923,7 +3664,7 @@
     },
     "segments": {
       "enterprise": "Enterprise",
-      "standard": "Standard", 
+      "standard": "Standard",
       "basic": "Basic",
       "wholesale": "Wholesale"
     },
@@ -3976,7 +3717,6 @@
     },
     "capacityPlanning": {
       "title": "Network Capacity Planning & Forecasting"
-
     }
   }
 }
