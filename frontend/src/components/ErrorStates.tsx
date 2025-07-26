@@ -104,9 +104,9 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
       case 'network':
         return {
           icon: <WifiOff className="w-8 h-8" />,
-          iconColor: 'text-orange-500',
-          bgColor: 'bg-orange-50',
-          borderColor: 'border-orange-200',
+          iconColor: 'text-orange-500 dark:text-orange-400',
+          bgColor: 'bg-orange-50 dark:bg-orange-900/20',
+          borderColor: 'border-orange-200 dark:border-orange-800',
           title: title || 'Connection Problem',
           defaultMessage: 'Please check your internet connection and try again.'
         }
@@ -114,9 +114,9 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
       case 'auth':
         return {
           icon: <Shield className="w-8 h-8" />,
-          iconColor: 'text-yellow-500',
-          bgColor: 'bg-yellow-50',
-          borderColor: 'border-yellow-200',
+          iconColor: 'text-yellow-500 dark:text-yellow-400',
+          bgColor: 'bg-yellow-50 dark:bg-yellow-900/20',
+          borderColor: 'border-yellow-200 dark:border-yellow-800',
           title: title || 'Access Required',
           defaultMessage: 'You need to log in to access this content.'
         }
@@ -124,9 +124,9 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
       case 'server':
         return {
           icon: <AlertTriangle className="w-8 h-8" />,
-          iconColor: 'text-red-500',
-          bgColor: 'bg-red-50',
-          borderColor: 'border-red-200',
+          iconColor: 'text-red-500 dark:text-red-400',
+          bgColor: 'bg-red-50 dark:bg-red-900/20',
+          borderColor: 'border-red-200 dark:border-red-800',
           title: title || 'Server Error',
           defaultMessage: 'Something went wrong on our end. Please try again in a moment.'
         }
@@ -134,9 +134,9 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
       case 'validation':
         return {
           icon: <AlertTriangle className="w-8 h-8" />,
-          iconColor: 'text-yellow-500',
-          bgColor: 'bg-yellow-50',
-          borderColor: 'border-yellow-200',
+          iconColor: 'text-yellow-500 dark:text-yellow-400',
+          bgColor: 'bg-yellow-50 dark:bg-yellow-900/20',
+          borderColor: 'border-yellow-200 dark:border-yellow-800',
           title: title || 'Invalid Input',
           defaultMessage: 'Please check your input and try again.'
         }
@@ -144,9 +144,9 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
       case 'notfound':
         return {
           icon: <Search className="w-8 h-8" />,
-          iconColor: 'text-blue-500',
-          bgColor: 'bg-blue-50',
-          borderColor: 'border-blue-200',
+          iconColor: 'text-blue-500 dark:text-blue-400',
+          bgColor: 'bg-blue-50 dark:bg-blue-900/20',
+          borderColor: 'border-blue-200 dark:border-blue-800',
           title: title || 'Not Found',
           defaultMessage: 'The content you\'re looking for could not be found.'
         }
@@ -154,9 +154,9 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
       default:
         return {
           icon: <AlertTriangle className="w-8 h-8" />,
-          iconColor: 'text-gray-500',
-          bgColor: 'bg-gray-50',
-          borderColor: 'border-gray-200',
+          iconColor: 'text-gray-500 dark:text-gray-400',
+          bgColor: 'bg-gray-50 dark:bg-gray-800/20',
+          borderColor: 'border-gray-200 dark:border-gray-700',
           title: title || 'Something went wrong',
           defaultMessage: 'An unexpected error occurred. Please try again.'
         }
@@ -187,7 +187,7 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
           {showRetryButton && onRetry && (
             <button
               onClick={onRetry}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-interactive-primary hover:bg-interactive-hover text-white rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-interactive-focus"
             >
               <RefreshCw className="w-4 h-4" />
               {retryLabel}
@@ -242,7 +242,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         {actionLabel && onAction && (
           <button
             onClick={onAction}
-            className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="flex items-center justify-center gap-2 px-4 py-2 bg-interactive-primary hover:bg-interactive-hover text-white rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-interactive-focus"
           >
             {actionLabel}
             <ChevronRight className="w-4 h-4" />
@@ -269,8 +269,8 @@ export const NetworkStatus: React.FC<NetworkStatusProps> = ({
   return (
     <div className={`flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium ${
       isOnline 
-        ? 'bg-green-100 text-green-800' 
-        : 'bg-red-100 text-red-800'
+        ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' 
+        : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
     }`}>
       {isOnline ? (
         <Wifi className="w-3 h-3" />
@@ -281,7 +281,7 @@ export const NetworkStatus: React.FC<NetworkStatusProps> = ({
       <span>{isOnline ? 'Online' : 'Offline'}</span>
       
       {lastCheck && (
-        <div className="flex items-center gap-1 text-gray-500">
+        <div className="flex items-center gap-1 text-text-secondary">
           <Clock className="w-3 h-3" />
           <span>{getTimeAgo(lastCheck)}</span>
         </div>

@@ -20,42 +20,42 @@ const TasksOverview = ({ className = "" }: TasksOverviewProps) => {
   return (
     <div className={`bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card ${className}`}>
       <h3 className="text-sm font-semibold text-text-secondary mb-3 flex items-center gap-2">
-        <Target className="icon-sm text-blue-600" />
+        <Target className="icon-sm text-interactive-primary" />
         {t('common.tasksOverview.title')}
       </h3>
       
       {/* Summary Cards */}
       <div className="grid grid-cols-2 gap-2 mb-3">
-        <div className="bg-green-50 border border-green-200 rounded compact-card text-center">
+        <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded compact-card text-center">
           <div className="flex items-center justify-center gap-1 mb-1">
-            <CheckCircle className="icon-sm text-green-600" />
-            <span className="text-xs font-medium text-green-800">{t('common.tasksOverview.completed')}</span>
+            <CheckCircle className="icon-sm text-green-600 dark:text-green-400" />
+            <span className="text-xs font-medium text-green-800 dark:text-green-200">{t('common.tasksOverview.completed')}</span>
           </div>
-          <p className="text-lg font-bold text-green-900">{taskMetrics.completed}</p>
-          <p className="text-xs text-green-600">{t('common.tasksOverview.completedDesc')}</p>
+          <p className="text-lg font-bold text-green-900 dark:text-green-100">{taskMetrics.completed}</p>
+          <p className="text-xs text-green-600 dark:text-green-400">{t('common.tasksOverview.completedDesc')}</p>
         </div>
         
-        <div className="bg-blue-50 border border-blue-200 rounded compact-card text-center">
+        <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded compact-card text-center">
           <div className="flex items-center justify-center gap-1 mb-1">
-            <Clock className="icon-sm text-blue-600" />
-            <span className="text-xs font-medium text-blue-800">{t('common.tasksOverview.in_progress')}</span>
+            <Clock className="icon-sm text-blue-600 dark:text-blue-400" />
+            <span className="text-xs font-medium text-blue-800 dark:text-blue-200">{t('common.tasksOverview.in_progress')}</span>
           </div>
-          <p className="text-lg font-bold text-blue-900">{taskMetrics.inProgress}</p>
-          <p className="text-xs text-blue-600">{t('common.tasksOverview.in_progressDesc')}</p>
+          <p className="text-lg font-bold text-blue-900 dark:text-blue-100">{taskMetrics.inProgress}</p>
+          <p className="text-xs text-blue-600 dark:text-blue-400">{t('common.tasksOverview.in_progressDesc')}</p>
         </div>
         
-        <div className="bg-red-50 border border-red-200 rounded compact-card text-center">
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded compact-card text-center">
           <div className="flex items-center justify-center gap-1 mb-1">
-            <AlertTriangle className="icon-sm text-red-600" />
-            <span className="text-xs font-medium text-red-800">{t('common.tasksOverview.upcoming')}</span>
+            <AlertTriangle className="icon-sm text-red-600 dark:text-red-400" />
+            <span className="text-xs font-medium text-red-800 dark:text-red-200">{t('common.tasksOverview.upcoming')}</span>
           </div>
-          <p className="text-lg font-bold text-red-900">{taskMetrics.overdue}</p>
-          <p className="text-xs text-red-600">{t('common.tasksOverview.upcomingDesc')}</p>
+          <p className="text-lg font-bold text-red-900 dark:text-red-100">{taskMetrics.overdue}</p>
+          <p className="text-xs text-red-600 dark:text-red-400">{t('common.tasksOverview.upcomingDesc')}</p>
         </div>
         
         <div className="bg-bg-secondary border border-border-secondary rounded compact-card text-center">
           <div className="flex items-center justify-center gap-1 mb-1">
-            <Clock className="icon-sm text-gray-600" />
+            <Clock className="icon-sm text-text-secondary" />
             <span className="text-xs font-medium text-text-secondary">{t('common.tasksOverview.upcoming')}</span>
           </div>
           <p className="text-lg font-bold text-text-primary">{taskMetrics.pending}</p>
@@ -71,7 +71,7 @@ const TasksOverview = ({ className = "" }: TasksOverviewProps) => {
         </div>
         <div className="w-full bg-bg-secondary rounded-full h-1.5">
           <div 
-            className="bg-green-600 h-1.5 rounded-full transition-all duration-300" 
+            className="bg-green-600 dark:bg-green-400 h-1.5 rounded-full transition-all duration-300" 
             style={{ width: `${completionRate}%` }}
           ></div>
         </div>

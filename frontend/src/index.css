@@ -270,6 +270,31 @@ body {
   display: none;  /* Chrome, Safari and Opera */
 }
 
+/* Override Tailwind gray colors for dark mode compatibility */
+.text-gray-400 {
+  color: rgb(var(--color-text-tertiary));
+}
+
+.text-gray-500 {
+  color: rgb(var(--color-text-tertiary));
+}
+
+.text-gray-600 {
+  color: rgb(var(--color-text-secondary));
+}
+
+.text-gray-700 {
+  color: rgb(var(--color-text-secondary));
+}
+
+.text-gray-800 {
+  color: rgb(var(--color-text-primary));
+}
+
+.text-gray-900 {
+  color: rgb(var(--color-text-primary));
+}
+
 /* Line clamp utilities */
 .line-clamp-1 {
   overflow: hidden;
