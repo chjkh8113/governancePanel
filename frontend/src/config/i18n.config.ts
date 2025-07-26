@@ -6,19 +6,27 @@ import LanguageDetector from 'i18next-browser-languagedetector'
 import enCommon from '../locales/en/common.json'
 import faCommon from '../locales/fa/common.json'
 
+// The JSON files have mixed structure - some keys under 'common' and others at root
+// We need to merge everything into the common namespace
 const resources = {
   en: {
-    common: enCommon,
+    common: {
+      ...enCommon,
+      ...enCommon.common
+    },
   },
   fa: {
-    common: faCommon,
+    common: {
+      ...faCommon,
+      ...faCommon.common
+    },
   },
 }
 
 // Log when i18n is ready
 i18n.on('initialized', (options) => {
   if (process.env.NODE_ENV === 'development') {
-    console.log('i18n initialized with options:', {
+    console.log('i18n initialized with modular structure:', {
       lng: options.lng,
       fallbackLng: options.fallbackLng,
       defaultNS: options.defaultNS,
