@@ -3146,11 +3146,13 @@
       "title": "داشبورد ذخیره‌سازی",
       "description": "مدیریت و تحلیل جامع زیرساخت ذخیره‌سازی",
       "filters": {
+        "title": "فیلترها",
         "datacenter": "مرکز داده",
         "startDate": "تاریخ شروع",
         "endDate": "تاریخ پایان",
         "storageTier": "سطح ذخیره‌سازی",
-        "customerSegment": "بخش مشتری"
+        "customerSegment": "بخش مشتری",
+        "refreshInterval": "بازه بروزرسانی"
       },
       "datacenters": {
         "dc1": "مرکز اصلی - تهران",
@@ -3165,7 +3167,8 @@
       "segments": {
         "enterprise": "سازمانی",
         "standard": "استاندارد",
-        "startup": "استارتاپ"
+        "startup": "استارتاپ",
+        "basic": "پایه"
       },
       "refreshInterval": "بازه تازه‌سازی",
       "used": "استفاده شده",
@@ -3248,7 +3251,8 @@
           "high": "بالا"
         },
         "quotaUtilization": "استفاده از سهمیه",
-        "upsellOpportunity": "فرصت فروش بیشتر"
+        "upsellOpportunity": "فرصت فروش بیشتر",
+        "customers": "مشتریان"
       },
       "cephHealth": {
         "title": "سلامت و معیارهای عملکرد کلاستر Ceph",
@@ -3269,7 +3273,8 @@
         "temperature": "دما",
         "reallocatedSectors": "سکتورهای تخصیص مجدد",
         "bottlenecks": "گلوگاه‌های عملکرد",
-        "recommendation": "توصیه"
+        "recommendation": "توصیه",
+        "days": "روز"
       },
       "efficiency": {
         "title": "داشبورد کارایی و بهینه‌سازی ذخیره‌سازی",

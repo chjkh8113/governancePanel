@@ -12,9 +12,7 @@ import TotalRevenueDashboard from './pages/TotalRevenueDashboard'
 import PaymentsDashboard from './pages/PaymentsDashboard'
 import ExportDashboard from './pages/ExportDashboard'
 import DataCentersDashboard from './pages/infrastructure/DataCentersDashboard'
-import ServersDashboard from './pages/infrastructure/ServersDashboard'
 import StorageDashboard from './pages/infrastructure/StorageDashboard'
-import TrafficDashboard from './pages/infrastructure/TrafficDashboard'
 import { LanguageProvider } from './contexts/LanguageContext'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { ErrorProvider } from './contexts/ErrorContext'
@@ -72,11 +70,6 @@ function App() {
                         <CurrentStatusHistoricalReports />
                       </PageErrorBoundary>
                     } />
-                    <Route path="/main-menu/current-status" element={
-                      <PageErrorBoundary>
-                        <CurrentStatusHistoricalReports />
-                      </PageErrorBoundary>
-                    } />
                     <Route path="/main-menu/customers" element={
                       <PageErrorBoundary>
                         <CustomerAnalyticsDashboard />
@@ -122,19 +115,14 @@ function App() {
                         <DataCentersDashboard />
                       </PageErrorBoundary>
                     } />
-                    <Route path="/infrastructure/servers" element={
-                      <PageErrorBoundary>
-                        <ServersDashboard />
-                      </PageErrorBoundary>
-                    } />
                     <Route path="/infrastructure/storage" element={
                       <PageErrorBoundary>
                         <StorageDashboard />
                       </PageErrorBoundary>
                     } />
-                    <Route path="/infrastructure/traffic" element={
+                    <Route path="/main-menu/storage-dashboard" element={
                       <PageErrorBoundary>
-                        <TrafficDashboard />
+                        <StorageDashboard />
                       </PageErrorBoundary>
                     } />
                   </Routes>
