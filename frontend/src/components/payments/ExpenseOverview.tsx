@@ -1,4 +1,3 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { TrendingUp, TrendingDown, DollarSign, AlertTriangle } from 'lucide-react';
 import { Line } from 'react-chartjs-2';
@@ -33,7 +32,7 @@ interface ExpenseOverviewProps {
 
 const ExpenseOverview: React.FC<ExpenseOverviewProps> = ({ data }) => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'fa';
+  const isRTL = i18n.currentLanguage === 'fa';
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {

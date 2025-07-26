@@ -17,7 +17,7 @@ import { TabNavigation } from '../../components/common/TabNavigation'
 
 const DataCentersDashboard = () => {
   const { t } = useTranslation('common')
-  // const { language } = useLanguage()
+  // const { currentLanguage } = useLanguage()
   const { theme } = useTheme()
   const [selectedDataCenter, setSelectedDataCenter] = useState<string>('all')
   const [activeTab, setActiveTab] = useState<string>('overview')

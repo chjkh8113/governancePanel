@@ -33,8 +33,8 @@ interface Props {
 const VirtualizationManagement = ({ servers }: Props) => {
   const { t } = useTranslation('common')
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
   
   const virtualServers = servers.filter(s => s.type === 'virtual')
   const physicalServers = servers.filter(s => s.type === 'physical' && s.virtualization)

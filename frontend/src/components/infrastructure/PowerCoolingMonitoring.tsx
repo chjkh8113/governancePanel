@@ -14,12 +14,12 @@ interface PowerCoolingMonitoringProps {
 
 const PowerCoolingMonitoring = ({ dataCenters }: PowerCoolingMonitoringProps) => {
   const { t } = useTranslation('common')
-  const { language } = useLanguage()
+  const { currentLanguage } = useLanguage()
   const { theme } = useTheme()
   const [selectedDC, setSelectedDC] = useState<string>('all')
   const [timeRange, setTimeRange] = useState<'1h' | '24h' | '7d' | '30d'>('24h')
   const [realtimeData, setRealtimeData] = useState<any[]>([])
-  const isRTL = language === 'fa'
+  const isRTL = currentLanguage === 'fa'
 
   const textColor = theme === 'dark' ? '#e5e7eb' : '#374151'
   const gridColor = theme === 'dark' ? '#374151' : '#e5e7eb'

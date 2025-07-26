@@ -14,8 +14,8 @@ interface TabNavigationProps {
 
 export const TabNavigation = ({ tabs, activeTab, onTabChange }: TabNavigationProps) => {
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
 
   return (
     <div className={`border-b ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'} ${isRTL ? 'dir-rtl' : ''}`}>

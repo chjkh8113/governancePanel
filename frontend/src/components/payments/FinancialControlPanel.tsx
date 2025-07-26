@@ -21,7 +21,7 @@ interface FinancialControlPanelProps {
 
 const FinancialControlPanel: React.FC<FinancialControlPanelProps> = ({ data }) => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'fa';
+  const isRTL = i18n.currentLanguage === 'fa';
   const [selectedType, setSelectedType] = useState<'all' | 'approval' | 'exception' | 'alert'>('all');
   const [selectedUrgency, setSelectedUrgency] = useState<'all' | 'critical' | 'high' | 'medium' | 'low'>('all');
   const [searchTerm, setSearchTerm] = useState('');

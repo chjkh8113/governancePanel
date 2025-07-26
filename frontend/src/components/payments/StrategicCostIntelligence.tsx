@@ -40,7 +40,7 @@ interface StrategicCostIntelligenceProps {
 
 const StrategicCostIntelligence: React.FC<StrategicCostIntelligenceProps> = ({ data }) => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'fa';
+  const isRTL = i18n.currentLanguage === 'fa';
   const [selectedView, setSelectedView] = useState<'insights' | 'kpis' | 'scenarios' | 'alerts'>('insights');
 
   const formatCurrency = (amount: number) => {

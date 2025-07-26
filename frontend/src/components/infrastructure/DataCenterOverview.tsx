@@ -21,11 +21,11 @@ interface DataCenterOverviewProps {
 
 const DataCenterOverview = ({ dataCenters }: DataCenterOverviewProps) => {
   const { t } = useTranslation('common')
-  const { language } = useLanguage()
+  const { currentLanguage } = useLanguage()
   const { theme } = useTheme()
   const [selectedDC, setSelectedDC] = useState<DataCenter | null>(null)
   const [connections, setConnections] = useState<any[]>([])
-  const isRTL = language === 'fa'
+  const isRTL = currentLanguage === 'fa'
 
   // Create custom icons based on status
   const getMarkerIcon = (status: string) => {

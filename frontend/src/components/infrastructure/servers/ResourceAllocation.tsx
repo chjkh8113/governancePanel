@@ -33,8 +33,8 @@ interface Props {
 const ResourceAllocation = ({ servers }: Props) => {
   const { t } = useTranslation('common')
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
   
   const [selectedResource, setSelectedResource] = useState<'cpu' | 'memory' | 'storage'>('cpu')
 

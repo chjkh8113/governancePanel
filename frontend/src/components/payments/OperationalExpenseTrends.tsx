@@ -18,7 +18,7 @@ interface OperationalExpenseTrendsProps {
 
 const OperationalExpenseTrends: React.FC<OperationalExpenseTrendsProps> = ({ data }) => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'fa';
+  const isRTL = i18n.currentLanguage === 'fa';
   const [viewMode, setViewMode] = useState<'trend' | 'composition' | 'drivers'>('trend');
   // const [selectedMetric, setSelectedMetric] = useState<'all' | 'fixed' | 'variable' | 'essential'>('all');
 

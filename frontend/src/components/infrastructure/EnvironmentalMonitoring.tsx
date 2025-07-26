@@ -23,14 +23,14 @@ interface SensorData {
 
 const EnvironmentalMonitoring = ({ dataCenters }: EnvironmentalMonitoringProps) => {
   const { t } = useTranslation('common')
-  const { language } = useLanguage()
+  const { currentLanguage } = useLanguage()
   const { theme } = useTheme()
   const [selectedDC, setSelectedDC] = useState<string>('all')
   const [selectedMetric, setSelectedMetric] = useState<'temperature' | 'humidity' | 'pressure'>('temperature')
   const [timeRange, setTimeRange] = useState<'1h' | '24h' | '7d'>('24h')
   const [sensorData, setSensorData] = useState<Record<string, SensorData[]>>({})
   const [alerts, setAlerts] = useState<any[]>([])
-  const isRTL = language === 'fa'
+  const isRTL = currentLanguage === 'fa'
 
   const textColor = theme === 'dark' ? '#e5e7eb' : '#374151'
   const gridColor = theme === 'dark' ? '#374151' : '#e5e7eb'

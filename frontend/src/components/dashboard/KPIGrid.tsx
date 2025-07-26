@@ -1,4 +1,3 @@
-import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
 import { TrendingUp, TrendingDown, DollarSign, Users, Server, Cpu, HelpCircle, Target } from 'lucide-react'

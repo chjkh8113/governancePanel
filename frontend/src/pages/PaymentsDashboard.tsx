@@ -32,7 +32,7 @@ interface FilterState {
 
 const PaymentsDashboard: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'fa';
+  const isRTL = i18n.currentLanguage === 'fa';
   
   const [filters, setFilters] = useState<FilterState>({
     dateRange: {

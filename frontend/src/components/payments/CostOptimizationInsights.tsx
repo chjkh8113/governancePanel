@@ -21,7 +21,7 @@ interface CostOptimizationInsightsProps {
 
 const CostOptimizationInsights: React.FC<CostOptimizationInsightsProps> = ({ data }) => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'fa';
+  const isRTL = i18n.currentLanguage === 'fa';
   const [selectedStatus, setSelectedStatus] = useState<'all' | 'identified' | 'in-progress' | 'completed'>('all');
 
   const formatCurrency = (amount: number) => {

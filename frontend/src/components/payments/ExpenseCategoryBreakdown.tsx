@@ -19,7 +19,7 @@ interface ExpenseCategoryBreakdownProps {
 
 const ExpenseCategoryBreakdown: React.FC<ExpenseCategoryBreakdownProps> = ({ data }) => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'fa';
+  const isRTL = i18n.currentLanguage === 'fa';
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
 
   const toggleCategory = (categoryId: string) => {

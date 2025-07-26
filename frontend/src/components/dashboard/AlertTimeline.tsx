@@ -1,4 +1,3 @@
-import React from 'react'
 import { AlertTriangle, AlertCircle, Info, Clock } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'

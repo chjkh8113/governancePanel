@@ -1,4 +1,3 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Users, TrendingUp, TrendingDown, AlertCircle } from 'lucide-react';
 import { Bar } from 'react-chartjs-2';
@@ -29,7 +28,7 @@ interface CostCenterAnalysisProps {
 
 const CostCenterAnalysis: React.FC<CostCenterAnalysisProps> = ({ data }) => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'fa';
+  const isRTL = i18n.currentLanguage === 'fa';
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {

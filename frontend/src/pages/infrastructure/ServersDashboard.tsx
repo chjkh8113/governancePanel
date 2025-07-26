@@ -22,13 +22,13 @@ import { TabNavigation } from '../../components/common/TabNavigation'
 
 const ServersDashboard = () => {
   const { t } = useTranslation('common')
-  const { language } = useLanguage()
+  const { currentLanguage } = useLanguage()
   const { theme } = useTheme()
   const [selectedServer, setSelectedServer] = useState<string>('all')
   const [activeTab, setActiveTab] = useState<string>('inventory')
   const [servers, setServers] = useState<Server[]>([])
   const [loading, setLoading] = useState(true)
-  const isRTL = language === 'fa'
+  const isRTL = currentLanguage === 'fa'
 
   useEffect(() => {
     // Simulate API call

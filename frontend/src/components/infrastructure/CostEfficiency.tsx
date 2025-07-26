@@ -13,9 +13,9 @@ interface CostEfficiencyProps {
 
 const CostEfficiency = ({ dataCenters }: CostEfficiencyProps) => {
   const { t } = useTranslation('common')
-  const { language } = useLanguage()
+  const { currentLanguage } = useLanguage()
   const { theme } = useTheme()
-  const isRTL = language === 'fa'
+  const isRTL = currentLanguage === 'fa'
 
   const textColor = theme === 'dark' ? '#e5e7eb' : '#374151'
   const gridColor = theme === 'dark' ? '#374151' : '#e5e7eb'

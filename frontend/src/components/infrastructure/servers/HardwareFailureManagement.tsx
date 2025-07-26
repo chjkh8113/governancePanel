@@ -11,8 +11,8 @@ interface Props {
 const HardwareFailureManagement = ({ servers }: Props) => {
   const { t } = useTranslation('common')
   const { theme } = useTheme()
-  const { language } = useLanguage()
-  const isRTL = language === 'fa'
+  const { currentLanguage } = useLanguage()
+  const isRTL = currentLanguage === 'fa'
   
   const [predictions, setPredictions] = useState<FailurePrediction[]>([])
   const [filterSeverity, setFilterSeverity] = useState<string>('all')
