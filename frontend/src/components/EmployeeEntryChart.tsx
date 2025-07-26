@@ -23,45 +23,45 @@ const EmployeeEntryChart = ({ className = "" }: EmployeeEntryChartProps) => {
   const averageEntries = Math.round(monthlyData.reduce((sum, month) => sum + month.entries, 0) / monthlyData.length)
 
   return (
-    <div className={`bg-white rounded-lg shadow-sm border border-gray-200 p-4 ${className}`}>
-      <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-        <Users size={20} className="text-blue-600" />
+    <div className={`bg-bg-primary rounded-lg shadow-sm border border-border-primary p-4 ${className}`}>
+      <h3 className="text-lg font-semibold text-text-primary mb-4 flex items-center gap-2">
+        <Users size={20} className="text-interactive-primary" />
         {t('common.employeeEntryChart.title')}
       </h3>
       
       {/* Key Metrics */}
       <div className="grid grid-cols-3 gap-3 mb-6">
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-center">
+        <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3 text-center">
           <div className="flex items-center justify-center gap-1 mb-1">
-            <Users size={16} className="text-blue-600" />
-            <span className="text-xs font-medium text-blue-800">{t('common.employeeEntryChart.statistics.totalTickets')}</span>
+            <Users size={16} className="text-blue-600 dark:text-blue-400" />
+            <span className="text-xs font-medium text-blue-800 dark:text-blue-200">{t('common.employeeEntryChart.statistics.totalTickets')}</span>
           </div>
-          <p className="text-xl font-bold text-blue-900">{totalEmployees}</p>
-          <p className="text-xs text-blue-600">{t('common.employeeEntryChart.ticketsResolved')}</p>
+          <p className="text-xl font-bold text-blue-900 dark:text-blue-100">{totalEmployees}</p>
+          <p className="text-xs text-blue-600 dark:text-blue-400">{t('common.employeeEntryChart.ticketsResolved')}</p>
         </div>
         
-        <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-center">
+        <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-3 text-center">
           <div className="flex items-center justify-center gap-1 mb-1">
-            <UserPlus size={16} className="text-green-600" />
-            <span className="text-xs font-medium text-green-800">{t('common.employeeEntryChart.statistics.totalTasks')}</span>
+            <UserPlus size={16} className="text-green-600 dark:text-green-400" />
+            <span className="text-xs font-medium text-green-800 dark:text-green-200">{t('common.employeeEntryChart.statistics.totalTasks')}</span>
           </div>
-          <p className="text-xl font-bold text-green-900">+{monthlyGrowth}</p>
-          <p className="text-xs text-green-600">{t('common.employeeEntryChart.tasksCompleted')}</p>
+          <p className="text-xl font-bold text-green-900 dark:text-green-100">+{monthlyGrowth}</p>
+          <p className="text-xs text-green-600 dark:text-green-400">{t('common.employeeEntryChart.tasksCompleted')}</p>
         </div>
         
-        <div className="bg-purple-50 border border-purple-200 rounded-lg p-3 text-center">
+        <div className="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg p-3 text-center">
           <div className="flex items-center justify-center gap-1 mb-1">
-            <TrendingUp size={16} className="text-purple-600" />
-            <span className="text-xs font-medium text-purple-800">{t('common.employeeEntryChart.statistics.avgResolutionTime')}</span>
+            <TrendingUp size={16} className="text-purple-600 dark:text-purple-400" />
+            <span className="text-xs font-medium text-purple-800 dark:text-purple-200">{t('common.employeeEntryChart.statistics.avgResolutionTime')}</span>
           </div>
-          <p className="text-xl font-bold text-purple-900">{averageEntries}</p>
-          <p className="text-xs text-purple-600">{t('common.employeeEntryChart.statistics.hours')}</p>
+          <p className="text-xl font-bold text-purple-900 dark:text-purple-100">{averageEntries}</p>
+          <p className="text-xs text-purple-600 dark:text-purple-400">{t('common.employeeEntryChart.statistics.hours')}</p>
         </div>
       </div>
 
       {/* Simulated Chart Area */}
-      <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-4 mb-4 min-h-[200px] flex items-center justify-center">
-        <div className="text-center text-gray-500">
+      <div className="bg-bg-secondary border-2 border-dashed border-border-secondary rounded-lg p-4 mb-4 min-h-[200px] flex items-center justify-center">
+        <div className="text-center text-text-tertiary">
           <TrendingUp size={48} className="mx-auto mb-2" />
           <p className="text-sm">{t('common.employeeEntryChart.title')}</p>
           <p className="text-xs">{t('common.employeeEntryChart.subtitle')}</p>
@@ -70,20 +70,20 @@ const EmployeeEntryChart = ({ className = "" }: EmployeeEntryChartProps) => {
 
       {/* Monthly Data Summary */}
       <div className="space-y-2">
-        <h4 className="text-sm font-medium text-gray-700 mb-2">{t('common.employeeEntryChart.subtitle')}</h4>
+        <h4 className="text-sm font-medium text-text-secondary mb-2">{t('common.employeeEntryChart.subtitle')}</h4>
         {monthlyData.slice(-3).reverse().map((month, index) => (
-          <div key={`month-${index}`} className="flex items-center justify-between text-sm border-b border-gray-100 pb-2">
-            <span className="text-gray-600">{t(month.monthKey)}</span>
+          <div key={`month-${index}`} className="flex items-center justify-between text-sm border-b border-border-primary pb-2">
+            <span className="text-text-secondary">{t(month.monthKey)}</span>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1">
-                <UserPlus size={12} className="text-green-600" />
-                <span className="text-green-600">+{month.entries}</span>
+                <UserPlus size={12} className="text-green-600 dark:text-green-400" />
+                <span className="text-green-600 dark:text-green-400">+{month.entries}</span>
               </div>
               <div className="flex items-center gap-1">
-                <UserMinus size={12} className="text-red-600" />
-                <span className="text-red-600">-{month.exits}</span>
+                <UserMinus size={12} className="text-red-600 dark:text-red-400" />
+                <span className="text-red-600 dark:text-red-400">-{month.exits}</span>
               </div>
-              <span className={`font-medium ${month.net >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+              <span className={`font-medium ${month.net >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
                 Net: {month.net >= 0 ? '+' : ''}{month.net}
               </span>
             </div>

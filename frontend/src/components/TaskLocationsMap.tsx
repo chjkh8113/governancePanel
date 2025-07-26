@@ -41,15 +41,15 @@ const TaskLocationsMap = ({ className = "" }: TaskLocationsMapProps) => {
   ]
 
   return (
-    <div className={`bg-white rounded-lg shadow-sm border border-gray-200 p-4 ${className}`}>
-      <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
-        <MapPin size={20} className="text-blue-600" />
+    <div className={`bg-bg-primary rounded-lg shadow-sm border border-border-primary p-4 ${className}`}>
+      <h3 className="text-lg font-semibold text-text-primary mb-4 flex items-center gap-2">
+        <MapPin size={20} className="text-interactive-primary" />
         {t('common.taskLocationsMap.title')}
       </h3>
       
       {/* Simulated Map View */}
-      <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-4 mb-4 min-h-[200px] flex items-center justify-center">
-        <div className="text-center text-gray-500">
+      <div className="bg-bg-secondary border-2 border-dashed border-border-secondary rounded-lg p-4 mb-4 min-h-[200px] flex items-center justify-center">
+        <div className="text-center text-text-tertiary">
           <Navigation size={48} className="mx-auto mb-2" />
           <p className="text-sm">{t('common.taskLocationsMap.subtitle')}</p>
           <p className="text-xs">{t('common.taskLocationsMap.description')}</p>
@@ -59,14 +59,14 @@ const TaskLocationsMap = ({ className = "" }: TaskLocationsMapProps) => {
       {/* Location Summary */}
       <div className="grid grid-cols-2 gap-2">
         {taskLocations.map(location => (
-          <div key={location.id} className="bg-gray-50 rounded p-2 text-xs">
+          <div key={location.id} className="bg-bg-secondary rounded p-2 text-xs">
             <div className="flex items-center gap-1 mb-1">
               <div className={`w-2 h-2 rounded-full ${
                 t(location.statusKey) === t('common.taskLocationsMap.active') ? 'bg-green-500' : 'bg-yellow-500'
               }`}></div>
-              <span className="font-medium text-gray-900">{t(location.nameKey)}</span>
+              <span className="font-medium text-text-primary">{t(location.nameKey)}</span>
             </div>
-            <p className="text-gray-600">{t(location.locationKey)}</p>
+            <p className="text-text-secondary">{t(location.locationKey)}</p>
             <p className="text-gray-500">{location.tasks} {t('common.taskLocationsMap.tasks')}</p>
           </div>
         ))}
