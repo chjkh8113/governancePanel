@@ -54,12 +54,12 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
     if (active && payload && payload.length) {
       const total = payload.reduce((sum: number, entry) => sum + (entry.value || 0), 0)
       return (
-        <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-200">
-          <p className="text-sm font-semibold text-gray-900 mb-2">{label}</p>
+        <div className="bg-bg-primary p-4 rounded-lg shadow-lg border border-border-primary">
+          <p className="text-sm font-semibold text-text-primary mb-2">{label}</p>
           <div className="space-y-1">
             <div className="flex justify-between items-center">
-              <span className="text-sm font-medium text-gray-700">{t('services.trends.total')}:</span>
-              <span className="text-sm font-bold text-gray-900">{formatNumber(total)}</span>
+              <span className="text-sm font-medium text-text-secondary">{t('services.trends.total')}:</span>
+              <span className="text-sm font-bold text-text-primary">{formatNumber(total)}</span>
             </div>
             {payload.map((entry) => (
               <div key={entry.dataKey} className="flex justify-between items-center">
@@ -68,11 +68,11 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
                     className="w-3 h-3 rounded-full" 
                     style={{ backgroundColor: entry.color }}
                   />
-                  <span className="text-xs text-gray-600">
+                  <span className="text-xs text-text-secondary">
                     {t(`services.distribution.types.${entry.dataKey}`)}:
                   </span>
                 </div>
-                <span className="text-xs font-medium text-gray-700">
+                <span className="text-xs font-medium text-text-secondary">
                   {formatNumber(entry.value)}
                 </span>
               </div>
@@ -99,13 +99,13 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-200 rounded w-1/3 mb-4"></div>
-          <div className="h-80 bg-gray-200 rounded mb-4"></div>
+          <div className="h-6 bg-bg-secondary rounded w-1/3 mb-4"></div>
+          <div className="h-80 bg-bg-secondary rounded mb-4"></div>
           <div className="grid grid-cols-3 gap-4">
             {[1, 2, 3].map(i => (
-              <div key={i} className="h-16 bg-gray-200 rounded"></div>
+              <div key={i} className="h-16 bg-bg-secondary rounded"></div>
             ))}
           </div>
         </div>
@@ -114,10 +114,10 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-semibold flex items-center gap-2">
-          <TrendingUp className="text-blue-600" size={20} />
+        <h2 className="text-lg font-semibold flex items-center gap-2 text-text-primary">
+          <TrendingUp className="text-blue-600 dark:text-blue-400" size={20} />
           {t('services.trends.title')}
         </h2>
         
@@ -127,8 +127,8 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
             onClick={() => setChartType('line')}
             className={`px-3 py-1 text-sm rounded ${
               chartType === 'line' 
-                ? 'bg-blue-600 text-white' 
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                ? 'bg-blue-600 dark:bg-blue-500 text-white' 
+                : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
             }`}
           >
             {t('services.trends.lineChart')}
@@ -137,8 +137,8 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
             onClick={() => setChartType('area')}
             className={`px-3 py-1 text-sm rounded ${
               chartType === 'area' 
-                ? 'bg-blue-600 text-white' 
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                ? 'bg-blue-600 dark:bg-blue-500 text-white' 
+                : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
             }`}
           >
             {t('services.trends.areaChart')}
@@ -154,8 +154,8 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
             onClick={() => setShowServiceTypes(prev => ({ ...prev, [type]: !prev[type as keyof typeof showServiceTypes] }))}
             className={`flex items-center gap-2 px-3 py-1 text-xs rounded-full transition-colors ${
               show 
-                ? 'bg-gray-100 text-gray-700' 
-                : 'bg-gray-50 text-gray-400 line-through'
+                ? 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300' 
+                : 'bg-gray-50 dark:bg-gray-900 text-gray-400 dark:text-gray-600 line-through'
             }`}
           >
             <div 
@@ -186,15 +186,15 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
                   </linearGradient>
                 ))}
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border-primary)" />
               <XAxis 
                 dataKey="month" 
-                stroke="#6b7280"
+                stroke="var(--color-text-secondary)"
                 style={{ fontSize: '12px' }}
                 reversed={isRTL}
               />
               <YAxis 
-                stroke="#6b7280"
+                stroke="var(--color-text-secondary)"
                 style={{ fontSize: '12px' }}
                 tickFormatter={formatNumber}
                 orientation={isRTL ? 'right' : 'left'}
@@ -257,15 +257,15 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
               data={trends} 
               margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border-primary)" />
               <XAxis 
                 dataKey="month" 
-                stroke="#6b7280"
+                stroke="var(--color-text-secondary)"
                 style={{ fontSize: '12px' }}
                 reversed={isRTL}
               />
               <YAxis 
-                stroke="#6b7280"
+                stroke="var(--color-text-secondary)"
                 style={{ fontSize: '12px' }}
                 tickFormatter={formatNumber}
                 orientation={isRTL ? 'right' : 'left'}
@@ -275,9 +275,9 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
               <Line 
                 type="monotone" 
                 dataKey="total" 
-                stroke="#000000" 
+                stroke="var(--color-text-primary)" 
                 strokeWidth={2}
-                dot={{ fill: '#000000', r: 3 }}
+                dot={{ fill: 'var(--color-text-primary)', r: 3 }}
                 name={t('services.trends.totalServices')}
               />
               
@@ -333,43 +333,43 @@ const ServicePerformanceTrends = ({ trends, isLoading }: ServicePerformanceTrend
 
       {/* Key Metrics */}
       <div className="grid grid-cols-3 gap-4">
-        <div className="bg-gray-50 rounded-lg p-4">
+        <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-2">
             <Users className="text-blue-600" size={16} />
-            <span className="text-sm font-medium text-gray-700">
+            <span className="text-sm font-medium text-text-secondary">
               {t('services.trends.avgPerCustomer')}
             </span>
           </div>
-          <p className="text-2xl font-bold text-gray-900">
+          <p className="text-2xl font-bold text-text-primary">
             {metrics.avgPerCustomer.toFixed(1)}
           </p>
-          <p className="text-xs text-gray-500">{t('services.trends.servicesPerCustomer')}</p>
+          <p className="text-xs text-text-tertiary">{t('services.trends.servicesPerCustomer')}</p>
         </div>
 
-        <div className="bg-gray-50 rounded-lg p-4">
+        <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-2">
-            <Zap className="text-green-600" size={16} />
-            <span className="text-sm font-medium text-gray-700">
+            <Zap className="text-green-600 dark:text-green-400" size={16} />
+            <span className="text-sm font-medium text-text-secondary">
               {t('services.trends.activationRate')}
             </span>
           </div>
-          <p className="text-2xl font-bold text-gray-900">
+          <p className="text-2xl font-bold text-text-primary">
             {metrics.activationRate}%
           </p>
-          <p className="text-xs text-gray-500">{t('services.trends.within24Hours')}</p>
+          <p className="text-xs text-text-tertiary">{t('services.trends.within24Hours')}</p>
         </div>
 
-        <div className="bg-gray-50 rounded-lg p-4">
+        <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-2">
             <Calendar className="text-purple-600" size={16} />
-            <span className="text-sm font-medium text-gray-700">
+            <span className="text-sm font-medium text-text-secondary">
               {t('services.trends.utilizationRate')}
             </span>
           </div>
-          <p className="text-2xl font-bold text-gray-900">
+          <p className="text-2xl font-bold text-text-primary">
             {metrics.utilizationRate}%
           </p>
-          <p className="text-xs text-gray-500">{t('services.trends.activeUsage')}</p>
+          <p className="text-xs text-text-tertiary">{t('services.trends.activeUsage')}</p>
         </div>
       </div>
 

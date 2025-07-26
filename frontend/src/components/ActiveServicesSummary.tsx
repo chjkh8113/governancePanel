@@ -50,17 +50,17 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
   }
 
   const getCapacityColor = (percentage: number) => {
-    if (percentage >= 90) return 'text-red-600 bg-red-50'
-    if (percentage >= 80) return 'text-orange-600 bg-orange-50'
-    if (percentage >= 70) return 'text-yellow-600 bg-yellow-50'
-    return 'text-green-600 bg-green-50'
+    if (percentage >= 90) return 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20'
+    if (percentage >= 80) return 'text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/20'
+    if (percentage >= 70) return 'text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-yellow-900/20'
+    return 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20'
   }
 
   const getCapacityBgColor = (percentage: number) => {
-    if (percentage >= 90) return 'bg-red-500'
-    if (percentage >= 80) return 'bg-orange-500'
-    if (percentage >= 70) return 'bg-yellow-500'
-    return 'bg-green-500'
+    if (percentage >= 90) return 'bg-red-500 dark:bg-red-400'
+    if (percentage >= 80) return 'bg-orange-500 dark:bg-orange-400'
+    if (percentage >= 70) return 'bg-yellow-500 dark:bg-yellow-400'
+    return 'bg-green-500 dark:bg-green-400'
   }
 
   if (isLoading) {
@@ -80,11 +80,11 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-border-primary p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
       <div className="flex items-start justify-between mb-6">
         <div>
           <h2 className="text-lg font-semibold text-text-primary flex items-center gap-2">
-            <Server className="text-blue-600" size={20} />
+            <Server className="text-blue-600 dark:text-blue-400" size={20} />
             {t('services.summary.title')}
           </h2>
           <p className="text-sm text-text-tertiary mt-1">{t('services.summary.subtitle')}</p>
@@ -108,11 +108,11 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
         </div>
         <div className="flex items-center gap-2 text-sm">
           {data.monthlyChange > 0 ? (
-            <TrendingUp className="text-green-600" size={16} />
+            <TrendingUp className="text-green-600 dark:text-green-400" size={16} />
           ) : (
-            <TrendingDown className="text-red-600" size={16} />
+            <TrendingDown className="text-red-600 dark:text-red-400" size={16} />
           )}
-          <span className={`font-medium ${data.monthlyChange > 0 ? 'text-green-600' : 'text-red-600'}`}>
+          <span className={`font-medium ${data.monthlyChange > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
             {data.monthlyChange > 0 ? '+' : ''}{formatNumber(data.monthlyChange)} {t('services.summary.services')}
           </span>
           <span className="text-text-tertiary">
@@ -125,7 +125,7 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
       <div className="space-y-3 mb-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+            <div className="w-3 h-3 bg-green-500 dark:bg-green-400 rounded-full"></div>
             <span className="text-sm text-text-secondary">{t('services.summary.running')}</span>
           </div>
           <span className="text-sm font-medium text-text-primary">{formatNumber(data.status.running)}</span>
@@ -133,7 +133,7 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
         
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
+            <div className="w-3 h-3 bg-yellow-500 dark:bg-yellow-400 rounded-full"></div>
             <span className="text-sm text-text-secondary">{t('services.summary.provisioning')}</span>
           </div>
           <span className="text-sm font-medium text-text-primary">{formatNumber(data.status.provisioning)}</span>
@@ -141,7 +141,7 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
         
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
+            <div className="w-3 h-3 bg-orange-500 dark:bg-orange-400 rounded-full"></div>
             <span className="text-sm text-text-secondary">{t('services.summary.suspended')}</span>
           </div>
           <span className="text-sm font-medium text-text-primary">{formatNumber(data.status.suspended)}</span>
@@ -165,7 +165,7 @@ const ActiveServicesSummary = ({ data, isLoading }: ActiveServicesSummaryProps) 
           />
         </div>
         {data.capacityUtilization > 90 && (
-          <p className="text-xs text-red-600 mt-1 flex items-center gap-1">
+          <p className="text-xs text-red-600 dark:text-red-400 mt-1 flex items-center gap-1">
             <AlertCircle size={12} />
             {t('services.summary.capacityWarning')}
           </p>

@@ -49,7 +49,7 @@ const ResourceRevenueImpact = ({ resources, financial, isLoading }: ResourceReve
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
         <div className="animate-pulse">
           <div className="h-6 bg-gray-200 rounded w-1/3 mb-6"></div>
           <div className="grid grid-cols-2 gap-6">
@@ -70,8 +70,8 @@ const ResourceRevenueImpact = ({ resources, financial, isLoading }: ResourceReve
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <h2 className="text-lg font-semibold mb-6 flex items-center gap-2">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
+      <h2 className="text-lg font-semibold mb-6 flex items-center gap-2 text-text-primary">
         <Database className="text-blue-600" size={20} />
         {t('services.impact.title')}
       </h2>
@@ -79,14 +79,14 @@ const ResourceRevenueImpact = ({ resources, financial, isLoading }: ResourceReve
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Resource Utilization */}
         <div>
-          <h3 className="text-md font-medium text-gray-700 mb-4 flex items-center gap-2">
+          <h3 className="text-md font-medium text-text-secondary mb-4 flex items-center gap-2">
             <Server size={16} />
             {t('services.impact.resourceUtilization')}
           </h3>
 
           <div className="space-y-4">
             {/* CPU Utilization */}
-            <div className="bg-gray-50 rounded-lg p-4">
+            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <Cpu className="text-blue-600" size={16} />
@@ -96,66 +96,66 @@ const ResourceRevenueImpact = ({ resources, financial, isLoading }: ResourceReve
                   {formatPercentage(resources.cpu.utilization)}
                 </span>
               </div>
-              <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+              <div className="w-full bg-bg-secondary rounded-full h-2 mb-2">
                 <div 
                   className={`h-2 rounded-full transition-all duration-500 ${getUtilizationBarColor(resources.cpu.utilization)}`}
                   style={{ width: `${resources.cpu.utilization}%` }}
                 />
               </div>
-              <div className="flex justify-between text-xs text-gray-600">
+              <div className="flex justify-between text-xs text-text-secondary">
                 <span>{formatNumber(resources.cpu.used)} {t('services.impact.cores')}</span>
                 <span>{formatNumber(resources.cpu.total)} {t('services.impact.total')}</span>
               </div>
             </div>
 
             {/* Memory Utilization */}
-            <div className="bg-gray-50 rounded-lg p-4">
+            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <Activity className="text-green-600" size={16} />
-                  <span className="text-sm font-medium">{t('services.impact.memory')}</span>
+                  <Activity className="text-green-600 dark:text-green-400" size={16} />
+                  <span className="text-sm font-medium text-text-primary">{t('services.impact.memory')}</span>
                 </div>
                 <span className={`text-sm font-semibold px-2 py-1 rounded ${getUtilizationColor(resources.memory.utilization)}`}>
                   {formatPercentage(resources.memory.utilization)}
                 </span>
               </div>
-              <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+              <div className="w-full bg-bg-secondary rounded-full h-2 mb-2">
                 <div 
                   className={`h-2 rounded-full transition-all duration-500 ${getUtilizationBarColor(resources.memory.utilization)}`}
                   style={{ width: `${resources.memory.utilization}%` }}
                 />
               </div>
-              <div className="flex justify-between text-xs text-gray-600">
+              <div className="flex justify-between text-xs text-text-secondary">
                 <span>{formatNumber(resources.memory.used)} GB</span>
                 <span>{formatNumber(resources.memory.total)} GB</span>
               </div>
             </div>
 
             {/* Storage Utilization */}
-            <div className="bg-gray-50 rounded-lg p-4">
+            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <HardDrive className="text-purple-600" size={16} />
-                  <span className="text-sm font-medium">{t('services.impact.storage')}</span>
+                  <HardDrive className="text-purple-600 dark:text-purple-400" size={16} />
+                  <span className="text-sm font-medium text-text-primary">{t('services.impact.storage')}</span>
                 </div>
                 <span className={`text-sm font-semibold px-2 py-1 rounded ${getUtilizationColor(resources.storage.utilization)}`}>
                   {formatPercentage(resources.storage.utilization)}
                 </span>
               </div>
-              <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+              <div className="w-full bg-bg-secondary rounded-full h-2 mb-2">
                 <div 
                   className={`h-2 rounded-full transition-all duration-500 ${getUtilizationBarColor(resources.storage.utilization)}`}
                   style={{ width: `${resources.storage.utilization}%` }}
                 />
               </div>
-              <div className="flex justify-between text-xs text-gray-600">
+              <div className="flex justify-between text-xs text-text-secondary">
                 <span>{formatNumber(resources.storage.used)} TB</span>
                 <span>{formatNumber(resources.storage.total)} TB</span>
               </div>
             </div>
 
             {/* Bandwidth Utilization */}
-            <div className="bg-gray-50 rounded-lg p-4">
+            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <Activity className="text-orange-600" size={16} />
@@ -165,13 +165,13 @@ const ResourceRevenueImpact = ({ resources, financial, isLoading }: ResourceReve
                   {formatPercentage(resources.bandwidth.utilization)}
                 </span>
               </div>
-              <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+              <div className="w-full bg-bg-secondary rounded-full h-2 mb-2">
                 <div 
                   className={`h-2 rounded-full transition-all duration-500 ${getUtilizationBarColor(resources.bandwidth.utilization)}`}
                   style={{ width: `${resources.bandwidth.utilization}%` }}
                 />
               </div>
-              <div className="flex justify-between text-xs text-gray-600">
+              <div className="flex justify-between text-xs text-text-secondary">
                 <span>{formatNumber(resources.bandwidth.used)} Gbps</span>
                 <span>{formatNumber(resources.bandwidth.total)} Gbps</span>
               </div>
@@ -181,43 +181,43 @@ const ResourceRevenueImpact = ({ resources, financial, isLoading }: ResourceReve
 
         {/* Financial Impact */}
         <div>
-          <h3 className="text-md font-medium text-gray-700 mb-4 flex items-center gap-2">
+          <h3 className="text-md font-medium text-text-secondary mb-4 flex items-center gap-2">
             <DollarSign size={16} />
             {t('services.impact.financialImpact')}
           </h3>
 
           <div className="space-y-4">
             {/* Monthly Revenue */}
-            <div className="bg-green-50 rounded-lg p-4">
+            <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium text-gray-700">
+                <span className="text-sm font-medium text-text-secondary">
                   {t('services.impact.monthlyRevenue')}
                 </span>
-                <TrendingUp className="text-green-600" size={16} />
+                <TrendingUp className="text-green-600 dark:text-green-400" size={16} />
               </div>
-              <p className="text-2xl font-bold text-gray-900 mb-1">
+              <p className="text-2xl font-bold text-text-primary mb-1">
                 {formatCurrency(financial.monthlyRevenue)}
               </p>
               <div className="flex items-center justify-between text-xs">
-                <span className="text-gray-600">{t('services.impact.perService')}</span>
-                <span className="text-green-600 font-medium">
+                <span className="text-text-secondary">{t('services.impact.perService')}</span>
+                <span className="text-green-600 dark:text-green-400 font-medium">
                   {formatCurrency(financial.averageRevenuePerService)}
                 </span>
               </div>
             </div>
 
             {/* Revenue by Type */}
-            <div className="bg-gray-50 rounded-lg p-4">
-              <p className="text-sm font-medium text-gray-700 mb-3">
+            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
+              <p className="text-sm font-medium text-text-secondary mb-3">
                 {t('services.impact.revenueByType')}
               </p>
               <div className="space-y-2">
                 {Object.entries(financial.revenueByType).map(([type, amount]) => (
                   <div key={type} className="flex items-center justify-between">
-                    <span className="text-xs text-gray-600">
+                    <span className="text-xs text-text-secondary">
                       {t(`services.distribution.types.${type}`)}
                     </span>
-                    <span className="text-sm font-medium text-gray-900">
+                    <span className="text-sm font-medium text-text-primary">
                       {formatCurrency(amount)}
                     </span>
                   </div>
@@ -226,20 +226,20 @@ const ResourceRevenueImpact = ({ resources, financial, isLoading }: ResourceReve
             </div>
 
             {/* Growth Metrics */}
-            <div className="bg-blue-50 rounded-lg p-4">
-              <p className="text-sm font-medium text-gray-700 mb-3">
+            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
+              <p className="text-sm font-medium text-text-secondary mb-3">
                 {t('services.impact.growthMetrics')}
               </p>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs text-gray-600">{t('services.impact.monthlyGrowth')}</p>
-                  <p className={`text-lg font-bold ${financial.monthlyGrowth > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  <p className="text-xs text-text-secondary">{t('services.impact.monthlyGrowth')}</p>
+                  <p className={`text-lg font-bold ${financial.monthlyGrowth > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
                     {financial.monthlyGrowth > 0 ? '+' : ''}{formatPercentage(financial.monthlyGrowth)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-600">{t('services.impact.churnImpact')}</p>
-                  <p className="text-lg font-bold text-red-600">
+                  <p className="text-xs text-text-secondary">{t('services.impact.churnImpact')}</p>
+                  <p className="text-lg font-bold text-red-600 dark:text-red-400">
                     -{formatCurrency(financial.churnImpact)}
                   </p>
                 </div>
@@ -252,8 +252,8 @@ const ResourceRevenueImpact = ({ resources, financial, isLoading }: ResourceReve
       {/* Resource Warnings */}
       {(resources.cpu.utilization > 80 || resources.memory.utilization > 80 || 
         resources.storage.utilization > 80 || resources.bandwidth.utilization > 80) && (
-        <div className="mt-6 p-4 bg-orange-50 rounded-lg border border-orange-200">
-          <p className="text-sm text-orange-700 flex items-center gap-2">
+        <div className="mt-6 p-4 bg-orange-50 dark:bg-orange-900/20 rounded-lg border border-orange-200 dark:border-orange-800">
+          <p className="text-sm text-orange-700 dark:text-orange-300 flex items-center gap-2">
             <Activity className="text-orange-600" size={16} />
             {t('services.impact.capacityWarning')}
           </p>
