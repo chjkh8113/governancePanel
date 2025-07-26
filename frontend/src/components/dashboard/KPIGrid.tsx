@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
 import { TrendingUp, TrendingDown, DollarSign, Users, Server, Cpu, HelpCircle, Target } from 'lucide-react'
 import { LineChart, Line, ResponsiveContainer } from 'recharts'
+import { formatIranianRial } from '../../utils/currencyFormatter'
 
 interface KPIMetric {
   id: string
@@ -36,12 +37,7 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
   const formatValue = (value: number, unit: string, format: string): string => {
     switch (unit) {
       case 'currency':
-        if (format === 'compact') {
-          if (value >= 1000000) return `$${(value / 1000000).toFixed(1)}M`
-          if (value >= 1000) return `$${(value / 1000).toFixed(1)}K`
-          return `$${value.toLocaleString()}`
-        }
-        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
+        return formatIranianRial(value, format as 'standard' | 'compact' | 'decimal', isRTL ? 'fa-IR' : 'en-US')
       
       case 'percentage':
         return format === 'decimal' ? `${value.toFixed(1)}%` : `${Math.round(value)}%`
