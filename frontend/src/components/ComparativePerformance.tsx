@@ -165,7 +165,7 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
   const insights = generateInsights()
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
       <h2 className="text-lg font-semibold mb-4 flex items-center gap-2 text-text-primary">
         <Calendar className="text-blue-600 dark:text-blue-400" size={20} />
         {t('revenue.comparative.title')}

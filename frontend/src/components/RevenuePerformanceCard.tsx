@@ -94,7 +94,7 @@ const RevenuePerformanceCard = ({ metrics, isLoading }: RevenuePerformanceCardPr
   ]
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary p-6">
       <h2 className="text-lg font-semibold mb-6 flex items-center gap-2">
         <DollarSign className="text-interactive-primary" size={20} />
         {t('revenue.performance.title')}
