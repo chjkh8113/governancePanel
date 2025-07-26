@@ -423,6 +423,40 @@
         }
       }
     },
+    "customers": {
+      "analytics-dashboard": "Customer Analytics Dashboard",
+      "comprehensive-insights": "Comprehensive customer insights with real-time monitoring",
+      "active-customers": "Active Customers",
+      "real-time-count": "Real-time Customer Count",
+      "live": "LIVE",
+      "paused": "PAUSED",
+      "last-updated": "Last Updated",
+      "pause-updates": "Pause Updates",
+      "start-updates": "Start Updates",
+      "refresh": "Refresh",
+      "refreshing": "Refreshing...",
+      "since-last-month": "Since Last Month",
+      "growth-trend": "Growth Trend",
+      "last-days": "Last {{count}} days",
+      "last-month": "Last Month",
+      "growth-rate": "Growth Rate",
+      "confidence": "Confidence",
+      "status-breakdown": "Customer Status Breakdown",
+      "customer-segments": "Customer Segments Overview",
+      "total-customers": "Total Customers",
+      "of-total": "of total",
+      "healthy-customers": "Healthy Customers",
+      "at-risk-customers": "At-Risk Customers",
+      "lost-this-month": "Lost This Month",
+      "filtered-by": "Filtered by",
+      "clear-filter": "Clear Filter",
+      "status": {
+        "active": "Active",
+        "trial": "Trial",
+        "suspended": "Suspended",
+        "cancelled": "Cancelled"
+      }
+    },
     "errors": {
       "boundary": {
         "application": "Application Error",

@@ -6,12 +6,20 @@ import LanguageDetector from 'i18next-browser-languagedetector'
 import enCommon from '../locales/en/common.json'
 import faCommon from '../locales/fa/common.json'
 
+// The JSON files have mixed structure - some keys under 'common' and others at root
+// We need to merge everything into the common namespace
 const resources = {
   en: {
-    common: enCommon.common || enCommon,
+    common: {
+      ...enCommon,
+      ...enCommon.common
+    },
   },
   fa: {
-    common: faCommon.common || faCommon,
+    common: {
+      ...faCommon,
+      ...faCommon.common
+    },
   },
 }
 
