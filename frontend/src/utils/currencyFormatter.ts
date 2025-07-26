@@ -14,7 +14,7 @@ export type CurrencyFormat = 'standard' | 'compact' | 'decimal'
 export const formatIranianRial = (
   amount: number,
   format: CurrencyFormat = 'standard',
-  locale: string = 'fa-IR'
+  locale = 'fa-IR'
 ): string => {
   // Handle negative values
   const isNegative = amount < 0
@@ -63,7 +63,7 @@ export const formatIranianRial = (
 export const formatIranianRialShort = (
   amount: number,
   format: CurrencyFormat = 'standard',
-  locale: string = 'fa-IR'
+  locale = 'fa-IR'
 ): string => {
   const formattedNumber = new Intl.NumberFormat(locale).format(amount)
   
@@ -88,7 +88,7 @@ export const convertCurrency = (
   amount: number,
   fromUnit: 'cents' | 'dollars' | 'rials' = 'dollars',
   toUnit: 'rials' = 'rials',
-  exchangeRate: number = 42000 // Default USD to IRR rate
+  exchangeRate = 42000 // Default USD to IRR rate
 ): number => {
   let baseAmount = amount
   
