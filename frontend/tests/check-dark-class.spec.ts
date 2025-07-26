@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test } from '@playwright/test'
 
 test('Check dark class application', async ({ page }) => {
   // Navigate to home page

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test } from '@playwright/test'
 
 test.describe('Dark Theme Analysis', () => {
   test('analyze dark theme on home page', async ({ page }) => {
