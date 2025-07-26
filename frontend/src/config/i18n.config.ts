@@ -8,10 +8,10 @@ import faCommon from '../locales/fa/common.json'
 
 const resources = {
   en: {
-    common: enCommon,
+    common: enCommon.common || enCommon,
   },
   fa: {
-    common: faCommon,
+    common: faCommon.common || faCommon,
   },
 }
 
