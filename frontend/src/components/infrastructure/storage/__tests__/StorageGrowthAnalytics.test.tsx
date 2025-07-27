@@ -114,9 +114,9 @@ describe('StorageGrowthAnalytics', () => {
   it('applies correct confidence colors', () => {
     render(<StorageGrowthAnalytics data={mockData} dateRange={{ start: '2024-01-01', end: '2024-12-31' }} />)
     
-    const highConfidence = screen.getByText((_, element) => element?.textContent?.includes('90%'))
-    const mediumConfidence = screen.getByText((_, element) => element?.textContent?.includes('80%'))
-    const lowConfidence = screen.getByText((_, element) => element?.textContent?.includes('70%'))
+    const highConfidence = screen.getByText((_, element) => element?.textContent?.includes('90%') || false)
+    const mediumConfidence = screen.getByText((_, element) => element?.textContent?.includes('80%') || false)
+    const lowConfidence = screen.getByText((_, element) => element?.textContent?.includes('70%') || false)
     
     expect(highConfidence).toHaveClass('text-green-600')
     expect(mediumConfidence).toHaveClass('text-green-600')
@@ -150,8 +150,8 @@ describe('StorageGrowthAnalytics', () => {
     expect(peakDaysElements.length).toBeGreaterThan(0)
     
     // Check that peak days values are rendered
-    expect(screen.getByText((_, element) => element?.textContent?.includes('15, 20'))).toBeInTheDocument()
-    expect(screen.getByText((_, element) => element?.textContent?.includes('10, 25'))).toBeInTheDocument()
+    expect(screen.getByText((_, element) => element?.textContent?.includes('15, 20') || false)).toBeInTheDocument()
+    expect(screen.getByText((_, element) => element?.textContent?.includes('10, 25') || false)).toBeInTheDocument()
   })
 
   it('displays recommendations', () => {
