@@ -60,8 +60,8 @@ const RevenueForecastingProjections = ({ data, isLoading }: RevenueForecastingPr
   }
 
   const horizonData = getHorizonData()
-  const scenarioValue = data.scenarios[selectedScenario].value
-  const scenarioProbability = data.scenarios[selectedScenario].probability
+  // const scenarioValue = data.scenarios[selectedScenario].value
+  // const scenarioProbability = data.scenarios[selectedScenario].probability
 
   // Prepare chart data - simulated monthly projections
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']

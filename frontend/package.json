@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "lint:ci": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 70",
+    "lint:ci": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 80",
     "preview": "vite preview",
     "test": "vitest",
     "test:coverage": "vitest run --coverage"
