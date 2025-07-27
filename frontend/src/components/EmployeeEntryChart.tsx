@@ -1,22 +1,23 @@
 import { TrendingUp, Users, UserPlus, UserMinus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import LocalizedNumber from './LocalizedNumber'
+import { getLocalizedMonthName } from '../utils/dateLocalization'
 
 interface EmployeeEntryChartProps {
   className?: string
 }
 
 const EmployeeEntryChart = ({ className = "" }: EmployeeEntryChartProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   
-  // Mock data for employee entries/exits
+  // Mock data for employee entries/exits - using month indices
   const monthlyData = [
-    { monthKey: 'common.employeeEntryChart.months.jan', entries: 12, exits: 3, net: 9 },
-    { monthKey: 'common.employeeEntryChart.months.feb', entries: 8, exits: 5, net: 3 },
-    { monthKey: 'common.employeeEntryChart.months.mar', entries: 15, exits: 2, net: 13 },
-    { monthKey: 'common.employeeEntryChart.months.apr', entries: 10, exits: 7, net: 3 },
-    { monthKey: 'common.employeeEntryChart.months.may', entries: 18, exits: 4, net: 14 },
-    { monthKey: 'common.employeeEntryChart.months.jun', entries: 14, exits: 6, net: 8 }
+    { monthIndex: 0, entries: 12, exits: 3, net: 9 },  // Farvardin/Jan
+    { monthIndex: 1, entries: 8, exits: 5, net: 3 },   // Ordibehesht/Feb
+    { monthIndex: 2, entries: 15, exits: 2, net: 13 },  // Khordad/Mar
+    { monthIndex: 3, entries: 10, exits: 7, net: 3 },   // Tir/Apr
+    { monthIndex: 4, entries: 18, exits: 4, net: 14 },  // Mordad/May
+    { monthIndex: 5, entries: 14, exits: 6, net: 8 }    // Shahrivar/Jun
   ]
 
   const totalEmployees = 847
@@ -74,7 +75,7 @@ const EmployeeEntryChart = ({ className = "" }: EmployeeEntryChartProps) => {
         <h4 className="text-sm font-medium text-text-secondary mb-2">{t('common.employeeEntryChart.subtitle')}</h4>
         {monthlyData.slice(-3).reverse().map((month, index) => (
           <div key={`month-${index}`} className="flex items-center justify-between text-sm border-b border-border-primary pb-2">
-            <span className="text-text-secondary">{t(month.monthKey)}</span>
+            <span className="text-text-secondary">{getLocalizedMonthName(month.monthIndex, i18n.language, 'short')}</span>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1">
                 <UserPlus size={12} className="text-green-600 dark:text-green-400" />

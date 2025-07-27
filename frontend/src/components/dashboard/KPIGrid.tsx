@@ -3,6 +3,7 @@ import { useLanguage } from '../../hooks/useLanguage'
 import { TrendingUp, TrendingDown, DollarSign, Users, Server, Cpu, HelpCircle, Target } from 'lucide-react'
 import { LineChart, Line, ResponsiveContainer } from 'recharts'
 import LocalizedNumber from '../LocalizedNumber'
+import { formatRelativeTime } from '../../utils/dateLocalization'
 
 interface KPIMetric {
   id: string
@@ -31,7 +32,6 @@ interface KPIGridProps {
 
 const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
   const { i18n, t } = useTranslation()
-  const { isRTL } = useLanguage()
 
 
   const getIcon = (category: string) => {
@@ -196,7 +196,7 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
               {/* Hover Details */}
               <div className="absolute inset-x-0 bottom-0 p-3 bg-bg-primary opacity-0 group-hover:opacity-100 transition-opacity z-dropdown rounded-b-lg border-t border-border-secondary">
                 <div className="text-xs text-text-tertiary">
-                  {t('common.dashboard-page.components.last-updated')}: {new Date(metric.lastUpdated).toLocaleTimeString(isRTL ? 'fa-IR' : 'en-US')}
+                  {t('common.dashboard-page.components.last-updated')}: {formatRelativeTime(metric.lastUpdated, i18n.language)}
                 </div>
               </div>
             </div>
