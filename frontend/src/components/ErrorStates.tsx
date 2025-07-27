@@ -9,6 +9,7 @@ import {
   Home,
   ChevronRight
 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 interface BaseErrorStateProps {
   height?: number | string
@@ -258,11 +259,13 @@ export const NetworkStatus: React.FC<NetworkStatusProps> = ({
   lastCheck,
   onRefresh
 }) => {
+  const { t } = useTranslation()
+  
   const getTimeAgo = (timestamp: number) => {
     const seconds = Math.floor((Date.now() - timestamp) / 1000)
-    if (seconds < 60) return 'just now'
-    if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`
-    return `${Math.floor(seconds / 3600)}h ago`
+    if (seconds < 60) return t('common.time.just-now')
+    if (seconds < 3600) return t('common.time.minutes-ago', { count: Math.floor(seconds / 60) })
+    return t('common.time.hours-ago', { count: Math.floor(seconds / 3600) })
   }
 
   return (
@@ -277,7 +280,7 @@ export const NetworkStatus: React.FC<NetworkStatusProps> = ({
         <WifiOff className="w-3 h-3" />
       )}
       
-      <span>{isOnline ? 'Online' : 'Offline'}</span>
+      <span>{isOnline ? t('common.status.online') : t('common.status.offline')}</span>
       
       {lastCheck && (
         <div className="flex items-center gap-1 text-text-secondary">
@@ -290,7 +293,7 @@ export const NetworkStatus: React.FC<NetworkStatusProps> = ({
         <button
           onClick={onRefresh}
           className="ml-1 p-0.5 hover:bg-black hover:bg-opacity-10 rounded"
-          title="Refresh connection status"
+          title={t('common.dashboard.refresh-connection')}
         >
           <RefreshCw className="w-3 h-3" />
         </button>

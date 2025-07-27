@@ -49,6 +49,11 @@
       "healthy": "API is healthy",
       "failed": "Failed to connect to backend"
     },
+    "time": {
+      "just-now": "just now",
+      "minutes-ago": "{{count}}m ago",
+      "hours-ago": "{{count}}h ago"
+    },
     "filters": "Filters",
     "refresh": "Refresh",
     "export": "Export",
@@ -142,13 +147,18 @@
     "dashboard": {
       "title": "B2B SaaS Management Dashboard",
       "subtitle": "Comprehensive hosting and cloud service provider management",
-      "online-status": "Online Status"
+      "online-status": "Online Status",
+      "retry": "Retry",
+      "retry-connection": "Retry connection",
+      "refresh-connection": "Refresh connection status"
     },
     "taskLocationsMap": {
       "title": "Task Locations Map",
       "subtitle": "Interactive Map View",
       "description": "Task locations across regions",
       "tasks": "tasks",
+      "total-locations": "Total Locations",
+      "total-tasks": "Total Tasks",
       "serverFarmA": "Server Farm A",
       "newYork": "New York",
       "cloudRegionB": "Cloud Region B",

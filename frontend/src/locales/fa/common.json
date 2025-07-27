@@ -114,6 +114,8 @@
     "subtitle": "نمای تعاملی نقشه",
     "description": "موقعیت وظایف در سراسر مناطق",
     "tasks": "وظیفه",
+    "total-locations": "مجموع موقعیت‌ها",
+    "total-tasks": "مجموع وظایف",
     "serverFarmA": "مزرعه سرور الف",
     "newYork": "نیویورک",
     "cloudRegionB": "منطقه ابری ب",
@@ -247,10 +249,18 @@
     "failed": "اتصال به بک‌اند ناموفق",
     "retry": "تلاش مجدد"
   },
+  "time": {
+    "just-now": "همین الان",
+    "minutes-ago": "{{count}} دقیقه پیش",
+    "hours-ago": "{{count}} ساعت پیش"
+  },
   "dashboard": {
     "title": "داشبورد مدیریت B2B SaaS",
     "subtitle": "مدیریت جامع ارائه‌دهندگان میزبانی و خدمات ابری",
-    "online-status": "وضعیت آنلاین"
+    "online-status": "وضعیت آنلاین",
+    "retry": "تلاش مجدد",
+    "retry-connection": "تلاش مجدد برای اتصال",
+    "refresh-connection": "بازخوانی وضعیت اتصال"
   },
   "language": {
     "english": "انگلیسی",
