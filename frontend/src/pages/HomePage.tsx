@@ -83,9 +83,9 @@ function HomePage() {
                 <button
                   onClick={checkHealth}
                   className="text-xs text-blue-600 hover:text-blue-700 underline"
-                  title="Retry connection"
+                  title={t('common.dashboard.retry-connection')}
                 >
-                  Retry
+                  {t('common.dashboard.retry')}
                 </button>
               )}
             </div>

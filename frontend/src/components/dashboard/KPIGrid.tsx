@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import { useLanguage } from '../../hooks/useLanguage'
 import { TrendingUp, TrendingDown, DollarSign, Users, Server, Cpu, HelpCircle, Target } from 'lucide-react'
 import { LineChart, Line, ResponsiveContainer } from 'recharts'
 import LocalizedNumber from '../LocalizedNumber'
