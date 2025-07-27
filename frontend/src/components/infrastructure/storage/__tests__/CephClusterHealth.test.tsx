@@ -53,7 +53,13 @@ const mockData: CephHealthData = {
       failureProbability: 85,
       daysToFailure: 7,
       diskSerial: 'WD-XXXX1234',
-      model: 'WD Black 2TB'
+      model: 'WD Black 2TB',
+      smartData: {
+        temperature: 45,
+        reallocatedSectors: 10,
+        pendingSectors: 2,
+        powerOnHours: 8760
+      }
     }
   ],
   bottlenecks: [
@@ -93,12 +99,12 @@ describe('CephClusterHealth', () => {
   })
 
   it('renders without crashing', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     expect(screen.getByText('infrastructure.storage.cephHealth.title')).toBeInTheDocument()
   })
 
   it('displays health score and status', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     expect(screen.getByText('infrastructure.storage.cephHealth.healthScore')).toBeInTheDocument()
     expect(screen.getByText('95')).toBeInTheDocument()
@@ -107,7 +113,7 @@ describe('CephClusterHealth', () => {
   })
 
   it('displays performance metrics', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     expect(screen.getByText('infrastructure.storage.cephHealth.performance.title')).toBeInTheDocument()
     expect(screen.getByText('infrastructure.storage.cephHealth.performance.iops')).toBeInTheDocument()
@@ -123,7 +129,7 @@ describe('CephClusterHealth', () => {
   })
 
   it('displays replication status', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     expect(screen.getByText('infrastructure.storage.cephHealth.replication.title')).toBeInTheDocument()
     expect(screen.getByText('infrastructure.storage.cephHealth.replication.status')).toBeInTheDocument()
@@ -138,7 +144,7 @@ describe('CephClusterHealth', () => {
   })
 
   it('displays disk failure predictions', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     expect(screen.getByText('infrastructure.storage.cephHealth.diskPredictions')).toBeInTheDocument()
     expect(screen.getByText('osd.15')).toBeInTheDocument()
@@ -149,7 +155,7 @@ describe('CephClusterHealth', () => {
   })
 
   it('displays bottlenecks information', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     expect(screen.getByText('infrastructure.storage.cephHealth.bottlenecks')).toBeInTheDocument()
     expect(screen.getByText('Network')).toBeInTheDocument()
@@ -159,7 +165,7 @@ describe('CephClusterHealth', () => {
   })
 
   it('displays pools information', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     expect(screen.getByText('infrastructure.storage.cephHealth.pools')).toBeInTheDocument()
     
@@ -183,14 +189,14 @@ describe('CephClusterHealth', () => {
   })
 
   it('renders performance charts', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     expect(screen.getByTestId('line-chart')).toBeInTheDocument()
     expect(screen.getByTestId('radar-chart')).toBeInTheDocument()
   })
 
   it('applies correct health score color', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     const healthScoreElement = screen.getByText('95')
     expect(healthScoreElement).toHaveClass('text-green-600') // High health score should be green
@@ -203,27 +209,27 @@ describe('CephClusterHealth', () => {
       status: 'HEALTH_WARN'
     }
     
-    render(<CephClusterHealth data={unhealthyData} />)
+    render(<CephClusterHealth data={unhealthyData} selectedDatacenter="DC1" />)
     expect(screen.getByText('HEALTH_WARN')).toBeInTheDocument()
     expect(screen.getByText('45')).toBeInTheDocument()
   })
 
   it('formats pool sizes correctly', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     expect(screen.getByText('953.67 TB')).toBeInTheDocument() // rbd-pool size
     expect(screen.getByText('1.86 PB')).toBeInTheDocument() // cephfs-data size
   })
 
   it('displays SLA compliance with appropriate color', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     const slaElement = screen.getByText('99.8%')
     expect(slaElement).toHaveClass('text-green-600') // High SLA should be green
   })
 
   it('shows affected components for bottlenecks', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     expect(screen.getByText(/osd.3, osd.7/)).toBeInTheDocument()
   })
@@ -234,7 +240,7 @@ describe('CephClusterHealth', () => {
       diskPredictions: []
     }
     
-    render(<CephClusterHealth data={dataWithoutPredictions} />)
+    render(<CephClusterHealth data={dataWithoutPredictions} selectedDatacenter="DC1" />)
     expect(screen.getByText('infrastructure.storage.cephHealth.diskPredictions')).toBeInTheDocument()
   })
 
@@ -244,12 +250,12 @@ describe('CephClusterHealth', () => {
       bottlenecks: []
     }
     
-    render(<CephClusterHealth data={dataWithoutBottlenecks} />)
+    render(<CephClusterHealth data={dataWithoutBottlenecks} selectedDatacenter="DC1" />)
     expect(screen.getByText('infrastructure.storage.cephHealth.bottlenecks')).toBeInTheDocument()
   })
 
   it('applies correct theme classes', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     const dashboard = screen.getByText('infrastructure.storage.cephHealth.title').closest('div')
     expect(dashboard).toHaveClass('bg-white')
@@ -257,14 +263,14 @@ describe('CephClusterHealth', () => {
   })
 
   it('displays critical disk predictions with warning color', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     const failureProbability = screen.getByText('85%')
     expect(failureProbability).toHaveClass('text-red-600') // High failure probability should be red
   })
 
   it('shows bottleneck severity with appropriate styling', () => {
-    render(<CephClusterHealth data={mockData} />)
+    render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
     const severityElement = screen.getByText('Medium')
     expect(severityElement).toHaveClass('text-yellow-600') // Medium severity should be yellow

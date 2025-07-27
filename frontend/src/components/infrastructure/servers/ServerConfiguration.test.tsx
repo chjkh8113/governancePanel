@@ -163,8 +163,8 @@ describe('ServerConfiguration', () => {
     
     await waitFor(() => {
       const server = mockServers[0]
-      expect(screen.getByText(server.specifications.bios.vendor)).toBeInTheDocument()
-      expect(screen.getByText(server.specifications.bios.version)).toBeInTheDocument()
+      expect(screen.getByText(server.hardware.manufacturer)).toBeInTheDocument()
+      expect(screen.getByText(server.hardware.biosVersion)).toBeInTheDocument()
     })
   })
 })

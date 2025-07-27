@@ -94,12 +94,12 @@ describe('StorageCostRevenue', () => {
   })
 
   it('renders without crashing', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     expect(screen.getByText('infrastructure.storage.costRevenue.title')).toBeInTheDocument()
   })
 
   it('displays key financial metrics', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     
     expect(screen.getByText('infrastructure.storage.costRevenue.totalRevenue')).toBeInTheDocument()
     expect(screen.getByText('infrastructure.storage.costRevenue.totalCost')).toBeInTheDocument()
@@ -108,7 +108,7 @@ describe('StorageCostRevenue', () => {
   })
 
   it('formats currency values correctly', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     
     expect(screen.getByText('$175,000')).toBeInTheDocument() // Total revenue
     expect(screen.getByText('$87,500')).toBeInTheDocument() // Total cost
@@ -117,21 +117,21 @@ describe('StorageCostRevenue', () => {
   })
 
   it('displays revenue per TB', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     
     expect(screen.getByText('infrastructure.storage.costRevenue.revenuePerTB')).toBeInTheDocument()
     expect(screen.getByText('$50/TB')).toBeInTheDocument()
   })
 
   it('renders cost breakdown chart', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     
     expect(screen.getByTestId('pie-chart')).toBeInTheDocument()
     expect(screen.getByText('infrastructure.storage.costRevenue.costBreakdown')).toBeInTheDocument()
   })
 
   it('displays tier analysis table', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     
     expect(screen.getByText('infrastructure.storage.costRevenue.tierAnalysis')).toBeInTheDocument()
     
@@ -150,7 +150,7 @@ describe('StorageCostRevenue', () => {
   })
 
   it('displays optimization suggestions', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     
     expect(screen.getByText('infrastructure.storage.costRevenue.optimizationOpportunities')).toBeInTheDocument()
     expect(screen.getByText('Migrate cold data to archive tier')).toBeInTheDocument()
@@ -160,7 +160,7 @@ describe('StorageCostRevenue', () => {
   })
 
   it('displays underutilized resources', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     
     expect(screen.getByText('infrastructure.storage.costRevenue.underutilizedResources')).toBeInTheDocument()
     expect(screen.getByText('DC1-Rack-15')).toBeInTheDocument()
@@ -170,7 +170,7 @@ describe('StorageCostRevenue', () => {
   })
 
   it('renders bar chart for tier ROI', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     
     expect(screen.getByTestId('bar-chart')).toBeInTheDocument()
   })
@@ -196,7 +196,7 @@ describe('StorageCostRevenue', () => {
   })
 
   it('applies correct theme classes', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     
     const dashboard = screen.getByText('infrastructure.storage.costRevenue.title').closest('div')
     expect(dashboard).toHaveClass('bg-white')
@@ -204,7 +204,7 @@ describe('StorageCostRevenue', () => {
   })
 
   it('calculates profit correctly', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     
     // Profit should be revenue - cost = 175000 - 87500 = 87500
     const profitElements = screen.getAllByText('$87,500')
@@ -212,7 +212,7 @@ describe('StorageCostRevenue', () => {
   })
 
   it('formats tier capacity correctly', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     
     expect(screen.getByText('0.48 PB')).toBeInTheDocument() // SSD capacity
     expect(screen.getByText('2.38 PB')).toBeInTheDocument() // HDD capacity
@@ -220,14 +220,14 @@ describe('StorageCostRevenue', () => {
   })
 
   it('displays ROI with percentage', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     
     const roiElements = screen.getAllByText('100%')
     expect(roiElements.length).toBe(3) // One for each tier
   })
 
   it('displays margin with percentage', () => {
-    render(<StorageCostRevenue data={mockData} />)
+    render(<StorageCostRevenue data={mockData} selectedTier="all" />)
     
     const marginElements = screen.getAllByText('50%')
     expect(marginElements.length).toBeGreaterThan(0) // At least one for each tier
