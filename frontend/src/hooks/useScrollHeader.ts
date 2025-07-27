@@ -37,13 +37,10 @@ const useScrollHeader = () => {
 
   useEffect(() => {
     let rafId: number | null = null
-    let lastKnownScrollPosition = 0
     let ticking = false
 
     // Throttle scroll events using requestAnimationFrame
     const throttledHandleScroll = () => {
-      lastKnownScrollPosition = window.scrollY
-
       if (!ticking && rafId === null) {
         rafId = window.requestAnimationFrame(() => {
           handleScroll()
