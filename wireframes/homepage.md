@@ -1,105 +1,88 @@
-# Homepage Wireframe
+# Homepage Wireframe - Actual Current Layout
 
 ## Component Naming Convention
 - **Format**: `SECTION-TYPE-NUMBER`
-- **Examples**: `HEADER-NAV-1`, `MAIN-CARD-2`, `FOOTER-LINK-3`
+- **Examples**: `HEADER-NAV-1`, `STATS-CARD-2`, `CHART-LINE-1`
 
-## Homepage Layout
+## Current Homepage Layout (B2B SaaS Dashboard)
 
 ```
 +-----------------------------------------------------------------------------------+
-|                                    HEADER-1                                       |
+|                                   HEADER-1                                        |
 | +-------------------------------------------------------------------------------+ |
-| | HEADER-LOGO-1    HEADER-NAV-1                          HEADER-ACTIONS-1      | |
-| | [Logo/Brand]     [Home] [Services] [Analytics] [About] [🔍] [🔔] [Profile]   | |
+| | HEADER-STATUS-1      HEADER-TITLE-1              HEADER-NAV-1               | |
+| | [🔴 Offline]    "B2B SaaS مدیریت"          [متن آنلاین][زیرساخت و سخت‌افزار] | |
+| |                 "مدیریت جامع فرآیندهای..."      [امنیت و دسترسی][مدیریت]    | |
+| |                                                  [مدیریت بازیرم][قیمت های]    | |
+| |                                                  [گزارش‌ها][پشتیبانی و تیکت‌ها]| |
+| |                                                  [تنظیمات]                    | |
 | +-------------------------------------------------------------------------------+ |
 +-----------------------------------------------------------------------------------+
 |                                                                                   |
-|                                    HERO-1                                         |
+|                                MAIN-CONTENT-1                                     |
 | +-------------------------------------------------------------------------------+ |
-| |                         HERO-TITLE-1                                          | |
-| |                    "Governance Panel Dashboard"                               | |
+| |                              STATS-ROW-1                                      | |
+| | +------------------+  +------------------+  +------------------+             | |
+| | | STATS-CARD-1     |  | STATS-CARD-2     |  | STATS-CARD-3     |             | |
+| | | نمای کلی وظایف   |  | لیست ترایند اقدام  |  | نقشه موقعیت وظایف |             | |
+| | | ✅ 31           |  | 🔥 12            |  | 📍 [Map Visual]  |             | |
+| | | در حال انجام     |  | برنامه‌ریزی شده    |  |                  |             | |
+| | | [Progress Bar]  |  | برای هفته آینده   |  |                  |             | |
+| | +------------------+  +------------------+  +------------------+             | |
 | |                                                                              | |
-| |                         HERO-SUBTITLE-1                                      | |
-| |            "Comprehensive Business Intelligence & Analytics"                 | |
+| | +------------------+  +------------------+                                  | |
+| | | STATS-CARD-4     |  | STATS-CARD-5     |                                  | |
+| | | ✅ آینده 24      |  | 🔴 آینده 12      |                                  | |
+| | | برنامه‌ریزی شده  |  | برنامه‌ریزی شده   |                                  | |
+| | | برای هفته آینده  |  | آینده            |                                  | |
+| | +------------------+  +------------------+                                  | |
 | |                                                                              | |
-| |                         HERO-CTA-GROUP-1                                     | |
-| |              [HERO-BTN-1: Get Started]  [HERO-BTN-2: Learn More]           | |
+| | PROGRESS-BAR-1                                                              | |
+| | [نمای کلی وظایف ==================== 57%]                                   | |
+| | مشاهده جزئیات                                                               | |
 | +-------------------------------------------------------------------------------+ |
 |                                                                                   |
-+-----------------------------------------------------------------------------------+
-|                                                                                   |
-|                               STATS-SECTION-1                                     |
-| +-------------------------------------------------------------------------------+ |
-| | STATS-CARD-1          STATS-CARD-2          STATS-CARD-3          STATS-CARD-4| |
-| | +--------------+     +--------------+     +--------------+     +--------------+| |
-| | |   📊 95%     |     |   👥 1,234   |     |   📈 +23%    |     |   💰 $45.6M  || |
-| | | System Health|     | Active Users |     | Growth Rate  |     | Revenue YTD  || |
-| | +--------------+     +--------------+     +--------------+     +--------------+| |
-| +-------------------------------------------------------------------------------+ |
-|                                                                                   |
-+-----------------------------------------------------------------------------------+
-|                                                                                   |
-|                              MAIN-CONTENT-1                                       |
 | +------------------------------------------+------------------------------------+ |
-| |              SIDEBAR-1                   |         DASHBOARD-AREA-1          | |
+| |           INFO-SECTION-1                 |         METRICS-SECTION-1         | |
 | | +--------------------------------------+ | +--------------------------------+ | |
-| | | SIDEBAR-MENU-1                      | | |  DASHBOARD-TABS-1              | | |
-| | | +----------------------------------+| | |  [Overview][Sales][Customers]  | | |
-| | | | MENU-ITEM-1: 📊 Dashboard        || | +--------------------------------+ | |
-| | | | MENU-ITEM-2: 📈 Analytics        || | |                                | | |
-| | | | MENU-ITEM-3: 👥 Customers        || | |      CHART-CONTAINER-1         | | |
-| | | | MENU-ITEM-4: 🛍️ Sales           || | | +----------------------------+ | | |
-| | | | MENU-ITEM-5: 📦 Inventory        || | | |                            | | | |
-| | | | MENU-ITEM-6: 💼 Services         || | | |    [Chart Visualization]   | | | |
-| | | | MENU-ITEM-7: ⚙️ Settings         || | | |                            | | | |
-| | | +----------------------------------+| | | +----------------------------+ | | |
-| | |                                      | | |                                | | |
-| | | SIDEBAR-FOOTER-1                    | | |      DATA-GRID-1               | | |
-| | | +----------------------------------+| | | +----------------------------+ | | |
-| | | | HELP-LINK-1: Help & Support      || | | | GRID-HEADER-1              | | | |
-| | | | DOCS-LINK-1: Documentation       || | | | [ID][Name][Status][Action] | | | |
-| | | +----------------------------------+| | | +----------------------------+ | | |
-| | +--------------------------------------+ | | | GRID-ROW-1                 | | | |
-| |                                          | | | GRID-ROW-2                 | | | |
-| |                                          | | | GRID-ROW-3                 | | | |
-| |                                          | | | [Load More...]              | | | |
-| |                                          | | +----------------------------+ | | |
-| |                                          | +--------------------------------+ | |
-| +------------------------------------------+------------------------------------+ |
-|                                                                                   |
-+-----------------------------------------------------------------------------------+
-|                                                                                   |
-|                              FEATURES-SECTION-1                                   |
-| +-------------------------------------------------------------------------------+ |
-| |                          FEATURES-TITLE-1                                     | |
-| |                          "Key Features"                                       | |
-| |                                                                              | |
-| | FEATURE-CARD-1            FEATURE-CARD-2            FEATURE-CARD-3           | |
-| | +------------------+     +------------------+     +------------------+      | |
-| | | FEATURE-ICON-1   |     | FEATURE-ICON-2   |     | FEATURE-ICON-3   |      | |
-| | | 📊               |     | 🔐               |     | 🚀               |      | |
-| | | FEATURE-TITLE-1  |     | FEATURE-TITLE-2  |     | FEATURE-TITLE-3  |      | |
-| | | Real-time Data   |     | Secure Platform  |     | Fast Performance |      | |
-| | | FEATURE-DESC-1   |     | FEATURE-DESC-2   |     | FEATURE-DESC-3   |      | |
-| | | Monitor metrics  |     | Enterprise-grade |     | Optimized for    |      | |
-| | | in real-time     |     | security         |     | speed            |      | |
-| | +------------------+     +------------------+     +------------------+      | |
+| | | INFO-CARD-1                          | | | METRIC-CARD-1                  | | |
+| | | Server: [Jane Doe] 🔴               | | | 🚀 منطقه آمایی                  | | |
+| | | Billing: [Jane Smith] ⏰             | | | کالیفرنیا                       | | |
+| | | Security: [Mike Johnson] ✅          | | | 8 وظیفه                        | | |
+| | | [ID Numbers and timestamps]         | | +--------------------------------+ | |
+| | +--------------------------------------+ | | METRIC-CARD-2                  | | |
+| |                                          | | 🔄 مرکز داده                    | | |
+| | INFO-CARD-2                              | | لندن                           | | |
+| | | بررسی گزارش انطباق                      | | 15 وظیفه                       | | |
+| | | مشاهده مزایا                           | | +--------------------------------+ | |
+| | +--------------------------------------+ | | METRIC-CARD-3                  | | |
+| |                                          | | 📊 توکیو                        | | |
+| +------------------------------------------+ | 6 وظیفه                        | | |
+|                                              +--------------------------------+ |
 | +-------------------------------------------------------------------------------+ |
 |                                                                                   |
-+-----------------------------------------------------------------------------------+
-|                                    FOOTER-1                                       |
+|                           SECONDARY-STATS-ROW-1                                   |
+| +------------------+  +------------------+  +------------------+                 |
+| | COUNTER-CARD-1   |  | COUNTER-CARD-2   |  | COUNTER-CARD-3   |                 |
+| | هم میانگین در جل  |  | کل وظایف 8+      |  | کل تیکت‌ها      |                 |
+| | 13               |  | وظایف تکمیل شده   |  | 847             |                 |
+| | ساعت             |  |                  |  | تیکت‌های حل شده  |                 |
+| +------------------+  +------------------+  +------------------+                 |
+|                                                                                   |
 | +-------------------------------------------------------------------------------+ |
-| | FOOTER-LINKS-1                                          FOOTER-SOCIAL-1      | |
-| | +----------------------------------+                    +------------------+ | |
-| | | FOOTER-COL-1    FOOTER-COL-2    |                    | SOCIAL-ICON-1: 🐦| | |
-| | | About Us        Privacy Policy   |                    | SOCIAL-ICON-2: 💼| | |
-| | | Contact         Terms of Service |                    | SOCIAL-ICON-3: 📧| | |
-| | | Careers         Cookie Policy    |                    +------------------+ | |
-| | +----------------------------------+                                         | |
-| |                                                                              | |
-| |                          FOOTER-COPYRIGHT-1                                  | |
-| |                    © 2024 Governance Panel. All rights reserved.            | |
+|                              CONTENT-BOXES-1                                      |
+| | +--------------------------------------+ +-----------------------------------+ |
+| | | CHART-BOX-1                          | | TABLE-BOX-1                       | |
+| | | محتوای توسعه‌یافته                    | | لیست کاربران                      | |
+| | | 📈 [نمودار رشد کاربران]               | | +-------------------------------+ | |
+| | | [Line Chart]                        | | | ردیف | نام | ایمیل             | | |
+| | +--------------------------------------+ | | 1 | John | [درصد مشتری]       | | |
+| |                                          | | 2 | Sarah | [مدیریت پشتیبانی]  | | |
+| | CHART-STATUS-1                           | | 3 | Mike | [تحلیل امنیت]      | | |
+| | | Net: +8  6- ح.  14+ پر               | | | [مشاهده همه کاربران →]          | | |
+| | | Net: +14  4- ح.  18+ پر              | | +-------------------------------+ | |
+| | | Net: +3  7- ح.  10+ پر               | |                                   | |
+| | +--------------------------------------+ +-----------------------------------+ |
 | +-------------------------------------------------------------------------------+ |
 +-----------------------------------------------------------------------------------+
 ```
@@ -108,60 +91,54 @@
 
 | Component ID | Type | Description | Interactive |
 |--------------|------|-------------|-------------|
-| **HEADER-1** | Section | Main header container | No |
-| HEADER-LOGO-1 | Logo | Company logo/brand | Yes (clickable) |
-| HEADER-NAV-1 | Navigation | Main navigation menu | Yes |
-| HEADER-ACTIONS-1 | Actions | User actions (search, notifications, profile) | Yes |
-| **HERO-1** | Section | Hero/banner section | No |
-| HERO-TITLE-1 | Text | Main headline | No |
-| HERO-SUBTITLE-1 | Text | Supporting headline | No |
-| HERO-CTA-GROUP-1 | Container | Call-to-action button group | No |
-| HERO-BTN-1 | Button | Primary CTA button | Yes |
-| HERO-BTN-2 | Button | Secondary CTA button | Yes |
-| **STATS-SECTION-1** | Section | Statistics overview section | No |
-| STATS-CARD-1 to 4 | Card | Individual stat cards | No |
-| **MAIN-CONTENT-1** | Section | Main content area | No |
-| **SIDEBAR-1** | Container | Left sidebar | No |
-| SIDEBAR-MENU-1 | Menu | Navigation menu in sidebar | No |
-| MENU-ITEM-1 to 7 | Menu Item | Individual menu items | Yes |
-| SIDEBAR-FOOTER-1 | Container | Sidebar footer section | No |
-| HELP-LINK-1 | Link | Help & support link | Yes |
-| DOCS-LINK-1 | Link | Documentation link | Yes |
-| **DASHBOARD-AREA-1** | Container | Main dashboard content | No |
-| DASHBOARD-TABS-1 | Tabs | Dashboard view tabs | Yes |
-| CHART-CONTAINER-1 | Container | Chart visualization area | No |
-| DATA-GRID-1 | Table | Data table/grid | No |
-| GRID-HEADER-1 | Table Header | Table column headers | Yes (sortable) |
-| GRID-ROW-1 to 3 | Table Row | Individual data rows | Yes |
-| **FEATURES-SECTION-1** | Section | Features showcase section | No |
-| FEATURES-TITLE-1 | Text | Section title | No |
-| FEATURE-CARD-1 to 3 | Card | Individual feature cards | No |
-| FEATURE-ICON-1 to 3 | Icon | Feature icons | No |
-| FEATURE-TITLE-1 to 3 | Text | Feature titles | No |
-| FEATURE-DESC-1 to 3 | Text | Feature descriptions | No |
-| **FOOTER-1** | Section | Footer section | No |
-| FOOTER-LINKS-1 | Container | Footer links container | No |
-| FOOTER-COL-1 to 2 | Column | Footer link columns | No |
-| FOOTER-SOCIAL-1 | Container | Social media links | No |
-| SOCIAL-ICON-1 to 3 | Icon | Social media icons | Yes |
-| FOOTER-COPYRIGHT-1 | Text | Copyright text | No |
+| **HEADER-1** | Section | Main header with status and navigation | No |
+| HEADER-STATUS-1 | Status | Offline/Online status indicator | No |
+| HEADER-TITLE-1 | Text | "B2B SaaS مدیریت" main title | No |
+| HEADER-NAV-1 | Navigation | Right-side navigation menu (Persian) | Yes |
+| **MAIN-CONTENT-1** | Section | Main dashboard content area | No |
+| **STATS-ROW-1** | Container | Top row of statistics cards | No |
+| STATS-CARD-1 | Card | Task overview card (نمای کلی وظایف) | Yes |
+| STATS-CARD-2 | Card | Trending actions card (لیست ترایند اقدام) | Yes |
+| STATS-CARD-3 | Card | Location map card (نقشه موقعیت وظایف) | Yes |
+| STATS-CARD-4 | Card | Future planned card (24 آینده) | Yes |
+| STATS-CARD-5 | Card | Future planned card (12 آینده) | Yes |
+| PROGRESS-BAR-1 | Progress | Overall task progress bar (57%) | Yes |
+| **INFO-SECTION-1** | Container | Left side info cards section | No |
+| INFO-CARD-1 | Card | Server/Billing/Security status card | No |
+| INFO-CARD-2 | Card | Compliance report card | Yes |
+| **METRICS-SECTION-1** | Container | Right side metrics cards | No |
+| METRIC-CARD-1 | Card | California region metrics (منطقه آمایی) | No |
+| METRIC-CARD-2 | Card | London data center metrics (مرکز داده) | No |
+| METRIC-CARD-3 | Card | Tokyo metrics (توکیو) | No |
+| **SECONDARY-STATS-ROW-1** | Container | Secondary statistics row | No |
+| COUNTER-CARD-1 | Card | Average time card (13 ساعت) | No |
+| COUNTER-CARD-2 | Card | Total tasks card (کل وظایف 8+) | No |
+| COUNTER-CARD-3 | Card | Total tickets card (847 تیکت‌ها) | No |
+| **CONTENT-BOXES-1** | Container | Bottom content area | No |
+| CHART-BOX-1 | Card | User growth chart (نمودار رشد کاربران) | No |
+| CHART-STATUS-1 | Status | Net change indicators | No |
+| TABLE-BOX-1 | Card | User list table (لیست کاربران) | Yes |
 
 ## Usage Examples
 
 When communicating with Claude Code CLI, you can reference components like:
 
-1. **"Update the text in HERO-TITLE-1 to 'Enterprise Governance Solutions'"**
-2. **"Change STATS-CARD-2 to show total revenue instead of active users"**
-3. **"Add a new menu item after MENU-ITEM-7 in SIDEBAR-MENU-1"**
-4. **"Modify HEADER-NAV-1 to include a 'Reports' link"**
-5. **"Change the color scheme of FEATURE-CARD-1 to 3"**
-6. **"Remove SOCIAL-ICON-3 from FOOTER-SOCIAL-1"**
-7. **"Add pagination controls to DATA-GRID-1"**
+1. **"Change HEADER-STATUS-1 from Offline to Online"**
+2. **"Update STATS-CARD-1 to show 45 instead of 31"**
+3. **"Add a new navigation item to HEADER-NAV-1"**
+4. **"Change the progress in PROGRESS-BAR-1 to 75%"**
+5. **"Update COUNTER-CARD-3 to show 900 tickets"**
+6. **"Add more rows to TABLE-BOX-1"**
+7. **"Change METRIC-CARD-1 from California to New York"**
+8. **"Update the chart data in CHART-BOX-1"**
+9. **"Change INFO-CARD-1 Server status to green check"**
+10. **"Translate HEADER-NAV-1 items to English"**
 
 ## Notes
 
-- Components marked as "Interactive: Yes" can receive user interactions (clicks, hovers, etc.)
-- The wireframe uses ASCII art for universal compatibility
-- Component IDs are designed to be unique and descriptive
-- When multiple similar components exist (like STATS-CARD-1 to 4), they are numbered sequentially
-- Nested components maintain their parent-child relationship through naming
+- This wireframe represents the ACTUAL current homepage layout as of the screenshot
+- The interface is in Persian/Farsi (RTL layout)
+- Components marked as "Interactive: Yes" can receive user interactions
+- The dashboard uses a card-based layout with statistics and metrics
+- Color coding: 🔴 Red (offline/critical), 🟢 Green (online/good), 🔥 Orange (trending)
+- When multiple similar components exist (like STATS-CARD-1 to 5), they are numbered left to right, top to bottom
