@@ -185,8 +185,8 @@ describe('CephClusterHealth', () => {
   it('applies correct health score color', () => {
     render(<CephClusterHealth data={mockData} selectedDatacenter="DC1" />)
     
-    const healthScoreElement = screen.getByText('95%')
-    // Health score color is determined by parent element, not the text itself
+    // Verify health score is displayed
+    expect(screen.getByText('95%')).toBeInTheDocument()
   })
 
   it('handles different health statuses', () => {
