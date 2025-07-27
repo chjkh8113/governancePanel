@@ -154,7 +154,7 @@ const PaymentsDashboard: React.FC = () => {
 
         {/* Expense Category Breakdown */}
         <div>
-          <ExpenseCategoryBreakdown data={data.categoryBreakdown} filters={filters} />
+          <ExpenseCategoryBreakdown data={data.categories} filters={filters} />
         </div>
 
         {/* Cost Center Analysis */}

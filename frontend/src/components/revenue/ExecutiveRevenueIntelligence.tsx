@@ -380,7 +380,7 @@ const ExecutiveRevenueIntelligence = ({ data, isLoading }: ExecutiveRevenueIntel
                 <BarChart data={ltvCacData} layout="horizontal">
                   <XAxis type="number" domain={[0, 4]} tick={{ fontSize: 10 }} />
                   <YAxis dataKey="name" type="category" tick={{ fontSize: 10 }} />
-                  <Bar dataKey="value" fill={(entry: typeof ltvCacData[0]) => entry.fill} />
+                  <Bar dataKey="value" fill="#3B82F6" />
                 </BarChart>
               </ResponsiveContainer>
             </div>

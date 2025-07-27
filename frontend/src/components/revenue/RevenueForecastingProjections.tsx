@@ -52,33 +52,34 @@ const RevenueForecastingProjections = ({ data, isLoading }: RevenueForecastingPr
     switch (timeHorizon) {
       case 'nextMonth':
         return data.nextMonth
-      case 'nextQuarter':
+      case 'quarterEnd':
         return data.quarterEnd
-      case 'nextYear':
+      case 'yearEnd':
         return data.yearEnd
+      default:
+        return data.quarterEnd
     }
   }
 
   const horizonData = getHorizonData()
-  const scenario = data.scenarios[selectedScenario]
 
   // Prepare chart data - simulated monthly projections
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
-  const baseValue = horizonData.value / (timeHorizon === 'nextMonth' ? 1 : timeHorizon === 'quarterEnd' ? 3 : 12)
+  const baseValue = horizonData ? horizonData.value / (timeHorizon === 'nextMonth' ? 1 : timeHorizon === 'quarterEnd' ? 3 : 12) : 0
   const forecastChartData = months.map((month, index) => ({
     month,
     revenue: baseValue * (1 + index * 0.02),
-    upperBound: baseValue * (1 + index * 0.02) * (1 + (1 - horizonData.confidence) * 0.2),
-    lowerBound: baseValue * (1 + index * 0.02) * (1 - (1 - horizonData.confidence) * 0.2),
+    upperBound: baseValue * (1 + index * 0.02) * (1 + (1 - (horizonData?.confidence || 0.8)) * 0.2),
+    lowerBound: baseValue * (1 + index * 0.02) * (1 - (1 - (horizonData?.confidence || 0.8)) * 0.2),
     historical: index < 3 ? baseValue * 0.95 : null
   }))
 
   // Prepare factors data for visualization
-  const factorsImpact = horizonData.factors.map((factor: string) => ({
+  const factorsImpact = horizonData ? horizonData.factors.map((factor: string) => ({
     name: factor,
     impact: Math.random() * 20 - 10, // Simulated impact
     probability: 0.7 + Math.random() * 0.2 // Simulated probability
-  }))
+  })) : []
 
   const getScenarioColor = (type: ScenarioType) => {
     switch (type) {
@@ -245,7 +246,7 @@ const RevenueForecastingProjections = ({ data, isLoading }: RevenueForecastingPr
                 {t('totalRevenue.forecast.confidenceLevel')}
               </span>
               <span className="font-medium text-gray-900 dark:text-white">
-                {horizonData.confidenceInterval}%
+                {horizonData?.confidenceInterval || 0}%
               </span>
             </div>
           </div>
@@ -288,7 +289,7 @@ const RevenueForecastingProjections = ({ data, isLoading }: RevenueForecastingPr
               {t('totalRevenue.forecast.assumptions')}
             </h4>
             <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-              {horizonData.assumptions.map((assumption, index) => (
+              {(horizonData?.assumptions || []).map((assumption, index) => (
                 <li key={index} className="flex items-start gap-2">
                   <CheckCircle size={14} className="text-green-500 mt-0.5 flex-shrink-0" />
                   <span>{assumption}</span>
@@ -313,11 +314,11 @@ const RevenueForecastingProjections = ({ data, isLoading }: RevenueForecastingPr
             <div className="mt-3 space-y-1 text-xs text-gray-600 dark:text-gray-400">
               <div className="flex justify-between">
                 <span>{t('totalRevenue.forecast.mape')}:</span>
-                <span className="font-medium">{Math.round((1 - horizonData.confidence) * 100)}%</span>
+                <span className="font-medium">{horizonData ? Math.round((1 - horizonData.confidence) * 100) : 0}%</span>
               </div>
               <div className="flex justify-between">
                 <span>{t('totalRevenue.forecast.rmse')}:</span>
-                <span className="font-medium">{formatCurrency(horizonData.value * 0.05)}</span>
+                <span className="font-medium">{horizonData ? formatCurrency(horizonData.value * 0.05) : formatCurrency(0)}</span>
               </div>
             </div>
           </div>
