@@ -1,5 +1,6 @@
 import { CheckCircle, Clock, AlertTriangle, Target } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import LocalizedNumber from './LocalizedNumber'
 
 interface TasksOverviewProps {
   className?: string
@@ -31,7 +32,7 @@ const TasksOverview = ({ className = "" }: TasksOverviewProps) => {
             <CheckCircle className="icon-sm text-green-600 dark:text-green-400" />
             <span className="text-xs font-medium text-green-800 dark:text-green-200">{t('common.tasksOverview.completed')}</span>
           </div>
-          <p className="text-lg font-bold text-green-900 dark:text-green-100">{taskMetrics.completed}</p>
+          <p className="text-lg font-bold text-green-900 dark:text-green-100"><LocalizedNumber value={taskMetrics.completed} /></p>
           <p className="text-xs text-green-600 dark:text-green-400">{t('common.tasksOverview.completedDesc')}</p>
         </div>
         
@@ -40,7 +41,7 @@ const TasksOverview = ({ className = "" }: TasksOverviewProps) => {
             <Clock className="icon-sm text-blue-600 dark:text-blue-400" />
             <span className="text-xs font-medium text-blue-800 dark:text-blue-200">{t('common.tasksOverview.in_progress')}</span>
           </div>
-          <p className="text-lg font-bold text-blue-900 dark:text-blue-100">{taskMetrics.inProgress}</p>
+          <p className="text-lg font-bold text-blue-900 dark:text-blue-100"><LocalizedNumber value={taskMetrics.inProgress} /></p>
           <p className="text-xs text-blue-600 dark:text-blue-400">{t('common.tasksOverview.in_progressDesc')}</p>
         </div>
         
@@ -49,7 +50,7 @@ const TasksOverview = ({ className = "" }: TasksOverviewProps) => {
             <AlertTriangle className="icon-sm text-red-600 dark:text-red-400" />
             <span className="text-xs font-medium text-red-800 dark:text-red-200">{t('common.tasksOverview.upcoming')}</span>
           </div>
-          <p className="text-lg font-bold text-red-900 dark:text-red-100">{taskMetrics.overdue}</p>
+          <p className="text-lg font-bold text-red-900 dark:text-red-100"><LocalizedNumber value={taskMetrics.overdue} /></p>
           <p className="text-xs text-red-600 dark:text-red-400">{t('common.tasksOverview.upcomingDesc')}</p>
         </div>
         
@@ -58,7 +59,7 @@ const TasksOverview = ({ className = "" }: TasksOverviewProps) => {
             <Clock className="icon-sm text-text-secondary" />
             <span className="text-xs font-medium text-text-secondary">{t('common.tasksOverview.upcoming')}</span>
           </div>
-          <p className="text-lg font-bold text-text-primary">{taskMetrics.pending}</p>
+          <p className="text-lg font-bold text-text-primary"><LocalizedNumber value={taskMetrics.pending} /></p>
           <p className="text-xs text-text-tertiary">{t('common.tasksOverview.upcomingDesc')}</p>
         </div>
       </div>
@@ -67,7 +68,7 @@ const TasksOverview = ({ className = "" }: TasksOverviewProps) => {
       <div className="mb-3">
         <div className="flex justify-between text-xs text-text-tertiary mb-1">
           <span>{t('common.tasksOverview.title')}</span>
-          <span>{completionRate}%</span>
+          <span><LocalizedNumber value={completionRate} format="percentage" /></span>
         </div>
         <div className="w-full bg-bg-secondary rounded-full h-1.5">
           <div 

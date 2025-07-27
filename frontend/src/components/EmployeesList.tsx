@@ -1,5 +1,6 @@
 import { User, UserCheck, UserX, Clock } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import LocalizedNumber from './LocalizedNumber'
 
 interface Employee {
   id: number
@@ -99,7 +100,7 @@ const EmployeesList = ({ className = "" }: EmployeesListProps) => {
           {t('common.employeesList.title')}
         </h3>
         <div className="text-xs text-text-tertiary">
-          <span className="text-green-600 font-medium">{onlineCount}</span>/{totalCount} {t('common.employeesList.online')}
+          <span className="text-green-600 font-medium"><LocalizedNumber value={onlineCount} /></span>/<LocalizedNumber value={totalCount} /> {t('common.employeesList.online')}
         </div>
       </div>
       
@@ -132,7 +133,7 @@ const EmployeesList = ({ className = "" }: EmployeesListProps) => {
             
             <div className="flex-shrink-0 text-right min-w-[60px]">
               <p className="text-xs text-text-tertiary whitespace-nowrap">
-                {employee.lastActivityValue} {t(`common.employeesList.lastActivity.${employee.lastActivityUnit}Ago`)}
+                <LocalizedNumber value={employee.lastActivityValue} /> {t(`common.employeesList.lastActivity.${employee.lastActivityUnit}Ago`)}
               </p>
             </div>
           </div>

@@ -1,7 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { TrendingUp, TrendingDown } from 'lucide-react'
-import { formatIranianRial } from '../../utils/currencyFormatter'
-import { useLanguage } from '../../hooks/useLanguage'
 import LocalizedNumber from '../LocalizedNumber'
 
 interface ComparisonData {
@@ -26,7 +24,6 @@ interface ComparisonWidgetProps {
 
 const ComparisonWidget: React.FC<ComparisonWidgetProps> = ({ data }) => {
   const { i18n, t } = useTranslation()
-  const { isRTL } = useLanguage()
 
 
   return (

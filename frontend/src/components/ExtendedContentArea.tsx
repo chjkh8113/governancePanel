@@ -1,5 +1,6 @@
 import { FileText, Activity, Settings, Bell } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import LocalizedNumber from './LocalizedNumber'
 
 interface ExtendedContentAreaProps {
   className?: string
@@ -60,7 +61,7 @@ const ExtendedContentArea = ({ className = "" }: ExtendedContentAreaProps) => {
                   <span className="text-xs text-text-tertiary uppercase font-medium">
                     {t(item.typeKey)}
                   </span>
-                  <span className="text-xs text-text-tertiary">• {t('common.extendedContentArea.updated')} {item.timeValue} {t(`common.extendedContentArea.${item.timeUnit}`)} {t('common.extendedContentArea.ago')}</span>
+                  <span className="text-xs text-text-tertiary">• {t('common.extendedContentArea.updated')} <LocalizedNumber value={item.timeValue} /> {t(`common.extendedContentArea.${item.timeUnit}`)} {t('common.extendedContentArea.ago')}</span>
                 </div>
                 <h4 className="text-sm font-medium text-text-primary mb-1">
                   {t(item.titleKey)}
@@ -76,7 +77,7 @@ const ExtendedContentArea = ({ className = "" }: ExtendedContentAreaProps) => {
       
       <div className="mt-4 pt-3 border-t border-border-primary">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-text-tertiary">3 of 12 items shown</span>
+          <span className="text-text-tertiary"><LocalizedNumber value={3} /> of <LocalizedNumber value={12} /> items shown</span>
           <button className="text-interactive-primary hover:text-interactive-hover font-medium">
             {t('common.extendedContentArea.viewDetails')} →
           </button>

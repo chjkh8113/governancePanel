@@ -1,7 +1,6 @@
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
-import { formatIranianRial } from '../../utils/currencyFormatter'
 import { toPersianNumbers, formatLocalizedNumber } from '../../utils/numberLocalization'
 
 interface Metric {
