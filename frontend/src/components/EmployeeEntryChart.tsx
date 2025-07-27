@@ -1,5 +1,6 @@
 import { TrendingUp, Users, UserPlus, UserMinus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import LocalizedNumber from './LocalizedNumber'
 
 interface EmployeeEntryChartProps {
   className?: string
@@ -36,7 +37,7 @@ const EmployeeEntryChart = ({ className = "" }: EmployeeEntryChartProps) => {
             <Users size={16} className="text-blue-600 dark:text-blue-400" />
             <span className="text-xs font-medium text-blue-800 dark:text-blue-200">{t('common.employeeEntryChart.statistics.totalTickets')}</span>
           </div>
-          <p className="text-xl font-bold text-blue-900 dark:text-blue-100">{totalEmployees}</p>
+          <p className="text-xl font-bold text-blue-900 dark:text-blue-100"><LocalizedNumber value={totalEmployees} /></p>
           <p className="text-xs text-blue-600 dark:text-blue-400">{t('common.employeeEntryChart.ticketsResolved')}</p>
         </div>
         
@@ -45,7 +46,7 @@ const EmployeeEntryChart = ({ className = "" }: EmployeeEntryChartProps) => {
             <UserPlus size={16} className="text-green-600 dark:text-green-400" />
             <span className="text-xs font-medium text-green-800 dark:text-green-200">{t('common.employeeEntryChart.statistics.totalTasks')}</span>
           </div>
-          <p className="text-xl font-bold text-green-900 dark:text-green-100">+{monthlyGrowth}</p>
+          <p className="text-xl font-bold text-green-900 dark:text-green-100">+<LocalizedNumber value={monthlyGrowth} /></p>
           <p className="text-xs text-green-600 dark:text-green-400">{t('common.employeeEntryChart.tasksCompleted')}</p>
         </div>
         
@@ -54,7 +55,7 @@ const EmployeeEntryChart = ({ className = "" }: EmployeeEntryChartProps) => {
             <TrendingUp size={16} className="text-purple-600 dark:text-purple-400" />
             <span className="text-xs font-medium text-purple-800 dark:text-purple-200">{t('common.employeeEntryChart.statistics.avgResolutionTime')}</span>
           </div>
-          <p className="text-xl font-bold text-purple-900 dark:text-purple-100">{averageEntries}</p>
+          <p className="text-xl font-bold text-purple-900 dark:text-purple-100"><LocalizedNumber value={averageEntries} /></p>
           <p className="text-xs text-purple-600 dark:text-purple-400">{t('common.employeeEntryChart.statistics.hours')}</p>
         </div>
       </div>
@@ -77,14 +78,14 @@ const EmployeeEntryChart = ({ className = "" }: EmployeeEntryChartProps) => {
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-1">
                 <UserPlus size={12} className="text-green-600 dark:text-green-400" />
-                <span className="text-green-600 dark:text-green-400">+{month.entries}</span>
+                <span className="text-green-600 dark:text-green-400">+<LocalizedNumber value={month.entries} /></span>
               </div>
               <div className="flex items-center gap-1">
                 <UserMinus size={12} className="text-red-600 dark:text-red-400" />
-                <span className="text-red-600 dark:text-red-400">-{month.exits}</span>
+                <span className="text-red-600 dark:text-red-400">-<LocalizedNumber value={month.exits} /></span>
               </div>
               <span className={`font-medium ${month.net >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
-                Net: {month.net >= 0 ? '+' : ''}{month.net}
+                Net: {month.net >= 0 ? '+' : ''}<LocalizedNumber value={Math.abs(month.net)} />
               </span>
             </div>
           </div>

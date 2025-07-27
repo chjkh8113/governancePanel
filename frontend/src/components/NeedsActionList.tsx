@@ -1,5 +1,6 @@
 import { AlertTriangle, Clock, User } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import LocalizedNumber from './LocalizedNumber'
 
 interface ActionItem {
   id: number
@@ -93,7 +94,7 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
                 <Clock className="icon-xs" />
                 <span>
                   {item.dueDateValue 
-                    ? t(item.dueDateKey, { count: item.dueDateValue }) + ' ' + t('common.needsActionList.days')
+                    ? <><LocalizedNumber value={item.dueDateValue} /> {t('common.needsActionList.days')}</>
                     : t(item.dueDateKey)
                   }
                 </span>
