@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { placeholderLogoBase64 } from '../assets/images/placeholder-logo'
+import companyLogo from '../assets/images/company-logo.png'
 
-// Use placeholder logo for now
-// To use a custom logo, add company-logo.png to assets/images/
-const companyLogoSrc = placeholderLogoBase64
+// Use actual company logo
+const companyLogoSrc = companyLogo || placeholderLogoBase64
 
 const CompanyLogo = () => {
   const [imageError, setImageError] = useState(!companyLogoSrc)
