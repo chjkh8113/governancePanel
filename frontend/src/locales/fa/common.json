@@ -175,6 +175,10 @@
       "totalTasks": "کل وظایف",
       "avgResolutionTime": "میانگین زمان حل",
       "hours": "ساعت"
+    },
+    "legend": {
+      "entries": "ورود",
+      "exits": "خروج"
     }
   },
   "extendedContentArea": {

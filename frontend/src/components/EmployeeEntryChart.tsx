@@ -61,12 +61,111 @@ const EmployeeEntryChart = ({ className = "" }: EmployeeEntryChartProps) => {
         </div>
       </div>
 
-      {/* Simulated Chart Area */}
-      <div className="bg-bg-secondary border-2 border-dashed border-border-secondary rounded-lg p-4 mb-4 min-h-[200px] flex items-center justify-center">
-        <div className="text-center text-text-tertiary">
-          <TrendingUp size={48} className="mx-auto mb-2" />
-          <p className="text-sm">{t('common.employeeEntryChart.title')}</p>
-          <p className="text-xs">{t('common.employeeEntryChart.subtitle')}</p>
+      {/* Chart Area */}
+      <div className="bg-bg-secondary border border-border-secondary rounded-lg p-4 mb-4 min-h-[200px]">
+        <div className="h-48 relative">
+          <svg viewBox="0 0 400 150" className="w-full h-full">
+            {/* Chart Background */}
+            <defs>
+              <linearGradient id="entriesGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#10b981" stopOpacity="0.8"/>
+                <stop offset="100%" stopColor="#10b981" stopOpacity="0.3"/>
+              </linearGradient>
+              <linearGradient id="exitsGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#ef4444" stopOpacity="0.8"/>
+                <stop offset="100%" stopColor="#ef4444" stopOpacity="0.3"/>
+              </linearGradient>
+            </defs>
+            
+            {/* Grid lines */}
+            {[0, 1, 2, 3, 4].map(i => (
+              <line
+                key={`grid-${i}`}
+                x1="50"
+                y1={20 + i * 25}
+                x2="380"
+                y2={20 + i * 25}
+                stroke="currentColor"
+                strokeOpacity="0.1"
+                strokeWidth="1"
+              />
+            ))}
+            
+            {/* Y-axis labels */}
+            {[20, 15, 10, 5, 0].map((value, i) => (
+              <text
+                key={`y-label-${i}`}
+                x="45"
+                y={25 + i * 25}
+                textAnchor="end"
+                fontSize="10"
+                fill="currentColor"
+                opacity="0.6"
+              >
+                {value}
+              </text>
+            ))}
+            
+            {/* Chart bars */}
+            {monthlyData.map((month, index) => {
+              const barWidth = 35
+              const spacing = 55
+              const xPos = 60 + index * spacing
+              const maxValue = 20
+              
+              const entriesHeight = (month.entries / maxValue) * 100
+              const exitsHeight = (month.exits / maxValue) * 100
+              
+              return (
+                <g key={`bars-${index}`}>
+                  {/* Entries bar */}
+                  <rect
+                    x={xPos}
+                    y={120 - entriesHeight}
+                    width={barWidth / 2 - 2}
+                    height={entriesHeight}
+                    fill="url(#entriesGradient)"
+                    rx="2"
+                  />
+                  
+                  {/* Exits bar */}
+                  <rect
+                    x={xPos + barWidth / 2}
+                    y={120 - exitsHeight}
+                    width={barWidth / 2 - 2}
+                    height={exitsHeight}
+                    fill="url(#exitsGradient)"
+                    rx="2"
+                  />
+                  
+                  {/* Month label */}
+                  <text
+                    x={xPos + barWidth / 2}
+                    y={140}
+                    textAnchor="middle"
+                    fontSize="8"
+                    fill="currentColor"
+                    opacity="0.7"
+                  >
+                    {getLocalizedMonthName(month.monthIndex, i18n.language, 'short')}
+                  </text>
+                </g>
+              )
+            })}
+            
+            {/* Legend */}
+            <g transform="translate(60, 10)">
+              <rect x="0" y="0" width="8" height="8" fill="#10b981" rx="2" />
+              <text x="12" y="7" fontSize="8" fill="currentColor" opacity="0.8">
+                {t('common.employeeEntryChart.legend.entries')}
+              </text>
+              
+              <rect x="80" y="0" width="8" height="8" fill="#ef4444" rx="2" />
+              <text x="92" y="7" fontSize="8" fill="currentColor" opacity="0.8">
+                {t('common.employeeEntryChart.legend.exits')}
+              </text>
+            </g>
+          </svg>
         </div>
       </div>
 

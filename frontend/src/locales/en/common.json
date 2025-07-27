@@ -224,6 +224,10 @@
         "totalTasks": "Total Tasks",
         "avgResolutionTime": "Avg Resolution Time",
         "hours": "hours"
+      },
+      "legend": {
+        "entries": "Entries",
+        "exits": "Exits"
       }
     },
     "employeesList": {
