@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from './LanguageSwitcher'
 import ThemeToggle from './ThemeToggle'
 import CompanyLogo from './CompanyLogo'
+import useScrollHeader from '../hooks/useScrollHeader'
 
 interface HeaderProps {
   isSidebarOpen: boolean
@@ -11,9 +12,19 @@ interface HeaderProps {
 
 const Header = ({ isSidebarOpen, onToggleSidebar }: HeaderProps) => {
   const { t } = useTranslation()
+  const isVisible = useScrollHeader()
 
   return (
-    <header className="bg-bg-primary shadow-sm border-b border-border-primary fixed top-0 left-0 right-0 z-50 compact-header">
+    <header 
+      className={`bg-bg-primary shadow-sm border-b border-border-primary fixed top-0 left-0 right-0 z-50 compact-header transition-transform duration-300 ${
+        isVisible ? 'translate-y-0' : '-translate-y-full'
+      }`}
+      style={{
+        transform: isVisible ? 'translateY(0)' : 'translateY(-100%)',
+        transition: 'transform 300ms ease-in-out'
+      }}
+      aria-hidden={!isVisible}
+      role="banner">
       <div className="flex items-center justify-between h-full px-3">
         <div className="flex items-center gap-3">
           <button
