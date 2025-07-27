@@ -74,6 +74,12 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
     testTimeout: 30000, // 30 seconds timeout per test
+    exclude: [
+      'node_modules/**',
+      'tests/**', // Exclude Playwright e2e tests
+      'dist/**',
+      '**/*.spec.ts' // Exclude any .spec.ts files (Playwright convention)
+    ],
     coverage: {
       provider: 'c8',
       reporter: ['text', 'lcov', 'html'],
@@ -83,6 +89,7 @@ export default defineConfig({
         '**/*.test.{ts,tsx}',
         '**/*.config.{js,ts}',
         'dist/',
+        'tests/**' // Also exclude from coverage
       ],
     },
   },
