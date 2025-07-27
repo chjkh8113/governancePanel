@@ -18,7 +18,7 @@ const CompanyLogo = () => {
   const { t } = useTranslation()
 
   const handleClick = () => {
-    navigate('/')
+    navigate('/home')
   }
 
   // Fallback text component
