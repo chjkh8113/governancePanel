@@ -543,6 +543,28 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       `}>
         <nav className="py-2">
           <div className="space-y-0.5">
+            {/* Dashboard Button */}
+            <div className="px-2 pb-2">
+              <button
+                onClick={() => {
+                  navigate('/')
+                  onClose()
+                }}
+                className={`
+                  w-full flex items-center gap-3 py-3 px-4 transition-all duration-200
+                  bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold
+                  rounded-lg shadow-md hover:shadow-lg transform hover:scale-[1.02]
+                  ${isRTL ? 'text-right flex-row-reverse' : 'text-left'}
+                `}
+              >
+                <span className="flex-shrink-0">
+                  <LayoutDashboard className="w-5 h-5" />
+                </span>
+                <span className="flex-1">{t('common.navigation.dashboard')}</span>
+              </button>
+            </div>
+            
+            {/* Menu Items */}
             {menuItems.map(item => renderMenuItem(item))}
           </div>
         </nav>

@@ -23,6 +23,7 @@
   "refresh": "تازه‌سازی",
   "export": "خروجی",
   "navigation": {
+    "dashboard": "داشبورد",
     "home": "خانه",
     "main-menu": "منوی اصلی",
     "infrastructure": "زیرساخت و سخت‌افزار",

@@ -53,6 +53,7 @@
     "refresh": "Refresh",
     "export": "Export",
     "navigation": {
+      "dashboard": "Dashboard",
       "home": "Home",
       "main-menu": "Main Menu",
       "infrastructure": "Infrastructure & Hardware",
