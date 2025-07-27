@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TrendingUp, TrendingDown, ChevronDown, ChevronUp, Info } from 'lucide-react'
 import { useLanguage } from '../../hooks/useLanguage'
+import LocalizedNumber from '../LocalizedNumber'
 
 interface HealthSubScore {
   id: string
@@ -88,7 +89,9 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center">
-            <div className="text-2xl font-bold text-text-primary">{value}</div>
+            <div className="text-2xl font-bold text-text-primary">
+              <LocalizedNumber value={value} />
+            </div>
             <div className="text-xs text-text-tertiary uppercase tracking-wider">{t('common.dashboard-page.components.score-label')}</div>
           </div>
         </div>
@@ -163,7 +166,7 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
                     </h3>
                     <div className={`flex items-center gap-1 ${isRTL ? 'flex-row-reverse' : ''}`}>
                       <span className="text-sm font-bold text-text-primary">
-                        {score.value}%
+                        <LocalizedNumber value={score.value} format="percentage" />
                       </span>
                       <div className={`flex items-center gap-1 text-xs ${
                         score.change > 0 ? 'text-green-600' : score.change < 0 ? 'text-red-600' : 'text-text-tertiary'
@@ -173,7 +176,7 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
                         ) : score.change < 0 ? (
                           <TrendingDown className="icon-xs" />
                         ) : null}
-                        {Math.abs(score.change)}%
+                        <LocalizedNumber value={Math.abs(score.change)} format="percentage" />
                       </div>
                     </div>
                     <MiniProgress value={score.value} color={getHealthColor(score.value)} />
@@ -200,7 +203,8 @@ const HealthScoreWidget: React.FC<HealthScoreWidgetProps> = ({ data, subScores }
                           {metric.name[i18n.language as 'en' | 'fa']}
                         </div>
                         <div className="text-sm font-medium text-text-primary">
-                          {metric.value}{metric.unit}
+                          <LocalizedNumber value={metric.value} />
+                          {metric.unit}
                         </div>
                       </div>
                     ))}
