@@ -45,7 +45,7 @@ const CompanyLogo = () => {
         src={companyLogoSrc}
         alt="Company Logo"
         onError={() => setImageError(true)}
-        className="h-10 w-auto max-w-[200px] object-contain"
+        className="h-16 w-auto max-w-[250px] object-contain"
       />
     </button>
   )
