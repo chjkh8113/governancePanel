@@ -14,7 +14,7 @@ ChartJS.register(ArcElement, Tooltip, Legend);
 
 interface ExpenseCategoryBreakdownProps {
   data: CategoryBreakdown[];
-  filters: any;
+  filters: Record<string, unknown>;
 }
 
 const ExpenseCategoryBreakdown: React.FC<ExpenseCategoryBreakdownProps> = ({ data }) => {
@@ -71,7 +71,7 @@ const ExpenseCategoryBreakdown: React.FC<ExpenseCategoryBreakdownProps> = ({ dat
     ]
   };
 
-  const chartOptions = {
+  const chartOptions: any = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {

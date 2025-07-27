@@ -48,7 +48,9 @@ export interface GeographicRevenue {
   provinceNameEn: string
   revenue: number
   growth: number
+  growthRate: number
   marketShare: number
+  customerCount: number
   cities: {
     id: string
     name: string
@@ -107,13 +109,19 @@ export interface ComparativeMetrics {
 }
 
 export interface RevenueForecast {
-  nextMonth: { value: number; confidence: number; factors: string[] }
-  quarterEnd: { value: number; confidence: number; factors: string[] }
-  yearEnd: { value: number; confidence: number; factors: string[] }
+  nextMonth: { value: number; confidence: number; factors: string[]; assumptions: string[]; confidenceInterval: number }
+  quarterEnd: { value: number; confidence: number; factors: string[]; assumptions: string[]; confidenceInterval: number }
+  yearEnd: { value: number; confidence: number; factors: string[]; assumptions: string[]; confidenceInterval: number }
   scenarios: {
-    best: { value: number; probability: number }
-    expected: { value: number; probability: number }
-    worst: { value: number; probability: number }
+    best: { value: number; probability: number; assumptions: string[]; confidenceInterval: number }
+    expected: { value: number; probability: number; assumptions: string[]; confidenceInterval: number }
+    worst: { value: number; probability: number; assumptions: string[]; confidenceInterval: number }
+  }
+  modelAccuracy: {
+    currentAccuracy: number
+    historicalAccuracy: number
+    mape: number
+    rmse: number
   }
 }
 
@@ -306,28 +314,33 @@ export const fetchTotalRevenueData = async (
     { id: 'others', name: 'سایر', nameEn: 'Others', share: 0.04 }
   ]
 
-  const geographic: GeographicRevenue[] = provinces.map(province => ({
-    provinceId: province.id,
-    provinceName: province.name,
-    provinceNameEn: province.nameEn,
-    revenue: currentRevenue * province.share,
-    growth: randomBetween(-10, 25),
-    marketShare: province.share * 100,
-    cities: [
-      {
-        id: `${province.id}-1`,
-        name: `شهر اصلی ${province.name}`,
-        nameEn: `Main City of ${province.nameEn}`,
-        revenue: currentRevenue * province.share * 0.7
-      },
-      {
-        id: `${province.id}-2`,
-        name: `سایر شهرها`,
-        nameEn: 'Other Cities',
-        revenue: currentRevenue * province.share * 0.3
-      }
-    ]
-  }))
+  const geographic: GeographicRevenue[] = provinces.map(province => {
+    const growthValue = randomBetween(-10, 25)
+    return {
+      provinceId: province.id,
+      provinceName: province.name,
+      provinceNameEn: province.nameEn,
+      revenue: currentRevenue * province.share,
+      growth: growthValue,
+      growthRate: growthValue,
+      marketShare: province.share * 100,
+      customerCount: randomBetween(1000, 50000),
+      cities: [
+        {
+          id: `${province.id}-1`,
+          name: `شهر اصلی ${province.name}`,
+          nameEn: `Main City of ${province.nameEn}`,
+          revenue: currentRevenue * province.share * 0.7
+        },
+        {
+          id: `${province.id}-2`,
+          name: `سایر شهرها`,
+          nameEn: 'Other Cities',
+          revenue: currentRevenue * province.share * 0.3
+        }
+      ]
+    }
+  })
 
   // Generate quality metrics
   const quality: RevenueQualityMetrics = {
@@ -396,22 +409,49 @@ export const fetchTotalRevenueData = async (
     nextMonth: {
       value: currentRevenue * 1.04,
       confidence: 0.85,
-      factors: ['رشد مشتریان جدید', 'افزایش نرخ تبدیل', 'بهبود نرخ نگهداری']
+      factors: ['رشد مشتریان جدید', 'افزایش نرخ تبدیل', 'بهبود نرخ نگهداری'],
+      assumptions: ['نرخ رشد فعلی ادامه یابد', 'شرایط بازار پایدار بماند'],
+      confidenceInterval: 85
     },
     quarterEnd: {
       value: currentRevenue * 3.15,
       confidence: 0.78,
-      factors: ['فصل خرید', 'محصولات جدید', 'توسعه بازار']
+      factors: ['فصل خرید', 'محصولات جدید', 'توسعه بازار'],
+      assumptions: ['محصولات جدید به موقع عرضه شوند', 'رقبا تغییر استراتژی ندهند'],
+      confidenceInterval: 78
     },
     yearEnd: {
       value: currentRevenue * 12.8,
       confidence: 0.65,
-      factors: ['رشد اقتصادی', 'توسعه محصول', 'ورود به بازارهای جدید']
+      factors: ['رشد اقتصادی', 'توسعه محصول', 'ورود به بازارهای جدید'],
+      assumptions: ['ثبات اقتصادی', 'تداوم رشد بازار', 'موفقیت در بازارهای جدید'],
+      confidenceInterval: 65
     },
     scenarios: {
-      best: { value: currentRevenue * 14.2, probability: 0.20 },
-      expected: { value: currentRevenue * 12.8, probability: 0.60 },
-      worst: { value: currentRevenue * 10.5, probability: 0.20 }
+      best: { 
+        value: currentRevenue * 14.2, 
+        probability: 0.20,
+        assumptions: ['رشد فراتر از انتظار', 'موفقیت کامل محصولات جدید'],
+        confidenceInterval: 70
+      },
+      expected: { 
+        value: currentRevenue * 12.8, 
+        probability: 0.60,
+        assumptions: ['ادامه روند فعلی', 'رشد متوسط بازار'],
+        confidenceInterval: 85
+      },
+      worst: { 
+        value: currentRevenue * 10.5, 
+        probability: 0.20,
+        assumptions: ['کاهش تقاضا', 'افزایش رقابت'],
+        confidenceInterval: 60
+      }
+    },
+    modelAccuracy: {
+      currentAccuracy: 87,
+      historicalAccuracy: 84,
+      mape: 13,
+      rmse: 2.5
     }
   }
 

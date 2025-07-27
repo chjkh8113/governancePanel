@@ -33,6 +33,7 @@ const ExportSchedulingSystem = () => {
   const { theme } = useTheme()
   const [showScheduleModal, setShowScheduleModal] = useState(false)
   const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list')
+  const [selectedSchedule] = useState<string | null>(null)
 
   const schedules: Schedule[] = [
     {

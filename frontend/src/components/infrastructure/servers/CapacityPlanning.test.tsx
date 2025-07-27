@@ -20,11 +20,14 @@ vi.mock('react-i18next', () => ({
 
 // Mock Chart.js components
 vi.mock('react-chartjs-2', () => ({
-  Line: ({ data }: { data: unknown }) => (
-    <div data-testid="line-chart" data-datasets={JSON.stringify(data.datasets)}>
-      Line Chart - {data.datasets[0]?.label}
-    </div>
-  )
+  Line: ({ data }: { data: unknown }) => {
+    const chartData = data as any
+    return (
+      <div data-testid="line-chart" data-datasets={JSON.stringify(chartData.datasets)}>
+        Line Chart - {chartData.datasets[0]?.label}
+      </div>
+    )
+  }
 }))
 
 describe('CapacityPlanning', () => {

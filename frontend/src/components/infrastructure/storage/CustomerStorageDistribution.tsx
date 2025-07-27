@@ -339,18 +339,18 @@ const CustomerStorageDistribution = ({ data, selectedSegment }: Props) => {
                 <div className="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2">
                   <div
                     className={`h-2 rounded-full ${
-                      (quota?.percentage || 0) >= 90 ? 'bg-red-500' : 
-                      (quota?.percentage || 0) >= 70 ? 'bg-yellow-500' : 
+                      (quota?.utilization || 0) >= 90 ? 'bg-red-500' : 
+                      (quota?.utilization || 0) >= 70 ? 'bg-yellow-500' : 
                       'bg-green-500'
                     }`}
-                    style={{ width: `${quota?.percentage || 0}%` }}
+                    style={{ width: `${quota?.utilization || 0}%` }}
                   />
                 </div>
                 <div className="flex justify-between items-center mt-2">
                   <span className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                    {(quota?.percentage || 0)?.toFixed(1)}% {t('common.utilized')}
+                    {(quota?.utilization || 0)?.toFixed(1)}% {t('common.utilized')}
                   </span>
-                  {quota?.upsellOpportunity && (
+                  {quota?.utilization >= 80 && (
                     <span className="text-sm text-blue-600 dark:text-blue-400">
                       {t('infrastructure.storage.customerDistribution.upsellOpportunity')}
                     </span>

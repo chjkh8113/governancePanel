@@ -20,21 +20,30 @@ vi.mock('react-i18next', () => ({
 
 // Mock Chart.js components
 vi.mock('react-chartjs-2', () => ({
-  Line: ({ data }: { data: unknown }) => (
-    <div data-testid="line-chart" data-datasets={JSON.stringify(data.datasets)}>
-      Line Chart
-    </div>
-  ),
-  Bar: ({ data }: { data: unknown }) => (
-    <div data-testid="bar-chart" data-datasets={JSON.stringify(data.datasets)}>
-      Bar Chart
-    </div>
-  ),
-  Doughnut: ({ data }: { data: unknown }) => (
-    <div data-testid="doughnut-chart" data-datasets={JSON.stringify(data.datasets)}>
-      Doughnut Chart
-    </div>
-  )
+  Line: ({ data }: { data: unknown }) => {
+    const chartData = data as any
+    return (
+      <div data-testid="line-chart" data-datasets={JSON.stringify(chartData.datasets)}>
+        Line Chart
+      </div>
+    )
+  },
+  Bar: ({ data }: { data: unknown }) => {
+    const chartData = data as any
+    return (
+      <div data-testid="bar-chart" data-datasets={JSON.stringify(chartData.datasets)}>
+        Bar Chart
+      </div>
+    )
+  },
+  Doughnut: ({ data }: { data: unknown }) => {
+    const chartData = data as any
+    return (
+      <div data-testid="doughnut-chart" data-datasets={JSON.stringify(chartData.datasets)}>
+        Doughnut Chart
+      </div>
+    )
+  }
 }))
 
 describe('PerformanceAnalytics', () => {

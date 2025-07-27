@@ -33,7 +33,7 @@ ChartJS.register(
 
 interface BudgetMonitoringProps {
   data: Budget[];
-  filters: any;
+  filters: Record<string, unknown>;
 }
 
 const BudgetMonitoring: React.FC<BudgetMonitoringProps> = ({ data }) => {
@@ -102,7 +102,7 @@ const BudgetMonitoring: React.FC<BudgetMonitoringProps> = ({ data }) => {
     ]
   };
 
-  const chartOptions = {
+  const chartOptions: any = {
     indexAxis: 'y' as const,
     responsive: true,
     maintainAspectRatio: false,
@@ -143,7 +143,7 @@ const BudgetMonitoring: React.FC<BudgetMonitoringProps> = ({ data }) => {
       },
       y: {
         stacked: true,
-        position: (isRTL ? 'right' : 'left') as const,
+        position: isRTL ? 'right' : 'left',
         ticks: {
           font: {
             family: isRTL ? 'IRANSans' : 'Inter'

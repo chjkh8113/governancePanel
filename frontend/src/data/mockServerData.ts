@@ -527,28 +527,226 @@ export const generateHistoricalPerformanceData = (metric: 'cpu' | 'memory' | 'di
 }
 
 // Additional helper functions
-export const generateCapacityProjections = () => {
-  return []
+export const generateCapacityProjections = (servers: Server[]): DetailedCapacityProjection[] => {
+  const projections: DetailedCapacityProjection[] = []
+  const resources = ['cpu', 'memory', 'storage', 'network', 'power'] as const
+  
+  servers.forEach(server => {
+    resources.forEach(resource => {
+      const currentUsage = Math.floor(Math.random() * 60) + 20
+      const growthRate = Math.random() * 0.05 + 0.02 // 2-7% growth per month
+      
+      projections.push({
+        serverId: server.id,
+        resource,
+        currentUsage,
+        projectedUsage: {
+          oneMonth: Math.min(currentUsage * (1 + growthRate), 100),
+          threeMonths: Math.min(currentUsage * Math.pow(1 + growthRate, 3), 100),
+          sixMonths: Math.min(currentUsage * Math.pow(1 + growthRate, 6), 100),
+          oneYear: Math.min(currentUsage * Math.pow(1 + growthRate, 12), 100)
+        },
+        growthRate: growthRate * 100,
+        saturationDate: currentUsage * Math.pow(1 + growthRate, 12) > 85 
+          ? new Date(Date.now() + Math.random() * 365 * 24 * 60 * 60 * 1000).toISOString()
+          : null,
+        recommendations: [
+          growthRate > 0.05 ? 'Consider scaling resources' : 'Monitor usage trends',
+          currentUsage > 70 ? 'Plan for capacity expansion' : 'Current capacity is adequate'
+        ]
+      })
+    })
+  })
+  
+  return projections
 }
 
-export const generateFailurePredictions = () => {
-  return []
+export const generateFailurePredictions = (servers: Server[]): FailurePrediction[] => {
+  const predictions: FailurePrediction[] = []
+  const components = ['CPU', 'Memory', 'Storage', 'Power Supply', 'Network Card']
+  
+  servers.forEach(server => {
+    // Generate 1-3 predictions per server
+    const numPredictions = Math.floor(Math.random() * 3) + 1
+    
+    for (let i = 0; i < numPredictions; i++) {
+      const component = components[Math.floor(Math.random() * components.length)]
+      const probability = Math.random() * 100
+      
+      predictions.push({
+        serverId: server.id,
+        component,
+        componentId: `${server.id}-${component.toLowerCase().replace(/\s+/g, '-')}-${i}`,
+        probability,
+        failureProbability: probability,
+        timeToFailure: Math.floor(Math.random() * 365) + 1,
+        estimatedTimeToFailure: Math.floor(Math.random() * 365) + 1,
+        severity: probability > 75 ? 'critical' : probability > 50 ? 'high' : probability > 25 ? 'medium' : 'low',
+        recommendedAction: probability > 50 ? 'Schedule preventive maintenance' : 'Monitor component health',
+        symptoms: ['High temperature', 'Performance degradation', 'Increased error rate'],
+        dataPoints: Array.from({ length: 10 }, (_, i) => ({
+          time: new Date(Date.now() - (10 - i) * 24 * 60 * 60 * 1000).toISOString(),
+          value: Math.random() * 100
+        }))
+      })
+    }
+  })
+  
+  return predictions
 }
 
-export const generateMaintenanceTasks = () => {
-  return []
+export const generateMaintenanceTasks = (servers: Server[]): MaintenanceTask[] => {
+  const tasks: MaintenanceTask[] = []
+  const taskTypes = ['Firmware Update', 'Hardware Inspection', 'Disk Replacement', 'Memory Upgrade', 'Cooling Maintenance']
+  const teams = ['Hardware Team', 'Network Team', 'Storage Team', 'Security Team']
+  
+  servers.forEach(server => {
+    // Generate 0-2 tasks per server
+    const numTasks = Math.floor(Math.random() * 3)
+    
+    for (let i = 0; i < numTasks; i++) {
+      const taskType = taskTypes[Math.floor(Math.random() * taskTypes.length)]
+      const scheduledDate = new Date(Date.now() + Math.random() * 30 * 24 * 60 * 60 * 1000)
+      
+      tasks.push({
+        id: `task-${server.id}-${i}`,
+        serverId: server.id,
+        title: `${taskType} for ${server.hostname}`,
+        type: taskType,
+        priority: Math.random() > 0.7 ? 'high' : Math.random() > 0.4 ? 'medium' : 'low',
+        status: scheduledDate < new Date() ? 'overdue' : 'scheduled',
+        scheduledDate: scheduledDate.toISOString(),
+        estimatedDuration: Math.floor(Math.random() * 240) + 30, // 30-270 minutes
+        requiredDowntime: Math.floor(Math.random() * 120) + 10, // 10-130 minutes
+        assignedTo: 'Tech ' + Math.floor(Math.random() * 10 + 1),
+        assignedTeam: teams[Math.floor(Math.random() * teams.length)],
+        description: `Perform ${taskType.toLowerCase()} on ${server.hostname}`,
+        dependencies: i > 0 ? [`task-${server.id}-${i-1}`] : []
+      })
+    }
+  })
+  
+  return tasks
 }
 
-export const generatePerformanceHistory = () => {
-  return []
+export const generatePerformanceHistory = (serverId: string, metric: 'cpu' | 'memory' | 'storage' | 'network', days = 7): PerformanceHistory[] => {
+  const history: PerformanceHistory[] = []
+  const now = new Date()
+  
+  for (let d = 0; d < days; d++) {
+    for (let h = 0; h < 24; h++) {
+      const timestamp = new Date(now.getTime() - (d * 24 + h) * 60 * 60 * 1000)
+      const baseValue = metric === 'cpu' ? 50 : metric === 'memory' ? 70 : metric === 'storage' ? 60 : 40
+      const variance = Math.sin((d * 24 + h) / 6) * 20 + (Math.random() - 0.5) * 10
+      
+      let value: number | { usage: number } | { used: number; total: number } | { bytesIn: number; bytesOut: number } | { perCore: number[] }
+      
+      switch (metric) {
+        case 'cpu':
+          value = {
+            usage: Math.max(0, Math.min(100, baseValue + variance)),
+            perCore: Array.from({ length: 8 }, () => Math.max(0, Math.min(100, baseValue + variance + (Math.random() - 0.5) * 10)))
+          }
+          break
+        case 'memory':
+          value = {
+            used: Math.max(0, Math.min(100, baseValue + variance)),
+            total: 100
+          }
+          break
+        case 'network':
+          value = {
+            bytesIn: Math.max(0, 1000000 * (1 + variance / 50)),
+            bytesOut: Math.max(0, 800000 * (1 + variance / 50))
+          }
+          break
+        default:
+          value = Math.max(0, Math.min(100, baseValue + variance))
+      }
+      
+      history.push({
+        timestamp: timestamp.toISOString(),
+        serverId,
+        metric,
+        value,
+        min: baseValue - 20,
+        max: baseValue + 20,
+        avg: baseValue
+      })
+    }
+  }
+  
+  return history.reverse()
 }
 
-export const generateRemoteManagementInfo = () => {
-  return {}
+export const generateRemoteManagementInfo = (): RemoteManagementInfo => {
+  return {
+    serverId: '',
+    ipmiEnabled: true,
+    ipmiVersion: '2.0',
+    ipmiAddress: '192.168.100.10',
+    powerStatus: 'on',
+    powerControl: {
+      status: 'on',
+      uptime: Math.floor(Math.random() * 365 * 24),
+      lastStarted: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString(),
+      scheduledPowerOn: undefined
+    },
+    supportedFeatures: ['Power Control', 'KVM', 'Virtual Media', 'Remote Console', 'Sensor Data'],
+    temperature: 65 + Math.random() * 10,
+    fanSpeed: Array.from({ length: 6 }, () => 3000 + Math.random() * 1000),
+    voltage: [12.1, 5.05, 3.32, 1.05],
+    lastAccess: new Date().toISOString(),
+    alerts: Math.random() > 0.7 ? ['High temperature warning'] : [],
+    sensors: {
+      cpuTemp: 65 + Math.random() * 10,
+      systemTemp: 45 + Math.random() * 10,
+      psuTemp: [55 + Math.random() * 10, 58 + Math.random() * 10]
+    },
+    kvmEnabled: true,
+    webGuiUrl: 'https://192.168.100.10:443',
+    serialConsole: {
+      enabled: true,
+      port: 623,
+      baudRate: 115200
+    },
+    systemInfo: {
+      biosVersion: '2.1.0',
+      firmwareVersion: '3.45.0',
+      lastUpdate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()
+    }
+  }
 }
 
-export const generateConfigChanges = () => {
-  return []
+export const generateConfigChanges = (servers: Server[]): ConfigChange[] => {
+  const changes: ConfigChange[] = []
+  const changeTypes = ['BIOS Update', 'Firmware Update', 'Network Configuration', 'Storage Configuration', 'Security Patch']
+  
+  servers.forEach(server => {
+    // Generate 0-3 config changes per server
+    const numChanges = Math.floor(Math.random() * 4)
+    
+    for (let i = 0; i < numChanges; i++) {
+      const changeType = changeTypes[Math.floor(Math.random() * changeTypes.length)]
+      const timestamp = new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000)
+      
+      changes.push({
+        id: `change-${server.id}-${i}`,
+        serverId: server.id,
+        timestamp: timestamp.toISOString(),
+        type: changeType,
+        component: changeType.split(' ')[0].toLowerCase(),
+        oldValue: 'v1.0.0',
+        newValue: 'v1.1.0',
+        status: timestamp < new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) ? 'applied' : 'pending',
+        user: 'admin',
+        risk: Math.random() > 0.7 ? 'high' : Math.random() > 0.4 ? 'medium' : 'low',
+        impact: Math.random() > 0.5 ? 'restart_required' : 'no_impact'
+      })
+    }
+  })
+  
+  return changes.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
 }
 // Additional type exports
 export interface CapacityProjection {
@@ -559,47 +757,107 @@ export interface CapacityProjection {
   network: number
 }
 
+export interface DetailedCapacityProjection {
+  serverId: string
+  resource: 'cpu' | 'memory' | 'storage' | 'network' | 'power'
+  currentUsage: number
+  projectedUsage: {
+    oneMonth: number
+    threeMonths: number
+    sixMonths: number
+    oneYear: number
+  }
+  growthRate: number
+  saturationDate: string | null
+  recommendations: string[]
+}
+
 export interface FailurePrediction {
   serverId: string
   component: string
+  componentId?: string
   probability: number
+  failureProbability?: number
   timeToFailure: number
+  estimatedTimeToFailure?: number
   severity: 'low' | 'medium' | 'high' | 'critical'
   recommendedAction: string
+  symptoms?: string[]
+  dataPoints?: { time: string; value: number }[]
 }
 
 export interface MaintenanceTask {
   id: string
   serverId: string
+  title?: string
   type: string
   priority: 'low' | 'medium' | 'high' | 'critical'
   status: 'scheduled' | 'in_progress' | 'completed' | 'cancelled' | 'overdue'
   scheduledDate: string
   estimatedDuration: number
+  requiredDowntime?: number
   assignedTo: string
+  assignedTeam?: string
   description: string
+  dependencies?: string[]
 }
 
 export interface PerformanceMetrics {
   timestamp: string
-  cpu: number
-  memory: number
+  cpu: number | { usage: number; perCore?: number[] }
+  memory: number | { used: number; total: number }
   disk: number
-  network: number
+  network: number | { bytesIn: number; bytesOut: number }
+  io?: { read: number; write: number }
   latency: number
   errorRate: number
+}
+
+export interface PerformanceHistory {
+  timestamp: string
+  serverId: string
+  metric: string
+  value: number | { usage: number } | { used: number; total: number } | { bytesIn: number; bytesOut: number } | { perCore: number[] }
+  min: number
+  max: number
+  avg: number
 }
 
 export interface RemoteManagementInfo {
   serverId: string
   ipmiEnabled: boolean
   ipmiVersion: string
+  ipmiAddress?: string
   powerStatus: 'on' | 'off' | 'standby'
+  powerControl?: {
+    status: 'on' | 'off' | 'standby'
+    uptime?: number
+    lastStarted?: string
+    scheduledPowerOn?: string
+  }
+  supportedFeatures?: string[]
   temperature: number
   fanSpeed: number[]
   voltage: number[]
   lastAccess: string
   alerts: string[]
+  sensors?: {
+    cpuTemp: number
+    systemTemp: number
+    psuTemp: number[]
+  }
+  kvmEnabled?: boolean
+  webGuiUrl?: string
+  serialConsole?: {
+    enabled: boolean
+    port: number
+    baudRate: number
+  }
+  systemInfo?: {
+    biosVersion: string
+    firmwareVersion: string
+    lastUpdate: string
+  }
 }
 
 export interface ConfigChange {
@@ -607,9 +865,11 @@ export interface ConfigChange {
   serverId: string
   timestamp: string
   type: string
+  component?: string
   oldValue: string
   newValue: string
   status: 'pending' | 'applied' | 'failed' | 'rolled_back'
   user: string
   risk: 'low' | 'medium' | 'high'
+  impact?: string
 }

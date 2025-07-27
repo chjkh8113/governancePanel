@@ -50,16 +50,16 @@ const PerformanceAnalytics = ({ servers }: Props) => {
 
   useEffect(() => {
     if (selectedServer) {
-      const history = generatePerformanceHistory(selectedServer, timeRange)
-      setPerformanceHistory(history)
+      const history = generatePerformanceHistory(selectedServer.id, 'cpu', timeRange)
+      setPerformanceHistory(history as any)
     }
   }, [selectedServer, timeRange])
 
   useEffect(() => {
     const interval = setInterval(() => {
       if (selectedServer) {
-        const history = generatePerformanceHistory(selectedServer, timeRange)
-        setPerformanceHistory(history)
+        const history = generatePerformanceHistory(selectedServer.id, 'cpu', timeRange)
+        setPerformanceHistory(history as any)
       }
     }, refreshInterval * 1000)
 
@@ -78,7 +78,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
     datasets: [
       {
         label: t('infrastructure.servers.performance.cpuUsage'),
-        data: performanceHistory.map(m => m.cpu.usage),
+        data: performanceHistory.map(m => typeof m.cpu === 'number' ? m.cpu : (m.cpu as any).usage || 0),
         fill: true,
         borderColor: 'rgb(59, 130, 246)',
         backgroundColor: 'rgba(59, 130, 246, 0.1)',
@@ -93,7 +93,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
     datasets: [
       {
         label: t('infrastructure.servers.performance.memoryUsed'),
-        data: performanceHistory.map(m => (m.memory.used / (1024 * 1024 * 1024)).toFixed(2)),
+        data: performanceHistory.map(m => typeof m.memory === 'number' ? m.memory : ((m.memory as any).used / (1024 * 1024 * 1024)).toFixed(2)),
         fill: true,
         borderColor: 'rgb(34, 197, 94)',
         backgroundColor: 'rgba(34, 197, 94, 0.1)',
@@ -108,13 +108,13 @@ const PerformanceAnalytics = ({ servers }: Props) => {
     datasets: [
       {
         label: t('infrastructure.servers.performance.readOps'),
-        data: performanceHistory.map(m => m.io.readOps),
+        data: performanceHistory.map(m => m.io ? (m.io as any).read || 0 : 0),
         borderColor: 'rgb(251, 191, 36)',
         backgroundColor: 'rgba(251, 191, 36, 0.5)'
       },
       {
         label: t('infrastructure.servers.performance.writeOps'),
-        data: performanceHistory.map(m => m.io.writeOps),
+        data: performanceHistory.map(m => m.io ? (m.io as any).write || 0 : 0),
         borderColor: 'rgb(239, 68, 68)',
         backgroundColor: 'rgba(239, 68, 68, 0.5)'
       }
@@ -127,13 +127,13 @@ const PerformanceAnalytics = ({ servers }: Props) => {
     datasets: [
       {
         label: t('infrastructure.servers.performance.networkIn'),
-        data: performanceHistory.map(m => (m.network.bytesIn / (1024 * 1024)).toFixed(2)),
+        data: performanceHistory.map(m => typeof m.network === 'number' ? m.network : ((m.network as any).bytesIn / (1024 * 1024)).toFixed(2)),
         borderColor: 'rgb(168, 85, 247)',
         backgroundColor: 'rgba(168, 85, 247, 0.5)'
       },
       {
         label: t('infrastructure.servers.performance.networkOut'),
-        data: performanceHistory.map(m => (m.network.bytesOut / (1024 * 1024)).toFixed(2)),
+        data: performanceHistory.map(m => typeof m.network === 'number' ? m.network : ((m.network as any).bytesOut / (1024 * 1024)).toFixed(2)),
         borderColor: 'rgb(236, 72, 153)',
         backgroundColor: 'rgba(236, 72, 153, 0.5)'
       }
@@ -141,12 +141,19 @@ const PerformanceAnalytics = ({ servers }: Props) => {
   }
 
   // Per-Core CPU Usage
-  const perCoreData = latestMetrics ? {
-    labels: latestMetrics.cpu.perCore.map((_, i) => `Core ${i + 1}`),
+  const getCpuPerCore = () => {
+    if (!latestMetrics?.cpu) return []
+    if (typeof latestMetrics.cpu === 'number') return []
+    return (latestMetrics.cpu as any).perCore || []
+  }
+  
+  const perCore = getCpuPerCore()
+  const perCoreData = perCore.length > 0 ? {
+    labels: perCore.map((_: any, i: number) => `Core ${i + 1}`),
     datasets: [{
       label: t('infrastructure.servers.performance.coreUsage'),
-      data: latestMetrics.cpu.perCore,
-      backgroundColor: latestMetrics.cpu.perCore.map(usage => 
+      data: perCore,
+      backgroundColor: perCore.map((usage: number) => 
         usage > 80 ? 'rgba(239, 68, 68, 0.8)' : 
         usage > 60 ? 'rgba(251, 191, 36, 0.8)' : 
         'rgba(34, 197, 94, 0.8)'
@@ -195,12 +202,40 @@ const PerformanceAnalytics = ({ servers }: Props) => {
   }
 
   const barOptions: ChartOptions<'bar'> = {
-    ...chartOptions,
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: {
+          color: theme === 'dark' ? '#fff' : '#000',
+          font: { family: isRTL ? 'Vazir' : 'inherit' }
+        }
+      },
+      tooltip: {
+        mode: 'index',
+        intersect: false
+      }
+    },
     scales: {
-      ...chartOptions.scales,
       x: {
-        ...chartOptions.scales?.x,
-        display: true
+        display: true,
+        ticks: {
+          color: theme === 'dark' ? '#fff' : '#000',
+          font: { family: isRTL ? 'Vazir' : 'inherit' }
+        },
+        grid: {
+          display: false
+        }
+      },
+      y: {
+        ticks: {
+          color: theme === 'dark' ? '#fff' : '#000',
+          font: { family: isRTL ? 'Vazir' : 'inherit' }
+        },
+        grid: {
+          color: theme === 'dark' ? '#374151' : '#e5e7eb'
+        }
       }
     }
   }
@@ -211,37 +246,37 @@ const PerformanceAnalytics = ({ servers }: Props) => {
     const metrics = [
       {
         label: t('infrastructure.servers.performance.cpuUsage'),
-        value: `${latestMetrics.cpu.usage.toFixed(1)}%`,
+        value: `${typeof latestMetrics.cpu === 'number' ? latestMetrics.cpu.toFixed(1) : (latestMetrics.cpu as any).usage?.toFixed(1) || 0}%`,
         icon: '💻',
-        color: latestMetrics.cpu.usage > 80 ? 'text-red-600' : latestMetrics.cpu.usage > 60 ? 'text-yellow-600' : 'text-green-600'
+        color: (typeof latestMetrics.cpu === 'number' ? latestMetrics.cpu : (latestMetrics.cpu as any).usage || 0) > 80 ? 'text-red-600' : (typeof latestMetrics.cpu === 'number' ? latestMetrics.cpu : (latestMetrics.cpu as any).usage || 0) > 60 ? 'text-yellow-600' : 'text-green-600'
       },
       {
         label: t('infrastructure.servers.performance.memoryUsage'),
-        value: `${((latestMetrics.memory.used / (latestMetrics.memory.used + latestMetrics.memory.free)) * 100).toFixed(1)}%`,
+        value: typeof latestMetrics.memory === 'number' ? `${latestMetrics.memory.toFixed(1)}%` : `${(((latestMetrics.memory as any).used / ((latestMetrics.memory as any).total || 1)) * 100).toFixed(1)}%`,
         icon: '🧠',
         color: 'text-blue-600'
       },
       {
         label: t('infrastructure.servers.performance.diskIO'),
-        value: `${latestMetrics.io.readBandwidth.toFixed(0)} / ${latestMetrics.io.writeBandwidth.toFixed(0)} MB/s`,
+        value: latestMetrics.io ? `${(latestMetrics.io as any).read?.toFixed(0) || 0} / ${(latestMetrics.io as any).write?.toFixed(0) || 0} MB/s` : '0 / 0 MB/s',
         icon: '💾',
         color: 'text-purple-600'
       },
       {
         label: t('infrastructure.servers.performance.networkIO'),
-        value: `${(latestMetrics.network.bytesIn / (1024 * 1024)).toFixed(0)} / ${(latestMetrics.network.bytesOut / (1024 * 1024)).toFixed(0)} MB/s`,
+        value: typeof latestMetrics.network === 'number' ? `${latestMetrics.network.toFixed(0)} MB/s` : `${((latestMetrics.network as any).bytesIn / (1024 * 1024)).toFixed(0)} / ${((latestMetrics.network as any).bytesOut / (1024 * 1024)).toFixed(0)} MB/s`,
         icon: '🌐',
         color: 'text-indigo-600'
       },
       {
         label: t('infrastructure.servers.performance.processes'),
-        value: latestMetrics.cpu.processes.toString(),
+        value: typeof latestMetrics.cpu === 'number' ? '0' : ((latestMetrics.cpu as any).processes?.toString() || '0'),
         icon: '⚙️',
         color: 'text-gray-600'
       },
       {
         label: t('infrastructure.servers.performance.loadAverage'),
-        value: latestMetrics.cpu.loadAverage.map(l => l.toFixed(2)).join(' / '),
+        value: typeof latestMetrics.cpu === 'number' ? '0' : ((latestMetrics.cpu as any).loadAverage?.map((l: number) => l.toFixed(2)).join(' / ') || '0'),
         icon: '📊',
         color: 'text-orange-600'
       }
@@ -341,7 +376,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
             </label>
             <select
               value={selectedMetric}
-              onChange={(e) => setSelectedMetric(e.target.value as any)}
+              onChange={(e) => setSelectedMetric(e.target.value as 'cpu' | 'memory' | 'io' | 'network')}
               className={`w-full px-4 py-2 rounded-lg border ${
                 theme === 'dark' 
                   ? 'bg-gray-700 border-gray-600 text-white' 
@@ -407,7 +442,10 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.used')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {(latestMetrics.memory.used / (1024 * 1024 * 1024)).toFixed(2)} GB
+                  {typeof latestMetrics.memory === 'number' 
+                    ? `${latestMetrics.memory.toFixed(1)}%`
+                    : `${((latestMetrics.memory as { used: number; total: number }).used / (1024 * 1024 * 1024)).toFixed(2)} GB`
+                  }
                 </span>
               </div>
               <div className="flex justify-between">
@@ -415,7 +453,10 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.free')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {(latestMetrics.memory.free / (1024 * 1024 * 1024)).toFixed(2)} GB
+                  {typeof latestMetrics.memory === 'number' 
+                    ? 'N/A'
+                    : `${(((latestMetrics.memory as { used: number; total: number }).total - (latestMetrics.memory as { used: number; total: number }).used) / (1024 * 1024 * 1024)).toFixed(2)} GB`
+                  }
                 </span>
               </div>
               <div className="flex justify-between">
@@ -423,7 +464,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.cached')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {(latestMetrics.memory.cached / (1024 * 1024 * 1024)).toFixed(2)} GB
+                  N/A
                 </span>
               </div>
               <div className="flex justify-between">
@@ -431,7 +472,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.swap')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {(latestMetrics.memory.swapUsed / (1024 * 1024 * 1024)).toFixed(2)} GB
+                  N/A
                 </span>
               </div>
             </div>
@@ -448,7 +489,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.avgLatency')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {latestMetrics.io.avgLatency.toFixed(2)} ms
+                  {latestMetrics.latency.toFixed(2)} ms
                 </span>
               </div>
               <div className="flex justify-between">
@@ -456,7 +497,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.queueDepth')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {latestMetrics.io.queueDepth}
+                  {latestMetrics.io ? (latestMetrics.io.read + latestMetrics.io.write).toFixed(0) : 'N/A'}
                 </span>
               </div>
               <div className="flex justify-between">
@@ -464,7 +505,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.readBandwidth')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {latestMetrics.io.readBandwidth.toFixed(1)} MB/s
+                  {latestMetrics.io ? '0.0' : '0.0'} MB/s
                 </span>
               </div>
               <div className="flex justify-between">
@@ -472,7 +513,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.writeBandwidth')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {latestMetrics.io.writeBandwidth.toFixed(1)} MB/s
+                  {latestMetrics.io ? '0.0' : '0.0'} MB/s
                 </span>
               </div>
             </div>

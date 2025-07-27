@@ -20,8 +20,8 @@ const RemoteManagement = ({ servers }: Props) => {
   const [showKVMConsole, setShowKVMConsole] = useState(false)
 
   useEffect(() => {
-    const info = generateRemoteManagementInfo(servers)
-    setRemoteInfo(info)
+    const info = generateRemoteManagementInfo()
+    setRemoteInfo(servers.map(s => ({ ...info, serverId: s.id })))
   }, [servers])
 
   const getSelectedRemoteInfo = () => {
@@ -37,11 +37,6 @@ const RemoteManagement = ({ servers }: Props) => {
     }
   }
 
-  const getFanStatusColor = (status: string) => {
-    return status === 'Normal' 
-      ? 'text-green-600 dark:text-green-400'
-      : 'text-yellow-600 dark:text-yellow-400'
-  }
 
   const getTempColor = (value: number, threshold: number) => {
     const ratio = value / threshold
@@ -98,7 +93,7 @@ const RemoteManagement = ({ servers }: Props) => {
                 {t('infrastructure.servers.remote.ipmiAddress')}
               </h4>
               <p className={`text-lg font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                {selectedRemoteInfo.ipmiAddress}
+                {selectedRemoteInfo.ipmiAddress || 'N/A'}
               </p>
             </div>
             <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
@@ -106,7 +101,7 @@ const RemoteManagement = ({ servers }: Props) => {
                 {t('infrastructure.servers.remote.features')}
               </h4>
               <p className={`text-lg font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                {selectedRemoteInfo.supportedFeatures.length} {t('common.available')}
+                {selectedRemoteInfo.supportedFeatures?.length || 0} {t('common.available')}
               </p>
             </div>
           </div>
@@ -138,9 +133,9 @@ const RemoteManagement = ({ servers }: Props) => {
                 {t('infrastructure.servers.remote.currentStatus')}
               </p>
               <span className={`px-3 py-1 text-sm font-semibold rounded-full ${
-                getPowerStatusColor(selectedRemoteInfo.powerControl.status).bg
-              } ${getPowerStatusColor(selectedRemoteInfo.powerControl.status).text}`}>
-                {t(`infrastructure.servers.remote.power.${selectedRemoteInfo.powerControl.status}`)}
+                getPowerStatusColor(selectedRemoteInfo.powerControl?.status || selectedRemoteInfo.powerStatus).bg
+              } ${getPowerStatusColor(selectedRemoteInfo.powerControl?.status || selectedRemoteInfo.powerStatus).text}`}>
+                {t(`infrastructure.servers.remote.power.${selectedRemoteInfo.powerControl?.status || selectedRemoteInfo.powerStatus}`)}
               </span>
             </div>
             <div>
@@ -148,7 +143,10 @@ const RemoteManagement = ({ servers }: Props) => {
                 {t('infrastructure.servers.remote.lastStateChange')}
               </p>
               <p className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
-                {new Date(selectedRemoteInfo.powerControl.lastStateChange).toLocaleString()}
+                {selectedRemoteInfo.powerControl?.lastStarted 
+                  ? new Date(selectedRemoteInfo.powerControl.lastStarted).toLocaleString()
+                  : 'N/A'
+                }
               </p>
             </div>
             <div>
@@ -156,18 +154,18 @@ const RemoteManagement = ({ servers }: Props) => {
                 {t('infrastructure.servers.remote.scheduledActions')}
               </p>
               <p className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
-                {selectedRemoteInfo.powerControl.scheduledActions.length}
+                0
               </p>
             </div>
           </div>
 
-          {selectedRemoteInfo.powerControl.scheduledActions.length > 0 && (
+          {false && (
             <div className="mt-4">
               <h4 className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
                 {t('infrastructure.servers.remote.upcomingActions')}
               </h4>
               <div className="space-y-2">
-                {selectedRemoteInfo.powerControl.scheduledActions.map((action, index) => (
+                {[].map((action: any, index: any) => (
                   <div key={index} className={`p-3 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
                     <div className="flex justify-between items-center">
                       <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
@@ -197,9 +195,9 @@ const RemoteManagement = ({ servers }: Props) => {
             </h3>
             <button
               onClick={() => setShowKVMConsole(true)}
-              disabled={!selectedRemoteInfo.kvmAccess.available}
+              disabled={!selectedRemoteInfo.kvmEnabled}
               className={`px-4 py-2 rounded-lg ${
-                selectedRemoteInfo.kvmAccess.available
+                selectedRemoteInfo.kvmEnabled
                   ? theme === 'dark'
                     ? 'bg-blue-600 hover:bg-blue-700 text-white'
                     : 'bg-blue-500 hover:bg-blue-600 text-white'
@@ -215,16 +213,16 @@ const RemoteManagement = ({ servers }: Props) => {
               <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
                 {t('infrastructure.servers.remote.kvmAvailable')}
               </p>
-              <p className={`text-lg font-medium ${selectedRemoteInfo.kvmAccess.available ? 'text-green-600' : 'text-red-600'}`}>
-                {selectedRemoteInfo.kvmAccess.available ? t('common.yes') : t('common.no')}
+              <p className={`text-lg font-medium ${selectedRemoteInfo.kvmEnabled ? 'text-green-600' : 'text-red-600'}`}>
+                {selectedRemoteInfo.kvmEnabled ? t('common.yes') : t('common.no')}
               </p>
             </div>
             <div>
               <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
                 {t('infrastructure.servers.remote.activeSession')}
               </p>
-              <p className={`text-lg font-medium ${selectedRemoteInfo.kvmAccess.activeSession ? 'text-yellow-600' : 'text-gray-600'}`}>
-                {selectedRemoteInfo.kvmAccess.activeSession ? t('common.yes') : t('common.no')}
+              <p className={`text-lg font-medium text-gray-600`}>
+                {t('common.no')}
               </p>
             </div>
             <div>
@@ -232,7 +230,7 @@ const RemoteManagement = ({ servers }: Props) => {
                 {t('infrastructure.servers.remote.lastAccess')}
               </p>
               <p className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
-                {new Date(selectedRemoteInfo.kvmAccess.lastAccess).toLocaleString()}
+                {new Date(selectedRemoteInfo.lastAccess).toLocaleString()}
               </p>
             </div>
           </div>
@@ -253,7 +251,9 @@ const RemoteManagement = ({ servers }: Props) => {
                 {t('infrastructure.servers.remote.temperature')}
               </h4>
               <div className="space-y-2">
-                {selectedRemoteInfo.sensorData.temperature.map((sensor, index) => (
+                {[{ name: 'CPU Temp', value: selectedRemoteInfo.sensors?.cpuTemp || 0, threshold: 80 },
+                  { name: 'System Temp', value: selectedRemoteInfo.sensors?.systemTemp || 0, threshold: 70 }
+                ].map((sensor: any, index: any) => (
                   <div key={index} className="flex justify-between items-center">
                     <span className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
                       {sensor.name}
@@ -272,13 +272,13 @@ const RemoteManagement = ({ servers }: Props) => {
                 {t('infrastructure.servers.remote.fanSpeed')}
               </h4>
               <div className="space-y-2">
-                {selectedRemoteInfo.sensorData.fanSpeed.map((fan, index) => (
+                {selectedRemoteInfo.fanSpeed.map((fan: any, index: any) => (
                   <div key={index} className="flex justify-between items-center">
                     <span className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                      {fan.name}
+                      Fan {index + 1}
                     </span>
-                    <span className={`font-medium ${getFanStatusColor(fan.status)}`}>
-                      {fan.rpm} RPM
+                    <span className={`font-medium text-green-600`}>
+                      {fan} RPM
                     </span>
                   </div>
                 ))}
@@ -291,15 +291,15 @@ const RemoteManagement = ({ servers }: Props) => {
                 {t('infrastructure.servers.remote.voltage')}
               </h4>
               <div className="space-y-2">
-                {selectedRemoteInfo.sensorData.voltage.map((voltage, index) => {
-                  const isInRange = voltage.value >= voltage.min && voltage.value <= voltage.max
+                {selectedRemoteInfo.voltage.map((voltage: any, index: any) => {
+                  const isInRange = voltage >= 11 && voltage <= 13
                   return (
                     <div key={index} className="flex justify-between items-center">
                       <span className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                        {voltage.name}
+                        Rail {index + 1}
                       </span>
                       <span className={`font-medium ${isInRange ? 'text-green-600' : 'text-red-600'}`}>
-                        {voltage.value.toFixed(2)}V
+                        {voltage.toFixed(2)}V
                       </span>
                     </div>
                   )

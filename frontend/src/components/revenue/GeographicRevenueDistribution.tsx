@@ -55,7 +55,7 @@ const GeographicRevenueDistribution = ({ data, isLoading }: GeographicRevenueDis
     return 'bg-blue-200 hover:bg-blue-300'
   }
 
-  const selectedRegionData = selectedRegion ? data.find(r => r.region === selectedRegion) : null
+  const selectedRegionData = selectedRegion ? data.find(r => r.provinceName === selectedRegion) : null
 
   const exportData = () => {
     console.log('Exporting geographic data...', data)
@@ -138,7 +138,7 @@ const GeographicRevenueDistribution = ({ data, isLoading }: GeographicRevenueDis
               {/* Simple SVG Map Representation */}
               <svg viewBox="0 0 100 100" className="w-full h-full">
                 {provinces.map(province => {
-                  const regionData = data.find(r => r.region.toLowerCase().includes(province.id))
+                  const regionData = data.find(r => r.provinceName.toLowerCase().includes(province.id))
                   const color = regionData ? getColorIntensity(regionData.revenue) : 'bg-gray-300'
                   
                   return (
@@ -148,9 +148,9 @@ const GeographicRevenueDistribution = ({ data, isLoading }: GeographicRevenueDis
                         cy={province.y}
                         r={province.size}
                         className={`${color} cursor-pointer transition-all duration-200 ${
-                          selectedRegion === regionData?.region ? 'stroke-yellow-500 stroke-2' : ''
+                          selectedRegion === regionData?.provinceName ? 'stroke-yellow-500 stroke-2' : ''
                         }`}
-                        onClick={() => setSelectedRegion(regionData?.region || null)}
+                        onClick={() => setSelectedRegion(regionData?.provinceName || null)}
                         fill="currentColor"
                       />
                       <text
@@ -196,7 +196,7 @@ const GeographicRevenueDistribution = ({ data, isLoading }: GeographicRevenueDis
               <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-4 h-[400px]">
                 <h4 className="text-base font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                   <MapPin size={16} />
-                  {selectedRegionData.region}
+                  {selectedRegionData.provinceName}
                 </h4>
 
                 <div className="space-y-4">
@@ -248,11 +248,11 @@ const GeographicRevenueDistribution = ({ data, isLoading }: GeographicRevenueDis
                     <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                       <div
                         className="bg-blue-600 h-2 rounded-full transition-all duration-500"
-                        style={{ width: `${selectedRegionData.marketPenetration}%` }}
+                        style={{ width: `${selectedRegionData.marketShare}%` }}
                       ></div>
                     </div>
                     <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">
-                      {formatPercentage(selectedRegionData.marketPenetration / 100)}
+                      {formatPercentage(selectedRegionData.marketShare / 100)}
                     </p>
                   </div>
 
@@ -314,14 +314,14 @@ const GeographicRevenueDistribution = ({ data, isLoading }: GeographicRevenueDis
             <tbody>
               {data.map((region, index) => (
                 <tr 
-                  key={region.region}
+                  key={region.provinceName}
                   className="border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer"
-                  onClick={() => setSelectedRegion(region.region)}
+                  onClick={() => setSelectedRegion(region.provinceName)}
                 >
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium text-gray-900 dark:text-white">
-                        {index + 1}. {region.region}
+                        {index + 1}. {region.provinceName}
                       </span>
                     </div>
                   </td>
@@ -357,11 +357,11 @@ const GeographicRevenueDistribution = ({ data, isLoading }: GeographicRevenueDis
                       <div className="w-16 bg-gray-200 dark:bg-gray-600 rounded-full h-1.5">
                         <div
                           className="bg-blue-600 h-1.5 rounded-full"
-                          style={{ width: `${region.marketPenetration}%` }}
+                          style={{ width: `${region.marketShare}%` }}
                         ></div>
                       </div>
                       <span className="text-xs text-gray-600 dark:text-gray-400 w-10 text-right">
-                        {region.marketPenetration}%
+                        {region.marketShare}%
                       </span>
                     </div>
                   </td>

@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next'
+// import { useTranslation } from 'react-i18next' // TODO: implement translations
 import { useTheme } from '../../../hooks/useTheme'
 import { QoSMetricsData } from '../../../services/trafficService'
 
@@ -7,7 +7,7 @@ interface Props {
 }
 
 const QoSExecutiveMetrics = ({ data }: Props) => {
-  const { t } = useTranslation()
+  // // const { t } = useTranslation() // TODO: implement translations // TODO: implement translations
   const { theme } = useTheme()
 
   return (

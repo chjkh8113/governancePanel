@@ -261,7 +261,7 @@ const RealtimeRevenueMonitor = ({ transactions, isLoading }: RealtimeRevenueMoni
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    {getServiceIcon(transaction.service)}
+                    {getServiceIcon(transaction.type)}
                     <span className="text-sm font-medium text-gray-900 dark:text-white">
                       {transaction.customerName}
                     </span>
@@ -272,7 +272,7 @@ const RealtimeRevenueMonitor = ({ transactions, isLoading }: RealtimeRevenueMoni
                   <div className="flex items-center gap-3 text-xs text-gray-600 dark:text-gray-400">
                     <span>{formatTime(transaction.timestamp)}</span>
                     <span>•</span>
-                    <span>{transaction.service}</span>
+                    <span>{transaction.type}</span>
                     <span>•</span>
                     <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${getStatusColor(transaction.status)}`}>
                       {t(`totalRevenue.realtime.status.${transaction.status}`)}

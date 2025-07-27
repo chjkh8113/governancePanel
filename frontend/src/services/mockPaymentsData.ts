@@ -124,6 +124,22 @@ export interface StrategicInsight {
   dataPoints: number;
 }
 
+export interface OperationalTrend {
+  metric: string;
+  value: number;
+  trend: 'up' | 'down' | 'stable';
+  change: number;
+  period: string;
+}
+
+export interface FinancialMetric {
+  name: string;
+  value: number;
+  target: number;
+  variance: number;
+  status: 'on-track' | 'at-risk' | 'off-track';
+}
+
 // Generate mock data
 const generateTrendData = (days: number) => {
   const data = [];
@@ -140,7 +156,20 @@ const generateTrendData = (days: number) => {
   return { daily: data, labels };
 };
 
-export const mockPaymentsData = {
+export const mockPaymentsData: {
+  expenseOverview: ExpenseData;
+  categories: CategoryBreakdown[];
+  costCenters: CostCenter[];
+  vendors: Vendor[];
+  paymentFlows: PaymentFlow[];
+  budgets: Budget[];
+  optimizations: CostOptimization[];
+  operationalTrends: OperationalTrend[];
+  financialMetrics: FinancialMetric[];
+  strategicInsights: StrategicInsight[];
+  expenseTrends: ExpenseTrend[];
+  controlPanel: ControlPanelItem[];
+} = {
   expenseOverview: {
     today: 125000,
     mtd: 3750000,
@@ -153,7 +182,7 @@ export const mockPaymentsData = {
     trends: generateTrendData(30)
   },
   
-  categoryBreakdown: [
+  categories: [
     {
       id: 'cat-1',
       name: 'Infrastructure',
@@ -502,6 +531,68 @@ export const mockPaymentsData = {
       status: 'resolved' as const,
       timestamp: new Date(Date.now() - 86400000).toISOString(),
       assignee: 'IT Director'
+    }
+  ],
+  
+  operationalTrends: [
+    {
+      metric: 'Cost per Transaction',
+      value: 2.45,
+      trend: 'down' as const,
+      change: -5.2,
+      period: 'vs last month'
+    },
+    {
+      metric: 'Processing Time',
+      value: 1.8,
+      trend: 'down' as const,
+      change: -12.5,
+      period: 'seconds avg'
+    },
+    {
+      metric: 'Automation Rate',
+      value: 78,
+      trend: 'up' as const,
+      change: 8.3,
+      period: '% of payments'
+    },
+    {
+      metric: 'Error Rate',
+      value: 0.3,
+      trend: 'stable' as const,
+      change: 0.0,
+      period: '% of transactions'
+    }
+  ],
+  
+  financialMetrics: [
+    {
+      name: 'Operating Margin',
+      value: 22.5,
+      target: 25.0,
+      variance: -2.5,
+      status: 'at-risk' as const
+    },
+    {
+      name: 'Cash Conversion Cycle',
+      value: 45,
+      target: 40,
+      variance: -5,
+      status: 'off-track' as const
+    },
+    {
+      name: 'Working Capital Ratio',
+      value: 1.8,
+      target: 1.5,
+      variance: 0.3,
+      status: 'on-track' as const
+    },
+    {
+      name: 'Expense Ratio',
+      value: 68,
+      target: 70,
+      variance: 2,
+      status: 'on-track' as const
     }
   ],
   

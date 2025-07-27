@@ -13,7 +13,7 @@ import type { Vendor } from '../../services/mockPaymentsData';
 
 interface VendorManagementProps {
   data: Vendor[];
-  filters: any;
+  filters: Record<string, unknown>;
 }
 
 const VendorManagement: React.FC<VendorManagementProps> = ({ data }) => {

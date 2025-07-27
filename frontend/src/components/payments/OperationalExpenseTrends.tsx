@@ -13,7 +13,7 @@ import type { ExpenseTrend } from '../../services/mockPaymentsData';
 
 interface OperationalExpenseTrendsProps {
   data: ExpenseTrend[];
-  filters: any;
+  filters: Record<string, unknown>;
 }
 
 const OperationalExpenseTrends: React.FC<OperationalExpenseTrendsProps> = ({ data }) => {
@@ -118,7 +118,7 @@ const OperationalExpenseTrends: React.FC<OperationalExpenseTrendsProps> = ({ dat
     ]
   };
 
-  const chartOptions = {
+  const chartOptions: any = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
@@ -153,7 +153,7 @@ const OperationalExpenseTrends: React.FC<OperationalExpenseTrendsProps> = ({ dat
         }
       },
       y: {
-        position: (isRTL ? 'right' : 'left') as const,
+        position: isRTL ? 'right' : 'left',
         stacked: viewMode !== 'trend',
         ticks: {
           callback: (value: any) => formatCurrency(value),

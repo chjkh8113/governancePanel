@@ -1,5 +1,5 @@
 import React from 'react'
-import { useTranslation } from 'react-i18next'
+// import { useTranslation } from 'react-i18next' // TODO: implement translations
 import { useTheme } from '../../../hooks/useTheme'
 import { StorageFinancialData } from '../../../services/storageService'
 
@@ -9,7 +9,7 @@ interface Props {
 }
 
 const StorageCostRevenue: React.FC<Props> = ({ data, selectedTier }) => {
-  const { t } = useTranslation()
+  // const { t } = useTranslation() // TODO: implement translations
   const { theme } = useTheme()
 
   // Guard clause for undefined data

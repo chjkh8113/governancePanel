@@ -31,7 +31,7 @@ interface Props {
   dateRange: { start: string; end: string }
 }
 
-const FinancialImpactBudget = ({ data, _dateRange }: Props) => {
+const FinancialImpactBudget = ({ data }: Props) => {
   const { t } = useTranslation()
   const { theme } = useTheme()
   const { currentLanguage } = useLanguage()
