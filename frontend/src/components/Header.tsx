@@ -22,7 +22,9 @@ const Header = ({ isSidebarOpen, onToggleSidebar }: HeaderProps) => {
       style={{
         transform: isVisible ? 'translateY(0)' : 'translateY(-100%)',
         transition: 'transform 300ms ease-in-out'
-      }}>
+      }}
+      aria-hidden={!isVisible}
+      role="banner">
       <div className="flex items-center justify-between h-full px-3">
         <div className="flex items-center gap-3">
           <button
