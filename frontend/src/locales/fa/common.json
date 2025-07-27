@@ -211,11 +211,11 @@
       "hoursAgo": "ساعت پیش"
     },
     "employees": {
-      "johnSmith": "جان اسمیت",
-      "sarahJohnson": "سارا جانسون",
-      "mikeChen": "مایک چن",
-      "emilyDavis": "امیلی دیویس",
-      "robertWilson": "رابرت ویلسون"
+      "johnSmith": "رضا محمدی",
+      "sarahJohnson": "فاطمه زارعی",
+      "mikeChen": "امیر حسینی",
+      "emilyDavis": "مریم رضایی",
+      "robertWilson": "حسین کریمی"
     },
     "roles": {
       "systemAdmin": "مدیر سیستم",
@@ -253,6 +253,12 @@
     "just-now": "همین الان",
     "minutes-ago": "{{count}} دقیقه پیش",
     "hours-ago": "{{count}} ساعت پیش"
+  },
+  "staff": {
+    "johnDoe": "علی احمدی",
+    "janeSmith": "زهرا محمدی",
+    "mikeJohnson": "محمد رضایی",
+    "sarahWilson": "سارا کریمی"
   },
   "dashboard": {
     "title": "داشبورد مدیریت B2B SaaS",
