@@ -1,8 +1,8 @@
 import { Menu, X, User, Bell, Settings } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
 import LanguageSwitcher from './LanguageSwitcher'
 import ThemeToggle from './ThemeToggle'
+import CompanyLogo from './CompanyLogo'
 
 interface HeaderProps {
   isSidebarOpen: boolean
@@ -24,18 +24,7 @@ const Header = ({ isSidebarOpen, onToggleSidebar }: HeaderProps) => {
             {isSidebarOpen ? <X className="icon-sm" /> : <Menu className="icon-sm" />}
           </button>
           
-          <Link 
-            to="/home" 
-            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-            title={t('common.header.go-to-home')}
-          >
-            <div className="w-6 h-6 bg-interactive-primary dark:bg-interactive-hover rounded flex items-center justify-center">
-              <span className="text-white font-bold text-xs">BM</span>
-            </div>
-            <h1 className="compact-header text-base font-semibold text-text-primary hidden sm:block">
-              {t('common.header.app-name')}
-            </h1>
-          </Link>
+          <CompanyLogo />
         </div>
 
         <div className="flex items-center gap-1">
