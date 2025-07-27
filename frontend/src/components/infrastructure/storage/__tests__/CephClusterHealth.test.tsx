@@ -149,7 +149,7 @@ describe('CephClusterHealth', () => {
     expect(screen.getByText('osd.15 - WD-XXXX1234')).toBeInTheDocument()
     expect(screen.getByText('85%')).toBeInTheDocument() // Failure probability
     // Days to failure is displayed together with the days text
-    expect(screen.getByText((content, element) => {
+    expect(screen.getByText((_content, element) => {
       return element?.textContent === '7 infrastructure.storage.cephHealth.days'
     })).toBeInTheDocument()
   })
@@ -162,7 +162,7 @@ describe('CephClusterHealth', () => {
     // Severity is not displayed directly
     expect(screen.getByText('Reduced throughput by 15%')).toBeInTheDocument()
     // The recommendation text includes the label and content together
-    expect(screen.getByText((content, element) => {
+    expect(screen.getByText((_content, element) => {
       return element?.textContent === 'infrastructure.storage.cephHealth.recommendation: Upgrade network interface'
     })).toBeInTheDocument()
   })
