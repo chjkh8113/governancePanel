@@ -71,7 +71,7 @@ const ExpenseCategoryBreakdown: React.FC<ExpenseCategoryBreakdownProps> = ({ dat
     ]
   };
 
-  const chartOptions = {
+  const chartOptions: any = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {

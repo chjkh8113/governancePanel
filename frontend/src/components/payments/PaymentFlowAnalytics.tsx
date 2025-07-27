@@ -100,7 +100,7 @@ const PaymentFlowAnalytics: React.FC<PaymentFlowAnalyticsProps> = ({ data }) => 
     ]
   };
 
-  const chartOptions = {
+  const chartOptions: any = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
@@ -135,7 +135,7 @@ const PaymentFlowAnalytics: React.FC<PaymentFlowAnalyticsProps> = ({ data }) => 
         }
       },
       y: {
-        position: (isRTL ? 'right' : 'left') as const,
+        position: isRTL ? 'right' : 'left',
         stacked: true,
         ticks: {
           callback: (value: any) => formatCurrency(value),

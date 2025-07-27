@@ -140,7 +140,18 @@ const generateTrendData = (days: number) => {
   return { daily: data, labels };
 };
 
-export const mockPaymentsData = {
+export const mockPaymentsData: {
+  expenseOverview: ExpenseData;
+  categories: ExpenseCategory[];
+  costCenters: CostCenter[];
+  vendors: Vendor[];
+  paymentFlows: PaymentFlow[];
+  budgets: Budget[];
+  optimizations: CostOptimization[];
+  operationalTrends: OperationalTrend[];
+  financialMetrics: FinancialMetric[];
+  strategicInsights: StrategicInsight[];
+} = {
   expenseOverview: {
     today: 125000,
     mtd: 3750000,

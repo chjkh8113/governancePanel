@@ -102,7 +102,7 @@ const StrategicCostIntelligence: React.FC<StrategicCostIntelligenceProps> = ({ d
     ]
   };
 
-  const radarOptions = {
+  const radarOptions: any = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
@@ -158,7 +158,7 @@ const StrategicCostIntelligence: React.FC<StrategicCostIntelligenceProps> = ({ d
     ]
   };
 
-  const forecastOptions = {
+  const forecastOptions: any = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
@@ -193,7 +193,7 @@ const StrategicCostIntelligence: React.FC<StrategicCostIntelligenceProps> = ({ d
         }
       },
       y: {
-        position: (isRTL ? 'right' : 'left') as const,
+        position: isRTL ? 'right' : 'left',
         ticks: {
           callback: (value: any) => `$${value}M`,
           font: {

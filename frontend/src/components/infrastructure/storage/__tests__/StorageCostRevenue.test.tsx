@@ -181,7 +181,7 @@ describe('StorageCostRevenue', () => {
       optimizationSuggestions: []
     }
     
-    render(<StorageCostRevenue data={dataWithoutSuggestions} />)
+    render(<StorageCostRevenue data={dataWithoutSuggestions} selectedTier="all" />)
     expect(screen.getByText('infrastructure.storage.costRevenue.optimizationOpportunities')).toBeInTheDocument()
   })
 
@@ -191,7 +191,7 @@ describe('StorageCostRevenue', () => {
       underutilized: []
     }
     
-    render(<StorageCostRevenue data={dataWithoutUnderutilized} />)
+    render(<StorageCostRevenue data={dataWithoutUnderutilized} selectedTier="all" />)
     expect(screen.getByText('infrastructure.storage.costRevenue.underutilizedResources')).toBeInTheDocument()
   })
 

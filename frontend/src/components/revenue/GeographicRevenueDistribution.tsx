@@ -248,11 +248,11 @@ const GeographicRevenueDistribution = ({ data, isLoading }: GeographicRevenueDis
                     <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                       <div
                         className="bg-blue-600 h-2 rounded-full transition-all duration-500"
-                        style={{ width: `${selectedRegionData.marketPenetration}%` }}
+                        style={{ width: `${selectedRegionData.marketShare}%` }}
                       ></div>
                     </div>
                     <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">
-                      {formatPercentage(selectedRegionData.marketPenetration / 100)}
+                      {formatPercentage(selectedRegionData.marketShare / 100)}
                     </p>
                   </div>
 
@@ -357,11 +357,11 @@ const GeographicRevenueDistribution = ({ data, isLoading }: GeographicRevenueDis
                       <div className="w-16 bg-gray-200 dark:bg-gray-600 rounded-full h-1.5">
                         <div
                           className="bg-blue-600 h-1.5 rounded-full"
-                          style={{ width: `${region.marketPenetration}%` }}
+                          style={{ width: `${region.marketShare}%` }}
                         ></div>
                       </div>
                       <span className="text-xs text-gray-600 dark:text-gray-400 w-10 text-right">
-                        {region.marketPenetration}%
+                        {region.marketShare}%
                       </span>
                     </div>
                   </td>

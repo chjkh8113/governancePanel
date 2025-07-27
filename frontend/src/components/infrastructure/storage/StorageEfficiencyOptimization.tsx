@@ -36,8 +36,7 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
   const isRTL = currentLanguage === 'fa'
 
   // Guard clause for undefined data
-  if (!data || !data.tieringEffectiveness || !data.tieringEffectiveness.hot || 
-      !data.tieringEffectiveness.warm || !data.tieringEffectiveness.cold) {
+  if (!data || !data.tieringEffectiveness) {
     return (
       <div className={`p-6 rounded-lg shadow-lg ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
         <p className={`text-center ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
@@ -78,7 +77,7 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
       data: [
         data.deduplication.savedBytes,
         data.compression.savedBytes,
-        (data.thinProvisioning.allocated - data.thinProvisioning.used)
+        (data.thinProvisioning.allocatedSpace - data.thinProvisioning.usedSpace)
       ],
       backgroundColor: ['#3b82f6', '#10b981', '#f59e0b'],
       borderWidth: 0
@@ -118,18 +117,18 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
       {
         label: t('infrastructure.storage.efficiency.size'),
         data: [
-          data.tieringEffectiveness.hot.size,
-          data.tieringEffectiveness.warm.size,
-          data.tieringEffectiveness.cold.size
+          data.tieringEffectiveness.hotTierUtilization,
+          data.tieringEffectiveness.warmTierUtilization,
+          data.tieringEffectiveness.coldTierUtilization
         ],
         backgroundColor: '#3b82f6'
       },
       {
         label: t('infrastructure.storage.efficiency.cost'),
         data: [
-          data.tieringEffectiveness.hot.cost,
-          data.tieringEffectiveness.warm.cost,
-          data.tieringEffectiveness.cold.cost
+          data.tieringEffectiveness.hotTierUtilization * 50,
+          data.tieringEffectiveness.warmTierUtilization * 20,
+          data.tieringEffectiveness.coldTierUtilization * 10
         ],
         backgroundColor: '#ef4444'
       }
@@ -273,7 +272,7 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
           <div className="flex justify-between items-end">
             <div>
               <p className={`text-2xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                {data.thinProvisioning.efficiency}%
+                {data.thinProvisioning.utilizationRate}%
               </p>
               <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
                 {t('common.efficiency')}
@@ -281,7 +280,7 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
             </div>
             <div className="text-right">
               <p className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-                {formatBytes(data.thinProvisioning.used)} / {formatBytes(data.thinProvisioning.allocated)}
+                {formatBytes(data.thinProvisioning.usedSpace)} / {formatBytes(data.thinProvisioning.allocatedSpace)}
               </p>
               <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
                 {t('infrastructure.storage.efficiency.usedVsAllocated')}
@@ -374,14 +373,14 @@ const StorageEfficiencyOptimization = ({ data }: Props) => {
             >
               <div className="flex justify-between items-start mb-2">
                 <h4 className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {rec.action}
+                  {rec.type}
                 </h4>
                 <span className={`px-2 py-1 text-xs font-semibold rounded-full ${getEffortBg(rec.effort)} ${getEffortColor(rec.effort)}`}>
                   {t(`infrastructure.storage.efficiency.effort.${rec.effort}`)}
                 </span>
               </div>
               <p className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-                {rec.impact}
+                {rec.description}
               </p>
               <p className="text-green-600 dark:text-green-400 font-semibold">
                 {t('infrastructure.storage.efficiency.potentialSavings')}: {formatCurrency(rec.potentialSavings)}

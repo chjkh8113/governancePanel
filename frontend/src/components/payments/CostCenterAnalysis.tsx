@@ -67,7 +67,7 @@ const CostCenterAnalysis: React.FC<CostCenterAnalysisProps> = ({ data }) => {
     ]
   };
 
-  const chartOptions = {
+  const chartOptions: any = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
@@ -99,7 +99,7 @@ const CostCenterAnalysis: React.FC<CostCenterAnalysisProps> = ({ data }) => {
         }
       },
       y: {
-        position: (isRTL ? 'right' : 'left') as const,
+        position: isRTL ? 'right' : 'left',
         ticks: {
           callback: (value: any) => formatCurrency(value),
           font: {
