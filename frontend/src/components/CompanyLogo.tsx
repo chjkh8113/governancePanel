@@ -3,14 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { placeholderLogoBase64 } from '../assets/images/placeholder-logo'
 
-// Try to import the company logo
-let companyLogoSrc: string | null = null
-try {
-  companyLogoSrc = require('../assets/images/company-logo.png')
-} catch (error) {
-  // Logo file doesn't exist yet, use placeholder
-  companyLogoSrc = placeholderLogoBase64
-}
+// Use placeholder logo for now
+// To use a custom logo, add company-logo.png to assets/images/
+const companyLogoSrc = placeholderLogoBase64
 
 const CompanyLogo = () => {
   const [imageError, setImageError] = useState(!companyLogoSrc)
