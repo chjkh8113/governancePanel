@@ -30,26 +30,26 @@ vi.mock('react-chartjs-2', () => ({
 }))
 
 const mockData: StorageCapacityData = {
-  totalCapacity: 5000000,
-  usedCapacity: 3500000,
+  totalCapacity: 5000000 * 1024 * 1024 * 1024, // 5 PB in bytes
+  usedCapacity: 3500000 * 1024 * 1024 * 1024, // 3.5 PB in bytes
   utilizationPercentage: 70,
   datacenters: [
     {
       id: 'dc1',
       name: 'Primary DC - Tehran',
-      capacity: 2000000,
-      used: 1500000,
+      capacity: 2000000 * 1024 * 1024 * 1024, // 2 PB in bytes
+      used: 1500000 * 1024 * 1024 * 1024, // 1.5 PB in bytes
       utilization: 75,
       status: 'warning',
       clusters: [
-        { id: 'cl1', name: 'Cluster-A', capacity: 1000000, used: 800000, utilization: 80 }
+        { id: 'cl1', name: 'Cluster-A', capacity: 1000000 * 1024 * 1024 * 1024, used: 800000 * 1024 * 1024 * 1024, utilization: 80 }
       ]
     },
     {
       id: 'dc2',
       name: 'Secondary DC - Isfahan',
-      capacity: 2000000,
-      used: 1400000,
+      capacity: 2000000 * 1024 * 1024 * 1024, // 2 PB in bytes
+      used: 1400000 * 1024 * 1024 * 1024, // 1.4 PB in bytes
       utilization: 70,
       status: 'operational',
       clusters: []
@@ -95,8 +95,8 @@ describe('StorageCapacityDashboard', () => {
     render(<StorageCapacityDashboard data={mockData} refreshInterval={30} />)
     
     // Should show formatted capacity values
-    expect(screen.getByText('4.77 PB')).toBeInTheDocument() // Total capacity
-    expect(screen.getByText('3.34 PB')).toBeInTheDocument() // Used capacity
+    expect(screen.getByText('4.88 PB')).toBeInTheDocument() // Total capacity (5 * 1024 * 1024 / 1024 / 1024 / 1024 = 4.88 PB)
+    expect(screen.getByText('3.42 PB')).toBeInTheDocument() // Used capacity (3.5 * 1024 * 1024 / 1024 / 1024 / 1024 = 3.42 PB)
   })
 
   it('displays utilization percentage', () => {

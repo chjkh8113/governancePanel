@@ -67,7 +67,7 @@ const StorageCapacityDashboard = ({ data, refreshInterval }: Props) => {
       size /= 1024
       unitIndex++
     }
-    return `${size?.toFixed(2)} ${units[unitIndex]}`
+    return `${size.toFixed(2)} ${units[unitIndex]}`
   }
 
   const getStatusColor = (status: string) => {
