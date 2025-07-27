@@ -10,13 +10,13 @@ interface RevenueForecastingProjectionsProps {
 }
 
 type ScenarioType = 'best' | 'expected' | 'worst'
-type TimeHorizon = 'nextMonth' | 'nextQuarter' | 'nextYear'
+type TimeHorizon = 'nextMonth' | 'quarterEnd' | 'yearEnd'
 
 const RevenueForecastingProjections = ({ data, isLoading }: RevenueForecastingProjectionsProps) => {
   const { t, i18n } = useTranslation()
   const isRTL = i18n.dir() === 'rtl'
   const [selectedScenario, setSelectedScenario] = useState<ScenarioType>('expected')
-  const [timeHorizon, setTimeHorizon] = useState<TimeHorizon>('nextQuarter')
+  const [timeHorizon, setTimeHorizon] = useState<TimeHorizon>('quarterEnd')
   const [showConfidenceInterval, setShowConfidenceInterval] = useState(true)
 
   const formatCurrency = (amount: number) => {
@@ -60,12 +60,11 @@ const RevenueForecastingProjections = ({ data, isLoading }: RevenueForecastingPr
   }
 
   const horizonData = getHorizonData()
-  // const scenarioValue = data.scenarios[selectedScenario].value
-  // const scenarioProbability = data.scenarios[selectedScenario].probability
+  const scenario = data.scenarios[selectedScenario]
 
   // Prepare chart data - simulated monthly projections
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
-  const baseValue = horizonData.value / (timeHorizon === 'nextMonth' ? 1 : timeHorizon === 'nextQuarter' ? 3 : 12)
+  const baseValue = horizonData.value / (timeHorizon === 'nextMonth' ? 1 : timeHorizon === 'quarterEnd' ? 3 : 12)
   const forecastChartData = months.map((month, index) => ({
     month,
     revenue: baseValue * (1 + index * 0.02),
@@ -128,8 +127,8 @@ const RevenueForecastingProjections = ({ data, isLoading }: RevenueForecastingPr
             className="px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
           >
             <option value="nextMonth">{t('totalRevenue.forecast.nextMonth')}</option>
-            <option value="nextQuarter">{t('totalRevenue.forecast.nextQuarter')}</option>
-            <option value="nextYear">{t('totalRevenue.forecast.nextYear')}</option>
+            <option value="quarterEnd">{t('totalRevenue.forecast.nextQuarter')}</option>
+            <option value="yearEnd">{t('totalRevenue.forecast.nextYear')}</option>
           </select>
 
           {/* Confidence Interval Toggle */}
@@ -160,9 +159,9 @@ const RevenueForecastingProjections = ({ data, isLoading }: RevenueForecastingPr
             }`}
           >
             <div className="text-sm font-medium">{t(`totalRevenue.forecast.scenarios.${type}`)}</div>
-            <div className="text-lg font-bold mt-1">{formatCurrency(scenario.value)}</div>
+            <div className="text-lg font-bold mt-1">{formatCurrency(data.scenarios[type].value)}</div>
             <div className="text-xs opacity-75 mt-1">
-              {t('totalRevenue.forecast.probability')}: {formatPercentage(scenario.probability)}
+              {t('totalRevenue.forecast.probability')}: {formatPercentage(data.scenarios[type].probability)}
             </div>
           </button>
         ))}
@@ -246,7 +245,7 @@ const RevenueForecastingProjections = ({ data, isLoading }: RevenueForecastingPr
                 {t('totalRevenue.forecast.confidenceLevel')}
               </span>
               <span className="font-medium text-gray-900 dark:text-white">
-                {scenario.confidenceInterval}%
+                {horizonData.confidenceInterval}%
               </span>
             </div>
           </div>
@@ -289,7 +288,7 @@ const RevenueForecastingProjections = ({ data, isLoading }: RevenueForecastingPr
               {t('totalRevenue.forecast.assumptions')}
             </h4>
             <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-              {scenario.assumptions.map((assumption, index) => (
+              {horizonData.assumptions.map((assumption, index) => (
                 <li key={index} className="flex items-start gap-2">
                   <CheckCircle size={14} className="text-green-500 mt-0.5 flex-shrink-0" />
                   <span>{assumption}</span>
