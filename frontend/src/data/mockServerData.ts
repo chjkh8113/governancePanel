@@ -718,8 +718,35 @@ export const generateRemoteManagementInfo = (): RemoteManagementInfo => {
   }
 }
 
-export const generateConfigChanges = () => {
-  return []
+export const generateConfigChanges = (servers: Server[]): ConfigChange[] => {
+  const changes: ConfigChange[] = []
+  const changeTypes = ['BIOS Update', 'Firmware Update', 'Network Configuration', 'Storage Configuration', 'Security Patch']
+  
+  servers.forEach(server => {
+    // Generate 0-3 config changes per server
+    const numChanges = Math.floor(Math.random() * 4)
+    
+    for (let i = 0; i < numChanges; i++) {
+      const changeType = changeTypes[Math.floor(Math.random() * changeTypes.length)]
+      const timestamp = new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000)
+      
+      changes.push({
+        id: `change-${server.id}-${i}`,
+        serverId: server.id,
+        timestamp: timestamp.toISOString(),
+        type: changeType,
+        component: changeType.split(' ')[0].toLowerCase(),
+        oldValue: 'v1.0.0',
+        newValue: 'v1.1.0',
+        status: timestamp < new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) ? 'applied' : 'pending',
+        user: 'admin',
+        risk: Math.random() > 0.7 ? 'high' : Math.random() > 0.4 ? 'medium' : 'low',
+        impact: Math.random() > 0.5 ? 'restart_required' : 'no_impact'
+      })
+    }
+  })
+  
+  return changes.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
 }
 // Additional type exports
 export interface CapacityProjection {
@@ -838,9 +865,11 @@ export interface ConfigChange {
   serverId: string
   timestamp: string
   type: string
+  component?: string
   oldValue: string
   newValue: string
   status: 'pending' | 'applied' | 'failed' | 'rolled_back'
   user: string
   risk: 'low' | 'medium' | 'high'
+  impact?: string
 }

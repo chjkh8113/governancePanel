@@ -66,13 +66,15 @@ const ServerConfiguration = ({ servers }: Props) => {
     return colors[status]
   }
 
-  const getChangeImpactColor = (impact: ConfigChange['impact']) => {
-    const colors = {
+  const getChangeImpactColor = (impact: string | undefined) => {
+    const colors: Record<string, string> = {
       low: 'text-green-600 dark:text-green-400',
       medium: 'text-yellow-600 dark:text-yellow-400',
-      high: 'text-red-600 dark:text-red-400'
+      high: 'text-red-600 dark:text-red-400',
+      restart_required: 'text-orange-600 dark:text-orange-400',
+      no_impact: 'text-gray-600 dark:text-gray-400'
     }
-    return colors[impact]
+    return colors[impact || 'no_impact'] || colors.no_impact
   }
 
   const renderComparisonTable = () => {
@@ -268,7 +270,7 @@ const ServerConfiguration = ({ servers }: Props) => {
                         {server?.hostname || 'Unknown'}
                       </td>
                       <td className={`px-4 py-3 text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
-                        {change.component}
+                        {change.component || change.type}
                       </td>
                       <td className={`px-4 py-3 text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
                         <span className="line-through text-red-500">{change.oldValue}</span>
@@ -285,7 +287,7 @@ const ServerConfiguration = ({ servers }: Props) => {
                       </td>
                       <td className="px-4 py-3">
                         <span className={`text-sm font-medium ${getChangeImpactColor(change.impact)}`}>
-                          {t(`infrastructure.servers.configuration.impact.${change.impact}`)}
+                          {change.impact ? t(`infrastructure.servers.configuration.impact.${change.impact}`) : '-'}
                         </span>
                       </td>
                     </tr>
