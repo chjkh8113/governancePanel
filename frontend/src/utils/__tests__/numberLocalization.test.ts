@@ -104,14 +104,14 @@ describe('numberLocalization', () => {
       expect(result).toContain('$')
     })
 
-    it('should format currency for Persian locale', () => {
-      const result = formatLocalizedCurrency(1234.56, 'fa', 'IRR')
-      // IRR doesn't use decimal places, so it rounds to 1235
-      expect(result).toContain('۱')
-      expect(result).toContain('۲')
-      expect(result).toContain('۳')
-      expect(result).toContain('۵')
-      expect(result).toContain('ریال')
+    it('should format IRR currency for Persian locale', () => {
+      const result = formatLocalizedCurrency(1234567, 'fa', 'IRR')
+      expect(result).toBe('۱٬۲۳۴٬۵۶۷ ریال')
+    })
+
+    it('should format IRR currency for English locale', () => {
+      const result = formatLocalizedCurrency(1234567, 'en', 'IRR')
+      expect(result).toBe('1,234,567 IRR')
     })
 
     it('should use default USD currency', () => {

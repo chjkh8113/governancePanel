@@ -96,6 +96,22 @@ export const formatLocalizedCurrency = (
   locale: string,
   currency: string = 'USD'
 ): string => {
+  // Special handling for IRR (Iranian Rial)
+  if (currency === 'IRR') {
+    const formatted = formatLocalizedNumber(value, locale, {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    })
+    
+    // For Persian locale, add ریال suffix
+    if (locale === 'fa' || locale === 'fa-IR') {
+      return `${formatted} ریال`
+    } else {
+      return `${formatted} IRR`
+    }
+  }
+  
+  // Use standard Intl formatting for other currencies
   return formatLocalizedNumber(value, locale, {
     style: 'currency',
     currency: currency

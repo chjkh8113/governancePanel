@@ -574,3 +574,4 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
 }
 
 export default Sidebar
+// Force reload

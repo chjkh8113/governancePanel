@@ -2,6 +2,7 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
 import { toPersianNumbers, formatLocalizedNumber } from '../../utils/numberLocalization'
+import { formatLocalizedDate } from '../../utils/dateLocalization'
 
 interface Metric {
   key: string
@@ -24,7 +25,7 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
   
   // Transform data for Recharts
   const chartData = data.revenue?.map((item, index) => {
-    const result: Record<string, string | number> = { timestamp: item.timestamp, date: new Date(item.timestamp).toLocaleDateString() }
+    const result: Record<string, string | number> = { timestamp: item.timestamp, date: formatLocalizedDate(item.timestamp, i18n.language, 'short') }
     
     selectedMetrics.forEach(metric => {
       if (data[metric] && data[metric][index]) {
