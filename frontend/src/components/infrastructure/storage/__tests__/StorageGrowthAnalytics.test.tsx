@@ -36,9 +36,9 @@ const mockData: StorageGrowthData = {
     { date: '2024-01-03', used: 3020000, capacity: 5000000, growth: 0.2 }
   ],
   predictions: {
-    threeMonths: { value: 4000000000000000, confidence: 90 }, // 4 PB
-    sixMonths: { value: 4500000000000000, confidence: 80 }, // 4.5 PB
-    twelveMonths: { value: 5500000000000000, confidence: 70 } // 5.5 PB
+    threeMonths: { value: 4503599627370496, confidence: 90 }, // 4 PB
+    sixMonths: { value: 5066549580791808, confidence: 80 }, // 4.5 PB
+    twelveMonths: { value: 6192449487634432, confidence: 70 } // 5.5 PB
   },
   seasonalPatterns: [
     { month: 'Jan', averageGrowth: 12, peakDays: [15, 20] },
