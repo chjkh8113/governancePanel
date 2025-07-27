@@ -101,7 +101,7 @@ const MaintenanceScheduler = ({ servers }: Props) => {
                     }`}
                     onClick={() => setSelectedTask(task)}
                   >
-                    {task.title.substring(0, 15)}...
+                    {(task.title || task.type).substring(0, 15)}...
                   </div>
                 ))}
                 {dayTasks.length > 3 && (
@@ -265,7 +265,7 @@ const MaintenanceScheduler = ({ servers }: Props) => {
                   <tr key={task.id} className={`border-b ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`}>
                     <td className={`px-4 py-3 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
                       <div>
-                        <p className="text-sm font-medium">{task.title}</p>
+                        <p className="text-sm font-medium">{task.title || task.type}</p>
                         <p className={`text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
                           {task.description}
                         </p>
@@ -335,7 +335,7 @@ const MaintenanceScheduler = ({ servers }: Props) => {
                   {t('infrastructure.servers.maintenance.title')}
                 </p>
                 <p className={`text-lg ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {selectedTask.title}
+                  {selectedTask.title || selectedTask.type}
                 </p>
               </div>
               <div>
@@ -352,7 +352,7 @@ const MaintenanceScheduler = ({ servers }: Props) => {
                     {t('infrastructure.servers.maintenance.assignedTeam')}
                   </p>
                   <p className={`${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                    {selectedTask.assignedTeam}
+                    {selectedTask.assignedTeam || selectedTask.assignedTo}
                   </p>
                 </div>
                 <div>
@@ -360,7 +360,7 @@ const MaintenanceScheduler = ({ servers }: Props) => {
                     {t('infrastructure.servers.maintenance.dependencies')}
                   </p>
                   <p className={`${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                    {selectedTask.dependencies.length > 0 ? selectedTask.dependencies.join(', ') : t('common.none')}
+                    {selectedTask.dependencies && selectedTask.dependencies.length > 0 ? selectedTask.dependencies.join(', ') : t('common.none')}
                   </p>
                 </div>
               </div>

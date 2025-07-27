@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useTheme } from '../../../hooks/useTheme'
 import { useLanguage } from '../../../hooks/useLanguage'
-import { Server, CapacityProjection, generateCapacityProjections } from '../../../data/mockServerData'
+import { Server, DetailedCapacityProjection, generateCapacityProjections } from '../../../data/mockServerData'
 import { Line } from 'react-chartjs-2'
 import {
   Chart as ChartJS,
@@ -36,8 +36,8 @@ const CapacityPlanning = ({ servers }: Props) => {
   const { currentLanguage } = useLanguage()
   const isRTL = currentLanguage === 'fa'
   
-  const [projections, setProjections] = useState<CapacityProjection[]>([])
-  const [selectedResource, setSelectedResource] = useState<CapacityProjection['resource']>('cpu')
+  const [projections, setProjections] = useState<DetailedCapacityProjection[]>([])
+  const [selectedResource, setSelectedResource] = useState<DetailedCapacityProjection['resource']>('cpu')
   const [selectedServer, setSelectedServer] = useState<string>('all')
 
   useEffect(() => {
@@ -241,7 +241,7 @@ const CapacityPlanning = ({ servers }: Props) => {
             </select>
             <select
               value={selectedResource}
-              onChange={(e) => setSelectedResource(e.target.value as CapacityProjection['resource'])}
+              onChange={(e) => setSelectedResource(e.target.value as DetailedCapacityProjection['resource'])}
               className={`px-4 py-2 rounded-lg border ${
                 theme === 'dark' 
                   ? 'bg-gray-700 border-gray-600 text-white' 
@@ -322,7 +322,7 @@ const CapacityPlanning = ({ servers }: Props) => {
                         {projection.projectedUsage.oneYear.toFixed(1)}%
                       </td>
                       <td className={`px-4 py-3 text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
-                        {new Date(projection.saturationDate).toLocaleDateString()}
+                        {projection.saturationDate ? new Date(projection.saturationDate).toLocaleDateString() : '-'}
                       </td>
                     </tr>
                   )

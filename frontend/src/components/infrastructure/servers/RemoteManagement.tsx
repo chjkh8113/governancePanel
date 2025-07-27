@@ -20,8 +20,8 @@ const RemoteManagement = ({ servers }: Props) => {
   const [showKVMConsole, setShowKVMConsole] = useState(false)
 
   useEffect(() => {
-    const info = generateRemoteManagementInfo(servers)
-    setRemoteInfo(info)
+    const info = generateRemoteManagementInfo()
+    setRemoteInfo(servers.map(s => ({ ...info, serverId: s.id })))
   }, [servers])
 
   const getSelectedRemoteInfo = () => {
@@ -98,7 +98,7 @@ const RemoteManagement = ({ servers }: Props) => {
                 {t('infrastructure.servers.remote.ipmiAddress')}
               </h4>
               <p className={`text-lg font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                {selectedRemoteInfo.ipmiAddress}
+                {selectedRemoteInfo.ipmiAddress || 'N/A'}
               </p>
             </div>
             <div className={`p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
@@ -106,7 +106,7 @@ const RemoteManagement = ({ servers }: Props) => {
                 {t('infrastructure.servers.remote.features')}
               </h4>
               <p className={`text-lg font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                {selectedRemoteInfo.supportedFeatures.length} {t('common.available')}
+                {selectedRemoteInfo.supportedFeatures?.length || 0} {t('common.available')}
               </p>
             </div>
           </div>
@@ -138,9 +138,9 @@ const RemoteManagement = ({ servers }: Props) => {
                 {t('infrastructure.servers.remote.currentStatus')}
               </p>
               <span className={`px-3 py-1 text-sm font-semibold rounded-full ${
-                getPowerStatusColor(selectedRemoteInfo.powerControl.status).bg
-              } ${getPowerStatusColor(selectedRemoteInfo.powerControl.status).text}`}>
-                {t(`infrastructure.servers.remote.power.${selectedRemoteInfo.powerControl.status}`)}
+                getPowerStatusColor(selectedRemoteInfo.powerControl?.status || selectedRemoteInfo.powerStatus).bg
+              } ${getPowerStatusColor(selectedRemoteInfo.powerControl?.status || selectedRemoteInfo.powerStatus).text}`}>
+                {t(`infrastructure.servers.remote.power.${selectedRemoteInfo.powerControl?.status || selectedRemoteInfo.powerStatus}`)}
               </span>
             </div>
             <div>

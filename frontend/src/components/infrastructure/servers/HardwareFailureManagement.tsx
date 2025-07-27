@@ -40,14 +40,15 @@ const HardwareFailureManagement = ({ servers }: Props) => {
     return 'text-gray-600 dark:text-gray-400'
   }
 
-  const getTrendIcon = (trend: string) => {
-    switch (trend) {
-      case 'increasing': return '↑'
-      case 'decreasing': return '↓'
-      case 'stable': return '→'
-      default: return '→'
-    }
-  }
+  // Commenting out unused function
+  // const getTrendIcon = (trend: string) => {
+  //   switch (trend) {
+  //     case 'increasing': return '↑'
+  //     case 'decreasing': return '↓'
+  //     case 'stable': return '→'
+  //     default: return '→'
+  //   }
+  // }
 
   const filteredPredictions = predictions.filter(p => 
     filterSeverity === 'all' || p.severity === filterSeverity
@@ -58,7 +59,7 @@ const HardwareFailureManagement = ({ servers }: Props) => {
     const high = predictions.filter(p => p.severity === 'high').length
     const medium = predictions.filter(p => p.severity === 'medium').length
     const low = predictions.filter(p => p.severity === 'low').length
-    const imminent = predictions.filter(p => p.estimatedTimeToFailure <= 7).length
+    const imminent = predictions.filter(p => (p.estimatedTimeToFailure || p.timeToFailure) <= 7).length
     
     return { critical, high, medium, low, imminent, total: predictions.length }
   }
@@ -192,14 +193,14 @@ const HardwareFailureManagement = ({ servers }: Props) => {
                         </p>
                       </div>
                     </td>
-                    <td className={`px-4 py-3 text-sm font-medium ${getProbabilityColor(prediction.failureProbability)}`}>
-                      {prediction.failureProbability}%
+                    <td className={`px-4 py-3 text-sm font-medium ${getProbabilityColor(prediction.failureProbability || prediction.probability)}`}>
+                      {prediction.failureProbability || prediction.probability}%
                     </td>
                     <td className={`px-4 py-3 text-sm ${
-                      prediction.estimatedTimeToFailure <= 7 ? 'text-red-600 font-semibold' : 
+                      (prediction.estimatedTimeToFailure || prediction.timeToFailure) <= 7 ? 'text-red-600 font-semibold' : 
                       theme === 'dark' ? 'text-gray-300' : 'text-gray-900'
                     }`}>
-                      {prediction.estimatedTimeToFailure} {t('common.days')}
+                      {prediction.estimatedTimeToFailure || prediction.timeToFailure} {t('common.days')}
                     </td>
                     <td className="px-4 py-3">
                       <span className={`px-2 py-1 text-xs font-semibold rounded-full ${severityColors.bg} ${severityColors.text}`}>
@@ -251,7 +252,7 @@ const HardwareFailureManagement = ({ servers }: Props) => {
                   {t('infrastructure.servers.failures.symptoms')}
                 </h4>
                 <ul className={`list-disc list-inside space-y-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
-                  {selectedPrediction.symptoms.map((symptom, index) => (
+                  {selectedPrediction.symptoms?.map((symptom, index) => (
                     <li key={index}>{symptom}</li>
                   ))}
                 </ul>
@@ -261,22 +262,16 @@ const HardwareFailureManagement = ({ servers }: Props) => {
                   {t('infrastructure.servers.failures.dataPoints')}
                 </h4>
                 <div className="space-y-2">
-                  {selectedPrediction.dataPoints.map((dataPoint, index) => (
+                  {selectedPrediction.dataPoints?.map((dataPoint, index) => (
                     <div key={index} className={`p-3 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-gray-50'}`}>
                       <div className="flex justify-between items-center">
                         <span className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
-                          {dataPoint.metric}
+                          {new Date(dataPoint.time).toLocaleTimeString()}
                         </span>
                         <div className="flex items-center gap-2">
-                          <span className={`font-medium ${
-                            dataPoint.value > dataPoint.threshold ? 'text-red-600' : 'text-green-600'
-                          }`}>
-                            {dataPoint.value}
+                          <span className="font-medium text-gray-600">
+                            {dataPoint.value.toFixed(2)}
                           </span>
-                          <span className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                            / {dataPoint.threshold}
-                          </span>
-                          <span className="text-lg">{getTrendIcon(dataPoint.trend)}</span>
                         </div>
                       </div>
                     </div>
