@@ -343,8 +343,9 @@ const RevenueLeakageAnalysis = ({ data, isLoading }: RevenueLeakageAnalysisProps
         <div className="space-y-3">
           {data
             .flatMap(item => 
-              item.recoveryActions.map(action => ({
-                ...action,
+              item.actions.map((action: any) => ({
+                action,
+                estimatedRecovery: item.recoverable / item.actions.length,
                 category: item.category,
                 categoryIcon: getCategoryIcon(item.category)
               }))

@@ -442,7 +442,10 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.used')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {(latestMetrics.memory.used / (1024 * 1024 * 1024)).toFixed(2)} GB
+                  {typeof latestMetrics.memory === 'number' 
+                    ? `${latestMetrics.memory.toFixed(1)}%`
+                    : `${((latestMetrics.memory as { used: number; total: number }).used / (1024 * 1024 * 1024)).toFixed(2)} GB`
+                  }
                 </span>
               </div>
               <div className="flex justify-between">
@@ -450,7 +453,10 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.free')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {(latestMetrics.memory.free / (1024 * 1024 * 1024)).toFixed(2)} GB
+                  {typeof latestMetrics.memory === 'number' 
+                    ? 'N/A'
+                    : `${(((latestMetrics.memory as { used: number; total: number }).total - (latestMetrics.memory as { used: number; total: number }).used) / (1024 * 1024 * 1024)).toFixed(2)} GB`
+                  }
                 </span>
               </div>
               <div className="flex justify-between">
@@ -458,7 +464,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.cached')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {(latestMetrics.memory.cached / (1024 * 1024 * 1024)).toFixed(2)} GB
+                  N/A
                 </span>
               </div>
               <div className="flex justify-between">
@@ -466,7 +472,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.swap')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {(latestMetrics.memory.swapUsed / (1024 * 1024 * 1024)).toFixed(2)} GB
+                  N/A
                 </span>
               </div>
             </div>
@@ -483,7 +489,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.avgLatency')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {latestMetrics.io.avgLatency.toFixed(2)} ms
+                  {latestMetrics.latency.toFixed(2)} ms
                 </span>
               </div>
               <div className="flex justify-between">
@@ -491,7 +497,7 @@ const PerformanceAnalytics = ({ servers }: Props) => {
                   {t('infrastructure.servers.performance.queueDepth')}
                 </span>
                 <span className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-                  {latestMetrics.io.queueDepth}
+                  {latestMetrics.io ? (latestMetrics.io.read + latestMetrics.io.write).toFixed(0) : 'N/A'}
                 </span>
               </div>
               <div className="flex justify-between">

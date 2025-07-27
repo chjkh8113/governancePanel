@@ -28,6 +28,7 @@ interface FilterState {
   };
   paymentMethods: string[];
   statuses: string[];
+  [key: string]: unknown;
 }
 
 const PaymentsDashboard: React.FC = () => {

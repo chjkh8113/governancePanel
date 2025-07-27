@@ -47,8 +47,8 @@ const RevenueQualityMetrics = ({ data, isLoading }: RevenueQualityMetricsProps) 
 
   // Prepare data for recurring vs non-recurring pie chart
   const revenueTypeData = [
-    { name: t('totalRevenue.quality.recurring'), value: data.recurringPercentage, color: '#3B82F6' },
-    { name: t('totalRevenue.quality.nonRecurring'), value: 100 - data.recurringPercentage, color: '#93C5FD' }
+    { name: t('totalRevenue.quality.recurring'), value: data.recurringRatio, color: '#3B82F6' },
+    { name: t('totalRevenue.quality.nonRecurring'), value: 100 - data.recurringRatio, color: '#93C5FD' }
   ]
 
   // Prepare data for customer concentration bar chart
@@ -142,7 +142,7 @@ const RevenueQualityMetrics = ({ data, isLoading }: RevenueQualityMetricsProps) 
                   </span>
                 </div>
                 <span className="text-sm font-medium text-gray-900 dark:text-white">
-                  {formatPercentage(data.recurringPercentage)}
+                  {formatPercentage(data.recurringRatio)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
@@ -153,7 +153,7 @@ const RevenueQualityMetrics = ({ data, isLoading }: RevenueQualityMetricsProps) 
                   </span>
                 </div>
                 <span className="text-sm font-medium text-gray-900 dark:text-white">
-                  {formatPercentage(100 - data.recurringPercentage)}
+                  {formatPercentage(100 - data.recurringRatio)}
                 </span>
               </div>
             </div>
@@ -210,7 +210,7 @@ const RevenueQualityMetrics = ({ data, isLoading }: RevenueQualityMetricsProps) 
             <div className="flex items-center justify-between">
               <span className="text-gray-600 dark:text-gray-400">{t('totalRevenue.quality.top10Revenue')}:</span>
               <span className="font-medium text-gray-900 dark:text-white">
-                {formatCurrency(data.customerConcentration.top10Revenue)}
+                {data.customerConcentration.top10Percentage}%
               </span>
             </div>
             <div className="flex items-center justify-between">
@@ -234,7 +234,7 @@ const RevenueQualityMetrics = ({ data, isLoading }: RevenueQualityMetricsProps) 
           </h4>
 
           <div className="space-y-3">
-            {data.segmentBreakdown.map((segment) => (
+            {data.revenuePerSegment.map((segment: any) => (
               <div key={segment.segment}>
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-sm text-gray-600 dark:text-gray-400">
@@ -248,7 +248,7 @@ const RevenueQualityMetrics = ({ data, isLoading }: RevenueQualityMetricsProps) 
                   <div
                     className="bg-gradient-to-r from-blue-400 to-blue-600 h-1.5 rounded-full"
                     style={{ 
-                      width: `${(segment.averageRevenue / Math.max(...data.segmentBreakdown.map(s => s.averageRevenue))) * 100}%` 
+                      width: `${(segment.revenue / Math.max(...data.revenuePerSegment.map((s: any) => s.revenue))) * 100}%` 
                     }}
                   ></div>
                 </div>
