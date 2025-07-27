@@ -54,6 +54,12 @@
       "minutes-ago": "{{count}}m ago",
       "hours-ago": "{{count}}h ago"
     },
+    "staff": {
+      "johnDoe": "John Doe",
+      "janeSmith": "Jane Smith",
+      "mikeJohnson": "Mike Johnson",
+      "sarahWilson": "Sarah Wilson"
+    },
     "filters": "Filters",
     "refresh": "Refresh",
     "export": "Export",

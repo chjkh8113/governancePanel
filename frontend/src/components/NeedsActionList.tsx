@@ -6,7 +6,7 @@ interface ActionItem {
   id: number
   titleKey: string
   priority: 'high' | 'medium' | 'low'
-  assignee: string
+  assigneeKey: string
   dueDateKey: string
   dueDateValue?: number
   type: string
@@ -24,7 +24,7 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
       id: 1,
       titleKey: "common.needsActionList.tasks.serverMaintenance",
       priority: "high",
-      assignee: "John Doe",
+      assigneeKey: "common.staff.johnDoe",
       dueDateKey: "common.needsActionList.dueToday",
       type: "Server"
     },
@@ -32,7 +32,7 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
       id: 2,
       titleKey: "common.needsActionList.tasks.updateBilling",
       priority: "high",
-      assignee: "Jane Smith",
+      assigneeKey: "common.staff.janeSmith",
       dueDateKey: "common.needsActionList.dueToday",
       type: "Billing"
     },
@@ -40,7 +40,7 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
       id: 3,
       titleKey: "common.needsActionList.tasks.reviewCompliance",
       priority: "medium",
-      assignee: "Mike Johnson",
+      assigneeKey: "common.staff.mikeJohnson",
       dueDateKey: "common.needsActionList.dueTomorrow",
       type: "Security"
     },
@@ -48,7 +48,7 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
       id: 4,
       titleKey: "common.needsActionList.tasks.resolveTicket",
       priority: "high",
-      assignee: "Sarah Wilson",
+      assigneeKey: "common.staff.sarahWilson",
       dueDateKey: "common.needsActionList.dueIn",
       dueDateValue: 2,
       type: "Support"
@@ -88,7 +88,7 @@ const NeedsActionList = ({ className = "" }: NeedsActionListProps) => {
             <div className="flex items-center gap-3 text-xs text-text-tertiary">
               <div className="flex items-center gap-1">
                 <User className="icon-xs" />
-                <span>{item.assignee}</span>
+                <span>{t(item.assigneeKey)}</span>
               </div>
               <div className="flex items-center gap-1">
                 <Clock className="icon-xs" />
