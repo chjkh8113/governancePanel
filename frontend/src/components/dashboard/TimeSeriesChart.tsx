@@ -2,6 +2,7 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
 import { formatIranianRial } from '../../utils/currencyFormatter'
+import { toPersianNumbers, formatLocalizedNumber } from '../../utils/numberLocalization'
 
 interface Metric {
   key: string
@@ -38,11 +39,12 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
   const formatValue = (value: number, unit: string) => {
     switch (unit) {
       case 'currency':
-        return formatIranianRial(value, 'compact', isRTL ? 'fa-IR' : 'en-US')
+        return formatLocalizedNumber(value, i18n.language, { style: 'currency', currency: 'IRR' })
       case 'percentage':
-        return `${value.toFixed(1)}%`
+        const percentValue = value.toFixed(1)
+        return i18n.language === 'fa' ? `٪${toPersianNumbers(percentValue)}` : `${percentValue}%`
       default:
-        return value.toLocaleString()
+        return formatLocalizedNumber(value, i18n.language)
     }
   }
 
@@ -87,9 +89,15 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
               tick={{ fontSize: 12 }}
               stroke="#9ca3af"
               tickFormatter={(value) => {
-                if (value >= 1000000) return `${(value / 1000000).toFixed(1)}M`
-                if (value >= 1000) return `${(value / 1000).toFixed(1)}K`
-                return value.toString()
+                let formatted: string
+                if (value >= 1000000) {
+                  formatted = `${(value / 1000000).toFixed(1)}M`
+                } else if (value >= 1000) {
+                  formatted = `${(value / 1000).toFixed(1)}K`
+                } else {
+                  formatted = value.toString()
+                }
+                return i18n.language === 'fa' ? toPersianNumbers(formatted) : formatted
               }}
             />
             <Tooltip 

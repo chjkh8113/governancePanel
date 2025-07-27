@@ -3,6 +3,7 @@ import { useLanguage } from '../../hooks/useLanguage'
 import { TrendingUp, TrendingDown, DollarSign, Users, Server, Cpu, HelpCircle, Target } from 'lucide-react'
 import { LineChart, Line, ResponsiveContainer } from 'recharts'
 import { formatIranianRial } from '../../utils/currencyFormatter'
+import LocalizedNumber from '../LocalizedNumber'
 
 interface KPIMetric {
   id: string
@@ -33,21 +34,6 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
   const { i18n, t } = useTranslation()
   const { isRTL } = useLanguage()
 
-  const formatValue = (value: number, unit: string, format: string): string => {
-    switch (unit) {
-      case 'currency':
-        return formatIranianRial(value, format as 'standard' | 'compact' | 'decimal', isRTL ? 'fa-IR' : 'en-US')
-      
-      case 'percentage':
-        return format === 'decimal' ? `${value.toFixed(1)}%` : `${Math.round(value)}%`
-      
-      case 'number':
-      default:
-        return format === 'compact' && value >= 1000 
-          ? `${(value / 1000).toFixed(1)}K`
-          : value.toLocaleString()
-    }
-  }
 
   const getIcon = (category: string) => {
     const iconMap: Record<string, React.ReactNode> = {
@@ -126,7 +112,7 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
                   }`}>
                     {metric.trend === 'up' && <TrendingUp className="icon-xs" />}
                     {metric.trend === 'down' && <TrendingDown className="icon-xs" />}
-                    {Math.abs(metric.change)}%
+                    <LocalizedNumber value={Math.abs(metric.change)} format="percentage" />
                   </div>
                   
                   {/* Sparkline */}
@@ -147,7 +133,12 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
               {/* Main Value */}
               <div className="mb-4">
                 <div className="text-xl md:text-2xl font-bold text-text-primary">
-                  {formatValue(metric.value, metric.unit, metric.format)}
+                  <LocalizedNumber 
+                    value={metric.value} 
+                    format={metric.unit === 'currency' ? 'currency' : metric.unit === 'percentage' ? 'percentage' : 'number'}
+                    currency="IRR"
+                    decimals={metric.format === 'decimal' ? 1 : 0}
+                  />
                 </div>
               </div>
 
@@ -155,7 +146,9 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
               <div className="mb-4 space-y-1">
                 <div className="flex items-center justify-between text-xs text-text-tertiary">
                   <span className="truncate mr-1">{t('common.dashboard-page.components.target-progress')}</span>
-                  <span className="font-medium">{Math.round(targetProgress)}%</span>
+                  <span className="font-medium">
+                    <LocalizedNumber value={Math.round(targetProgress)} format="percentage" />
+                  </span>
                 </div>
                 <div className="bg-bg-tertiary rounded-full h-2 overflow-hidden">
                   <div
@@ -168,7 +161,16 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
                 </div>
                 <div className="flex justify-between text-xs text-text-tertiary gap-2">
                   <span className="truncate">{t('common.dashboard-page.components.current')}</span>
-                  <span className="truncate font-medium">{t('common.dashboard-page.components.target')}: {formatValue(metric.target, metric.unit, metric.format)}</span>
+                  <span className="truncate font-medium">
+                    {t('common.dashboard-page.components.target')}: 
+                    <LocalizedNumber 
+                      value={metric.target} 
+                      format={metric.unit === 'currency' ? 'currency' : metric.unit === 'percentage' ? 'percentage' : 'number'}
+                      currency="IRR"
+                      decimals={metric.format === 'decimal' ? 1 : 0}
+                      className="ml-1"
+                    />
+                  </span>
                 </div>
               </div>
 
@@ -208,25 +210,28 @@ const KPIGrid: React.FC<KPIGridProps> = ({ metrics, categories }) => {
         <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-border-primary">
           <div className="text-center py-4">
             <div className="text-lg font-bold text-green-600">
-              {metrics.filter(m => m.change > 0).length}
+              <LocalizedNumber value={metrics.filter(m => m.change > 0).length} />
             </div>
             <div className="text-xs text-text-tertiary">{t('common.dashboard-page.components.trending-up')}</div>
           </div>
           <div className="text-center py-4">
             <div className="text-lg font-bold text-red-600">
-              {metrics.filter(m => m.change < 0).length}
+              <LocalizedNumber value={metrics.filter(m => m.change < 0).length} />
             </div>
             <div className="text-xs text-text-tertiary">{t('common.dashboard-page.components.trending-down')}</div>
           </div>
           <div className="text-center py-4">
             <div className="text-lg font-bold text-blue-600">
-              {metrics.filter(m => getTargetProgress(m.value, m.target) >= 90).length}
+              <LocalizedNumber value={metrics.filter(m => getTargetProgress(m.value, m.target) >= 90).length} />
             </div>
             <div className="text-xs text-text-tertiary">{t('common.dashboard-page.components.on-target')}</div>
           </div>
           <div className="text-center py-4">
             <div className="text-lg font-bold text-gray-600">
-              {Math.round(metrics.reduce((acc, m) => acc + getTargetProgress(m.value, m.target), 0) / metrics.length)}%
+              <LocalizedNumber 
+                value={Math.round(metrics.reduce((acc, m) => acc + getTargetProgress(m.value, m.target), 0) / metrics.length)} 
+                format="percentage" 
+              />
             </div>
             <div className="text-xs text-text-tertiary">{t('common.dashboard-page.components.avg-progress')}</div>
           </div>

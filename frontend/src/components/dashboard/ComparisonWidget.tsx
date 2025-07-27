@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { TrendingUp, TrendingDown } from 'lucide-react'
 import { formatIranianRial } from '../../utils/currencyFormatter'
 import { useLanguage } from '../../hooks/useLanguage'
+import LocalizedNumber from '../LocalizedNumber'
 
 interface ComparisonData {
   period: {
@@ -27,18 +28,6 @@ const ComparisonWidget: React.FC<ComparisonWidgetProps> = ({ data }) => {
   const { i18n, t } = useTranslation()
   const { isRTL } = useLanguage()
 
-  const formatValue = (value: number, unit: string): string => {
-    switch (unit) {
-      case 'currency':
-        return formatIranianRial(value, 'compact', isRTL ? 'fa-IR' : 'en-US')
-      case 'percentage':
-        return `${value.toFixed(1)}%`
-      case 'milliseconds':
-        return `${value}ms`
-      default:
-        return value.toLocaleString()
-    }
-  }
 
   return (
     <div className="bg-bg-primary rounded-lg shadow-sm border border-border-primary compact-card">
@@ -59,7 +48,19 @@ const ComparisonWidget: React.FC<ComparisonWidgetProps> = ({ data }) => {
                 {metric.name[i18n.language as 'en' | 'fa']}
               </div>
               <div className="text-xs text-text-tertiary mt-1">
-                {formatValue(metric.previous, metric.unit)} → {formatValue(metric.current, metric.unit)}
+                <LocalizedNumber 
+                  value={metric.previous} 
+                  format={metric.unit === 'currency' ? 'currency' : metric.unit === 'percentage' ? 'percentage' : 'number'}
+                  currency="IRR"
+                  decimals={metric.unit === 'percentage' ? 1 : 0}
+                />
+                {' → '}
+                <LocalizedNumber 
+                  value={metric.current} 
+                  format={metric.unit === 'currency' ? 'currency' : metric.unit === 'percentage' ? 'percentage' : 'number'}
+                  currency="IRR"
+                  decimals={metric.unit === 'percentage' ? 1 : 0}
+                />
               </div>
             </div>
             <div className={`flex items-center gap-1 text-sm font-medium ${
@@ -67,7 +68,7 @@ const ComparisonWidget: React.FC<ComparisonWidgetProps> = ({ data }) => {
             }`}>
               {metric.trend === 'up' && <TrendingUp className="icon-xs" />}
               {metric.trend === 'down' && <TrendingDown className="icon-xs" />}
-              {Math.abs(metric.change)}%
+              <LocalizedNumber value={Math.abs(metric.change)} format="percentage" />
             </div>
           </div>
         ))}
