@@ -1,7 +1,8 @@
+import React from 'react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
-import { toPersianNumbers, formatLocalizedNumber } from '../../utils/numberLocalization'
+import { toPersianNumbers, formatLocalizedNumber, formatCompactNumber } from '../../utils/numberLocalization'
 import { formatLocalizedDate } from '../../utils/dateLocalization'
 
 interface Metric {
@@ -40,9 +41,10 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
     switch (unit) {
       case 'currency':
         return formatLocalizedNumber(value, i18n.language, { style: 'currency', currency: 'IRR' })
-      case 'percentage':
+      case 'percentage': {
         const percentValue = value.toFixed(1)
         return i18n.language === 'fa' ? `٪${toPersianNumbers(percentValue)}` : `${percentValue}%`
+      }
       default:
         return formatLocalizedNumber(value, i18n.language)
     }
@@ -78,27 +80,58 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
 
       <div className="h-80">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+          <LineChart data={chartData} margin={{ 
+            top: 5, 
+            right: isRTL ? 60 : 30, 
+            left: isRTL ? 30 : 60, 
+            bottom: 5 
+          }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
             <XAxis 
               dataKey="date" 
-              tick={{ fontSize: 12 }}
+              tick={(props) => {
+                const { x, y, payload } = props
+                return (
+                  <g transform={`translate(${x},${y})`}>
+                    <text
+                      x={0}
+                      y={0}
+                      fill="#9ca3af"
+                      fontSize={12}
+                      textAnchor="middle"
+                      dominantBaseline="hanging"
+                      transform="translate(0, 10)"
+                    >
+                      {payload.value}
+                    </text>
+                  </g>
+                )
+              }}
               stroke="#9ca3af"
             />
             <YAxis 
-              tick={{ fontSize: 12 }}
-              stroke="#9ca3af"
-              tickFormatter={(value) => {
-                let formatted: string
-                if (value >= 1000000) {
-                  formatted = `${(value / 1000000).toFixed(1)}M`
-                } else if (value >= 1000) {
-                  formatted = `${(value / 1000).toFixed(1)}K`
-                } else {
-                  formatted = value.toString()
-                }
-                return i18n.language === 'fa' ? toPersianNumbers(formatted) : formatted
+              tick={(props) => {
+                const { x, y, payload } = props
+                const formattedValue = formatCompactNumber(payload.value, i18n.language, 1)
+                
+                return (
+                  <g transform={`translate(${x},${y})`}>
+                    <text
+                      x={0}
+                      y={0}
+                      fill="#9ca3af"
+                      fontSize={12}
+                      textAnchor={isRTL ? "start" : "end"}
+                      dominantBaseline="middle"
+                      transform={isRTL ? "translate(-10, 0)" : "translate(-8, 0)"}
+                    >
+                      {formattedValue}
+                    </text>
+                  </g>
+                )
               }}
+              stroke="#9ca3af"
+              width={60}
             />
             <Tooltip 
               contentStyle={{

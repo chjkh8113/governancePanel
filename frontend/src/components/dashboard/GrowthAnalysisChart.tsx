@@ -1,7 +1,9 @@
+import React from 'react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { useTranslation } from 'react-i18next'
 import { formatIranianRial } from '../../utils/currencyFormatter'
 import { useLanguage } from '../../hooks/useLanguage'
+import { formatCompactNumber } from '../../utils/numberLocalization'
 
 interface GrowthComponent {
   name: { en: string; fa: string }
@@ -52,21 +54,59 @@ const GrowthAnalysisChart: React.FC<GrowthAnalysisChartProps> = ({ data }) => {
 
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+          <BarChart data={chartData} margin={{ 
+            top: 20, 
+            right: isRTL ? 60 : 30, 
+            left: isRTL ? 30 : 60, 
+            bottom: 5 
+          }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
             <XAxis 
               dataKey="name" 
-              tick={{ fontSize: 11 }}
+              tick={(props) => {
+                const { x, y, payload } = props
+                return (
+                  <g transform={`translate(${x},${y})`}>
+                    <text
+                      x={0}
+                      y={0}
+                      fill="#9ca3af"
+                      fontSize={11}
+                      textAnchor={isRTL ? "start" : "end"}
+                      transform={`rotate(${isRTL ? 45 : -45}) translate(${isRTL ? 10 : -10}, 10)`}
+                    >
+                      {payload.value}
+                    </text>
+                  </g>
+                )
+              }}
               stroke="#9ca3af"
               interval={0}
-              angle={-45}
-              textAnchor="end"
               height={80}
             />
             <YAxis 
-              tick={{ fontSize: 12 }}
+              tick={(props) => {
+                const { x, y, payload } = props
+                const formattedValue = formatCompactNumber(payload.value, i18n.language, 1)
+                
+                return (
+                  <g transform={`translate(${x},${y})`}>
+                    <text
+                      x={0}
+                      y={0}
+                      fill="#9ca3af"
+                      fontSize={12}
+                      textAnchor={isRTL ? "start" : "end"}
+                      dominantBaseline="middle"
+                      transform={isRTL ? "translate(-10, 0)" : "translate(-8, 0)"}
+                    >
+                      {formattedValue}
+                    </text>
+                  </g>
+                )
+              }}
               stroke="#9ca3af"
-              tickFormatter={(value) => formatCurrency(value)}
+              width={60}
             />
             <Tooltip 
               contentStyle={{

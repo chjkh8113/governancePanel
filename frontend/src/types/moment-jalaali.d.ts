@@ -3,15 +3,15 @@ declare module 'moment-jalaali' {
   
   interface MomentJalaali extends moment.Moment {
     jYear(): number
+    jYear(y: number): MomentJalaali
     jMonth(): number
+    jMonth(M: number): MomentJalaali
     jDate(): number
+    jDate(d: number): MomentJalaali
     jDay(): number
     jDayOfYear(): number
     jWeek(): number
     jWeekYear(): number
-    jYear(y: number): MomentJalaali
-    jMonth(M: number): MomentJalaali
-    jDate(d: number): MomentJalaali
     format(format?: string): string
   }
   

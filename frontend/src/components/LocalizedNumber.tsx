@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { formatLocalizedNumber, formatLocalizedPercentage, formatLocalizedCurrency } from '../utils/numberLocalization'
+import { formatLocalizedNumber, formatLocalizedPercentage, formatLocalizedCurrency, formatCompactNumber } from '../utils/numberLocalization'
 
 interface LocalizedNumberProps {
   value: number | string
-  format?: 'number' | 'percentage' | 'currency'
+  format?: 'number' | 'percentage' | 'currency' | 'compact'
   decimals?: number
   currency?: string
   className?: string
@@ -18,7 +18,7 @@ const LocalizedNumber = ({
   value,
   format = 'number',
   decimals,
-  currency = 'USD',
+  currency = 'IRR',
   className = '',
   showSign = false
 }: LocalizedNumberProps) => {
@@ -42,13 +42,17 @@ const LocalizedNumber = ({
     case 'currency':
       formattedValue = formatLocalizedCurrency(numValue, locale, currency)
       break
-    default:
+    case 'compact':
+      formattedValue = formatCompactNumber(numValue, locale, decimals ?? 1)
+      break
+    default: {
       const options: Intl.NumberFormatOptions = {}
       if (decimals !== undefined) {
         options.minimumFractionDigits = decimals
         options.maximumFractionDigits = decimals
       }
       formattedValue = formatLocalizedNumber(numValue, locale, options)
+    }
   }
   
   // Add sign if requested and positive

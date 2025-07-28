@@ -1,4 +1,5 @@
 import i18n from '../config/i18n.config'
+import { formatLocalizedNumber, formatLocalizedCurrency, formatCompactNumber } from './numberLocalization'
 
 export type SupportedLanguage = 'en' | 'fa'
 
@@ -42,24 +43,15 @@ export const isRTL = (lang?: SupportedLanguage): boolean => {
 
 export const formatNumber = (number: number, lang?: SupportedLanguage): string => {
   const currentLang = lang || getCurrentLanguage()
-  
-  if (currentLang === 'fa') {
-    // Convert to Persian numerals
-    return number.toString().replace(/\d/g, (digit) => {
-      const persianDigits = '۰۱۲۳۴۵۶۷۸۹'
-      return persianDigits[parseInt(digit)]
-    })
-  }
-  
-  return number.toString()
+  return formatLocalizedNumber(number, currentLang)
 }
 
 export const formatCurrency = (amount: number, lang?: SupportedLanguage): string => {
   const currentLang = lang || getCurrentLanguage()
-  
-  if (currentLang === 'fa') {
-    return `${formatNumber(amount, lang)} ریال`
-  }
-  
-  return `$${amount.toLocaleString()}`
+  return formatLocalizedCurrency(amount, currentLang, 'IRR')
+}
+
+export const formatCompact = (number: number, lang?: SupportedLanguage, decimals?: number): string => {
+  const currentLang = lang || getCurrentLanguage()
+  return formatCompactNumber(number, currentLang, decimals ?? 1)
 }
