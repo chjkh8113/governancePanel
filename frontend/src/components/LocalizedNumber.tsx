@@ -45,13 +45,14 @@ const LocalizedNumber = ({
     case 'compact':
       formattedValue = formatCompactNumber(numValue, locale, decimals ?? 1)
       break
-    default:
+    default: {
       const options: Intl.NumberFormatOptions = {}
       if (decimals !== undefined) {
         options.minimumFractionDigits = decimals
         options.maximumFractionDigits = decimals
       }
       formattedValue = formatLocalizedNumber(numValue, locale, options)
+    }
   }
   
   // Add sign if requested and positive

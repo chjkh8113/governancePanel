@@ -73,7 +73,7 @@ export const formatLocalizedNumber = (
 export const formatLocalizedPercentage = (
   value: number,
   locale: string,
-  decimals: number = 0
+  decimals = 0
 ): string => {
   const formatted = formatLocalizedNumber(value, locale, {
     minimumFractionDigits: decimals,
@@ -94,7 +94,7 @@ export const formatLocalizedPercentage = (
 export const formatLocalizedCurrency = (
   value: number,
   locale: string,
-  currency: string = 'USD'
+  currency = 'USD'
 ): string => {
   // Special handling for IRR (Iranian Rial)
   if (currency === 'IRR') {
@@ -137,7 +137,7 @@ export const shouldUsePersianNumbers = (locale: string): boolean => {
 export const formatCompactNumber = (
   value: number,
   locale: string,
-  decimals: number = 0
+  decimals = 0
 ): string => {
   const isPersian = locale === 'fa' || locale === 'fa-IR'
   

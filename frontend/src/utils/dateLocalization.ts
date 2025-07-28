@@ -173,7 +173,7 @@ export const jalaliToGregorian = (year: number, month: number, day: number): Dat
 export const formatLocalizedDateTime = (
   date: string | Date | number,
   locale: string,
-  includeSeconds: boolean = true
+  includeSeconds = true
 ): string => {
   const momentDate = moment(date)
   
