@@ -89,7 +89,24 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
             <XAxis 
               dataKey="date" 
-              tick={{ fontSize: 12 }}
+              tick={(props) => {
+                const { x, y, payload } = props
+                return (
+                  <g transform={`translate(${x},${y})`}>
+                    <text
+                      x={0}
+                      y={0}
+                      fill="#9ca3af"
+                      fontSize={12}
+                      textAnchor="middle"
+                      dominantBaseline="hanging"
+                      transform="translate(0, 10)"
+                    >
+                      {payload.value}
+                    </text>
+                  </g>
+                )
+              }}
               stroke="#9ca3af"
             />
             <YAxis 
