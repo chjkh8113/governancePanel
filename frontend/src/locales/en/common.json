@@ -612,6 +612,10 @@
     },
     "periods": {
       "today": "Today",
+      "weekToDate": "Week to Date",
+      "monthToDate": "Month to Date",
+      "quarterToDate": "Quarter to Date",
+      "yearToDate": "Year to Date",
       "mtd": "Month to Date",
       "qtd": "Quarter to Date",
       "ytd": "Year to Date",
