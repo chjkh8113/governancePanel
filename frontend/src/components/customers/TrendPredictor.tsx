@@ -7,6 +7,8 @@ import {
   CloudSun, 
   AlertCircle 
 } from 'lucide-react';
+import { useLanguage } from '../../hooks/useLanguage';
+import { toPersianNumbers } from '../../utils/numberLocalization';
 
 interface PredictionDataPoint {
   jalaliDate: string;
@@ -28,6 +30,7 @@ interface TrendPredictorProps {
 
 const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
   const { t } = useTranslation();
+  const { isRTL } = useLanguage();
 
   // Format seasonal factors
   const formattedSeasonalFactors = useMemo(() => 
@@ -41,9 +44,9 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
 
   // Determine confidence color and icon
   const getConfidenceStyle = (confidence: number) => {
-    if (confidence >= 0.8) return { color: 'text-green-600', label: 'High' };
-    if (confidence >= 0.6) return { color: 'text-yellow-600', label: 'Medium' };
-    return { color: 'text-red-600', label: 'Low' };
+    if (confidence >= 0.8) return { color: 'text-green-600', label: t('customer.analytics.confidence.high') };
+    if (confidence >= 0.6) return { color: 'text-yellow-600', label: t('customer.analytics.confidence.medium') };
+    return { color: 'text-red-600', label: t('customer.analytics.confidence.low') };
   };
 
 
@@ -67,7 +70,7 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
           }`}>
             <AlertCircle className="w-4 h-4" />
             <span className="text-sm font-medium">
-              {getConfidenceStyle(data.confidence).label} Confidence
+              {getConfidenceStyle(data.confidence).label}
             </span>
           </div>
         </div>
@@ -85,7 +88,7 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
             <span className={`text-lg font-semibold ${
               trendDirection === 'positive' ? 'text-green-600' : 'text-red-600'
             }`}>
-              {data.predictedGrowth > 0 ? '+' : ''}{data.predictedGrowth.toFixed(1)}%
+              {data.predictedGrowth > 0 ? '+' : ''}{isRTL ? toPersianNumbers(data.predictedGrowth.toFixed(1)) : data.predictedGrowth.toFixed(1)}%
             </span>
           </div>
           <div className="text-text-secondary text-sm">
@@ -105,7 +108,7 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
         </div>
         <div className="text-center">
           <div className="text-lg font-semibold text-purple-600">
-            {data.data[data.data.length - 1].predicted.toLocaleString()}
+            {isRTL ? toPersianNumbers(data.data[data.data.length - 1].predicted.toLocaleString('fa-IR')) : data.data[data.data.length - 1].predicted.toLocaleString()}
           </div>
           <div className="text-text-secondary text-sm">
             {t('customer.analytics.finalPrediction')}
@@ -113,7 +116,7 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
         </div>
         <div className="text-center">
           <div className="text-lg font-semibold text-indigo-600">
-            {data.data.length}
+            {isRTL ? toPersianNumbers(data.data.length.toString()) : data.data.length}
           </div>
           <div className="text-text-secondary text-sm">
             {t('customer.analytics.forecastMonths')}
@@ -132,10 +135,10 @@ const TrendPredictor: React.FC<TrendPredictorProps> = ({ data }) => {
                 <div 
                   className={`w-10 ${confidenceStyle.color} rounded-t-lg`} 
                   style={{ height: `${height}%` }}
-                  title={`Confidence: ${point.confidence * 100}%`}
+                  title={`${t('customer.analytics.confidence.label')}: ${isRTL ? toPersianNumbers((point.confidence * 100).toFixed(0)) : (point.confidence * 100).toFixed(0)}%`}
                 />
                 <div className="text-xs text-text-secondary mt-2">
-                  {point.jalaliDate.split('/').slice(1).join('/')}
+                  {isRTL ? toPersianNumbers(point.jalaliDate.split('/').slice(1).join('/')) : point.jalaliDate.split('/').slice(1).join('/')}
                 </div>
               </div>
             );

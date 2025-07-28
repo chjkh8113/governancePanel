@@ -478,6 +478,42 @@
       "suspended": "معلق",
       "atRisk": "در معرض خطر",
       "churned": "ترک کرده"
+    },
+    "flow": {
+      "newSignups": "ثبت‌نام جدید",
+      "trial": "آزمایشی",
+      "active": "فعال",
+      "upgraded": "ارتقاء یافته",
+      "downgraded": "تنزل یافته",
+      "suspended": "معلق",
+      "churned": "ترک کرده",
+      "atRisk": "در معرض خطر",
+      "reactivated": "فعال‌سازی مجدد",
+      "totalFlows": "کل جریان‌ها",
+      "netGrowth": "رشد خالص",
+      "conversionRate": "نرخ تبدیل",
+      "churnRate": "نرخ ترک"
+    },
+    "cohort": {
+      "retentionAnalysis": "تحلیل نگهداری با تقویم جلالی",
+      "cohortMonth": "ماه کوهورت",
+      "size": "اندازه",
+      "ltv": "ارزش عمر",
+      "status": "وضعیت",
+      "strong": "قوی",
+      "moderate": "متوسط",
+      "weak": "ضعیف",
+      "average": "میانگین",
+      "average12MRetention": "میانگین نگهداری ۱۲ ماهه",
+      "averageLTV": "میانگین ارزش عمر",
+      "highestLTV": "بالاترین ارزش عمر",
+      "bestCohort": "بهترین کوهورت",
+      "retention": "نگهداری"
+    },
+    "underDevelopment": {
+      "healthScoreGauges": "نمودارهای امتیاز سلامت",
+      "dailyActivityChart": "نمودار فعالیت روزانه",
+      "componentInProgress": "[کامپوننت در حال توسعه]"
     }
   },
   "customer": {
@@ -510,6 +546,12 @@
       "highestRevenue": "بالاترین درآمد",
       "customerFlow": "جریان مشتری",
       "customerHealthScore": "امتیاز سلامت",
+      "confidence": {
+        "label": "اطمینان",
+        "high": "اطمینان بالا",
+        "medium": "اطمینان متوسط",
+        "low": "اطمینان پایین"
+      },
       "healthMetricsDescription": "معیارهای سلامت مشتری به صورت لحظه‌ای",
       "cohortAnalysis": "تحلیل گروهی",
       "growthVelocityMeter": "سرعت رشد",

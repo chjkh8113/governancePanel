@@ -424,6 +424,12 @@
         "customerFlow": "Customer Flow",
         "customerHealthScore": "Health Score",
         "healthMetricsDescription": "Real-time customer health metrics",
+        "confidence": {
+          "label": "Confidence",
+          "high": "High Confidence",
+          "medium": "Medium Confidence",
+          "low": "Low Confidence"
+        },
         "cohortAnalysis": "Cohort Analysis",
         "growthVelocityMeter": "Growth Velocity",
         "current": "Current",
@@ -476,6 +482,42 @@
         "trial": "Trial",
         "suspended": "Suspended",
         "cancelled": "Cancelled"
+      },
+      "flow": {
+        "newSignups": "New Signups",
+        "trial": "Trial",
+        "active": "Active",
+        "upgraded": "Upgraded",
+        "downgraded": "Downgraded",
+        "suspended": "Suspended",
+        "churned": "Churned",
+        "atRisk": "At Risk",
+        "reactivated": "Reactivated",
+        "totalFlows": "Total Flows",
+        "netGrowth": "Net Growth",
+        "conversionRate": "Conversion Rate",
+        "churnRate": "Churn Rate"
+      },
+      "cohort": {
+        "retentionAnalysis": "Retention analysis with Jalali calendar",
+        "cohortMonth": "Cohort Month",
+        "size": "Size",
+        "ltv": "LTV",
+        "status": "Status",
+        "strong": "Strong",
+        "moderate": "Moderate",
+        "weak": "Weak",
+        "average": "Avg",
+        "average12MRetention": "Average 12M Retention",
+        "averageLTV": "Average LTV",
+        "highestLTV": "Highest LTV",
+        "bestCohort": "Best Cohort",
+        "retention": "retention"
+      },
+      "underDevelopment": {
+        "healthScoreGauges": "Health Score Gauges",
+        "dailyActivityChart": "Daily Activity Chart",
+        "componentInProgress": "[Component under development]"
       }
     },
     "errors": {

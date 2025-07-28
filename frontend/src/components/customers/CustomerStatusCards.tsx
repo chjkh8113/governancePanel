@@ -1,4 +1,4 @@
-
+import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
 import { 
@@ -11,6 +11,8 @@ import {
   TrendingDown,
   Minus
 } from 'lucide-react'
+import { toPersianNumbers } from '../../utils/numberLocalization'
+import LocalizedNumber from '../LocalizedNumber'
 
 interface StatusData {
   count: number
@@ -75,7 +77,7 @@ const CustomerStatusCards: React.FC<CustomerStatusCardsProps> = ({
 
   const formatNumber = (num: number): string => {
     return isRTL 
-      ? num.toLocaleString('fa-IR')
+      ? toPersianNumbers(num.toLocaleString('fa-IR'))
       : num.toLocaleString('en-US')
   }
 
@@ -155,7 +157,7 @@ const CustomerStatusCards: React.FC<CustomerStatusCardsProps> = ({
                   {formatNumber(statusData.count)}
                 </div>
                 <div className="text-sm text-text-secondary">
-                  {statusData.percentage.toFixed(1)}% {t('common.customers.of-total')}
+                  {isRTL ? toPersianNumbers(statusData.percentage.toFixed(1)) : statusData.percentage.toFixed(1)}% {t('common.customers.of-total')}
                 </div>
               </div>
 
@@ -175,7 +177,7 @@ const CustomerStatusCards: React.FC<CustomerStatusCardsProps> = ({
                   text-xs font-medium
                   ${getTrendColor(statusData.changePercent, !isChurned)}
                 `}>
-                  {statusData.changePercent > 0 ? '+' : ''}{statusData.changePercent.toFixed(1)}%
+                  {statusData.changePercent > 0 ? '+' : ''}{isRTL ? toPersianNumbers(statusData.changePercent.toFixed(1)) : statusData.changePercent.toFixed(1)}%
                 </div>
               </div>
 
