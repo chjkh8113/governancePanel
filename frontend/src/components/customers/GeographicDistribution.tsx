@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TrendingUp, TrendingDown, Users } from 'lucide-react';
+import { useLanguage } from '../../hooks/useLanguage';
+import { toPersianNumbers } from '../../utils/numberLocalization';
 
 interface Province {
   id: string;
@@ -27,7 +29,8 @@ interface GeographicDistributionProps {
 }
 
 const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { isRTL } = useLanguage();
 
   // Removed early return for react-hooks/rules-of-hooks compatibility
 
@@ -67,7 +70,7 @@ const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data })
         <div className="flex items-center gap-3">
           <div className="text-sm">
             <span className="font-medium text-text-secondary">
-              {data.totalCustomers.toLocaleString()}
+              {isRTL ? toPersianNumbers(data.totalCustomers.toLocaleString('fa-IR')) : data.totalCustomers.toLocaleString()}
             </span>
             <span className="text-text-tertiary ml-1">
               {t('customer.analytics.totalCustomers')}
@@ -85,14 +88,14 @@ const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data })
           >
             <div className="flex items-center gap-4">
               <div className="w-10 text-center text-sm font-medium text-text-tertiary">
-                #{index + 1}
+                #{isRTL ? toPersianNumbers((index + 1).toString()) : (index + 1)}
               </div>
               <div>
                 <div className="font-semibold text-text-primary">
-                  {province.nameFa} ({province.nameEn})
+                  {isRTL ? province.nameFa : `${province.nameFa} (${province.nameEn})`}
                 </div>
                 <div className="text-xs text-text-tertiary">
-                  {province.customers.toLocaleString()} {t('customer.analytics.customers')}
+                  {isRTL ? toPersianNumbers(province.customers.toLocaleString('fa-IR')) : province.customers.toLocaleString()} {t('customer.analytics.customers')}
                 </div>
               </div>
             </div>
@@ -102,7 +105,7 @@ const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data })
               </div>
               <div className="flex items-center gap-2">
                 <span className={`text-sm font-medium ${getGrowthColor(province.growth)}`}>
-                  {province.growth > 0 ? '+' : ''}{province.growth.toFixed(1)}%
+                  {province.growth > 0 ? '+' : ''}{isRTL ? toPersianNumbers(province.growth.toFixed(1)) : province.growth.toFixed(1)}%
                 </span>
                 {province.growth > 0 ? (
                   <TrendingUp className={`w-4 h-4 ${getGrowthColor(province.growth)}`} />
@@ -111,7 +114,7 @@ const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data })
                 )}
               </div>
               <div className="text-sm text-text-tertiary">
-                {province.percentage.toFixed(1)}%
+                {isRTL ? toPersianNumbers(province.percentage.toFixed(1)) : province.percentage.toFixed(1)}%
               </div>
             </div>
           </div>
@@ -130,12 +133,12 @@ const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data })
             </div>
             <div className="flex items-center justify-center gap-2">
               <span className="text-text-primary font-medium">
-                {city.customers.toLocaleString()}
+                {isRTL ? toPersianNumbers(city.customers.toLocaleString('fa-IR')) : city.customers.toLocaleString()}
               </span>
               <span className={`text-sm font-medium ${
                 city.growth > 0 ? 'text-green-600' : 'text-red-600'
               }`}>
-                {city.growth > 0 ? '+' : ''}{city.growth.toFixed(1)}%
+                {city.growth > 0 ? '+' : ''}{isRTL ? toPersianNumbers(city.growth.toFixed(1)) : city.growth.toFixed(1)}%
               </span>
             </div>
           </div>

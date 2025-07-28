@@ -30,8 +30,8 @@ const DailyActivityTimeline: React.FC<DailyActivityTimelineProps> = ({
       <div className="flex items-center justify-center h-48 text-text-tertiary">
         <div className="text-center">
           <Calendar size={64} className="mx-auto mb-2 opacity-50" />
-          <p>Daily Activity Chart</p>
-          <p className="text-xs">[Component under development]</p>
+          <p>{t('common.underDevelopment.dailyActivityChart')}</p>
+          <p className="text-xs">{t('common.underDevelopment.componentInProgress')}</p>
         </div>
       </div>
     </div>

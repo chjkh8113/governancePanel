@@ -424,6 +424,12 @@
         "customerFlow": "Customer Flow",
         "customerHealthScore": "Health Score",
         "healthMetricsDescription": "Real-time customer health metrics",
+        "confidence": {
+          "label": "Confidence",
+          "high": "High Confidence",
+          "medium": "Medium Confidence",
+          "low": "Low Confidence"
+        },
         "cohortAnalysis": "Cohort Analysis",
         "growthVelocityMeter": "Growth Velocity",
         "current": "Current",
@@ -507,6 +513,11 @@
         "highestLTV": "Highest LTV",
         "bestCohort": "Best Cohort",
         "retention": "retention"
+      },
+      "underDevelopment": {
+        "healthScoreGauges": "Health Score Gauges",
+        "dailyActivityChart": "Daily Activity Chart",
+        "componentInProgress": "[Component under development]"
       }
     },
     "errors": {

@@ -509,6 +509,11 @@
       "highestLTV": "بالاترین ارزش عمر",
       "bestCohort": "بهترین کوهورت",
       "retention": "نگهداری"
+    },
+    "underDevelopment": {
+      "healthScoreGauges": "نمودارهای امتیاز سلامت",
+      "dailyActivityChart": "نمودار فعالیت روزانه",
+      "componentInProgress": "[کامپوننت در حال توسعه]"
     }
   },
   "customer": {
@@ -541,6 +546,12 @@
       "highestRevenue": "بالاترین درآمد",
       "customerFlow": "جریان مشتری",
       "customerHealthScore": "امتیاز سلامت",
+      "confidence": {
+        "label": "اطمینان",
+        "high": "اطمینان بالا",
+        "medium": "اطمینان متوسط",
+        "low": "اطمینان پایین"
+      },
       "healthMetricsDescription": "معیارهای سلامت مشتری به صورت لحظه‌ای",
       "cohortAnalysis": "تحلیل گروهی",
       "growthVelocityMeter": "سرعت رشد",

@@ -28,8 +28,8 @@ const HealthScoreDashboard: React.FC<HealthScoreDashboardProps> = ({
       <div className="flex items-center justify-center h-48 text-text-tertiary">
         <div className="text-center">
           <Heart size={64} className="mx-auto mb-2 opacity-50" />
-          <p>Health Score Gauges</p>
-          <p className="text-xs">[Component under development]</p>
+          <p>{t('common.underDevelopment.healthScoreGauges')}</p>
+          <p className="text-xs">{t('common.underDevelopment.componentInProgress')}</p>
         </div>
       </div>
     </div>
