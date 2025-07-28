@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Download, Share2, RefreshCw, Settings } from 'lucide-react'
 import { useLanguage } from '../hooks/useLanguage'
+import { formatLocalizedDateTime } from '../utils/dateLocalization'
 
 // Import dashboard components (will be created)
 import HealthScoreWidget from '../components/dashboard/HealthScoreWidget'
@@ -109,7 +110,7 @@ const CurrentStatusHistoricalReports: React.FC = () => {
               {t('common.dashboard-page.comprehensive-intelligence')}
             </p>
             <p className="text-xs text-text-tertiary mt-1">
-              {t('common.dashboard-page.last-updated')}: {dashboardState.lastUpdated.toLocaleString(isRTL ? 'fa-IR' : 'en-US')}
+              {t('common.dashboard-page.last-updated')}: {formatLocalizedDateTime(dashboardState.lastUpdated, isRTL ? 'fa' : 'en')}
             </p>
           </div>
           

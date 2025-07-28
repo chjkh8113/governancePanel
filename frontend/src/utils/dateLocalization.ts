@@ -3,6 +3,7 @@
  */
 
 import moment from 'moment-jalaali'
+import { toPersianNumbers } from './numberLocalization'
 
 // Configure moment-jalaali
 moment.loadPersian({ usePersianDigits: false, dialect: 'persian-modern' })
@@ -115,11 +116,13 @@ export const formatRelativeTime = (
   if (locale === 'fa' || locale === 'fa-IR') {
     // Set Persian locale for moment
     momentDate.locale('fa')
+    const relativeTime = momentDate.fromNow()
+    // Convert to Persian numerals
+    return toPersianNumbers(relativeTime)
   } else {
     momentDate.locale('en')
+    return momentDate.fromNow()
   }
-  
-  return momentDate.fromNow()
 }
 
 /**
@@ -158,4 +161,35 @@ export const gregorianToJalali = (date: string | Date | number): { year: number;
  */
 export const jalaliToGregorian = (year: number, month: number, day: number): Date => {
   return moment(`${year}/${month + 1}/${day}`, 'jYYYY/jM/jD').toDate()
+}
+
+/**
+ * Formats a date-time according to locale (includes time)
+ * @param date - Date to format
+ * @param locale - Locale code
+ * @param includeSeconds - Whether to include seconds
+ * @returns Formatted date-time string
+ */
+export const formatLocalizedDateTime = (
+  date: string | Date | number,
+  locale: string,
+  includeSeconds: boolean = true
+): string => {
+  const momentDate = moment(date)
+  
+  if (locale === 'fa' || locale === 'fa-IR') {
+    // Format for Persian with Jalali calendar
+    const dateFormat = 'jYYYY/jMM/jDD'
+    const timeFormat = includeSeconds ? 'HH:mm:ss' : 'HH:mm'
+    const formatted = momentDate.format(`${dateFormat} - ${timeFormat}`)
+    
+    // Convert to Persian numerals
+    return toPersianNumbers(formatted)
+  } else {
+    // Format for English
+    const format = includeSeconds 
+      ? 'YYYY/MM/DD - HH:mm:ss'
+      : 'YYYY/MM/DD - HH:mm'
+    return momentDate.format(format)
+  }
 }

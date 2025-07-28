@@ -126,3 +126,54 @@ export const formatLocalizedCurrency = (
 export const shouldUsePersianNumbers = (locale: string): boolean => {
   return locale === 'fa' || locale === 'fa-IR'
 }
+
+/**
+ * Formats a number in compact notation (e.g., 1K, 1M)
+ * @param value - Number to format
+ * @param locale - Locale code
+ * @param decimals - Number of decimal places
+ * @returns Formatted compact number string
+ */
+export const formatCompactNumber = (
+  value: number,
+  locale: string,
+  decimals: number = 0
+): string => {
+  const isPersian = locale === 'fa' || locale === 'fa-IR'
+  
+  // Define suffixes for different magnitudes
+  const suffixes = isPersian
+    ? [
+        { value: 1e12, suffix: ' تریلیون' },
+        { value: 1e9, suffix: ' میلیارد' },
+        { value: 1e6, suffix: ' میلیون' },
+        { value: 1e3, suffix: ' هزار' },
+      ]
+    : [
+        { value: 1e12, suffix: 'T' },
+        { value: 1e9, suffix: 'B' },
+        { value: 1e6, suffix: 'M' },
+        { value: 1e3, suffix: 'K' },
+      ]
+  
+  // Find appropriate suffix
+  for (const { value: threshold, suffix } of suffixes) {
+    if (Math.abs(value) >= threshold) {
+      const formatted = formatLocalizedNumber(
+        value / threshold,
+        locale,
+        {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        }
+      )
+      return formatted + suffix
+    }
+  }
+  
+  // No suffix needed
+  return formatLocalizedNumber(value, locale, {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  })
+}
