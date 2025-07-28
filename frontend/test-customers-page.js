@@ -94,7 +94,7 @@ import { chromium } from 'playwright';
     }
     
     // 6. Cohort Analysis (with dates and currency)
-    await page.evaluate(() => window.scrollTo(0, 1000));
+    await page.evaluate(() => window.scrollTo(0, 1200));
     await page.waitForTimeout(500);
     
     const cohortAnalysis = await page.locator('.bg-bg-primary').filter({ hasText: 'تحلیل کوهورت' }).first();
@@ -103,6 +103,14 @@ import { chromium } from 'playwright';
         path: 'tests/screenshots/customers-cohort-analysis.png'
       });
       console.log('Cohort Analysis screenshot saved');
+      
+      // Check for Persian translations
+      const cohortText = await cohortAnalysis.textContent();
+      console.log('\nChecking Cohort Analysis translations:');
+      if (cohortText.includes('تحلیل نگهداری')) console.log('✓ Found "Retention analysis" translated');
+      if (cohortText.includes('قوی')) console.log('✓ Found "Strong" translated to "قوی"');
+      if (cohortText.includes('ضعیف')) console.log('✓ Found "Weak" translated to "ضعیف"');
+      if (cohortText.includes('میانگین')) console.log('✓ Found "Average" translated to "میانگین"');
     }
     
     console.log('\\nAll tests completed successfully!');

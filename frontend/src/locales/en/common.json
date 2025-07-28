@@ -491,6 +491,22 @@
         "netGrowth": "Net Growth",
         "conversionRate": "Conversion Rate",
         "churnRate": "Churn Rate"
+      },
+      "cohort": {
+        "retentionAnalysis": "Retention analysis with Jalali calendar",
+        "cohortMonth": "Cohort Month",
+        "size": "Size",
+        "ltv": "LTV",
+        "status": "Status",
+        "strong": "Strong",
+        "moderate": "Moderate",
+        "weak": "Weak",
+        "average": "Avg",
+        "average12MRetention": "Average 12M Retention",
+        "averageLTV": "Average LTV",
+        "highestLTV": "Highest LTV",
+        "bestCohort": "Best Cohort",
+        "retention": "retention"
       }
     },
     "errors": {

@@ -493,6 +493,22 @@
       "netGrowth": "رشد خالص",
       "conversionRate": "نرخ تبدیل",
       "churnRate": "نرخ ترک"
+    },
+    "cohort": {
+      "retentionAnalysis": "تحلیل نگهداری با تقویم جلالی",
+      "cohortMonth": "ماه کوهورت",
+      "size": "اندازه",
+      "ltv": "ارزش عمر",
+      "status": "وضعیت",
+      "strong": "قوی",
+      "moderate": "متوسط",
+      "weak": "ضعیف",
+      "average": "میانگین",
+      "average12MRetention": "میانگین نگهداری ۱۲ ماهه",
+      "averageLTV": "میانگین ارزش عمر",
+      "highestLTV": "بالاترین ارزش عمر",
+      "bestCohort": "بهترین کوهورت",
+      "retention": "نگهداری"
     }
   },
   "customer": {
