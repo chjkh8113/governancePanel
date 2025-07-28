@@ -1,0 +1,110 @@
+# Page snapshot
+
+```yaml
+- banner:
+  - button "Company Logo":
+    - img "Company Logo"
+  - button "فارسی"
+  - button "تغییر به حالت روشن"
+  - button "اعلان‌ها"
+  - button "تنظیمات کاربری"
+  - button "مدیر"
+- complementary:
+  - navigation:
+    - button "داشبورد"
+    - button "منوی اصلی"
+    - button "وضعیت فعلی و گزارش‌های تاریخی"
+    - button "کل مشتریان فعال + تغییرات"
+    - button "درآمد ماهانه + تغییرات"
+    - button "سرویس‌های فعال + تغییرات"
+    - button "درآمد سرویس‌ها + تغییرات"
+    - button "۳ مشتری برتر"
+    - button "کل درآمد از ابتدای ماه"
+    - button "کل پرداخت‌ها از ابتدای ماه"
+    - button "دریافت خروجی اکسل از تمامی لیست‌ها"
+    - button "زیرساخت و سخت‌افزار"
+    - button "امنیت و دسترسی"
+    - button "مدیریت مشتریان"
+    - button "امور مالی"
+    - button "گزارش‌ها"
+    - button "پشتیبانی و تیکت‌ها"
+    - button "مانیتورینگ و شاخص‌های عملکردی"
+    - button "مدیریت پلتفرم"
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "منوی اصلی":
+          - /url: /
+      - listitem: درآمد ماهانه + تغییرات
+  - heading "داشبورد درآمد کل" [level=1]
+  - paragraph: تحلیل جامع درآمد و نظارت لحظه‌ای
+  - combobox:
+    - option "امروز"
+    - option "Week to Date"
+    - option "Month to Date" [selected]
+    - option "Quarter to Date"
+    - option "Year to Date"
+  - button
+  - heading "عملکرد درآمد" [level=2]
+  - text: درآمد از ابتدای ماه ۲۶٬۲۹۸٬۴۶۱٬۸۶۸ ریال ٪۱۷.۶۴۷۰۵۸۸۲۳۵۲۹۴۱۷ هدف محقق شده ٪۹۳.۹ ۲۸٬۰۰۰٬۰۰۰٬۰۰۰ ریال هدف ماهانه نرخ روزانه ۹۳۹٬۲۳۰٬۷۸۱ ریال نسبت به ماه قبل ٪۱۲.۵ پیش‌بینی پایان ماه ۲۸٬۱۷۶٬۹۲۳٬۴۳۰ ریال ✓ در مسیر درست نسبت به ماه قبل +٪۱۷.۶ پیشرفت ماهانه ٪۹۳.۹
+  - heading "تجمع درآمد روزانه" [level=2]
+  - text: ماه جاری ماه قبل هدف
+  - application: ۳۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ۱۰ ۱۱ ۱۲ ۱۳ ۱۴ ۱۵ ۱۶ ۱۷ ۱۸ ۱۹ ۲۰ ۲۱ ۲۲ ۲۴ ۲۵ ۲۶ ۲۷ ۰٫۰ ریال ۷٫۰ میلیاردریال ۱۴٫۰ میلیاردریال ۲۱٫۰ میلیاردریال ۲۸٫۰ میلیاردریال امروز
+  - text: ۱٫۱ میلیارد ریال جلوتر از برنامه
+  - heading "تفکیک درآمد" [level=2]
+  - application
+  - paragraph: اشتراک‌های تکرار شونده
+  - paragraph: ٪۶۶.۳
+  - paragraph: ۱۷٫۴ میلیارد ریال
+  - text: ٪۸.۷
+  - paragraph: پرداخت‌های یکباره
+  - paragraph: ٪۲۰.۴
+  - paragraph: ۵٫۴ میلیارد ریال
+  - text: ٪۱۷.۶
+  - paragraph: ارتقاء/افزودنی‌ها
+  - paragraph: ٪۱۰.۲
+  - paragraph: ۲٫۷ میلیارد ریال
+  - text: ٪۱۳.۰
+  - paragraph: خدمات حرفه‌ای
+  - paragraph: ٪۵.۱
+  - paragraph: ۱٫۳ میلیارد ریال
+  - text: ٪۵.۳ جمع کل ۲۶٫۳ میلیارد ریال
+  - heading "شاخص‌های سلامت درآمد" [level=2]
+  - paragraph: کارایی وصول
+  - paragraph: ٪۹۴.۵
+  - paragraph: صادر شده در مقابل وصول شده
+  - text: ٪۲.۳
+  - paragraph: پرداخت‌های به موقع
+  - paragraph: ٪۷۸.۲
+  - text: ٪۱.۵
+  - paragraph: میانگین روز تا پرداخت
+  - paragraph: ۱۲.۵ روز
+  - text: ٪۵.۲
+  - paragraph: کیفیت درآمد ماهانه تکرارشونده
+  - paragraph: ٪۸۷.۳
+  - paragraph: پایداری درآمد تکرارشونده
+  - text: ٪۳.۷ تفکیک ارزی IRR ٪۸۵.۰ USD ٪۱۰.۰ EUR ٪۵.۰ تأثیر بازپرداخت‌ها ٪۲.۱
+  - heading "تحلیل عملکرد مقایسه‌ای" [level=2]
+  - text: هفته به هفته
+  - paragraph: ۶٫۶ میلیارد ریال
+  - paragraph: vs ۶٫۰ میلیارد ریال
+  - paragraph: +٪۸.۷
+  - text: از ابتدای ماه
+  - paragraph: ۲۶٫۳ میلیارد ریال
+  - paragraph: vs ۲۲٫۴ میلیارد ریال
+  - paragraph: +٪۱۷.۶
+  - text: پیشرفت فصلی
+  - paragraph: ۷۳٫۶ میلیارد ریال
+  - paragraph: vs ۶۴٫۸ میلیارد ریال
+  - paragraph: +٪۱۳.۶
+  - text: سال به سال
+  - paragraph: ۲۶٫۳ میلیارد ریال
+  - paragraph: vs ۱۸٫۹ میلیارد ریال
+  - paragraph: +٪۳۸.۹
+  - application: هفته به هفته از ابتدای ماه پیشرفت فصلی سال به سال ۰٫۰ ریال ۲۰٫۰ میلیاردریال ۴۰٫۰ میلیاردریال ۶۰٫۰ میلیاردریال ۸۰٫۰ میلیاردریال
+  - text: Quick Insights
+  - paragraph: "Best performing: سال به سال+٪۳۸.۹"
+  - paragraph: Strong year-over-year growth+٪۳۸.۹
+  - paragraph: "Overall Trend: ۴ out of ۴ periods showing positive growth"
+```

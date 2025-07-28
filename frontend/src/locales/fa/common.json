@@ -889,7 +889,17 @@
       "growth": "رشد",
       "efficiency": "بهره‌وری",
       "retention": "حفظ مشتری",
-      "profitability": "سودآوری"
+      "profitability": "سودآوری",
+      "insights": "بینش‌های سریع",
+      "vs": "در مقابل",
+      "change": "تغییر",
+      "bestPerforming": "بهترین عملکرد: {{period}}",
+      "strongYearGrowth": "رشد قوی سال به سال",
+      "weeklyDecline": "کاهش درآمد هفتگی",
+      "quarterOnTrack": "عملکرد فصلی در مسیر درست",
+      "overallTrend": "روند کلی",
+      "outOf": "از",
+      "periodsPositive": "دوره رشد مثبت"
     },
     "forecast": {
       "title": "پیش‌بینی و برآورد درآمد",
