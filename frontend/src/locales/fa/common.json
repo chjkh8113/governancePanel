@@ -704,17 +704,7 @@
       "quarterOnTrack": "عملکرد فصلی در مسیر درست",
       "overallTrend": "روند کلی",
       "outOf": "از",
-      "periodsPositive": "دوره رشد مثبت",
-      "weekOverWeek": "هفته به هفته",
-      "monthToDate": "از ابتدای ماه",
-      "quarterProgress": "پیشرفت فصلی",
-      "yearOverYear": "سال به سال",
-      "vs": "در مقابل",
-      "change": "تغییر",
-      "insights": "بینش‌های سریع",
-      "bestPerforming": "بهترین عملکرد: {{period}}",
-      "strongYearGrowth": "رشد قوی سال به سال",
-      "weeklyDecline": "کاهش درآمد هفتگی"
+      "periodsPositive": "دوره رشد مثبت"
     },
     "periods": {
       "today": "امروز",
