@@ -1,3 +1,4 @@
+import React from 'react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
@@ -81,8 +82,8 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={chartData} margin={{ 
             top: 5, 
-            right: isRTL ? 80 : 30, 
-            left: isRTL ? 30 : 80, 
+            right: isRTL ? 60 : 30, 
+            left: isRTL ? 30 : 60, 
             bottom: 5 
           }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -92,12 +93,28 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
               stroke="#9ca3af"
             />
             <YAxis 
-              tick={{ fontSize: 12 }}
+              tick={(props) => {
+                const { x, y, payload } = props
+                const formattedValue = formatCompactNumber(payload.value, i18n.language, 1)
+                
+                return (
+                  <g transform={`translate(${x},${y})`}>
+                    <text
+                      x={0}
+                      y={0}
+                      fill="#9ca3af"
+                      fontSize={12}
+                      textAnchor={isRTL ? "start" : "end"}
+                      dominantBaseline="middle"
+                      transform={isRTL ? "translate(-10, 0)" : "translate(-8, 0)"}
+                    >
+                      {formattedValue}
+                    </text>
+                  </g>
+                )
+              }}
               stroke="#9ca3af"
               width={60}
-              tickFormatter={(value) => {
-                return formatCompactNumber(value, i18n.language, 1)
-              }}
             />
             <Tooltip 
               contentStyle={{
