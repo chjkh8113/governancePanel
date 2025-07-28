@@ -635,7 +635,13 @@
       "weekToDate": "از ابتدای هفته",
       "monthToDate": "از ابتدای ماه",
       "quarterToDate": "از ابتدای فصل",
-      "yearToDate": "از ابتدای سال"
+      "yearToDate": "از ابتدای سال",
+      "mtd": "از ابتدای ماه",
+      "qtd": "از ابتدای فصل",
+      "ytd": "از ابتدای سال",
+      "lastMonth": "ماه گذشته",
+      "lastQuarter": "فصل گذشته",
+      "lastYear": "سال گذشته"
     },
     "performance": {
       "title": "عملکرد درآمد",
@@ -698,7 +704,9 @@
       "quarterOnTrack": "عملکرد فصلی در مسیر درست",
       "overallTrend": "روند کلی",
       "outOf": "از",
-      "periodsPositive": "دوره رشد مثبت"
+      "periodsPositive": "دوره رشد مثبت",
+      "weekOverWeek": "هفته به هفته",
+      "yearOverYear": "سال به سال"
     },
     "periods": {
       "today": "امروز",

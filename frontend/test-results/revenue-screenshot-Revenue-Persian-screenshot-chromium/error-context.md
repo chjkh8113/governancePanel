@@ -1,0 +1,110 @@
+# Page snapshot
+
+```yaml
+- banner:
+  - button "Company Logo":
+    - img "Company Logo"
+  - button "فارسی"
+  - button "تغییر به حالت روشن"
+  - button "اعلان‌ها"
+  - button "تنظیمات کاربری"
+  - button "مدیر"
+- complementary:
+  - navigation:
+    - button "داشبورد"
+    - button "منوی اصلی"
+    - button "وضعیت فعلی و گزارش‌های تاریخی"
+    - button "کل مشتریان فعال + تغییرات"
+    - button "درآمد ماهانه + تغییرات"
+    - button "سرویس‌های فعال + تغییرات"
+    - button "درآمد سرویس‌ها + تغییرات"
+    - button "۳ مشتری برتر"
+    - button "کل درآمد از ابتدای ماه"
+    - button "کل پرداخت‌ها از ابتدای ماه"
+    - button "دریافت خروجی اکسل از تمامی لیست‌ها"
+    - button "زیرساخت و سخت‌افزار"
+    - button "امنیت و دسترسی"
+    - button "مدیریت مشتریان"
+    - button "امور مالی"
+    - button "گزارش‌ها"
+    - button "پشتیبانی و تیکت‌ها"
+    - button "مانیتورینگ و شاخص‌های عملکردی"
+    - button "مدیریت پلتفرم"
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "منوی اصلی":
+          - /url: /
+      - listitem: درآمد ماهانه + تغییرات
+  - heading "داشبورد درآمد کل" [level=1]
+  - paragraph: تحلیل جامع درآمد و نظارت لحظه‌ای
+  - combobox:
+    - option "امروز"
+    - option "revenue.periods.weekToDate"
+    - option "revenue.periods.monthToDate" [selected]
+    - option "revenue.periods.quarterToDate"
+    - option "revenue.periods.yearToDate"
+  - button
+  - heading "عملکرد درآمد" [level=2]
+  - text: درآمد از ابتدای ماه ۲۶٬۱۵۵٬۲۶۰٬۹۵۵ ریال ٪۱۷.۶۴۷۰۵۸۸۲۳۵۲۹۴۱۳ هدف محقق شده ٪۹۳.۴ ۲۸٬۰۰۰٬۰۰۰٬۰۰۰ ریال هدف ماهانه نرخ روزانه ۹۳۴٬۱۱۶٬۴۶۳ ریال نسبت به ماه قبل ٪۱۲.۵ پیش‌بینی پایان ماه ۲۸٬۰۲۳٬۴۹۳٬۸۸۰ ریال ✓ در مسیر درست نسبت به ماه قبل +٪۱۷.۶ پیشرفت ماهانه ٪۹۳.۴
+  - heading "تجمع درآمد روزانه" [level=2]
+  - text: ماه جاری ماه قبل هدف
+  - application: ۳۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ۱۰ ۱۱ ۱۲ ۱۳ ۱۴ ۱۵ ۱۶ ۱۷ ۱۸ ۱۹ ۲۰ ۲۱ ۲۲ ۲۳ ۲۴ ۲۵ ۲۶ ۲۷ ۰٫۰ ریال ۷٫۰ میلیاردریال ۱۴٫۰ میلیاردریال ۲۱٫۰ میلیاردریال ۲۸٫۰ میلیاردریال امروز
+  - text: ۹۵۵٫۳ میلیون ریال جلوتر از برنامه
+  - heading "تفکیک درآمد" [level=2]
+  - application
+  - paragraph: اشتراک‌های تکرار شونده
+  - paragraph: ٪۶۶.۳
+  - paragraph: ۱۷٫۳ میلیارد ریال
+  - text: ٪۸.۷
+  - paragraph: پرداخت‌های یکباره
+  - paragraph: ٪۲۰.۴
+  - paragraph: ۵٫۳ میلیارد ریال
+  - text: ٪۱۷.۶
+  - paragraph: ارتقاء/افزودنی‌ها
+  - paragraph: ٪۱۰.۲
+  - paragraph: ۲٫۷ میلیارد ریال
+  - text: ٪۱۳.۰
+  - paragraph: خدمات حرفه‌ای
+  - paragraph: ٪۵.۱
+  - paragraph: ۱٫۳ میلیارد ریال
+  - text: ٪۵.۳ جمع کل ۲۶٫۲ میلیارد ریال
+  - heading "شاخص‌های سلامت درآمد" [level=2]
+  - paragraph: کارایی وصول
+  - paragraph: ٪۹۴.۵
+  - paragraph: صادر شده در مقابل وصول شده
+  - text: ٪۲.۳
+  - paragraph: پرداخت‌های به موقع
+  - paragraph: ٪۷۸.۲
+  - text: ٪۱.۵
+  - paragraph: میانگین روز تا پرداخت
+  - paragraph: ۱۲.۵ روز
+  - text: ٪۵.۲
+  - paragraph: کیفیت درآمد ماهانه تکرارشونده
+  - paragraph: ٪۸۷.۳
+  - paragraph: پایداری درآمد تکرارشونده
+  - text: ٪۳.۷ تفکیک ارزی IRR ٪۸۵.۰ USD ٪۱۰.۰ EUR ٪۵.۰ تأثیر بازپرداخت‌ها ٪۲.۱
+  - heading "تحلیل عملکرد مقایسه‌ای" [level=2]
+  - text: revenue.comparative.weekOverWeek
+  - paragraph: ۶٫۵ میلیارد ریال
+  - paragraph: revenue.comparative.vs ۶٫۰ میلیارد ریال
+  - paragraph: +٪۸.۷
+  - text: revenue.comparative.monthToDate
+  - paragraph: ۲۶٫۲ میلیارد ریال
+  - paragraph: revenue.comparative.vs ۲۲٫۲ میلیارد ریال
+  - paragraph: +٪۱۷.۶
+  - text: revenue.comparative.quarterProgress
+  - paragraph: ۷۳٫۲ میلیارد ریال
+  - paragraph: revenue.comparative.vs ۶۴٫۴ میلیارد ریال
+  - paragraph: +٪۱۳.۶
+  - text: revenue.comparative.yearOverYear
+  - paragraph: ۲۶٫۲ میلیارد ریال
+  - paragraph: revenue.comparative.vs ۱۸٫۸ میلیارد ریال
+  - paragraph: +٪۳۸.۹
+  - application: revenue.comparative.weekOverWeek revenue.comparative.monthToDate revenue.comparative.quarterProgress revenue.comparative.yearOverYear ۰٫۰ ریال ۲۰٫۰ میلیاردریال ۴۰٫۰ میلیاردریال ۶۰٫۰ میلیاردریال ۸۰٫۰ میلیاردریال
+  - text: revenue.comparative.insights
+  - paragraph: revenue.comparative.bestPerforming+٪۳۸.۹
+  - paragraph: revenue.comparative.strongYearGrowth+٪۳۸.۹
+  - paragraph: "revenue.comparative.overallTrend: ۴ revenue.comparative.outOf ۴ revenue.comparative.periodsPositive"
+```
