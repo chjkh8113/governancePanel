@@ -112,7 +112,7 @@ const CohortAnalysisGrid: React.FC<CohortAnalysisGridProps> = ({ data }) => {
                         {cohort.jalaliMonth}
                       </div>
                       <div className="text-xs text-text-tertiary">
-                        {cohort.cohortMonth}
+                        {isRTL ? toPersianNumbers(cohort.cohortMonth) : cohort.cohortMonth}
                       </div>
                     </div>
                   </td>
