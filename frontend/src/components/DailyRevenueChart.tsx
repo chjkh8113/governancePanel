@@ -12,6 +12,9 @@ import {
 } from 'recharts'
 import { DailyRevenue } from '../services/mockRevenueData'
 import { Calendar, TrendingUp } from 'lucide-react'
+import { toPersianNumbers, formatCompactNumber, formatLocalizedCurrency } from '../utils/numberLocalization'
+import { formatLocalizedDate } from '../utils/dateLocalization'
+import { useLanguage } from '../hooks/useLanguage'
 
 interface DailyRevenueChartProps {
   dailyData: DailyRevenue[]
@@ -26,8 +29,8 @@ const DailyRevenueChart = ({
   monthlyTarget, 
   isLoading 
 }: DailyRevenueChartProps) => {
-  const { t, i18n } = useTranslation()
-  const isRTL = i18n.dir() === 'rtl'
+  const { t } = useTranslation()
+  const { isRTL } = useLanguage()
   
   // Prepare cumulative data
   const chartData = dailyData.map((day, index) => {
@@ -46,7 +49,7 @@ const DailyRevenueChart = ({
     
     return {
       date: day.date,
-      day: dayOfMonth,
+      day: isRTL ? toPersianNumbers(dayOfMonth.toString()) : dayOfMonth,
       revenue: day.revenue,
       cumulativeRevenue,
       previousCumulative: previousDay ? previousCumulative : null,
@@ -56,32 +59,12 @@ const DailyRevenueChart = ({
   })
   
   const formatCurrency = (value: number) => {
-    if (isRTL) {
-      return new Intl.NumberFormat('fa-IR', {
-        notation: 'compact',
-        maximumFractionDigits: 1
-      }).format(value) + ' ریال'
-    }
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'IRR',
-      notation: 'compact',
-      maximumFractionDigits: 1
-    }).format(value)
+    const formatted = formatCompactNumber(value, isRTL ? 'fa' : 'en', 1)
+    return isRTL ? `${formatted} ریال` : formatted
   }
   
   const formatDate = (date: string) => {
-    const d = new Date(date)
-    if (isRTL) {
-      return new Intl.DateTimeFormat('fa-IR', {
-        month: 'short',
-        day: 'numeric'
-      }).format(d)
-    }
-    return new Intl.DateTimeFormat('en-US', {
-      month: 'short',
-      day: 'numeric'
-    }).format(d)
+    return formatLocalizedDate(date, isRTL ? 'fa' : 'en', 'short')
   }
   
   const CustomTooltip = ({ active, payload }: { active?: boolean; payload?: Array<{ payload: { date: string; revenue: number; cumulativeRevenue: number; previousCumulative: number | null; targetLine: number } }> }) => {
@@ -167,6 +150,7 @@ const DailyRevenueChart = ({
               className="dark:stroke-gray-500"
               style={{ fontSize: '12px' }}
               reversed={isRTL}
+              tick={{ textAnchor: isRTL ? 'start' : 'end' }}
             />
             
             <YAxis 

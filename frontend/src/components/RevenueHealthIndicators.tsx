@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Activity, Clock, Percent, DollarSign, TrendingUp, Globe } from 'lucide-react'
 import { HealthIndicators } from '../services/mockRevenueData'
+import { toPersianNumbers } from '../utils/numberLocalization'
+import { useLanguage } from '../hooks/useLanguage'
 
 interface RevenueHealthIndicatorsProps {
   healthIndicators: HealthIndicators
@@ -18,6 +20,7 @@ interface MetricCardProps {
 }
 
 const MetricCard = ({ title, value, subtitle, icon: Icon, color, trend, status }: MetricCardProps) => {
+  const { isRTL } = useLanguage()
   const statusColors = {
     good: 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800',
     warning: 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800',
@@ -46,7 +49,7 @@ const MetricCard = ({ title, value, subtitle, icon: Icon, color, trend, status }
               trend > 0 ? 'text-green-600 dark:text-green-400' : trend < 0 ? 'text-red-600 dark:text-red-400' : 'text-gray-500 dark:text-gray-400'
             }`}>
               <TrendingUp size={14} className={trend < 0 ? 'rotate-180' : ''} />
-              <span>{Math.abs(trend)}%</span>
+              <span>{isRTL ? `٪${toPersianNumbers(Math.abs(trend).toString())}` : `${Math.abs(trend)}%`}</span>
             </div>
           )}
         </div>
@@ -59,23 +62,18 @@ const MetricCard = ({ title, value, subtitle, icon: Icon, color, trend, status }
 }
 
 const RevenueHealthIndicators = ({ healthIndicators, isLoading }: RevenueHealthIndicatorsProps) => {
-  const { t, i18n } = useTranslation()
-  const isRTL = i18n.dir() === 'rtl'
+  const { t } = useTranslation()
+  const { isRTL } = useLanguage()
 
   const formatPercentage = (value: number) => {
-    return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {
-      style: 'percent',
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1
-    }).format(value / 100)
+    const formatted = value.toFixed(1)
+    return isRTL ? `٪${toPersianNumbers(formatted)}` : `${formatted}%`
   }
 
   const formatDays = (value: number) => {
-    const formatted = new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1
-    }).format(value)
-    return `${formatted} ${t('revenue.health.days')}`
+    const formatted = value.toFixed(1)
+    const localizedNumber = isRTL ? toPersianNumbers(formatted) : formatted
+    return `${localizedNumber} ${t('revenue.health.days')}`
   }
 
   const getEfficiencyStatus = (value: number) => {
