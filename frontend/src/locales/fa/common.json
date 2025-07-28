@@ -478,6 +478,21 @@
       "suspended": "معلق",
       "atRisk": "در معرض خطر",
       "churned": "ترک کرده"
+    },
+    "flow": {
+      "newSignups": "ثبت‌نام جدید",
+      "trial": "آزمایشی",
+      "active": "فعال",
+      "upgraded": "ارتقاء یافته",
+      "downgraded": "تنزل یافته",
+      "suspended": "معلق",
+      "churned": "ترک کرده",
+      "atRisk": "در معرض خطر",
+      "reactivated": "فعال‌سازی مجدد",
+      "totalFlows": "کل جریان‌ها",
+      "netGrowth": "رشد خالص",
+      "conversionRate": "نرخ تبدیل",
+      "churnRate": "نرخ ترک"
     }
   },
   "customer": {

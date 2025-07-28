@@ -476,6 +476,21 @@
         "trial": "Trial",
         "suspended": "Suspended",
         "cancelled": "Cancelled"
+      },
+      "flow": {
+        "newSignups": "New Signups",
+        "trial": "Trial",
+        "active": "Active",
+        "upgraded": "Upgraded",
+        "downgraded": "Downgraded",
+        "suspended": "Suspended",
+        "churned": "Churned",
+        "atRisk": "At Risk",
+        "reactivated": "Reactivated",
+        "totalFlows": "Total Flows",
+        "netGrowth": "Net Growth",
+        "conversionRate": "Conversion Rate",
+        "churnRate": "Churn Rate"
       }
     },
     "errors": {

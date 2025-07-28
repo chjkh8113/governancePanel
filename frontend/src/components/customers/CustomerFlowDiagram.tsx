@@ -47,6 +47,21 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
   const getFlowsByTarget = (target: string) => 
     data.flows.filter(flow => flow.target === target);
 
+  const getNodeLabel = (node: string) => {
+    const labels: Record<string, string> = {
+      'New Signups': t('common.customers.flow.newSignups'),
+      'Trial': t('common.customers.flow.trial'),
+      'Active': t('common.customers.flow.active'),
+      'Upgraded': t('common.customers.flow.upgraded'),
+      'Downgraded': t('common.customers.flow.downgraded'),
+      'Suspended': t('common.customers.flow.suspended'),
+      'Churned': t('common.customers.flow.churned'),
+      'At Risk': t('common.customers.flow.atRisk'),
+      'Reactivated': t('common.customers.flow.reactivated')
+    };
+    return labels[node] || node;
+  };
+
   const getNodeColor = (node: string) => {
     switch (node) {
       case 'New Signups': return 'bg-blue-100 text-blue-700 border-blue-200';
@@ -92,7 +107,7 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
           <div className={`p-4 rounded-lg border ${getNodeColor('New Signups')}`}>
             <div className="flex items-center gap-2 mb-2">
               {getNodeIcon('New Signups')}
-              <span className="font-medium">New Signups</span>
+              <span className="font-medium">{getNodeLabel('New Signups')}</span>
             </div>
             <div className="text-2xl font-bold">
               {isRTL ? toPersianNumbers((data.summary?.totalNewCustomers || getFlowsBySource('New Signups').reduce((sum, f) => sum + f.value, 0)).toString()) : (data.summary?.totalNewCustomers || getFlowsBySource('New Signups').reduce((sum, f) => sum + f.value, 0))}
@@ -102,7 +117,7 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
           <div className={`p-4 rounded-lg border ${getNodeColor('Trial')}`}>
             <div className="flex items-center gap-2 mb-2">
               {getNodeIcon('Trial')}
-              <span className="font-medium">Trial</span>
+              <span className="font-medium">{getNodeLabel('Trial')}</span>
             </div>
             <div className="text-2xl font-bold">
               {isRTL ? toPersianNumbers(getFlowsByTarget('Trial').reduce((sum, f) => sum + f.value, 0).toString()) : getFlowsByTarget('Trial').reduce((sum, f) => sum + f.value, 0)}
@@ -116,11 +131,11 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
             <div key={index} className="flex items-center justify-between p-3 bg-bg-secondary rounded-lg">
               <div className="flex items-center gap-3">
                 <div className={`px-3 py-1 rounded-full text-sm font-medium ${getNodeColor(flow.source)}`}>
-                  {flow.source}
+                  {getNodeLabel(flow.source)}
                 </div>
                 <ArrowRight className="w-4 h-4 text-text-tertiary" />
                 <div className={`px-3 py-1 rounded-full text-sm font-medium ${getNodeColor(flow.target)}`}>
-                  {flow.target}
+                  {getNodeLabel(flow.target)}
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -140,7 +155,7 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
           <div className={`p-4 rounded-lg border ${getNodeColor('Active')}`}>
             <div className="flex items-center gap-2 mb-2">
               {getNodeIcon('Active')}
-              <span className="font-medium">Active</span>
+              <span className="font-medium">{getNodeLabel('Active')}</span>
             </div>
             <div className="text-lg font-bold">
               {isRTL ? toPersianNumbers((data.summary?.totalConversions || getFlowsByTarget('Active').reduce((sum, f) => sum + f.value, 0)).toString()) : (data.summary?.totalConversions || getFlowsByTarget('Active').reduce((sum, f) => sum + f.value, 0))}
@@ -150,7 +165,7 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
           <div className={`p-4 rounded-lg border ${getNodeColor('Upgraded')}`}>
             <div className="flex items-center gap-2 mb-2">
               {getNodeIcon('Upgraded')}
-              <span className="font-medium">Upgraded</span>
+              <span className="font-medium">{getNodeLabel('Upgraded')}</span>
             </div>
             <div className="text-lg font-bold">
               {isRTL ? toPersianNumbers(getFlowsByTarget('Upgraded').reduce((sum, f) => sum + f.value, 0).toString()) : getFlowsByTarget('Upgraded').reduce((sum, f) => sum + f.value, 0)}
@@ -160,7 +175,7 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
           <div className={`p-4 rounded-lg border ${getNodeColor('Churned')}`}>
             <div className="flex items-center gap-2 mb-2">
               {getNodeIcon('Churned')}
-              <span className="font-medium">Churned</span>
+              <span className="font-medium">{getNodeLabel('Churned')}</span>
             </div>
             <div className="text-lg font-bold">
               {isRTL ? toPersianNumbers((data.summary?.totalChurned || getFlowsByTarget('Churned').reduce((sum, f) => sum + f.value, 0)).toString()) : (data.summary?.totalChurned || getFlowsByTarget('Churned').reduce((sum, f) => sum + f.value, 0))}
@@ -173,23 +188,23 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
       <div className="mt-6 pt-4 border-t border-border-primary">
         <div className="grid grid-cols-4 gap-4 text-center text-sm text-text-secondary">
           <div>
-            <div className="font-medium">Total Flows</div>
+            <div className="font-medium">{t('common.customers.flow.totalFlows')}</div>
             <div>{isRTL ? toPersianNumbers(data.flows.length.toString()) : data.flows.length}</div>
           </div>
           <div>
-            <div className="font-medium">Net Growth</div>
+            <div className="font-medium">{t('common.customers.flow.netGrowth')}</div>
             <div className="font-semibold text-green-600">
               +{isRTL ? toPersianNumbers((data.summary?.netGrowth || 0).toLocaleString('fa-IR')) : (data.summary?.netGrowth || 0).toLocaleString()}
             </div>
           </div>
           <div>
-            <div className="font-medium">Conversion Rate</div>
+            <div className="font-medium">{t('common.customers.flow.conversionRate')}</div>
             <div className="font-semibold text-blue-600">
               {isRTL ? toPersianNumbers(data.summary?.conversionRate?.toFixed(1) || '0.0') : (data.summary?.conversionRate?.toFixed(1) || '0.0')}%
             </div>
           </div>
           <div>
-            <div className="font-medium">Churn Rate</div>
+            <div className="font-medium">{t('common.customers.flow.churnRate')}</div>
             <div className="font-semibold text-red-600">
               {isRTL ? toPersianNumbers(data.summary?.churnRate?.toFixed(1) || '0.0') : (data.summary?.churnRate?.toFixed(1) || '0.0')}%
             </div>
