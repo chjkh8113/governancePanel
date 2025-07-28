@@ -12,7 +12,7 @@ import {
 } from 'recharts'
 import { DailyRevenue } from '../services/mockRevenueData'
 import { Calendar, TrendingUp } from 'lucide-react'
-import { toPersianNumbers, formatCompactNumber, formatLocalizedCurrency } from '../utils/numberLocalization'
+import { toPersianNumbers, formatCompactNumber } from '../utils/numberLocalization'
 import { formatLocalizedDate } from '../utils/dateLocalization'
 import { useLanguage } from '../hooks/useLanguage'
 
@@ -173,8 +173,8 @@ const DailyRevenueChart = ({
                 return (
                   <ReferenceArea
                     key={index}
-                    x1={entry.day - 0.5}
-                    x2={entry.day + 0.5}
+                    x1={Number(entry.day) - 0.5}
+                    x2={Number(entry.day) + 0.5}
                     fill="#f3f4f6"
                     className="dark:fill-gray-800"
                     fillOpacity={0.5}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "firecrawl": {
+      "command": "npx",
+      "args": ["-y", "@mcp-servers/firecrawl"],
+      "env": {
+        "FIRECRAWL_API_KEY": "fc-747acb4b2c784e2eb4a44e25e4a9b121"
+      }
+    }
+  }
+}

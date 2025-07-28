@@ -12,7 +12,7 @@ import {
   Minus
 } from 'lucide-react'
 import { toPersianNumbers } from '../../utils/numberLocalization'
-import LocalizedNumber from '../LocalizedNumber'
+// import LocalizedNumber from '../LocalizedNumber'
 
 interface StatusData {
   count: number

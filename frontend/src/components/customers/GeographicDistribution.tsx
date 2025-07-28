@@ -29,7 +29,7 @@ interface GeographicDistributionProps {
 }
 
 const GeographicDistribution: React.FC<GeographicDistributionProps> = ({ data }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { isRTL } = useLanguage();
 
   // Removed early return for react-hooks/rules-of-hooks compatibility

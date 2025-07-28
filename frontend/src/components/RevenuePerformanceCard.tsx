@@ -1,7 +1,7 @@
 import { TrendingUp, TrendingDown, Target, Calendar, DollarSign } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { RevenueMetrics } from '../services/mockRevenueData'
-import { toPersianNumbers, formatCompactNumber, formatLocalizedCurrency } from '../utils/numberLocalization'
+import { toPersianNumbers, formatLocalizedCurrency } from '../utils/numberLocalization'
 import { useLanguage } from '../hooks/useLanguage'
 
 interface RevenuePerformanceCardProps {

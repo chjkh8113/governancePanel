@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts'
 import { DollarSign, TrendingUp, TrendingDown, Minus } from 'lucide-react'
 import { DailyRevenue } from '../services/mockRevenueData'
-import { toPersianNumbers, formatCompactNumber, formatLocalizedCurrency } from '../utils/numberLocalization'
+import { toPersianNumbers, formatCompactNumber } from '../utils/numberLocalization'
 import { useLanguage } from '../hooks/useLanguage'
 
 interface RevenueBreakdownProps {
