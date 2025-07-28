@@ -59,7 +59,24 @@ import { chromium } from 'playwright';
       console.log(`Found ${currencyElements.length} currency displays with "ریال"`);
     }
     
-    // 4. Cohort Analysis (with dates and currency)
+    // 4. Growth Velocity Meter (with percentages)
+    const growthVelocity = await page.locator('.bg-bg-primary').filter({ hasText: 'سرعت رشد' }).first();
+    if (await growthVelocity.count() > 0) {
+      await growthVelocity.screenshot({
+        path: 'tests/screenshots/customers-growth-velocity.png'
+      });
+      console.log('Growth Velocity Meter screenshot saved');
+      
+      // Check for Persian percentages
+      const growthText = await growthVelocity.textContent();
+      console.log('\nChecking Persian percentages:');
+      if (growthText.includes('۳.۲')) console.log('✓ Found 3.2% as ۳.۲%');
+      if (growthText.includes('۴.۰')) console.log('✓ Found 4.0% as ۴.۰%');
+      if (growthText.includes('۲.۸')) console.log('✓ Found 2.8% as ۲.۸%');
+      if (growthText.includes('۳.۶')) console.log('✓ Found 3.6% as ۳.۶%');
+    }
+    
+    // 5. Cohort Analysis (with dates and currency)
     await page.evaluate(() => window.scrollTo(0, 1000));
     await page.waitForTimeout(500);
     

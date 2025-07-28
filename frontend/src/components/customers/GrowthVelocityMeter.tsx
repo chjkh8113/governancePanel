@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TrendingUp, TrendingDown, Target } from 'lucide-react';
+import { useLanguage } from '../../hooks/useLanguage';
+import { toPersianNumbers } from '../../utils/numberLocalization';
 
 interface GrowthVelocityData {
   current: number;
@@ -40,6 +42,7 @@ interface GrowthVelocityMeterProps {
 
 const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
   const { t, i18n } = useTranslation();
+  const { isRTL } = useLanguage();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const drawGauge = useCallback(() => {
@@ -105,7 +108,7 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
       const angle = Math.PI + (i / 8) * Math.PI;
       const x = centerX + Math.cos(angle) * (radius + 15);
       const y = centerY + Math.sin(angle) * (radius + 15) + 4;
-      ctx.fillText(i.toString(), x, y);
+      ctx.fillText(isRTL ? toPersianNumbers(i.toString()) : i.toString(), x, y);
     }
   }, [data]);
 
@@ -160,7 +163,7 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
           />
           <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-center">
             <div className="text-2xl font-bold text-text-primary">
-              {data.current.toFixed(1)}%
+              {isRTL ? toPersianNumbers(data.current.toFixed(1)) : data.current.toFixed(1)}%
             </div>
             <div className="text-sm text-text-tertiary">
               {t('customer.analytics.current')}
@@ -173,7 +176,7 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
       <div className="grid grid-cols-3 gap-4 mb-6">
         <div className="text-center">
           <div className="text-lg font-semibold text-blue-600">
-            {data.target.toFixed(1)}%
+            {isRTL ? toPersianNumbers(data.target.toFixed(1)) : data.target.toFixed(1)}%
           </div>
           <div className="text-sm text-text-tertiary">
             {t('customer.analytics.target')}
@@ -181,7 +184,7 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
         </div>
         <div className="text-center">
           <div className="text-lg font-semibold text-text-secondary">
-            {data.historical.toFixed(1)}%
+            {isRTL ? toPersianNumbers(data.historical.toFixed(1)) : data.historical.toFixed(1)}%
           </div>
           <div className="text-sm text-text-tertiary">
             {t('customer.analytics.historical')}
@@ -189,7 +192,7 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
         </div>
         <div className="text-center">
           <div className="text-lg font-semibold text-purple-600">
-            {data.projectedNextMonth.value.toFixed(1)}%
+            {isRTL ? toPersianNumbers(data.projectedNextMonth.value.toFixed(1)) : data.projectedNextMonth.value.toFixed(1)}%
           </div>
           <div className="text-sm text-text-tertiary">
             {t('customer.analytics.projected')}
@@ -212,7 +215,7 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
                 <span className={`text-sm font-medium ${
                   factor.impact > 0 ? 'text-green-600' : 'text-red-600'
                 }`}>
-                  {factor.impact > 0 ? '+' : ''}{factor.impact.toFixed(1)}%
+                  {factor.impact > 0 ? '+' : ''}{isRTL ? toPersianNumbers(factor.impact.toFixed(1)) : factor.impact.toFixed(1)}%
                 </span>
                 {factor.trend === 'positive' ? (
                   <TrendingUp className="w-4 h-4 text-green-600" />
@@ -229,15 +232,15 @@ const GrowthVelocityMeter: React.FC<GrowthVelocityMeterProps> = ({ data }) => {
       <div className="grid grid-cols-3 gap-3 text-xs text-text-tertiary">
         <div className="text-center">
           <div className="font-medium">{t('customer.analytics.industry')}</div>
-          <div>{data.benchmarks.industry}%</div>
+          <div>{isRTL ? toPersianNumbers(data.benchmarks.industry.toString()) : data.benchmarks.industry}%</div>
         </div>
         <div className="text-center">
           <div className="font-medium">{t('customer.analytics.competitors')}</div>
-          <div>{data.benchmarks.competitors}%</div>
+          <div>{isRTL ? toPersianNumbers(data.benchmarks.competitors.toString()) : data.benchmarks.competitors}%</div>
         </div>
         <div className="text-center">
           <div className="font-medium">{t('customer.analytics.bestInClass')}</div>
-          <div>{data.benchmarks.bestInClass}%</div>
+          <div>{isRTL ? toPersianNumbers(data.benchmarks.bestInClass.toString()) : data.benchmarks.bestInClass}%</div>
         </div>
       </div>
     </div>
