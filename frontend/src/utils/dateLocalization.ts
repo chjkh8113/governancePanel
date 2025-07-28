@@ -36,15 +36,20 @@ export const formatLocalizedDate = (
   
   if (locale === 'fa' || locale === 'fa-IR') {
     // Convert to Jalali
+    let formatted: string
     switch (format) {
       case 'numeric':
-        return momentDate.format('jYYYY/jMM/jDD')
+        formatted = momentDate.format('jYYYY/jMM/jDD')
+        break
       case 'long':
-        return momentDate.format('jDD jMMMM jYYYY')
+        formatted = momentDate.format('jDD jMMMM jYYYY')
+        break
       case 'short':
       default:
-        return momentDate.format('jYYYY/jM/jD')
+        formatted = momentDate.format('jYYYY/jM/jD')
     }
+    // Convert to Persian numerals
+    return toPersianNumbers(formatted)
   } else {
     // Use Gregorian calendar for English
     switch (format) {
