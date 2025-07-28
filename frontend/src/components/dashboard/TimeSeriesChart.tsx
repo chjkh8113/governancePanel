@@ -79,7 +79,12 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
 
       <div className="h-80">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+          <LineChart data={chartData} margin={{ 
+            top: 5, 
+            right: isRTL ? 80 : 30, 
+            left: isRTL ? 30 : 80, 
+            bottom: 5 
+          }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
             <XAxis 
               dataKey="date" 
@@ -89,6 +94,7 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
             <YAxis 
               tick={{ fontSize: 12 }}
               stroke="#9ca3af"
+              width={60}
               tickFormatter={(value) => {
                 return formatCompactNumber(value, i18n.language, 1)
               }}
