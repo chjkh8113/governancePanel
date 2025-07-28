@@ -1,6 +1,8 @@
-
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Users, UserPlus, UserMinus, TrendingUp } from 'lucide-react';
+import { useLanguage } from '../../hooks/useLanguage';
+import { toPersianNumbers } from '../../utils/numberLocalization';
 
 interface FlowData {
   source: string;
@@ -32,6 +34,7 @@ interface CustomerFlowDiagramProps {
 
 const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selectedPeriod: _selectedPeriod }) => {
   const { t } = useTranslation();
+  const { isRTL } = useLanguage();
 
   if (!data) return null;
 
@@ -92,7 +95,7 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
               <span className="font-medium">New Signups</span>
             </div>
             <div className="text-2xl font-bold">
-              {data.summary?.totalNewCustomers || getFlowsBySource('New Signups').reduce((sum, f) => sum + f.value, 0)}
+              {isRTL ? toPersianNumbers((data.summary?.totalNewCustomers || getFlowsBySource('New Signups').reduce((sum, f) => sum + f.value, 0)).toString()) : (data.summary?.totalNewCustomers || getFlowsBySource('New Signups').reduce((sum, f) => sum + f.value, 0))}
             </div>
           </div>
           
@@ -102,7 +105,7 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
               <span className="font-medium">Trial</span>
             </div>
             <div className="text-2xl font-bold">
-              {getFlowsByTarget('Trial').reduce((sum, f) => sum + f.value, 0)}
+              {isRTL ? toPersianNumbers(getFlowsByTarget('Trial').reduce((sum, f) => sum + f.value, 0).toString()) : getFlowsByTarget('Trial').reduce((sum, f) => sum + f.value, 0)}
             </div>
           </div>
         </div>
@@ -122,10 +125,10 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
               </div>
               <div className="flex items-center gap-2">
                 <span className="font-semibold text-text-primary">
-                  {flow.value.toLocaleString()}
+                  {isRTL ? toPersianNumbers(flow.value.toLocaleString('fa-IR')) : flow.value.toLocaleString()}
                 </span>
                 <span className="text-sm text-text-tertiary">
-                  ({flow.percentage.toFixed(1)}%)
+                  ({isRTL ? toPersianNumbers(flow.percentage.toFixed(1)) : flow.percentage.toFixed(1)}%)
                 </span>
               </div>
             </div>
@@ -140,7 +143,7 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
               <span className="font-medium">Active</span>
             </div>
             <div className="text-lg font-bold">
-              {data.summary?.totalConversions || getFlowsByTarget('Active').reduce((sum, f) => sum + f.value, 0)}
+              {isRTL ? toPersianNumbers((data.summary?.totalConversions || getFlowsByTarget('Active').reduce((sum, f) => sum + f.value, 0)).toString()) : (data.summary?.totalConversions || getFlowsByTarget('Active').reduce((sum, f) => sum + f.value, 0))}
             </div>
           </div>
           
@@ -150,7 +153,7 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
               <span className="font-medium">Upgraded</span>
             </div>
             <div className="text-lg font-bold">
-              {getFlowsByTarget('Upgraded').reduce((sum, f) => sum + f.value, 0)}
+              {isRTL ? toPersianNumbers(getFlowsByTarget('Upgraded').reduce((sum, f) => sum + f.value, 0).toString()) : getFlowsByTarget('Upgraded').reduce((sum, f) => sum + f.value, 0)}
             </div>
           </div>
           
@@ -160,7 +163,7 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
               <span className="font-medium">Churned</span>
             </div>
             <div className="text-lg font-bold">
-              {data.summary?.totalChurned || getFlowsByTarget('Churned').reduce((sum, f) => sum + f.value, 0)}
+              {isRTL ? toPersianNumbers((data.summary?.totalChurned || getFlowsByTarget('Churned').reduce((sum, f) => sum + f.value, 0)).toString()) : (data.summary?.totalChurned || getFlowsByTarget('Churned').reduce((sum, f) => sum + f.value, 0))}
             </div>
           </div>
         </div>
@@ -171,24 +174,24 @@ const CustomerFlowDiagram: React.FC<CustomerFlowDiagramProps> = ({ data, selecte
         <div className="grid grid-cols-4 gap-4 text-center text-sm text-text-secondary">
           <div>
             <div className="font-medium">Total Flows</div>
-            <div>{data.flows.length}</div>
+            <div>{isRTL ? toPersianNumbers(data.flows.length.toString()) : data.flows.length}</div>
           </div>
           <div>
             <div className="font-medium">Net Growth</div>
             <div className="font-semibold text-green-600">
-              +{(data.summary?.netGrowth || 0).toLocaleString()}
+              +{isRTL ? toPersianNumbers((data.summary?.netGrowth || 0).toLocaleString('fa-IR')) : (data.summary?.netGrowth || 0).toLocaleString()}
             </div>
           </div>
           <div>
             <div className="font-medium">Conversion Rate</div>
             <div className="font-semibold text-blue-600">
-              {data.summary?.conversionRate?.toFixed(1) || '0.0'}%
+              {isRTL ? toPersianNumbers(data.summary?.conversionRate?.toFixed(1) || '0.0') : (data.summary?.conversionRate?.toFixed(1) || '0.0')}%
             </div>
           </div>
           <div>
             <div className="font-medium">Churn Rate</div>
             <div className="font-semibold text-red-600">
-              {data.summary?.churnRate?.toFixed(1) || '0.0'}%
+              {isRTL ? toPersianNumbers(data.summary?.churnRate?.toFixed(1) || '0.0') : (data.summary?.churnRate?.toFixed(1) || '0.0')}%
             </div>
           </div>
         </div>

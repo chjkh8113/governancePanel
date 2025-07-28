@@ -76,7 +76,24 @@ import { chromium } from 'playwright';
       if (growthText.includes('۳.۶')) console.log('✓ Found 3.6% as ۳.۶%');
     }
     
-    // 5. Cohort Analysis (with dates and currency)
+    // 5. Customer Flow Diagram
+    const customerFlow = await page.locator('.bg-bg-primary').filter({ hasText: 'جریان مشتری' }).first();
+    if (await customerFlow.count() > 0) {
+      await customerFlow.screenshot({
+        path: 'tests/screenshots/customers-flow-diagram.png'
+      });
+      console.log('Customer Flow Diagram screenshot saved');
+      
+      // Check for Persian numbers in flow diagram
+      const flowText = await customerFlow.textContent();
+      console.log('\nChecking Customer Flow Persian numbers:');
+      if (flowText.includes('۴۸۷')) console.log('✓ Found 487 as ۴۸۷');
+      if (flowText.includes('۳۱۲')) console.log('✓ Found 312 as ۳۱۲');
+      if (flowText.includes('۷۸.۲')) console.log('✓ Found 78.2% as ۷۸.۲%');
+      if (flowText.includes('۲.۹')) console.log('✓ Found 2.9% as ۲.۹%');
+    }
+    
+    // 6. Cohort Analysis (with dates and currency)
     await page.evaluate(() => window.scrollTo(0, 1000));
     await page.waitForTimeout(500);
     
