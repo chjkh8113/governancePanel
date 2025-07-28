@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test } from '@playwright/test'
 
 test.describe('Map Evaluation', () => {
   test('Capture current map state for evaluation', async ({ page }) => {

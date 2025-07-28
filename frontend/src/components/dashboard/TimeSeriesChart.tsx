@@ -40,9 +40,10 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
     switch (unit) {
       case 'currency':
         return formatLocalizedNumber(value, i18n.language, { style: 'currency', currency: 'IRR' })
-      case 'percentage':
+      case 'percentage': {
         const percentValue = value.toFixed(1)
         return i18n.language === 'fa' ? `٪${toPersianNumbers(percentValue)}` : `${percentValue}%`
+      }
       default:
         return formatLocalizedNumber(value, i18n.language)
     }
