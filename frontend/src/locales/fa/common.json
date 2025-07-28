@@ -851,6 +851,10 @@
     },
     "comparative": {
       "title": "تحلیل عملکرد مقایسه‌ای",
+      "weekOverWeek": "هفته به هفته",
+      "monthToDate": "از ابتدای ماه",
+      "quarterProgress": "پیشرفت فصلی",
+      "yearOverYear": "سال به سال",
       "yoy": "سال به سال",
       "qoq": "فصل به فصل",
       "mom": "ماه به ماه",
