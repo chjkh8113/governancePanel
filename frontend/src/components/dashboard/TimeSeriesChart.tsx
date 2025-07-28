@@ -1,7 +1,7 @@
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
-import { toPersianNumbers, formatLocalizedNumber } from '../../utils/numberLocalization'
+import { toPersianNumbers, formatLocalizedNumber, formatCompactNumber } from '../../utils/numberLocalization'
 import { formatLocalizedDate } from '../../utils/dateLocalization'
 
 interface Metric {
@@ -90,15 +90,7 @@ const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({ data, metrics, select
               tick={{ fontSize: 12 }}
               stroke="#9ca3af"
               tickFormatter={(value) => {
-                let formatted: string
-                if (value >= 1000000) {
-                  formatted = `${(value / 1000000).toFixed(1)}M`
-                } else if (value >= 1000) {
-                  formatted = `${(value / 1000).toFixed(1)}K`
-                } else {
-                  formatted = value.toString()
-                }
-                return i18n.language === 'fa' ? toPersianNumbers(formatted) : formatted
+                return formatCompactNumber(value, i18n.language, 1)
               }}
             />
             <Tooltip 
