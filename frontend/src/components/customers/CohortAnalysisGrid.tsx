@@ -1,6 +1,9 @@
-
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Calendar, Users, TrendingDown } from 'lucide-react';
+import { useLanguage } from '../../hooks/useLanguage';
+import { toPersianNumbers } from '../../utils/numberLocalization';
+import LocalizedNumber from '../LocalizedNumber';
 
 interface CohortData {
   cohortMonth: string;
@@ -38,6 +41,7 @@ interface CohortAnalysisGridProps {
 
 const CohortAnalysisGrid: React.FC<CohortAnalysisGridProps> = ({ data }) => {
   const { t } = useTranslation();
+  const { isRTL } = useLanguage();
 
   if (!data) return null;
 
@@ -113,7 +117,7 @@ const CohortAnalysisGrid: React.FC<CohortAnalysisGridProps> = ({ data }) => {
                     </div>
                   </td>
                   <td className="py-3 px-2 font-medium">
-                    {cohort.initialSize.toLocaleString()}
+                    {isRTL ? toPersianNumbers(cohort.initialSize.toLocaleString('fa-IR')) : cohort.initialSize.toLocaleString()}
                   </td>
                   {monthHeaders.map((monthIndex) => {
                     const retention = cohort.retentionByMonth[monthIndex];
@@ -129,17 +133,25 @@ const CohortAnalysisGrid: React.FC<CohortAnalysisGridProps> = ({ data }) => {
                     return (
                       <td key={monthIndex} className="py-3 px-2 text-center">
                         <div className={`w-10 h-8 rounded border text-xs font-medium flex items-center justify-center ${getRetentionColor(retention)}`}>
-                          {retention}%
+                          {isRTL ? toPersianNumbers(retention.toString()) : retention}%
                         </div>
                       </td>
                     );
                   })}
                   <td className="py-3 px-2">
                     <div className="font-medium text-text-primary">
-                      ${cohort.lifetimeValue.toLocaleString()}
+                      <LocalizedNumber 
+                        value={cohort.lifetimeValue} 
+                        format="currency" 
+                        currency="IRR" 
+                      />
                     </div>
                     <div className="text-xs text-text-tertiary">
-                      Avg: ${cohort.averageRevenue}
+                      {t('common.average')}: <LocalizedNumber 
+                        value={cohort.averageRevenue} 
+                        format="currency" 
+                        currency="IRR" 
+                      />
                     </div>
                   </td>
                   <td className="py-3 px-2">
@@ -162,25 +174,33 @@ const CohortAnalysisGrid: React.FC<CohortAnalysisGridProps> = ({ data }) => {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
           <div className="text-center">
             <div className="font-semibold text-blue-600 text-lg">
-              {data.summary?.averageRetention?.month12?.toFixed(1) || '0.0'}%
+              {isRTL ? toPersianNumbers((data.summary?.averageRetention?.month12?.toFixed(1) || '0.0')) : (data.summary?.averageRetention?.month12?.toFixed(1) || '0.0')}%
             </div>
             <div className="text-text-secondary">Average 12M Retention</div>
           </div>
           <div className="text-center">
             <div className="font-semibold text-green-600 text-lg">
-              {data.cohorts.length > 0 ? `$${Math.round(data.cohorts.reduce((sum, c) => sum + c.lifetimeValue, 0) / data.cohorts.length).toLocaleString()}` : '$0'}
+              <LocalizedNumber 
+                value={data.cohorts.length > 0 ? Math.round(data.cohorts.reduce((sum, c) => sum + c.lifetimeValue, 0) / data.cohorts.length) : 0} 
+                format="currency" 
+                currency="IRR" 
+              />
             </div>
             <div className="text-text-secondary">Average LTV</div>
           </div>
           <div className="text-center">
             <div className="font-semibold text-purple-600 text-lg">
-              ${(data.summary?.bestCohort?.lifetimeValue || Math.max(...data.cohorts.map(c => c.lifetimeValue))).toLocaleString()}
+              <LocalizedNumber 
+                value={data.summary?.bestCohort?.lifetimeValue || Math.max(...data.cohorts.map(c => c.lifetimeValue))} 
+                format="currency" 
+                currency="IRR" 
+              />
             </div>
             <div className="text-text-secondary">Highest LTV</div>
           </div>
           <div className="text-center">
             <div className="font-semibold text-orange-600 text-lg">
-              {data.summary?.bestCohort?.month || 'N/A'}
+              {data.summary?.bestCohort?.jalaliMonth || data.summary?.bestCohort?.month || 'N/A'}
             </div>
             <div className="text-text-secondary">Best Cohort</div>
           </div>
@@ -191,19 +211,19 @@ const CohortAnalysisGrid: React.FC<CohortAnalysisGridProps> = ({ data }) => {
       <div className="mt-4 flex flex-wrap gap-4 text-xs">
         <div className="flex items-center gap-2">
           <div className="w-4 h-3 bg-green-100 border border-green-200 rounded"></div>
-          <span className="text-text-secondary">80%+ retention</span>
+          <span className="text-text-secondary">{isRTL ? '۸۰٪+' : '80%+'} {t('common.retention')}</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-3 bg-yellow-100 border border-yellow-200 rounded"></div>
-          <span className="text-text-secondary">60-79% retention</span>
+          <span className="text-text-secondary">{isRTL ? '۶۰-۷۹٪' : '60-79%'} {t('common.retention')}</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-3 bg-orange-100 border border-orange-200 rounded"></div>
-          <span className="text-text-secondary">40-59% retention</span>
+          <span className="text-text-secondary">{isRTL ? '۴۰-۵۹٪' : '40-59%'} {t('common.retention')}</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-3 bg-red-100 border border-red-200 rounded"></div>
-          <span className="text-text-secondary">&lt;40% retention</span>
+          <span className="text-text-secondary">{isRTL ? '<۴۰٪' : '<40%'} {t('common.retention')}</span>
         </div>
       </div>
     </div>

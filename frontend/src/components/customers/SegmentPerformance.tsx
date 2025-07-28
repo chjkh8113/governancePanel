@@ -5,6 +5,9 @@ import {
   ShieldAlert,
   UserPlus
 } from 'lucide-react';
+import { useLanguage } from '../../hooks/useLanguage';
+import { toPersianNumbers, formatCompactNumber } from '../../utils/numberLocalization';
+import LocalizedNumber from '../LocalizedNumber';
 
 interface SegmentData {
   customers: number;
@@ -41,7 +44,8 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
   data, 
   selectedSegment 
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { isRTL } = useLanguage();
   
   // Calculate total metrics
   const totalCustomers = data ? Object.values(data.segments).reduce((sum, segment) => sum + segment.customers, 0) : 0;
@@ -85,16 +89,19 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
         <div className="flex items-center gap-3">
           <div className="text-sm">
             <span className="font-medium text-text-secondary">
-              {totalCustomers.toLocaleString()}
+              {isRTL ? toPersianNumbers(totalCustomers.toLocaleString('fa-IR')) : totalCustomers.toLocaleString()}
             </span>
             <span className="text-text-tertiary ml-1">
               {t('customer.analytics.totalCustomers')}
             </span>
           </div>
           <div className="text-sm">
-            <span className="font-medium text-green-700">
-              ${totalRevenue.toLocaleString()}
-            </span>
+            <LocalizedNumber 
+              value={totalRevenue} 
+              format="currency" 
+              currency="IRR" 
+              className="font-medium text-green-700" 
+            />
             <span className="text-text-tertiary ml-1">
               {t('customer.analytics.totalRevenue')}
             </span>
@@ -132,14 +139,14 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
                       {segment.name}
                     </div>
                     <div className="text-sm text-text-tertiary">
-                      {segment.customers.toLocaleString()} {t('customer.analytics.customers')}
+                      {isRTL ? toPersianNumbers(segment.customers.toLocaleString('fa-IR')) : segment.customers.toLocaleString()} {t('customer.analytics.customers')}
                     </div>
                   </div>
                 </div>
                 <div className="flex items-center gap-6">
                   <div className="text-center">
                     <div className="text-sm text-text-secondary font-medium">
-                      {segment.customerPercentage.toFixed(1)}%
+                      {isRTL ? toPersianNumbers(segment.customerPercentage.toFixed(1)) : segment.customerPercentage.toFixed(1)}%
                     </div>
                     <div className="text-xs text-text-tertiary">
                       {t('customer.analytics.customerShare')}
@@ -147,10 +154,14 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
                   </div>
                   <div className="text-center">
                     <div className="text-sm text-green-700 font-medium">
-                      ${segment.revenue.toLocaleString()}
+                      <LocalizedNumber 
+                        value={segment.revenue} 
+                        format="currency" 
+                        currency="IRR" 
+                      />
                     </div>
                     <div className="text-xs text-text-tertiary">
-                      {segment.revenuePercentage.toFixed(1)}%
+                      {isRTL ? toPersianNumbers(segment.revenuePercentage.toFixed(1)) : segment.revenuePercentage.toFixed(1)}%
                     </div>
                   </div>
                   <div className="text-center">
@@ -158,7 +169,7 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
                       text-sm font-medium 
                       ${getChurnRiskColor(segment.churnRisk)}
                     `}>
-                      {segment.churnRisk}%
+                      {isRTL ? toPersianNumbers(segment.churnRisk.toString()) : segment.churnRisk}%
                     </div>
                     <div className="text-xs text-text-tertiary">
                       {t('customer.analytics.churnRisk')}
@@ -191,7 +202,11 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
         </div>
         <div className="text-center">
           <div className="text-lg font-semibold text-green-600">
-            ${segmentPerformance.length > 0 ? Math.max(...segmentPerformance.map(s => s.revenue)).toLocaleString() : '0'}
+            <LocalizedNumber 
+              value={segmentPerformance.length > 0 ? Math.max(...segmentPerformance.map(s => s.revenue)) : 0} 
+              format="currency" 
+              currency="IRR" 
+            />
           </div>
           <div className="text-text-secondary">
             {t('customer.analytics.highestRevenue')}

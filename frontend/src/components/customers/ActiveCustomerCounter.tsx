@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../hooks/useLanguage'
 import { TrendingUp, TrendingDown, Users, Activity } from 'lucide-react'
 import { LineChart, Line, ResponsiveContainer, Tooltip } from 'recharts'
+import { formatCompactNumber, toPersianNumbers } from '../../utils/numberLocalization'
+import { formatLocalizedDate } from '../../utils/dateLocalization'
+import LocalizedNumber from '../LocalizedNumber'
 
 interface CustomerMetrics {
   total: number
@@ -81,22 +84,12 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
 
   const formatNumber = (num: number): string => {
     return isRTL 
-      ? num.toLocaleString('fa-IR')
+      ? toPersianNumbers(num.toLocaleString('fa-IR'))
       : num.toLocaleString('en-US')
   }
 
-  const formatCompactNumber = (num: number): string => {
-    if (Math.abs(num) >= 1000000) {
-      return isRTL 
-        ? `${(num / 1000000).toFixed(1)}م`
-        : `${(num / 1000000).toFixed(1)}M`
-    }
-    if (Math.abs(num) >= 1000) {
-      return isRTL
-        ? `${(num / 1000).toFixed(1)}ه`
-        : `${(num / 1000).toFixed(1)}K`
-    }
-    return formatNumber(num)
+  const formatCompactNum = (num: number): string => {
+    return formatCompactNumber(num, isRTL ? 'fa' : 'en', 1)
   }
 
   const isPositiveChange = safeData.percentChange > 0
@@ -104,35 +97,10 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
   const trendColor = isPositiveChange ? 'text-green-600' : 'text-red-600'
   const trendBgColor = isPositiveChange ? 'bg-green-50' : 'bg-red-50'
 
-  // Format Jalali date for display
-  const formatJalaliDate = (jalaliDateStr: string | number | undefined): string => {
-    if (!jalaliDateStr) return ''
-    
-    // Convert to string if it's not already
-    const dateString = String(jalaliDateStr)
-    
-    // Handle different date formats
-    if (!dateString.includes('/')) {
-      // If it's a timestamp or different format, return as is
-      return dateString
-    }
-    
-    // Convert "1403/05/06 14:30:00" to readable format
-    const [datePart] = dateString.split(' ')
-    const [year, month, day] = datePart.split('/')
-    
-    const monthNames = isRTL ? [
-      'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
-      'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
-    ] : [
-      'Farvardin', 'Ordibehesht', 'Khordad', 'Tir', 'Mordad', 'Shahrivar',
-      'Mehr', 'Aban', 'Azar', 'Dey', 'Bahman', 'Esfand'
-    ]
-    
-    const monthName = monthNames[parseInt(month) - 1]
-    return isRTL 
-      ? `${day} ${monthName} ${year}`
-      : `${monthName} ${day}, ${year}`
+  // Format date for display
+  const formatDate = (dateStr: string | number | undefined): string => {
+    if (!dateStr) return ''
+    return formatLocalizedDate(String(dateStr), isRTL ? 'fa' : 'en', 'full')
   }
 
   return (
@@ -168,7 +136,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
       {/* Main Counter */}
       <div className="mb-6">
         <div className={`text-5xl font-bold text-text-primary mb-2 ${isAnimating ? 'text-blue-600' : ''} transition-colors duration-300`}>
-          {formatCompactNumber(displayCount)}
+          {formatCompactNum(displayCount)}
         </div>
         
         {/* Change indicator */}
@@ -179,7 +147,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
               {isPositiveChange ? '+' : ''}{formatNumber(safeData.netChange)}
             </span>
             <span className={`text-sm font-medium ${trendColor}`}>
-              ({isPositiveChange ? '+' : ''}{safeData.percentChange.toFixed(1)}%)
+              ({isPositiveChange ? '+' : ''}{isRTL ? toPersianNumbers(safeData.percentChange.toFixed(1)) : safeData.percentChange.toFixed(1)}%)
             </span>
           </div>
           
@@ -217,10 +185,10 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
                     return (
                       <div className="bg-bg-primary p-2 border border-border-primary rounded-lg shadow-sm">
                         <p className="text-sm font-medium">
-                          {formatCompactNumber(payload[0].value as number)}
+                          {formatCompactNum(payload[0].value as number)}
                         </p>
                         <p className="text-xs text-text-tertiary">
-                          {formatJalaliDate(label)}
+                          {formatDate(label)}
                         </p>
                       </div>
                     )
@@ -238,7 +206,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
         <div className="grid grid-cols-3 gap-4 text-center">
           <div>
             <div className="text-lg font-semibold text-text-primary">
-              {formatCompactNumber(safeData.previousPeriodTotal)}
+              {formatCompactNum(safeData.previousPeriodTotal)}
             </div>
             <div className="text-xs text-text-tertiary">
               {t('common.customers.last-month')}
@@ -247,7 +215,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
           
           <div>
             <div className="text-lg font-semibold text-blue-600">
-              {safeData.growthRate.toFixed(1)}%
+              {isRTL ? toPersianNumbers(safeData.growthRate.toFixed(1)) : safeData.growthRate.toFixed(1)}%
             </div>
             <div className="text-xs text-text-tertiary">
               {t('common.customers.growth-rate')}
@@ -256,7 +224,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
           
           <div>
             <div className="text-lg font-semibold text-text-primary">
-              {Math.round(safeData.confidenceLevel * 100)}%
+              {isRTL ? toPersianNumbers(Math.round(safeData.confidenceLevel * 100).toString()) : Math.round(safeData.confidenceLevel * 100)}%
             </div>
             <div className="text-xs text-text-tertiary">
               {t('common.customers.confidence')}
@@ -266,7 +234,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
         
         <div className="mt-3 text-center">
           <p className="text-xs text-text-tertiary">
-            {t('common.customers.last-updated')}: {formatJalaliDate(safeData.lastUpdated)}
+            {t('common.customers.last-updated')}: {formatDate(safeData.lastUpdated)}
           </p>
         </div>
       </div>
