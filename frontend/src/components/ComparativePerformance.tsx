@@ -22,6 +22,10 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
 
   const formatCurrency = (value: number) => {
     const formatted = formatCompactNumber(value, isRTL ? 'fa' : 'en', 1)
+    // Add space after number for better readability
+    if (isRTL && (formatted.includes('میلیون') || formatted.includes('میلیارد') || formatted.includes('هزار'))) {
+      return `${formatted} ریال`
+    }
     return isRTL ? `${formatted} ریال` : formatted
   }
 

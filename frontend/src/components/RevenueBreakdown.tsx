@@ -72,7 +72,8 @@ const RevenueBreakdown = ({ dailyData, isLoading }: RevenueBreakdownProps) => {
 
   const formatCurrency = (value: number) => {
     const formatted = formatCompactNumber(value, isRTL ? 'fa' : 'en', 1)
-    return isRTL ? `${formatted} ریال` : formatted
+    // formatCompactNumber already includes space for Persian suffixes
+    return isRTL && !formatted.includes('ریال') ? `${formatted} ریال` : formatted
   }
 
   const formatPercentage = (value: number) => {

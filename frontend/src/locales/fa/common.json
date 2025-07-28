@@ -706,7 +706,15 @@
       "outOf": "از",
       "periodsPositive": "دوره رشد مثبت",
       "weekOverWeek": "هفته به هفته",
-      "yearOverYear": "سال به سال"
+      "monthToDate": "از ابتدای ماه",
+      "quarterProgress": "پیشرفت فصلی",
+      "yearOverYear": "سال به سال",
+      "vs": "در مقابل",
+      "change": "تغییر",
+      "insights": "بینش‌های سریع",
+      "bestPerforming": "بهترین عملکرد: {{period}}",
+      "strongYearGrowth": "رشد قوی سال به سال",
+      "weeklyDecline": "کاهش درآمد هفتگی"
     },
     "periods": {
       "today": "امروز",
