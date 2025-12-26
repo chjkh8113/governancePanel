@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useTheme } from '../../hooks/useTheme'
 import { useLanguage } from '../../hooks/useLanguage'
+import type { ThemeMode } from '../../contexts/ThemeContext'
 import { getTrafficData, TrafficFilters } from '../../services/trafficService'
 
 import ExecutiveTrafficOverview from '../../components/infrastructure/traffic/ExecutiveTrafficOverview'
@@ -11,6 +12,30 @@ import QoSExecutiveMetrics from '../../components/infrastructure/traffic/QoSExec
 import DDoSSecurityAnalytics from '../../components/infrastructure/traffic/DDoSSecurityAnalytics'
 
 type TimeRange = '1h' | '24h' | '7d' | '30d'
+
+const KpiCard = ({
+  label,
+  value,
+  unit,
+  theme,
+  testId
+}: {
+  label: string
+  value: string | number
+  unit?: string
+  theme: ThemeMode
+  testId?: string
+}) => (
+  <div
+    className={`rounded-lg p-4 shadow-sm ${theme === 'dark' ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'}`}
+    data-testid={testId}
+  >
+    <p className="text-sm text-gray-500 dark:text-gray-400">{label}</p>
+    <p className="text-2xl font-semibold">
+      {value} {unit}
+    </p>
+  </div>
+)
 
 const formatDate = (date: Date) => date.toISOString().split('T')[0]
 
@@ -50,6 +75,7 @@ const TrafficDashboard = () => {
   // State for filters
   const [selectedDatacenter, setSelectedDatacenter] = useState('all')
   const [selectedTimeRange, setSelectedTimeRange] = useState<TimeRange>('24h')
+  // Filters feed mock data now; keep them to wire API-backed filtering later.
   const [selectedTrafficType, setSelectedTrafficType] = useState('all')
   const [selectedCustomerSegment, setSelectedCustomerSegment] = useState('all')
   const [selectedRegion, setSelectedRegion] = useState('all')
@@ -208,54 +234,48 @@ const TrafficDashboard = () => {
 
       {/* KPI Summary */}
       <section className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-6">
-        <div className={`rounded-lg p-4 shadow-sm ${
-          theme === 'dark' ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'
-        }`}>
-          <p className="text-sm text-gray-500 dark:text-gray-400">{t('traffic.overview.totalBandwidth')}</p>
-          <p className="text-2xl font-semibold">
-            {trafficData.overview.totalBandwidth.value} {trafficData.overview.totalBandwidth.unit}
-          </p>
-        </div>
-        <div className={`rounded-lg p-4 shadow-sm ${
-          theme === 'dark' ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'
-        }`}>
-          <p className="text-sm text-gray-500 dark:text-gray-400">{t('network.peakToday')}</p>
-          <p className="text-2xl font-semibold">
-            {Math.max(...trafficData.overview.peakPatterns.map((pattern) => pattern.bandwidth)).toFixed(0)} {trafficData.overview.totalBandwidth.unit}
-          </p>
-        </div>
-        <div className={`rounded-lg p-4 shadow-sm ${
-          theme === 'dark' ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'
-        }`}>
-          <p className="text-sm text-gray-500 dark:text-gray-400">{t('traffic.overview.billing95th')}</p>
-          <p className="text-2xl font-semibold">
-            {trafficData.overview.billing95thPercentile.current} {trafficData.overview.totalBandwidth.unit}
-          </p>
-        </div>
-        <div className={`rounded-lg p-4 shadow-sm ${
-          theme === 'dark' ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'
-        }`}>
-          <p className="text-sm text-gray-500 dark:text-gray-400">{t('analytics.errorRate')}</p>
-          <p className="text-2xl font-semibold">
-            {(100 - trafficData.ddosSecurity.cleanTrafficRatio.ratio).toFixed(1)}%
-          </p>
-        </div>
-        <div className={`rounded-lg p-4 shadow-sm ${
-          theme === 'dark' ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'
-        }`}>
-          <p className="text-sm text-gray-500 dark:text-gray-400">{t('network.packetLoss')}</p>
-          <p className="text-2xl font-semibold">
-            {(trafficData.qosMetrics.performanceMetrics.packetLoss.current * 100).toFixed(2)}%
-          </p>
-        </div>
-        <div className={`rounded-lg p-4 shadow-sm ${
-          theme === 'dark' ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'
-        }`}>
-          <p className="text-sm text-gray-500 dark:text-gray-400">{t('network.latency')}</p>
-          <p className="text-2xl font-semibold">
-            {trafficData.qosMetrics.performanceMetrics.latency.current} ms
-          </p>
-        </div>
+        <KpiCard
+          label={t('traffic.overview.totalBandwidth')}
+          value={trafficData.overview.totalBandwidth.value}
+          unit={trafficData.overview.totalBandwidth.unit}
+          theme={theme}
+          testId="traffic-kpi-total-bandwidth"
+        />
+        <KpiCard
+          label={t('network.peakToday')}
+          value={Math.max(...trafficData.overview.peakPatterns.map((pattern) => pattern.bandwidth)).toFixed(0)}
+          unit={trafficData.overview.totalBandwidth.unit}
+          theme={theme}
+          testId="traffic-kpi-peak-today"
+        />
+        <KpiCard
+          label={t('traffic.overview.billing95th')}
+          value={trafficData.overview.billing95thPercentile.current}
+          unit={trafficData.overview.totalBandwidth.unit}
+          theme={theme}
+          testId="traffic-kpi-billing-95th"
+        />
+        <KpiCard
+          label={t('analytics.errorRate')}
+          value={(100 - trafficData.ddosSecurity.cleanTrafficRatio.ratio).toFixed(1)}
+          unit="%"
+          theme={theme}
+          testId="traffic-kpi-error-rate"
+        />
+        <KpiCard
+          label={t('network.packetLoss')}
+          value={(trafficData.qosMetrics.performanceMetrics.packetLoss.current * 100).toFixed(2)}
+          unit="%"
+          theme={theme}
+          testId="traffic-kpi-packet-loss"
+        />
+        <KpiCard
+          label={t('network.latency')}
+          value={trafficData.qosMetrics.performanceMetrics.latency.current}
+          unit="ms"
+          theme={theme}
+          testId="traffic-kpi-latency"
+        />
       </section>
 
       {/* Filters */}
