@@ -14,6 +14,7 @@ import ExportDashboard from './pages/ExportDashboard'
 import DataCentersDashboard from './pages/infrastructure/DataCentersDashboard'
 import ServersDashboard from './pages/infrastructure/ServersDashboard'
 import StorageDashboard from './pages/infrastructure/StorageDashboard'
+import QuotaDashboard from './pages/infrastructure/QuotaDashboard'
 import { LanguageProvider } from './contexts/LanguageContext'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { ErrorProvider } from './contexts/ErrorContext'
@@ -129,6 +130,11 @@ function App() {
                     <Route path="/infrastructure/storage" element={
                       <PageErrorBoundary>
                         <StorageDashboard />
+                      </PageErrorBoundary>
+                    } />
+                    <Route path="/infrastructure/quota" element={
+                      <PageErrorBoundary>
+                        <QuotaDashboard />
                       </PageErrorBoundary>
                     } />
                     <Route path="/main-menu/storage-dashboard" element={
