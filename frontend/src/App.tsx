@@ -12,6 +12,7 @@ import TotalRevenueDashboard from './pages/TotalRevenueDashboard'
 import PaymentsDashboard from './pages/PaymentsDashboard'
 import ExportDashboard from './pages/ExportDashboard'
 import DataCentersDashboard from './pages/infrastructure/DataCentersDashboard'
+import ServersDashboard from './pages/infrastructure/ServersDashboard'
 import StorageDashboard from './pages/infrastructure/StorageDashboard'
 import { LanguageProvider } from './contexts/LanguageContext'
 import { ThemeProvider } from './contexts/ThemeContext'
@@ -118,6 +119,11 @@ function App() {
                     <Route path="/infrastructure/datacenters" element={
                       <PageErrorBoundary>
                         <DataCentersDashboard />
+                      </PageErrorBoundary>
+                    } />
+                    <Route path="/infrastructure/servers" element={
+                      <PageErrorBoundary>
+                        <ServersDashboard />
                       </PageErrorBoundary>
                     } />
                     <Route path="/infrastructure/storage" element={
