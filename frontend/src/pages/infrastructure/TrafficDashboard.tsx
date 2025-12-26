@@ -2,24 +2,69 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useTheme } from '../../hooks/useTheme'
 import { useLanguage } from '../../hooks/useLanguage'
+import type { ThemeMode } from '../../contexts/ThemeContext'
 import { getTrafficData, TrafficFilters } from '../../services/trafficService'
 
-// Import traffic dashboard components
 import ExecutiveTrafficOverview from '../../components/infrastructure/traffic/ExecutiveTrafficOverview'
 import BandwidthCostRevenue from '../../components/infrastructure/traffic/BandwidthCostRevenue'
-import CustomerTrafficProfiling from '../../components/infrastructure/traffic/CustomerTrafficProfiling'
 import NetworkCapacityPlanning from '../../components/infrastructure/traffic/NetworkCapacityPlanning'
 import QoSExecutiveMetrics from '../../components/infrastructure/traffic/QoSExecutiveMetrics'
 import DDoSSecurityAnalytics from '../../components/infrastructure/traffic/DDoSSecurityAnalytics'
-import PeeringTransitOptimization from '../../components/infrastructure/traffic/PeeringTransitOptimization'
-import TrafficEngineeringRouteOptimization from '../../components/infrastructure/traffic/TrafficEngineeringRouteOptimization'
-import BillingRevenueAssurance from '../../components/infrastructure/traffic/BillingRevenueAssurance'
-import NetworkPerformanceBusinessImpact from '../../components/infrastructure/traffic/NetworkPerformanceBusinessImpact'
-import RegionalInternationalTraffic from '../../components/infrastructure/traffic/RegionalInternationalTraffic'
-import ContentApplicationIntelligence from '../../components/infrastructure/traffic/ContentApplicationIntelligence'
-import NetworkCostOptimization from '../../components/infrastructure/traffic/NetworkCostOptimization'
-import CompetitiveIntelligenceMarket from '../../components/infrastructure/traffic/CompetitiveIntelligenceMarket'
-import StrategicNetworkPlanning from '../../components/infrastructure/traffic/StrategicNetworkPlanning'
+
+type TimeRange = '1h' | '24h' | '7d' | '30d'
+
+const KpiCard = ({
+  label,
+  value,
+  unit,
+  theme,
+  testId
+}: {
+  label: string
+  value: string | number
+  unit?: string
+  theme: ThemeMode
+  testId?: string
+}) => (
+  <div
+    className={`rounded-lg p-4 shadow-sm ${theme === 'dark' ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'}`}
+    data-testid={testId}
+  >
+    <p className="text-sm text-gray-500 dark:text-gray-400">{label}</p>
+    <p className="text-2xl font-semibold">
+      {value} {unit}
+    </p>
+  </div>
+)
+
+const formatDate = (date: Date) => date.toISOString().split('T')[0]
+
+const getDateRangeForTimeRange = (range: TimeRange) => {
+  const end = new Date()
+  const start = new Date(end)
+
+  switch (range) {
+    case '1h':
+      start.setHours(end.getHours() - 1)
+      break
+    case '24h':
+      start.setDate(end.getDate() - 1)
+      break
+    case '7d':
+      start.setDate(end.getDate() - 7)
+      break
+    case '30d':
+      start.setDate(end.getDate() - 30)
+      break
+    default:
+      start.setDate(end.getDate() - 1)
+  }
+
+  return {
+    start: formatDate(start),
+    end: formatDate(end)
+  }
+}
 
 const TrafficDashboard = () => {
   const { t } = useTranslation()
@@ -29,10 +74,8 @@ const TrafficDashboard = () => {
 
   // State for filters
   const [selectedDatacenter, setSelectedDatacenter] = useState('all')
-  const [dateRange, setDateRange] = useState({
-    start: '2024-01-01',
-    end: '2024-12-31'
-  })
+  const [selectedTimeRange, setSelectedTimeRange] = useState<TimeRange>('24h')
+  // Filters feed mock data now; keep them to wire API-backed filtering later.
   const [selectedTrafficType, setSelectedTrafficType] = useState('all')
   const [selectedCustomerSegment, setSelectedCustomerSegment] = useState('all')
   const [selectedRegion, setSelectedRegion] = useState('all')
@@ -43,7 +86,7 @@ const TrafficDashboard = () => {
   const [trafficData, setTrafficData] = useState(() => {
     const filters: TrafficFilters = {
       datacenter: selectedDatacenter,
-      dateRange,
+      dateRange: getDateRangeForTimeRange(selectedTimeRange),
       trafficType: selectedTrafficType,
       customerSegment: selectedCustomerSegment,
       region: selectedRegion
@@ -55,20 +98,20 @@ const TrafficDashboard = () => {
   useEffect(() => {
     const filters: TrafficFilters = {
       datacenter: selectedDatacenter,
-      dateRange,
+      dateRange: getDateRangeForTimeRange(selectedTimeRange),
       trafficType: selectedTrafficType,
       customerSegment: selectedCustomerSegment,
       region: selectedRegion
     }
     setTrafficData(getTrafficData(filters))
-  }, [selectedDatacenter, dateRange, selectedTrafficType, selectedCustomerSegment, selectedRegion])
+  }, [selectedDatacenter, selectedTimeRange, selectedTrafficType, selectedCustomerSegment, selectedRegion])
 
   // Auto-refresh data
   useEffect(() => {
     const interval = setInterval(() => {
       const filters: TrafficFilters = {
         datacenter: selectedDatacenter,
-        dateRange,
+        dateRange: getDateRangeForTimeRange(selectedTimeRange),
         trafficType: selectedTrafficType,
         customerSegment: selectedCustomerSegment,
         region: selectedRegion
@@ -77,7 +120,7 @@ const TrafficDashboard = () => {
     }, refreshInterval * 1000)
 
     return () => clearInterval(interval)
-  }, [refreshInterval, selectedDatacenter, dateRange, selectedTrafficType, selectedCustomerSegment, selectedRegion])
+  }, [refreshInterval, selectedDatacenter, selectedTimeRange, selectedTrafficType, selectedCustomerSegment, selectedRegion])
 
   const datacenters = [
     { value: 'all', label: t('common.all') },
@@ -121,21 +164,11 @@ const TrafficDashboard = () => {
   ]
 
   const tabs = [
-    { id: 'overview', label: t('traffic.tabs.overview'), icon: '📊' },
-    { id: 'bandwidth-cost', label: t('traffic.tabs.bandwidthCost'), icon: '💰' },
-    { id: 'customer-profiling', label: t('traffic.tabs.customerProfiling'), icon: '👥' },
-    { id: 'capacity-planning', label: t('traffic.tabs.capacityPlanning'), icon: '📈' },
-    { id: 'qos-metrics', label: t('traffic.tabs.qosMetrics'), icon: '🎯' },
-    { id: 'ddos-security', label: t('traffic.tabs.ddosSecurity'), icon: '🛡️' },
-    { id: 'peering-transit', label: t('traffic.tabs.peeringTransit'), icon: '🔗' },
-    { id: 'traffic-engineering', label: t('traffic.tabs.trafficEngineering'), icon: '⚙️' },
-    { id: 'billing-assurance', label: t('traffic.tabs.billingAssurance'), icon: '📋' },
-    { id: 'business-impact', label: t('traffic.tabs.businessImpact'), icon: '📊' },
-    { id: 'regional-international', label: t('traffic.tabs.regionalInternational'), icon: '🌍' },
-    { id: 'content-application', label: t('traffic.tabs.contentApplication'), icon: '📱' },
-    { id: 'cost-optimization', label: t('traffic.tabs.costOptimization'), icon: '⚡' },
-    { id: 'competitive-intelligence', label: t('traffic.tabs.competitiveIntelligence'), icon: '🔍' },
-    { id: 'strategic-planning', label: t('traffic.tabs.strategicPlanning'), icon: '🎯' }
+    { id: 'overview', label: t('traffic.tabs.overview') },
+    { id: 'bandwidth-cost', label: t('traffic.tabs.bandwidthCost') },
+    { id: 'capacity-planning', label: t('traffic.tabs.capacityPlanning') },
+    { id: 'qos-metrics', label: t('traffic.tabs.qosMetrics') },
+    { id: 'ddos-security', label: t('traffic.tabs.ddosSecurity') }
   ]
 
   const renderTabContent = () => {
@@ -144,32 +177,12 @@ const TrafficDashboard = () => {
         return <ExecutiveTrafficOverview data={trafficData.overview} />
       case 'bandwidth-cost':
         return <BandwidthCostRevenue data={trafficData.bandwidthCost} />
-      case 'customer-profiling':
-        return <CustomerTrafficProfiling data={trafficData.customerProfiling} />
       case 'capacity-planning':
         return <NetworkCapacityPlanning data={trafficData.capacityPlanning} />
       case 'qos-metrics':
         return <QoSExecutiveMetrics data={trafficData.qosMetrics} />
       case 'ddos-security':
         return <DDoSSecurityAnalytics data={trafficData.ddosSecurity} />
-      case 'peering-transit':
-        return <PeeringTransitOptimization data={trafficData.peeringTransit} />
-      case 'traffic-engineering':
-        return <TrafficEngineeringRouteOptimization data={trafficData.trafficEngineering} />
-      case 'billing-assurance':
-        return <BillingRevenueAssurance data={trafficData.billingAssurance} />
-      case 'business-impact':
-        return <NetworkPerformanceBusinessImpact data={trafficData.businessImpact} />
-      case 'regional-international':
-        return <RegionalInternationalTraffic data={trafficData.regionalInternational} />
-      case 'content-application':
-        return <ContentApplicationIntelligence data={trafficData.contentApplication} />
-      case 'cost-optimization':
-        return <NetworkCostOptimization data={trafficData.costOptimization} />
-      case 'competitive-intelligence':
-        return <CompetitiveIntelligenceMarket data={trafficData.competitiveIntelligence} />
-      case 'strategic-planning':
-        return <StrategicNetworkPlanning data={trafficData.strategicPlanning} />
       default:
         return <ExecutiveTrafficOverview data={trafficData.overview} />
     }
@@ -219,6 +232,52 @@ const TrafficDashboard = () => {
         </p>
       </header>
 
+      {/* KPI Summary */}
+      <section className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-6">
+        <KpiCard
+          label={t('traffic.overview.totalBandwidth')}
+          value={trafficData.overview.totalBandwidth.value}
+          unit={trafficData.overview.totalBandwidth.unit}
+          theme={theme}
+          testId="traffic-kpi-total-bandwidth"
+        />
+        <KpiCard
+          label={t('network.peakToday')}
+          value={Math.max(...trafficData.overview.peakPatterns.map((pattern) => pattern.bandwidth)).toFixed(0)}
+          unit={trafficData.overview.totalBandwidth.unit}
+          theme={theme}
+          testId="traffic-kpi-peak-today"
+        />
+        <KpiCard
+          label={t('traffic.overview.billing95th')}
+          value={trafficData.overview.billing95thPercentile.current}
+          unit={trafficData.overview.totalBandwidth.unit}
+          theme={theme}
+          testId="traffic-kpi-billing-95th"
+        />
+        <KpiCard
+          label={t('analytics.errorRate')}
+          value={(100 - trafficData.ddosSecurity.cleanTrafficRatio.ratio).toFixed(1)}
+          unit="%"
+          theme={theme}
+          testId="traffic-kpi-error-rate"
+        />
+        <KpiCard
+          label={t('network.packetLoss')}
+          value={(trafficData.qosMetrics.performanceMetrics.packetLoss.current * 100).toFixed(2)}
+          unit="%"
+          theme={theme}
+          testId="traffic-kpi-packet-loss"
+        />
+        <KpiCard
+          label={t('network.latency')}
+          value={trafficData.qosMetrics.performanceMetrics.latency.current}
+          unit="ms"
+          theme={theme}
+          testId="traffic-kpi-latency"
+        />
+      </section>
+
       {/* Filters */}
       <section aria-label="Dashboard Filters" className={`mb-8 p-6 rounded-lg shadow-md ${
         theme === 'dark' ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'
@@ -227,7 +286,7 @@ const TrafficDashboard = () => {
           {t('traffic.filters.title')}
         </h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
           {/* Datacenter Filter */}
           <div>
             <label className="block text-sm font-medium mb-2">
@@ -250,37 +309,25 @@ const TrafficDashboard = () => {
             </select>
           </div>
 
-          {/* Date Range Filters */}
+          {/* Time Range */}
           <div>
             <label className="block text-sm font-medium mb-2">
-              {t('traffic.filters.startDate')}
+              {t('dashboard-page.time-ranges.time-range')}
             </label>
-            <input
-              type="date"
-              value={dateRange.start}
-              onChange={(e) => setDateRange(prev => ({ ...prev, start: e.target.value }))}
+            <select
+              value={selectedTimeRange}
+              onChange={(e) => setSelectedTimeRange(e.target.value as TimeRange)}
               className={`w-full p-2 border rounded-md transition-colors hover:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
                 theme === 'dark' 
                   ? 'bg-gray-700 border-gray-600 text-white hover:bg-gray-600' 
                   : 'bg-white border-gray-300 text-gray-900 hover:bg-gray-50'
               }`}
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-2">
-              {t('traffic.filters.endDate')}
-            </label>
-            <input
-              type="date"
-              value={dateRange.end}
-              onChange={(e) => setDateRange(prev => ({ ...prev, end: e.target.value }))}
-              className={`w-full p-2 border rounded-md transition-colors hover:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
-                theme === 'dark' 
-                  ? 'bg-gray-700 border-gray-600 text-white hover:bg-gray-600' 
-                  : 'bg-white border-gray-300 text-gray-900 hover:bg-gray-50'
-              }`}
-            />
+            >
+              <option value="1h">{t('traffic.timeRange.1h')}</option>
+              <option value="24h">{t('traffic.timeRange.24h')}</option>
+              <option value="7d">{t('traffic.timeRange.7d')}</option>
+              <option value="30d">{t('traffic.timeRange.30d')}</option>
+            </select>
           </div>
 
           {/* Traffic Type Filter */}
@@ -392,7 +439,6 @@ const TrafficDashboard = () => {
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
-              <span>{tab.icon}</span>
               <span>{tab.label}</span>
             </button>
           ))}
