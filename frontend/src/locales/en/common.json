@@ -612,6 +612,10 @@
     },
     "periods": {
       "today": "Today",
+      "weekToDate": "Week to Date",
+      "monthToDate": "Month to Date",
+      "quarterToDate": "Quarter to Date",
+      "yearToDate": "Year to Date",
       "mtd": "Month to Date",
       "qtd": "Quarter to Date",
       "ytd": "Year to Date",
@@ -699,7 +703,21 @@
       "growth": "Growth",
       "efficiency": "Efficiency",
       "retention": "Retention",
-      "profitability": "Profitability"
+      "profitability": "Profitability",
+      "weekOverWeek": "Week over Week",
+      "monthToDate": "Month to Date",
+      "quarterProgress": "Quarter Progress",
+      "yearOverYear": "Year over Year",
+      "vs": "vs",
+      "change": "Change",
+      "insights": "Quick Insights",
+      "bestPerforming": "Best performing: {{period}}",
+      "strongYearGrowth": "Strong year-over-year growth",
+      "weeklyDecline": "Weekly revenue decline",
+      "quarterOnTrack": "Quarter performance on track",
+      "overallTrend": "Overall Trend",
+      "outOf": "out of",
+      "periodsPositive": "periods showing positive growth"
     },
     "filters": {
       "title": "Revenue Filters",

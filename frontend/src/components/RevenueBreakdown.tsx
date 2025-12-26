@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts'
 import { DollarSign, TrendingUp, TrendingDown, Minus } from 'lucide-react'
 import { DailyRevenue } from '../services/mockRevenueData'
+import { toPersianNumbers, formatCompactNumber } from '../utils/numberLocalization'
+import { useLanguage } from '../hooks/useLanguage'
 
 interface RevenueBreakdownProps {
   dailyData: DailyRevenue[]
@@ -17,8 +19,8 @@ interface BreakdownItem {
 }
 
 const RevenueBreakdown = ({ dailyData, isLoading }: RevenueBreakdownProps) => {
-  const { t, i18n } = useTranslation()
-  const isRTL = i18n.dir() === 'rtl'
+  const { t } = useTranslation()
+  const { isRTL } = useLanguage()
 
   // Calculate breakdown totals
   const totals = dailyData.reduce((acc, day) => ({
@@ -69,26 +71,14 @@ const RevenueBreakdown = ({ dailyData, isLoading }: RevenueBreakdownProps) => {
   ]
 
   const formatCurrency = (value: number) => {
-    if (isRTL) {
-      return new Intl.NumberFormat('fa-IR', {
-        notation: 'compact',
-        maximumFractionDigits: 1
-      }).format(value) + ' ریال'
-    }
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'IRR',
-      notation: 'compact',
-      maximumFractionDigits: 1
-    }).format(value)
+    const formatted = formatCompactNumber(value, isRTL ? 'fa' : 'en', 1)
+    // formatCompactNumber already includes space for Persian suffixes
+    return isRTL && !formatted.includes('ریال') ? `${formatted} ریال` : formatted
   }
 
   const formatPercentage = (value: number) => {
-    return new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {
-      style: 'percent',
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1
-    }).format(value / 100)
+    const formatted = value.toFixed(1)
+    return isRTL ? `٪${toPersianNumbers(formatted)}` : `${formatted}%`
   }
 
   const CustomTooltip = ({ active, payload }: { active?: boolean; payload?: Array<{ payload: { name: string; value: number; percentage: number } }> }) => {
@@ -184,7 +174,7 @@ const RevenueBreakdown = ({ dailyData, isLoading }: RevenueBreakdownProps) => {
                     item.change < 0 ? 'text-red-600 dark:text-red-400' : 
                     'text-gray-400 dark:text-gray-600'
                   }`}>
-                    {Math.abs(item.change).toFixed(1)}%
+                    {isRTL ? `٪${toPersianNumbers(Math.abs(item.change).toFixed(1))}` : `${Math.abs(item.change).toFixed(1)}%`}
                   </span>
                 </div>
               </div>

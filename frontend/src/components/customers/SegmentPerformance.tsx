@@ -6,7 +6,7 @@ import {
   UserPlus
 } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
-import { toPersianNumbers, formatCompactNumber } from '../../utils/numberLocalization';
+import { toPersianNumbers } from '../../utils/numberLocalization';
 import LocalizedNumber from '../LocalizedNumber';
 
 interface SegmentData {
@@ -44,7 +44,7 @@ const SegmentPerformance: React.FC<SegmentPerformanceProps> = ({
   data, 
   selectedSegment 
 }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { isRTL } = useLanguage();
   
   // Calculate total metrics

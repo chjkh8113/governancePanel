@@ -635,7 +635,13 @@
       "weekToDate": "از ابتدای هفته",
       "monthToDate": "از ابتدای ماه",
       "quarterToDate": "از ابتدای فصل",
-      "yearToDate": "از ابتدای سال"
+      "yearToDate": "از ابتدای سال",
+      "mtd": "از ابتدای ماه",
+      "qtd": "از ابتدای فصل",
+      "ytd": "از ابتدای سال",
+      "lastMonth": "ماه گذشته",
+      "lastQuarter": "فصل گذشته",
+      "lastYear": "سال گذشته"
     },
     "performance": {
       "title": "عملکرد درآمد",
@@ -845,6 +851,10 @@
     },
     "comparative": {
       "title": "تحلیل عملکرد مقایسه‌ای",
+      "weekOverWeek": "هفته به هفته",
+      "monthToDate": "از ابتدای ماه",
+      "quarterProgress": "پیشرفت فصلی",
+      "yearOverYear": "سال به سال",
       "yoy": "سال به سال",
       "qoq": "فصل به فصل",
       "mom": "ماه به ماه",
@@ -879,7 +889,17 @@
       "growth": "رشد",
       "efficiency": "بهره‌وری",
       "retention": "حفظ مشتری",
-      "profitability": "سودآوری"
+      "profitability": "سودآوری",
+      "insights": "بینش‌های سریع",
+      "vs": "در مقابل",
+      "change": "تغییر",
+      "bestPerforming": "بهترین عملکرد: {{period}}",
+      "strongYearGrowth": "رشد قوی سال به سال",
+      "weeklyDecline": "کاهش درآمد هفتگی",
+      "quarterOnTrack": "عملکرد فصلی در مسیر درست",
+      "overallTrend": "روند کلی",
+      "outOf": "از",
+      "periodsPositive": "دوره رشد مثبت"
     },
     "forecast": {
       "title": "پیش‌بینی و برآورد درآمد",

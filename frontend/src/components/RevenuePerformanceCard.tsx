@@ -1,6 +1,8 @@
 import { TrendingUp, TrendingDown, Target, Calendar, DollarSign } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { RevenueMetrics } from '../services/mockRevenueData'
+import { toPersianNumbers, formatLocalizedCurrency } from '../utils/numberLocalization'
+import { useLanguage } from '../hooks/useLanguage'
 
 interface RevenuePerformanceCardProps {
   metrics: RevenueMetrics;
@@ -8,30 +10,16 @@ interface RevenuePerformanceCardProps {
 }
 
 const RevenuePerformanceCard = ({ metrics, isLoading }: RevenuePerformanceCardProps) => {
-  const { t, i18n } = useTranslation()
-  const isRTL = i18n.dir() === 'rtl'
+  const { t } = useTranslation()
+  const { isRTL } = useLanguage()
 
   const formatCurrency = (value: number) => {
-    if (isRTL) {
-      return new Intl.NumberFormat('fa-IR', {
-        style: 'decimal',
-        maximumFractionDigits: 0
-      }).format(value) + ' ریال'
-    }
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'IRR',
-      maximumFractionDigits: 0
-    }).format(value)
+    return formatLocalizedCurrency(value, isRTL ? 'fa' : 'en', 'IRR')
   }
 
   const formatPercentage = (value: number) => {
-    const formatted = new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {
-      style: 'percent',
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1
-    }).format(value / 100)
-    return formatted
+    const formatted = value.toFixed(1)
+    return isRTL ? `٪${toPersianNumbers(formatted)}` : `${formatted}%`
   }
 
   if (isLoading) {
@@ -137,7 +125,7 @@ const RevenuePerformanceCard = ({ metrics, isLoading }: RevenuePerformanceCardPr
                     ) : (
                       <TrendingDown size={14} />
                     )}
-                    <span>{Math.abs(item.change)}%</span>
+                    <span>{isRTL ? `٪${toPersianNumbers(Math.abs(item.change).toString())}` : `${Math.abs(item.change)}%`}</span>
                   </div>
                 )}
               </div>

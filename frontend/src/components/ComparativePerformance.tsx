@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts'
 import { TrendingUp, TrendingDown, Minus, Calendar, Zap, Info } from 'lucide-react'
 import { ComparativeMetrics } from '../services/mockRevenueData'
+import { toPersianNumbers, formatCompactNumber } from '../utils/numberLocalization'
+import { useLanguage } from '../hooks/useLanguage'
 
 interface ComparativePerformanceProps {
   comparativeMetrics: ComparativeMetrics
@@ -15,30 +17,22 @@ interface InsightItem {
 }
 
 const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePerformanceProps) => {
-  const { t, i18n } = useTranslation()
-  const isRTL = i18n.dir() === 'rtl'
+  const { t } = useTranslation()
+  const { isRTL } = useLanguage()
 
   const formatCurrency = (value: number) => {
-    if (isRTL) {
-      return new Intl.NumberFormat('fa-IR', {
-        notation: 'compact',
-        maximumFractionDigits: 1
-      }).format(value) + ' ریال'
+    const formatted = formatCompactNumber(value, isRTL ? 'fa' : 'en', 1)
+    // Add space after number for better readability
+    if (isRTL && (formatted.includes('میلیون') || formatted.includes('میلیارد') || formatted.includes('هزار'))) {
+      return `${formatted} ریال`
     }
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'IRR',
-      notation: 'compact',
-      maximumFractionDigits: 1
-    }).format(value)
+    return isRTL ? `${formatted} ریال` : formatted
   }
 
   const formatPercentage = (value: number) => {
-    const formatted = new Intl.NumberFormat(isRTL ? 'fa-IR' : 'en-US', {
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1
-    }).format(Math.abs(value))
-    return `${value > 0 ? '+' : '-'}${formatted}%`
+    const formatted = Math.abs(value).toFixed(1)
+    const sign = value > 0 ? '+' : '-'
+    return isRTL ? `${sign}٪${toPersianNumbers(formatted)}` : `${sign}${formatted}%`
   }
 
   // Prepare comparison data for chart
@@ -206,14 +200,16 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
             <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" className="dark:opacity-20" />
             <XAxis 
               dataKey="name" 
-              tick={{ fontSize: 12 }} 
-              angle={-45}
-              textAnchor="end"
+              tick={{ fontSize: 12, textAnchor: isRTL ? 'start' : 'end' }} 
+              angle={isRTL ? 45 : -45}
+              textAnchor={isRTL ? 'start' : 'end'}
               height={60}
+              reversed={isRTL}
             />
             <YAxis 
               tick={{ fontSize: 12 }}
               tickFormatter={(value) => formatCurrency(value)}
+              orientation={isRTL ? 'right' : 'left'}
             />
             <Tooltip content={<CustomTooltip />} />
             
@@ -271,7 +267,7 @@ const ComparativePerformance = ({ comparativeMetrics, isLoading }: ComparativePe
         <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
           <p className="text-sm text-blue-700 dark:text-blue-400">
             <span className="font-semibold">{t('revenue.comparative.overallTrend')}:</span>{' '}
-            {comparisonData.filter(d => d.change > 0).length} {t('revenue.comparative.outOf')} 4{' '}
+            {isRTL ? toPersianNumbers(comparisonData.filter(d => d.change > 0).length.toString()) : comparisonData.filter(d => d.change > 0).length} {t('revenue.comparative.outOf')} {isRTL ? toPersianNumbers('4') : '4'}{' '}
             {t('revenue.comparative.periodsPositive')}
           </p>
         </div>

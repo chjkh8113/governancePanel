@@ -5,7 +5,7 @@ import { TrendingUp, TrendingDown, Users, Activity } from 'lucide-react'
 import { LineChart, Line, ResponsiveContainer, Tooltip } from 'recharts'
 import { formatCompactNumber, toPersianNumbers } from '../../utils/numberLocalization'
 import { formatLocalizedDate } from '../../utils/dateLocalization'
-import LocalizedNumber from '../LocalizedNumber'
+// import LocalizedNumber from '../LocalizedNumber'
 
 interface CustomerMetrics {
   total: number
@@ -100,7 +100,7 @@ const ActiveCustomerCounter: React.FC<ActiveCustomerCounterProps> = ({ data, isR
   // Format date for display
   const formatDate = (dateStr: string | number | undefined): string => {
     if (!dateStr) return ''
-    return formatLocalizedDate(String(dateStr), isRTL ? 'fa' : 'en', 'full')
+    return formatLocalizedDate(String(dateStr), isRTL ? 'fa' : 'en', 'long')
   }
 
   return (
