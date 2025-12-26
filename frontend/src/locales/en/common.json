@@ -3757,6 +3757,41 @@
       }
     }
   },
+
+  "quota": {
+    "title": "Quota Management",
+    "description": "Track how much of your allowed resources you are using",
+    "scope": {
+      "label": "Scope",
+      "account": "Account"
+    },
+    "cards": {
+      "storage": "Storage",
+      "bandwidth": "Bandwidth",
+      "apiRequests": "API Requests"
+    },
+    "units": {
+      "requests": "requests"
+    },
+    "status": {
+      "ok": "Within limit",
+      "warning": "Near limit",
+      "critical": "Over limit"
+    },
+    "alerts": {
+      "title": "Alerts"
+    },
+    "topUsers": {
+      "title": "Top Usage",
+      "subtitle": "Highest usage by customer"
+    },
+    "table": {
+      "customer": "Customer",
+      "resource": "Resource",
+      "usage": "Usage",
+      "percent": "Percent"
+    }
+  },
   "traffic": {
     "title": "Traffic Dashboard",
     "description": "Comprehensive traffic infrastructure management and analytics for executive decision making",
