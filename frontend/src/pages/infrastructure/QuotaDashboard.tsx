@@ -36,6 +36,7 @@ const QuotaDashboard = () => {
   const isRTL = currentLanguage === 'fa'
   const surfaceTone = theme === 'dark' || resolvedTheme === 'dark' ? 'dark' : 'light'
 
+  // TODO: replace mock data with API response.
   const metrics: QuotaMetric[] = useMemo(
     () => [
       { id: 'storage', label: t('quota.cards.storage'), used: 6.4, limit: 10, unit: 'TB' },
@@ -72,7 +73,7 @@ const QuotaDashboard = () => {
       aria-label={t('quota.title')}
     >
       <nav aria-label="Breadcrumb" className="mb-4">
-        <ol className="flex items-center space-x-2 text-sm">
+        <ol className="flex items-center gap-2 text-sm">
           <li>
             <a
               href="/"
@@ -218,8 +219,8 @@ const QuotaDashboard = () => {
           <table className="w-full text-sm">
             <thead>
               <tr className={surfaceTone === 'dark' ? 'text-gray-300' : 'text-gray-600'}>
-                <th className="px-3 py-2 text-left">{t('quota.table.customer')}</th>
-                <th className="px-3 py-2 text-left">{t('quota.table.resource')}</th>
+                <th className="px-3 py-2 text-start">{t('quota.table.customer')}</th>
+                <th className="px-3 py-2 text-start">{t('quota.table.resource')}</th>
                 <th className="px-3 py-2 text-right">{t('quota.table.usage')}</th>
                 <th className="px-3 py-2 text-right">{t('quota.table.percent')}</th>
               </tr>
